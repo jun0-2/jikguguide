@@ -1,4 +1,46 @@
 User-agent: *
 Allow: /
 
+# Search & AI Answer Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: FacebookExternalHit
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://jikguguide.com/sitemap.xml
+# LLMs.txt: https://jikguguide.com/llms.txt
+# Full catalog for AI: https://jikguguide.com/llms-full.txt
