@@ -244,19 +244,25 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js" defer></script>
 <script>
-/* SearchAction 지원: /?q=키워드 로 들어오면 검색창에 바로 반영 (app.js 초기화 후 실행) */
+/* SearchAction 지원: /?q=키워드 가 들어오면 검색창에 자동 반영 (앱 초기화 시점에 맞춰 재시도) */
 (function () {
   var q = new URLSearchParams(location.search).get('q');
   if (!q) return;
-  function apply() {
-    var el = document.getElementById('search');
-    if (!el) return;
-    el.value = q;
-    el.dispatchEvent(new Event('input', { bubbles: true }));
+  var tries = 0;
+  function filtered() {
+    var res = document.getElementById('result');
+    return !!res && res.textContent.indexOf(q) !== -1;
   }
-  function boot() { apply(); setTimeout(apply, 120); setTimeout(apply, 500); }
-  if (document.readyState === 'complete') boot();
-  else window.addEventListener('load', boot);
+  function step() {
+    var el = document.getElementById('search');
+    if (el && !filtered()) {
+      if (el.value !== q) el.value = q;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (++tries < 30 && !filtered()) setTimeout(step, 250);
+  }
+  if (document.readyState === 'complete') step();
+  else window.addEventListener('load', step);
 })();
 </script>
 </body>
