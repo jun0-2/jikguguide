@@ -244,7 +244,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js" defer></script>
 <script>
-/* SearchAction 지원: /?q=키워드 로 들어오면 검색창에 바로 반영 */
+/* SearchAction 지원: /?q=키워드 로 들어오면 검색창에 바로 반영 (app.js 초기화 후 실행) */
 (function () {
   var q = new URLSearchParams(location.search).get('q');
   if (!q) return;
@@ -254,8 +254,9 @@
     el.value = q;
     el.dispatchEvent(new Event('input', { bubbles: true }));
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
-  else apply();
+  function boot() { apply(); setTimeout(apply, 120); setTimeout(apply, 500); }
+  if (document.readyState === 'complete') boot();
+  else window.addEventListener('load', boot);
 })();
 </script>
 </body>
