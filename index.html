@@ -6,16 +6,61 @@
 <title>직구가이드 — 알리익스프레스 가성비 테크·생활 직구 허브</title>
 <meta name="description" content="직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 261개. 미니PC·태블릿부터 캠핑 장비까지, 최저가 확인 링크를 한 페이지에 모았습니다.">
 <meta name="theme-color" content="#E52528">
+<meta name="google-site-verification" content="FUvcCE0gTpks205DAOYbithqEqmlRbcMe7_-eU2I8VM" />
+<meta name="naver-site-verification" content="4995151d43e2c6c4d4f966432fe0eb26b9a14f4c" />
+<link rel="canonical" href="https://jikguguide.com/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://jikguguide.com/">
 <meta property="og:title" content="직구가이드 — 알리익스프레스 가성비 테크·생활 직구 허브">
 <meta property="og:description" content="직접 뜯어보고 추천하는 직구 꿀템 261개. 카테고리별로 찾고 최저가를 바로 확인하세요.">
-<meta property="og:image" content="assets/logo-256.png">
+<meta property="og:image" content="https://jikguguide.com/assets/logo.png">
 <meta property="og:site_name" content="직구가이드">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="직구가이드 — 알리익스프레스 가성비 테크·생활 직구 허브">
+<meta name="twitter:description" content="직접 뜯어보고 추천하는 직구 꿀템 261개. 카테고리별로 찾고 최저가를 바로 확인하세요.">
+<meta name="twitter:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo-256.png">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://jikguguide.com/#website",
+      "url": "https://jikguguide.com/",
+      "name": "직구가이드",
+      "description": "직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 261개를 모은 직구 허브",
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "https://jikguguide.com/#organization" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://jikguguide.com/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://jikguguide.com/#organization",
+      "name": "직구가이드",
+      "url": "https://jikguguide.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://jikguguide.com/assets/logo.png"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@직구가이드",
+        "https://blog.naver.com/rankingshorts"
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#products">제품 목록으로 바로가기</a>
@@ -198,5 +243,20 @@
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js" defer></script>
+<script>
+/* SearchAction 지원: /?q=키워드 로 들어오면 검색창에 바로 반영 */
+(function () {
+  var q = new URLSearchParams(location.search).get('q');
+  if (!q) return;
+  function apply() {
+    var el = document.getElementById('search');
+    if (!el) return;
+    el.value = q;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
+})();
+</script>
 </body>
 </html>
