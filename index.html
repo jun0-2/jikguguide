@@ -6,6 +6,14 @@
 <title>직구가이드 — 알리익스프레스 가성비 테크·생활 직구 허브</title>
 <meta name="description" content="직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 261개. 미니PC·태블릿부터 캠핑 장비까지, 최저가 확인 링크를 한 페이지에 모았습니다.">
 <meta name="theme-color" content="#E52528">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YHLMG7GFSZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YHLMG7GFSZ');
+</script>
 <meta name="google-site-verification" content="FUvcCE0gTpks205DAOYbithqEqmlRbcMe7_-eU2I8VM" />
 <meta name="naver-site-verification" content="4995151d43e2c6c4d4f966432fe0eb26b9a14f4c" />
 <link rel="canonical" href="https://jikguguide.com/">
@@ -297,6 +305,29 @@
   }
   if (document.readyState === 'complete') step();
   else window.addEventListener('load', step);
+})();
+
+/* GA4 클릭·검색 이벤트 추적 */
+(function () {
+  if (typeof gtag !== 'function') return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('aliexpress.com') !== -1 || href.indexOf('s.click') !== -1) {
+        var card = a.closest('article, .card, .product-card, li');
+        var titleEl = card ? card.querySelector('h2, h3, .title, .name') : null;
+        gtag('event', 'select_product', {
+          product_name: titleEl ? titleEl.textContent.trim().slice(0, 80) : a.textContent.trim().slice(0, 80),
+          link_url: href
+        });
+      }
+    }
+    var copyBtn = e.target.closest('[data-copy], .copy-btn, button');
+    if (copyBtn && copyBtn.dataset && copyBtn.dataset.copy) {
+      gtag('event', 'copy_coupon', { coupon_code: copyBtn.dataset.copy });
+    }
+  });
 })();
 </script>
 </body>
