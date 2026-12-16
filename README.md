@@ -89,3 +89,23 @@ python3 site/tools/build_products.py
 - 채널 링크(유튜브·블로그·링크트리): `index.html` 의 `youtube.com/@직구가이드`, `blog.naver.com/rankingshortss`, `linktr.ee/jikguguide`
 - 제휴 고지 문구: `index.html` 의 `.disclosure`
 - 브랜드 색: `styles.css` 의 `--red` (기본 `#E52528`)
+
+## 6. 제품 사진 (`data/images.json` + `assets/products/`)
+
+카드 썸네일은 `assets/products/{번호}.jpg`(900px, JPEG q84) 이고, 어떤 사진을 쓸지는
+`data/images.json` 이 정합니다. `tools/build_products.py` 가 실행될 때 이 파일을 읽어
+`products.json` 의 각 제품에 `img` 필드를 붙이므로, 시트를 새로 받아 재생성해도 사진 매핑이 유지됩니다.
+
+```json
+{ "images": { "001": { "file": "assets/products/001.jpg", "src": "aliexpress" } } }
+```
+
+- `src: "aliexpress"` — 알리익스프레스 상품 페이지(PDP) 대표 이미지
+- `src: "web"` — PDP 접근이 막혀 제품 영문명으로 이미지 검색해 받은 상품 사진
+- 사진이 없거나 로드가 실패하면(`onerror`) 카드는 기존 카테고리 아이콘 타일로 자동 대체됩니다.
+
+**수집 메모 (2026-12-16)**: 서버 IP에서는 알리 상품 페이지가 봇 차단(CAPTCHA, `rgv587`)이라
+261개 전부를 PDP에서 직접 받을 수 없었습니다. PDP로 받은 5개 외에는 제품 영문명 이미지 검색
+결과 중 알리 CDN(`ae-pic`/`alicdn`) 이미지를 우선 사용했습니다. 사진을 더 정확히 하려면
+사람이 보는 브라우저에서 `https://www.aliexpress.com/item/{itemId}.html` 의 `og:image` 를
+받아 같은 경로로 덮어쓰면 됩니다(제품별 itemId는 `work/img/item_ids.json`).
