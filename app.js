@@ -162,7 +162,10 @@
     return `<article class="card">
       <a class="card-link" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener"
          aria-label="${esc(p.name)} — 알리익스프레스에서 최저가 확인 (새 창)">
-        <div class="thumb" data-n="${esc(p.id)}" style="--cr:${rgb}">
+        <div class="thumb${p.img ? ' has-img' : ''}" data-n="${esc(p.id)}" style="--cr:${rgb}">
+          ${p.img
+            ? `<img class="thumb-img" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-img');this.remove()">`
+            : ''}
           <span class="num">${esc(p.id)}</span>
           <span class="thumb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>
           <span class="cat">${esc(cat.label)}</span>

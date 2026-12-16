@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]          # site/
 WORKSPACE = ROOT.parent                              # workspace root
 SHEET = WORKSPACE / "downloads" / "ali_tech_sheet_20261216.xlsx"
 OUT_PRODUCTS = ROOT / "data" / "products.json"
+IMAGES = ROOT / "data" / "images.json"          # {"images": {"001": {"file": "assets/products/001.jpg", "src": "aliexpress"}}}
+ASSET_DIR = ROOT / "assets" / "products"
 
 # 2026-12-16 open.er-api.com 기준 USD/KRW. 표시용 참고 환율.
 USD_KRW = 1340.71
@@ -285,6 +287,25 @@ def classify(idx: int, name: str) -> str:
     return DEFAULT_CAT
 
 
+def image_map():
+    """images.json + 실제 파일 존재 여부로 id → 카드 이미지 경로 매핑"""
+    if not IMAGES.exists():
+        return {}
+    try:
+        raw = json.loads(IMAGES.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    items = raw.get("images", raw) if isinstance(raw, dict) else {}
+    out = {}
+    for pid, val in items.items():
+        rel = val.get("file") if isinstance(val, dict) else val
+        if not rel:
+            continue
+        if (ROOT / rel).exists():
+            out[str(pid)] = rel
+    return out
+
+
 def main() -> int:
     if not SHEET.exists():
         print(f"시트를 찾을 수 없습니다: {SHEET}", file=sys.stderr)
@@ -314,6 +335,12 @@ def main() -> int:
     missing = [p["id"] for p in products if not p["url"]]
     products.sort(key=lambda p: p["n"])
 
+    imgs = image_map()
+    for p in products:
+        if p["id"] in imgs:
+            p["img"] = imgs[p["id"]]
+    with_img = sum(1 for p in products if p.get("img"))
+
     OUT_PRODUCTS.parent.mkdir(parents=True, exist_ok=True)
     OUT_PRODUCTS.write_text(
         json.dumps({
@@ -330,6 +357,7 @@ def main() -> int:
     for p in products:
         counts[p["cat"]] = counts.get(p["cat"], 0) + 1
     print(f"제품 {len(products)}개 → {OUT_PRODUCTS.relative_to(WORKSPACE)}")
+    print(f"이미지 {with_img}개 / 아이콘 대체 {len(products) - with_img}개")
     for cid, label in CAT_LABEL.items():
         if cid != "all":
             print(f"  {label:<12} {counts.get(cid, 0):>3}")

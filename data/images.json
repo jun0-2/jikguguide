@@ -1,0 +1,1050 @@
+{
+ "updated": "2026-12-16",
+ "note": "상품 대표 이미지 — 알리익스프레스 상품 페이지(PDP) 이미지 우선, 그 외는 상품명 기반 이미지 검색 결과",
+ "images": {
+  "001": {
+   "file": "assets/products/001.jpg",
+   "src": "aliexpress"
+  },
+  "002": {
+   "file": "assets/products/002.jpg",
+   "src": "aliexpress"
+  },
+  "003": {
+   "file": "assets/products/003.jpg",
+   "src": "aliexpress"
+  },
+  "004": {
+   "file": "assets/products/004.jpg",
+   "src": "aliexpress"
+  },
+  "005": {
+   "file": "assets/products/005.jpg",
+   "src": "aliexpress"
+  },
+  "006": {
+   "file": "assets/products/006.jpg",
+   "src": "web"
+  },
+  "007": {
+   "file": "assets/products/007.jpg",
+   "src": "web"
+  },
+  "008": {
+   "file": "assets/products/008.jpg",
+   "src": "web"
+  },
+  "009": {
+   "file": "assets/products/009.jpg",
+   "src": "web"
+  },
+  "010": {
+   "file": "assets/products/010.jpg",
+   "src": "web"
+  },
+  "011": {
+   "file": "assets/products/011.jpg",
+   "src": "web"
+  },
+  "012": {
+   "file": "assets/products/012.jpg",
+   "src": "web"
+  },
+  "013": {
+   "file": "assets/products/013.jpg",
+   "src": "web"
+  },
+  "014": {
+   "file": "assets/products/014.jpg",
+   "src": "web"
+  },
+  "015": {
+   "file": "assets/products/015.jpg",
+   "src": "web"
+  },
+  "016": {
+   "file": "assets/products/016.jpg",
+   "src": "web"
+  },
+  "017": {
+   "file": "assets/products/017.jpg",
+   "src": "web"
+  },
+  "018": {
+   "file": "assets/products/018.jpg",
+   "src": "web"
+  },
+  "019": {
+   "file": "assets/products/019.jpg",
+   "src": "web"
+  },
+  "020": {
+   "file": "assets/products/020.jpg",
+   "src": "web"
+  },
+  "021": {
+   "file": "assets/products/021.jpg",
+   "src": "web"
+  },
+  "022": {
+   "file": "assets/products/022.jpg",
+   "src": "web"
+  },
+  "023": {
+   "file": "assets/products/023.jpg",
+   "src": "web"
+  },
+  "024": {
+   "file": "assets/products/024.jpg",
+   "src": "web"
+  },
+  "025": {
+   "file": "assets/products/025.jpg",
+   "src": "web"
+  },
+  "026": {
+   "file": "assets/products/026.jpg",
+   "src": "web"
+  },
+  "027": {
+   "file": "assets/products/027.jpg",
+   "src": "web"
+  },
+  "028": {
+   "file": "assets/products/028.jpg",
+   "src": "web"
+  },
+  "029": {
+   "file": "assets/products/029.jpg",
+   "src": "web"
+  },
+  "030": {
+   "file": "assets/products/030.jpg",
+   "src": "web"
+  },
+  "031": {
+   "file": "assets/products/031.jpg",
+   "src": "web"
+  },
+  "032": {
+   "file": "assets/products/032.jpg",
+   "src": "web"
+  },
+  "033": {
+   "file": "assets/products/033.jpg",
+   "src": "web"
+  },
+  "034": {
+   "file": "assets/products/034.jpg",
+   "src": "web"
+  },
+  "035": {
+   "file": "assets/products/035.jpg",
+   "src": "web"
+  },
+  "036": {
+   "file": "assets/products/036.jpg",
+   "src": "web"
+  },
+  "037": {
+   "file": "assets/products/037.jpg",
+   "src": "web"
+  },
+  "038": {
+   "file": "assets/products/038.jpg",
+   "src": "web"
+  },
+  "039": {
+   "file": "assets/products/039.jpg",
+   "src": "web"
+  },
+  "040": {
+   "file": "assets/products/040.jpg",
+   "src": "web"
+  },
+  "041": {
+   "file": "assets/products/041.jpg",
+   "src": "web"
+  },
+  "042": {
+   "file": "assets/products/042.jpg",
+   "src": "web"
+  },
+  "043": {
+   "file": "assets/products/043.jpg",
+   "src": "web"
+  },
+  "044": {
+   "file": "assets/products/044.jpg",
+   "src": "web"
+  },
+  "045": {
+   "file": "assets/products/045.jpg",
+   "src": "web"
+  },
+  "046": {
+   "file": "assets/products/046.jpg",
+   "src": "web"
+  },
+  "047": {
+   "file": "assets/products/047.jpg",
+   "src": "web"
+  },
+  "048": {
+   "file": "assets/products/048.jpg",
+   "src": "web"
+  },
+  "049": {
+   "file": "assets/products/049.jpg",
+   "src": "web"
+  },
+  "050": {
+   "file": "assets/products/050.jpg",
+   "src": "web"
+  },
+  "051": {
+   "file": "assets/products/051.jpg",
+   "src": "web"
+  },
+  "052": {
+   "file": "assets/products/052.jpg",
+   "src": "web"
+  },
+  "053": {
+   "file": "assets/products/053.jpg",
+   "src": "web"
+  },
+  "054": {
+   "file": "assets/products/054.jpg",
+   "src": "web"
+  },
+  "055": {
+   "file": "assets/products/055.jpg",
+   "src": "web"
+  },
+  "056": {
+   "file": "assets/products/056.jpg",
+   "src": "web"
+  },
+  "057": {
+   "file": "assets/products/057.jpg",
+   "src": "web"
+  },
+  "058": {
+   "file": "assets/products/058.jpg",
+   "src": "web"
+  },
+  "059": {
+   "file": "assets/products/059.jpg",
+   "src": "web"
+  },
+  "060": {
+   "file": "assets/products/060.jpg",
+   "src": "web"
+  },
+  "061": {
+   "file": "assets/products/061.jpg",
+   "src": "web"
+  },
+  "062": {
+   "file": "assets/products/062.jpg",
+   "src": "web"
+  },
+  "063": {
+   "file": "assets/products/063.jpg",
+   "src": "web"
+  },
+  "064": {
+   "file": "assets/products/064.jpg",
+   "src": "web"
+  },
+  "065": {
+   "file": "assets/products/065.jpg",
+   "src": "web"
+  },
+  "066": {
+   "file": "assets/products/066.jpg",
+   "src": "web"
+  },
+  "067": {
+   "file": "assets/products/067.jpg",
+   "src": "web"
+  },
+  "068": {
+   "file": "assets/products/068.jpg",
+   "src": "web"
+  },
+  "069": {
+   "file": "assets/products/069.jpg",
+   "src": "web"
+  },
+  "070": {
+   "file": "assets/products/070.jpg",
+   "src": "web"
+  },
+  "071": {
+   "file": "assets/products/071.jpg",
+   "src": "web"
+  },
+  "072": {
+   "file": "assets/products/072.jpg",
+   "src": "web"
+  },
+  "073": {
+   "file": "assets/products/073.jpg",
+   "src": "web"
+  },
+  "074": {
+   "file": "assets/products/074.jpg",
+   "src": "web"
+  },
+  "075": {
+   "file": "assets/products/075.jpg",
+   "src": "web"
+  },
+  "076": {
+   "file": "assets/products/076.jpg",
+   "src": "web"
+  },
+  "077": {
+   "file": "assets/products/077.jpg",
+   "src": "web"
+  },
+  "078": {
+   "file": "assets/products/078.jpg",
+   "src": "web"
+  },
+  "079": {
+   "file": "assets/products/079.jpg",
+   "src": "web"
+  },
+  "080": {
+   "file": "assets/products/080.jpg",
+   "src": "web"
+  },
+  "081": {
+   "file": "assets/products/081.jpg",
+   "src": "web"
+  },
+  "082": {
+   "file": "assets/products/082.jpg",
+   "src": "web"
+  },
+  "083": {
+   "file": "assets/products/083.jpg",
+   "src": "web"
+  },
+  "084": {
+   "file": "assets/products/084.jpg",
+   "src": "web"
+  },
+  "085": {
+   "file": "assets/products/085.jpg",
+   "src": "web"
+  },
+  "086": {
+   "file": "assets/products/086.jpg",
+   "src": "web"
+  },
+  "087": {
+   "file": "assets/products/087.jpg",
+   "src": "web"
+  },
+  "088": {
+   "file": "assets/products/088.jpg",
+   "src": "web"
+  },
+  "089": {
+   "file": "assets/products/089.jpg",
+   "src": "web"
+  },
+  "090": {
+   "file": "assets/products/090.jpg",
+   "src": "web"
+  },
+  "091": {
+   "file": "assets/products/091.jpg",
+   "src": "web"
+  },
+  "092": {
+   "file": "assets/products/092.jpg",
+   "src": "web"
+  },
+  "093": {
+   "file": "assets/products/093.jpg",
+   "src": "web"
+  },
+  "094": {
+   "file": "assets/products/094.jpg",
+   "src": "web"
+  },
+  "095": {
+   "file": "assets/products/095.jpg",
+   "src": "web"
+  },
+  "096": {
+   "file": "assets/products/096.jpg",
+   "src": "web"
+  },
+  "097": {
+   "file": "assets/products/097.jpg",
+   "src": "web"
+  },
+  "098": {
+   "file": "assets/products/098.jpg",
+   "src": "web"
+  },
+  "099": {
+   "file": "assets/products/099.jpg",
+   "src": "web"
+  },
+  "100": {
+   "file": "assets/products/100.jpg",
+   "src": "web"
+  },
+  "101": {
+   "file": "assets/products/101.jpg",
+   "src": "web"
+  },
+  "102": {
+   "file": "assets/products/102.jpg",
+   "src": "web"
+  },
+  "103": {
+   "file": "assets/products/103.jpg",
+   "src": "web"
+  },
+  "104": {
+   "file": "assets/products/104.jpg",
+   "src": "web"
+  },
+  "105": {
+   "file": "assets/products/105.jpg",
+   "src": "web"
+  },
+  "106": {
+   "file": "assets/products/106.jpg",
+   "src": "web"
+  },
+  "107": {
+   "file": "assets/products/107.jpg",
+   "src": "web"
+  },
+  "108": {
+   "file": "assets/products/108.jpg",
+   "src": "web"
+  },
+  "109": {
+   "file": "assets/products/109.jpg",
+   "src": "web"
+  },
+  "110": {
+   "file": "assets/products/110.jpg",
+   "src": "web"
+  },
+  "111": {
+   "file": "assets/products/111.jpg",
+   "src": "web"
+  },
+  "112": {
+   "file": "assets/products/112.jpg",
+   "src": "web"
+  },
+  "113": {
+   "file": "assets/products/113.jpg",
+   "src": "web"
+  },
+  "114": {
+   "file": "assets/products/114.jpg",
+   "src": "web"
+  },
+  "115": {
+   "file": "assets/products/115.jpg",
+   "src": "web"
+  },
+  "116": {
+   "file": "assets/products/116.jpg",
+   "src": "web"
+  },
+  "117": {
+   "file": "assets/products/117.jpg",
+   "src": "web"
+  },
+  "118": {
+   "file": "assets/products/118.jpg",
+   "src": "web"
+  },
+  "119": {
+   "file": "assets/products/119.jpg",
+   "src": "web"
+  },
+  "120": {
+   "file": "assets/products/120.jpg",
+   "src": "web"
+  },
+  "121": {
+   "file": "assets/products/121.jpg",
+   "src": "web"
+  },
+  "122": {
+   "file": "assets/products/122.jpg",
+   "src": "web"
+  },
+  "123": {
+   "file": "assets/products/123.jpg",
+   "src": "web"
+  },
+  "124": {
+   "file": "assets/products/124.jpg",
+   "src": "web"
+  },
+  "125": {
+   "file": "assets/products/125.jpg",
+   "src": "web"
+  },
+  "126": {
+   "file": "assets/products/126.jpg",
+   "src": "web"
+  },
+  "127": {
+   "file": "assets/products/127.jpg",
+   "src": "web"
+  },
+  "128": {
+   "file": "assets/products/128.jpg",
+   "src": "web"
+  },
+  "129": {
+   "file": "assets/products/129.jpg",
+   "src": "web"
+  },
+  "130": {
+   "file": "assets/products/130.jpg",
+   "src": "web"
+  },
+  "131": {
+   "file": "assets/products/131.jpg",
+   "src": "web"
+  },
+  "132": {
+   "file": "assets/products/132.jpg",
+   "src": "web"
+  },
+  "133": {
+   "file": "assets/products/133.jpg",
+   "src": "web"
+  },
+  "134": {
+   "file": "assets/products/134.jpg",
+   "src": "web"
+  },
+  "135": {
+   "file": "assets/products/135.jpg",
+   "src": "web"
+  },
+  "136": {
+   "file": "assets/products/136.jpg",
+   "src": "web"
+  },
+  "137": {
+   "file": "assets/products/137.jpg",
+   "src": "web"
+  },
+  "138": {
+   "file": "assets/products/138.jpg",
+   "src": "web"
+  },
+  "139": {
+   "file": "assets/products/139.jpg",
+   "src": "web"
+  },
+  "140": {
+   "file": "assets/products/140.jpg",
+   "src": "web"
+  },
+  "141": {
+   "file": "assets/products/141.jpg",
+   "src": "web"
+  },
+  "142": {
+   "file": "assets/products/142.jpg",
+   "src": "web"
+  },
+  "143": {
+   "file": "assets/products/143.jpg",
+   "src": "web"
+  },
+  "144": {
+   "file": "assets/products/144.jpg",
+   "src": "web"
+  },
+  "145": {
+   "file": "assets/products/145.jpg",
+   "src": "web"
+  },
+  "146": {
+   "file": "assets/products/146.jpg",
+   "src": "web"
+  },
+  "147": {
+   "file": "assets/products/147.jpg",
+   "src": "web"
+  },
+  "148": {
+   "file": "assets/products/148.jpg",
+   "src": "web"
+  },
+  "149": {
+   "file": "assets/products/149.jpg",
+   "src": "web"
+  },
+  "150": {
+   "file": "assets/products/150.jpg",
+   "src": "web"
+  },
+  "151": {
+   "file": "assets/products/151.jpg",
+   "src": "web"
+  },
+  "152": {
+   "file": "assets/products/152.jpg",
+   "src": "web"
+  },
+  "153": {
+   "file": "assets/products/153.jpg",
+   "src": "web"
+  },
+  "154": {
+   "file": "assets/products/154.jpg",
+   "src": "web"
+  },
+  "155": {
+   "file": "assets/products/155.jpg",
+   "src": "web"
+  },
+  "156": {
+   "file": "assets/products/156.jpg",
+   "src": "web"
+  },
+  "157": {
+   "file": "assets/products/157.jpg",
+   "src": "web"
+  },
+  "158": {
+   "file": "assets/products/158.jpg",
+   "src": "web"
+  },
+  "159": {
+   "file": "assets/products/159.jpg",
+   "src": "web"
+  },
+  "160": {
+   "file": "assets/products/160.jpg",
+   "src": "web"
+  },
+  "161": {
+   "file": "assets/products/161.jpg",
+   "src": "web"
+  },
+  "162": {
+   "file": "assets/products/162.jpg",
+   "src": "web"
+  },
+  "163": {
+   "file": "assets/products/163.jpg",
+   "src": "web"
+  },
+  "164": {
+   "file": "assets/products/164.jpg",
+   "src": "web"
+  },
+  "165": {
+   "file": "assets/products/165.jpg",
+   "src": "web"
+  },
+  "166": {
+   "file": "assets/products/166.jpg",
+   "src": "web"
+  },
+  "167": {
+   "file": "assets/products/167.jpg",
+   "src": "web"
+  },
+  "168": {
+   "file": "assets/products/168.jpg",
+   "src": "web"
+  },
+  "169": {
+   "file": "assets/products/169.jpg",
+   "src": "web"
+  },
+  "170": {
+   "file": "assets/products/170.jpg",
+   "src": "web"
+  },
+  "171": {
+   "file": "assets/products/171.jpg",
+   "src": "web"
+  },
+  "172": {
+   "file": "assets/products/172.jpg",
+   "src": "web"
+  },
+  "173": {
+   "file": "assets/products/173.jpg",
+   "src": "web"
+  },
+  "174": {
+   "file": "assets/products/174.jpg",
+   "src": "web"
+  },
+  "175": {
+   "file": "assets/products/175.jpg",
+   "src": "web"
+  },
+  "176": {
+   "file": "assets/products/176.jpg",
+   "src": "web"
+  },
+  "177": {
+   "file": "assets/products/177.jpg",
+   "src": "web"
+  },
+  "178": {
+   "file": "assets/products/178.jpg",
+   "src": "web"
+  },
+  "179": {
+   "file": "assets/products/179.jpg",
+   "src": "web"
+  },
+  "180": {
+   "file": "assets/products/180.jpg",
+   "src": "web"
+  },
+  "181": {
+   "file": "assets/products/181.jpg",
+   "src": "web"
+  },
+  "182": {
+   "file": "assets/products/182.jpg",
+   "src": "web"
+  },
+  "183": {
+   "file": "assets/products/183.jpg",
+   "src": "web"
+  },
+  "184": {
+   "file": "assets/products/184.jpg",
+   "src": "web"
+  },
+  "185": {
+   "file": "assets/products/185.jpg",
+   "src": "web"
+  },
+  "186": {
+   "file": "assets/products/186.jpg",
+   "src": "web"
+  },
+  "187": {
+   "file": "assets/products/187.jpg",
+   "src": "web"
+  },
+  "188": {
+   "file": "assets/products/188.jpg",
+   "src": "web"
+  },
+  "189": {
+   "file": "assets/products/189.jpg",
+   "src": "web"
+  },
+  "190": {
+   "file": "assets/products/190.jpg",
+   "src": "web"
+  },
+  "191": {
+   "file": "assets/products/191.jpg",
+   "src": "web"
+  },
+  "192": {
+   "file": "assets/products/192.jpg",
+   "src": "web"
+  },
+  "193": {
+   "file": "assets/products/193.jpg",
+   "src": "web"
+  },
+  "194": {
+   "file": "assets/products/194.jpg",
+   "src": "web"
+  },
+  "195": {
+   "file": "assets/products/195.jpg",
+   "src": "web"
+  },
+  "196": {
+   "file": "assets/products/196.jpg",
+   "src": "web"
+  },
+  "197": {
+   "file": "assets/products/197.jpg",
+   "src": "web"
+  },
+  "198": {
+   "file": "assets/products/198.jpg",
+   "src": "web"
+  },
+  "199": {
+   "file": "assets/products/199.jpg",
+   "src": "web"
+  },
+  "200": {
+   "file": "assets/products/200.jpg",
+   "src": "web"
+  },
+  "201": {
+   "file": "assets/products/201.jpg",
+   "src": "web"
+  },
+  "202": {
+   "file": "assets/products/202.jpg",
+   "src": "web"
+  },
+  "203": {
+   "file": "assets/products/203.jpg",
+   "src": "web"
+  },
+  "204": {
+   "file": "assets/products/204.jpg",
+   "src": "web"
+  },
+  "205": {
+   "file": "assets/products/205.jpg",
+   "src": "web"
+  },
+  "206": {
+   "file": "assets/products/206.jpg",
+   "src": "web"
+  },
+  "207": {
+   "file": "assets/products/207.jpg",
+   "src": "web"
+  },
+  "208": {
+   "file": "assets/products/208.jpg",
+   "src": "web"
+  },
+  "209": {
+   "file": "assets/products/209.jpg",
+   "src": "web"
+  },
+  "210": {
+   "file": "assets/products/210.jpg",
+   "src": "web"
+  },
+  "211": {
+   "file": "assets/products/211.jpg",
+   "src": "web"
+  },
+  "212": {
+   "file": "assets/products/212.jpg",
+   "src": "web"
+  },
+  "213": {
+   "file": "assets/products/213.jpg",
+   "src": "web"
+  },
+  "214": {
+   "file": "assets/products/214.jpg",
+   "src": "web"
+  },
+  "215": {
+   "file": "assets/products/215.jpg",
+   "src": "web"
+  },
+  "216": {
+   "file": "assets/products/216.jpg",
+   "src": "web"
+  },
+  "217": {
+   "file": "assets/products/217.jpg",
+   "src": "web"
+  },
+  "218": {
+   "file": "assets/products/218.jpg",
+   "src": "web"
+  },
+  "219": {
+   "file": "assets/products/219.jpg",
+   "src": "web"
+  },
+  "220": {
+   "file": "assets/products/220.jpg",
+   "src": "web"
+  },
+  "221": {
+   "file": "assets/products/221.jpg",
+   "src": "web"
+  },
+  "222": {
+   "file": "assets/products/222.jpg",
+   "src": "web"
+  },
+  "223": {
+   "file": "assets/products/223.jpg",
+   "src": "web"
+  },
+  "224": {
+   "file": "assets/products/224.jpg",
+   "src": "web"
+  },
+  "225": {
+   "file": "assets/products/225.jpg",
+   "src": "web"
+  },
+  "226": {
+   "file": "assets/products/226.jpg",
+   "src": "web"
+  },
+  "227": {
+   "file": "assets/products/227.jpg",
+   "src": "web"
+  },
+  "228": {
+   "file": "assets/products/228.jpg",
+   "src": "web"
+  },
+  "229": {
+   "file": "assets/products/229.jpg",
+   "src": "web"
+  },
+  "230": {
+   "file": "assets/products/230.jpg",
+   "src": "web"
+  },
+  "231": {
+   "file": "assets/products/231.jpg",
+   "src": "web"
+  },
+  "232": {
+   "file": "assets/products/232.jpg",
+   "src": "web"
+  },
+  "233": {
+   "file": "assets/products/233.jpg",
+   "src": "web"
+  },
+  "234": {
+   "file": "assets/products/234.jpg",
+   "src": "web"
+  },
+  "235": {
+   "file": "assets/products/235.jpg",
+   "src": "web"
+  },
+  "236": {
+   "file": "assets/products/236.jpg",
+   "src": "web"
+  },
+  "237": {
+   "file": "assets/products/237.jpg",
+   "src": "web"
+  },
+  "238": {
+   "file": "assets/products/238.jpg",
+   "src": "web"
+  },
+  "239": {
+   "file": "assets/products/239.jpg",
+   "src": "web"
+  },
+  "240": {
+   "file": "assets/products/240.jpg",
+   "src": "web"
+  },
+  "241": {
+   "file": "assets/products/241.jpg",
+   "src": "web"
+  },
+  "242": {
+   "file": "assets/products/242.jpg",
+   "src": "web"
+  },
+  "243": {
+   "file": "assets/products/243.jpg",
+   "src": "web"
+  },
+  "244": {
+   "file": "assets/products/244.jpg",
+   "src": "web"
+  },
+  "245": {
+   "file": "assets/products/245.jpg",
+   "src": "web"
+  },
+  "246": {
+   "file": "assets/products/246.jpg",
+   "src": "web"
+  },
+  "247": {
+   "file": "assets/products/247.jpg",
+   "src": "web"
+  },
+  "248": {
+   "file": "assets/products/248.jpg",
+   "src": "web"
+  },
+  "249": {
+   "file": "assets/products/249.jpg",
+   "src": "web"
+  },
+  "250": {
+   "file": "assets/products/250.jpg",
+   "src": "web"
+  },
+  "251": {
+   "file": "assets/products/251.jpg",
+   "src": "web"
+  },
+  "252": {
+   "file": "assets/products/252.jpg",
+   "src": "web"
+  },
+  "253": {
+   "file": "assets/products/253.jpg",
+   "src": "web"
+  },
+  "254": {
+   "file": "assets/products/254.jpg",
+   "src": "web"
+  },
+  "255": {
+   "file": "assets/products/255.jpg",
+   "src": "web"
+  },
+  "256": {
+   "file": "assets/products/256.jpg",
+   "src": "web"
+  },
+  "257": {
+   "file": "assets/products/257.jpg",
+   "src": "web"
+  },
+  "258": {
+   "file": "assets/products/258.jpg",
+   "src": "web"
+  },
+  "259": {
+   "file": "assets/products/259.jpg",
+   "src": "web"
+  },
+  "260": {
+   "file": "assets/products/260.jpg",
+   "src": "web"
+  },
+  "261": {
+   "file": "assets/products/261.jpg",
+   "src": "web"
+  }
+ }
+}
