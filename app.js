@@ -1,0 +1,379 @@
+/* 직구가이드 딜 허브 — app.js
+   데이터: data/products.json (tools/build_products.py 로 시트에서 생성)
+   할인코드: data/codes.json (없거나 비어 있으면 '코드 준비 중' 안내) */
+(() => {
+  'use strict';
+
+  const PAGE = 48;               // 한 번에 그리는 카드 수
+  const $ = (sel, el = document) => el.querySelector(sel);
+
+  const state = {
+    all: [],
+    view: [],
+    cat: 'all',
+    q: '',
+    sort: 'default',
+    shown: 0,
+    cats: [],
+    codes: [],
+  };
+
+  /* ---------------- 카테고리 아이콘 (인라인 SVG) ---------------- */
+  const ICONS = {
+    'mini-pc': '<rect x="2.5" y="4.5" width="19" height="12.5" rx="2.2"/><path d="M9 20.5h6M12 17v3.5"/>',
+    tech: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+    power: '<path d="M13 2.5 4.5 13.5h6L9.5 21.5 19 10h-6.5l.5-7.5Z"/>',
+    living: '<path d="M9 17.5h6M10 20.5h4M12 2.5a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.6v.6h5.6v-.6c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 2.5Z"/>',
+    av: '<rect x="2.5" y="6.5" width="13" height="11" rx="2.2"/><path d="m15.5 11 6-3.2v8.4l-6-3.2z"/>',
+    outdoor: '<path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 11 7.5 20h9L12 11Z"/>',
+    car: '<path d="M3 15.5v3h2.5v-2h13v2H21v-3l-2-5.5H5l-2 5.5Z"/><path d="M6.5 12.8h11"/><circle cx="7" cy="15" r=".6"/><circle cx="17" cy="15" r=".6"/>',
+  };
+
+  /* ---------------- 유틸 ---------------- */
+  const hexToRgb = (hex) => {
+    const h = hex.replace('#', '');
+    const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
+    return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+  };
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const norm = (s) => String(s).toLowerCase().replace(/[\s·・.,()\-_/]/g, '');
+
+  const ones = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+
+  function krwText(n) {
+    if (!n) return '';
+    if (n < 10000) return `약 ${n.toLocaleString('ko-KR')}원`;
+    const man = Math.floor(n / 10000);
+    const rest = Math.round((n % 10000) / 1000);
+    let manTxt;
+    if (man >= 10000) {
+      const eok = Math.floor(man / 10000);
+      manTxt = `${eok}억 ${man % 10000}만`;
+    } else {
+      manTxt = `${man}만`;
+    }
+    return `약 ${manTxt}${rest ? ` ${rest}천` : ''}원`.replace(/\s+/g, ' ');
+  }
+
+  const isUsd = (p) => /^\$/.test(p.sale || '');
+
+  function throttle(fn, ms) {
+    let t = 0;
+    return (...args) => {
+      const now = Date.now();
+      if (now - t >= ms) { t = now; fn(...args); }
+    };
+  }
+
+  /* ---------------- 데이터 ---------------- */
+  async function loadData() {
+    const res = await fetch('data/products.json', { cache: 'force-cache' });
+    if (!res.ok) throw new Error(`products.json ${res.status}`);
+    const data = await res.json();
+    state.all = data.products || [];
+    state.cats = data.categories || [];
+    const fine = $('#fineprint');
+    if (fine && data.usdKrw) {
+      fine.textContent += ` 달러 표기는 ${data.rateNote} 환율 ${data.usdKrw.toLocaleString('ko-KR')}원으로 환산한 참고 금액입니다.`;
+    }
+  }
+
+  async function loadCodes() {
+    try {
+      const res = await fetch('data/codes.json', { cache: 'no-cache' });
+      if (!res.ok) return [];
+      const data = await res.json();
+      const today = new Date().toISOString().slice(0, 10);
+      return (data.codes || []).filter((c) => c && c.code && (!c.until || c.until >= today));
+    } catch (e) {
+      return [];
+    }
+  }
+
+  /* ---------------- 칩 ---------------- */
+  function buildChips() {
+    const box = $('#chips');
+    const counts = { all: state.all.length };
+    for (const p of state.all) counts[p.cat] = (counts[p.cat] || 0) + 1;
+    box.innerHTML = state.cats
+      .filter((c) => c.id === 'all' || counts[c.id])
+      .map((c) => {
+        const n = counts[c.id] || 0;
+        const sel = c.id === state.cat;
+        return `<button type="button" class="chip" role="tab" aria-selected="${sel}" data-cat="${c.id}" tabindex="${sel ? 0 : -1}">
+          ${esc(c.label)}<span class="cnt">${n}</span></button>`;
+      })
+      .join('');
+  }
+
+  /* ---------------- 필터·정렬 ---------------- */
+  function apply() {
+    const q = norm(state.q);
+    const cat = state.cat;
+    let list = state.all.filter((p) => {
+      if (cat !== 'all' && p.cat !== cat) return false;
+      if (!q) return true;
+      if (q.replace(/\D/g, '') && norm(p.id).includes(q.replace(/\D/g, '')) && /^\d{1,3}$/.test(q.replace(/\D/g, ''))) return true;
+      return norm(p.name).includes(q) || norm(p.nameEn).includes(q) || norm(p.feature).includes(q);
+    });
+
+    const sort = state.sort;
+    if (sort === 'price-asc' || sort === 'price-desc') {
+      list = list.slice().sort((a, b) => {
+        const av = a.krw ?? Infinity;
+        const bv = b.krw ?? Infinity;
+        if (av === bv) return a.n - b.n;
+        return sort === 'price-asc' ? av - bv : (bv === Infinity ? -1 : av === Infinity ? 1 : bv - av);
+      });
+    } else if (sort === 'name') {
+      list = list.slice().sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+    }
+
+    state.view = list;
+    state.shown = 0;
+    render(true);
+    updateResult();
+  }
+
+  function updateResult() {
+    const el = $('#result');
+    const n = state.view.length;
+    if (state.q) {
+      el.innerHTML = `<b>‘<span class="kw">${esc(state.q)}</span>’</b> 검색 결과 <b>${n}</b>개`;
+    } else if (state.cat !== 'all') {
+      const label = (state.cats.find((c) => c.id === state.cat) || {}).label || '';
+      el.innerHTML = `<b>${esc(label)}</b> <b>${n}</b>개`;
+    } else {
+      el.innerHTML = `전체 <b>${state.all.length}</b>개 제품`;
+    }
+  }
+
+  /* ---------------- 카드 ---------------- */
+  function cardHTML(p) {
+    const cat = state.cats.find((c) => c.id === p.cat) || { label: '', color: '#6B7280' };
+    const rgb = hexToRgb(cat.color);
+    const icon = ICONS[p.cat] || ICONS.tech;
+    const usd = isUsd(p);
+    const krw = p.krw ? krwText(p.krw) : '';
+    const reg = p.regular ? `<s class="reg">${esc(p.regular)}</s>` : '';
+    const priceExtra = usd && krw ? `<div class="card-krw">${krw}</div>` : '';
+    return `<article class="card">
+      <a class="card-link" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener"
+         aria-label="${esc(p.name)} — 알리익스프레스에서 최저가 확인 (새 창)">
+        <div class="thumb" data-n="${esc(p.id)}" style="--cr:${rgb}">
+          <span class="num">${esc(p.id)}</span>
+          <span class="thumb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>
+          <span class="cat">${esc(cat.label)}</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">${esc(p.name)}</h3>
+          <p class="card-feat">${esc(p.feature || '')}</p>
+          <div class="card-price">
+            <span class="sale${usd ? ' usd' : ''}">${esc(p.sale || '가격 확인')}</span>
+            ${reg}
+          </div>
+          ${priceExtra}
+          <span class="card-cta">최저가 확인
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+    </article>`;
+  }
+
+  function render(reset) {
+    const grid = $('#grid');
+    if (reset) {
+      grid.innerHTML = '';
+      state.shown = 0;
+    }
+    const slice = state.view.slice(state.shown, state.shown + PAGE);
+    if (slice.length) {
+      grid.insertAdjacentHTML('beforeend', slice.map(cardHTML).join(''));
+      state.shown += slice.length;
+    }
+    const empty = $('#empty');
+    empty.hidden = state.view.length !== 0;
+    grid.hidden = state.view.length === 0;
+  }
+
+  function more() {
+    if (state.shown >= state.view.length) return;
+    render(false);
+  }
+
+  /* ---------------- 할인코드 ---------------- */
+  function renderCodes() {
+    const body = $('#coupon-body');
+    if (!state.codes.length) {
+      body.innerHTML = `<div class="coupon-empty">
+        <p class="coupon-lead">확인된 코드만 올립니다.<br>이번 달 코드는 아직 공개 전이에요.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><span><b>유튜브 새 영상</b> 설명란에서 코드를 가장 먼저 공개합니다</span></li>
+          <li><span class="n">2</span><span><b>네이버 블로그</b>에 제품별 구매 가이드와 함께 정리합니다</span></li>
+          <li><span class="n">3</span><span>만료된 코드는 바로 지웁니다 — <b>안 되는 코드는 걸지 않아요</b></span></li>
+        </ol>
+      </div>`;
+      return;
+    }
+    body.innerHTML = `<div class="code-list">${state.codes
+      .map(
+        (c) => `<div class="code-item">
+          <span class="ci-txt">
+            <code>${esc(c.code)}</code>
+            <small>${esc(c.label || '')}${c.until ? ` · ${esc(c.until)}까지` : ''}</small>
+          </span>
+          <button type="button" class="copy-btn" data-code="${esc(c.code)}">복사</button>
+        </div>`
+      )
+      .join('')}</div>`;
+  }
+
+  /* ---------------- 토스트 ---------------- */
+  let toastTimer = 0;
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  async function copyCode(btn) {
+    const code = btn.dataset.code;
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+    }
+    btn.classList.add('done');
+    btn.textContent = '복사됨';
+    toast(`할인코드 ${code} 복사했어요`);
+    setTimeout(() => { btn.classList.remove('done'); btn.textContent = '복사'; }, 1800);
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function bind() {
+    const search = $('#search');
+    const clear = $('#search-clear');
+
+    const onSearch = throttle(() => {
+      state.q = search.value.trim();
+      clear.hidden = !state.q;
+      apply();
+    }, 130);
+    search.addEventListener('input', onSearch);
+    search.addEventListener('search', onSearch);
+
+    clear.addEventListener('click', () => {
+      search.value = '';
+      state.q = '';
+      clear.hidden = true;
+      apply();
+      search.focus();
+    });
+
+    $('#chips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      state.cat = btn.dataset.cat;
+      document.querySelectorAll('.chip').forEach((c) => {
+        const on = c === btn;
+        c.setAttribute('aria-selected', String(on));
+        c.tabIndex = on ? 0 : -1;
+      });
+      btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      apply();
+    });
+
+    $('#chips').addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const chips = [...document.querySelectorAll('.chip')];
+      const i = chips.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      const next = chips[(i + (e.key === 'ArrowRight' ? 1 : chips.length - 1)) % chips.length];
+      next.focus();
+      next.click();
+    });
+
+    $('#sort').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      apply();
+    });
+
+    $('#empty-reset').addEventListener('click', () => {
+      search.value = '';
+      state.q = '';
+      state.cat = 'all';
+      clear.hidden = true;
+      document.querySelectorAll('.chip').forEach((c) => {
+        c.setAttribute('aria-selected', String(c.dataset.cat === 'all'));
+      });
+      apply();
+    });
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (btn) copyCode(btn);
+    });
+
+    // 스크롤 시 상단바 그림자 + 맨 위로 버튼
+    const topbar = $('#topbar');
+    const toTop = $('#to-top');
+    toTop.hidden = false;
+    const onScroll = throttle(() => {
+      topbar.classList.toggle('scrolled', window.scrollY > 6);
+      toTop.classList.toggle('show', window.scrollY > 900);
+    }, 120);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    $('#to-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 무한 스크롤
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) more();
+      }, { rootMargin: '600px 0px' });
+      io.observe($('#sentinel'));
+    } else {
+      window.addEventListener('scroll', throttle(() => {
+        if (window.innerHeight + window.scrollY > document.body.offsetHeight - 800) more();
+      }, 200), { passive: true });
+    }
+  }
+
+  /* ---------------- 시작 ---------------- */
+  async function init() {
+    try {
+      await loadData();
+    } catch (err) {
+      const fileHint = location.protocol === 'file:'
+        ? '지금은 파일로 열려 있어 제품 목록(JSON)을 읽을 수 없어요. <code>python3 -m http.server</code>로 열거나 배포된 주소로 접속해 주세요.'
+        : '잠시 후 새로고침해 주세요.';
+      $('#result').innerHTML = `제품 데이터를 불러오지 못했어요. ${fileHint}`;
+      console.error(err);
+      return;
+    }
+    state.codes = await loadCodes();
+    renderCodes();
+    buildChips();
+    bind();
+    apply();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

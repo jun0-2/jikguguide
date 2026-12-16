@@ -1,0 +1,5 @@
+{
+  "$comment": "확인된 할인코드만 넣어 주세요. until(YYYY-MM-DD)이 지나면 사이트에서 자동으로 숨겨집니다. code / label / until / url(선택).",
+  "updated": "2026-12-16",
+  "codes": []
+}

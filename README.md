@@ -1,0 +1,91 @@
+# 직구가이드 — 알리익스프레스 딜 허브
+
+`koreann.shop` 스타일을 참고한 **직구가이드** 전용 정적 사이트입니다. 빌드 도구·프레임워크 없이
+HTML/CSS/JS + JSON 만으로 동작해서, 어떤 정적 호스팅에도 폴더째 올리면 바로 뜹니다.
+
+```
+site/
+├─ index.html            화면 구조
+├─ styles.css            디자인 (모바일 우선)
+├─ app.js                검색·카테고리 필터·정렬·무한스크롤·코드 복사
+├─ data/
+│  ├─ products.json      제품 261개 (생성 파일)
+│  └─ codes.json         할인코드 (직접 관리)
+├─ assets/
+│  ├─ logo.png           헤더·파비콘용 96px
+│  ├─ logo-256.png       OG 이미지·애플터치 아이콘
+│  └─ favicon.png
+└─ tools/
+   └─ build_products.py  제품 시트(xlsx) → data/products.json 생성기
+```
+
+## 1. 로컬에서 보기
+
+```bash
+cd site
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000
+```
+
+> `index.html` 을 파일로 직접 열면(`file://`) 브라우저가 JSON 읽기를 막아 제품이 안 나옵니다.
+> 로컬 확인은 위처럼 간단한 서버로 여는 걸 권장합니다.
+
+## 2. 배포 (1분)
+
+**GitHub Pages**
+```bash
+cd site
+git init && git add . && git commit -m "직구가이드 딜 허브"
+git branch -M main
+git remote add origin https://github.com/<계정>/<저장소>.git
+git push -u origin main
+```
+저장소 → Settings → Pages → Source: `Deploy from a branch` / Branch: `main` / 폴더: `/ (root)` → Save.
+(저장소 루트에 올릴 경우 `site/` 안의 파일을 루트로 옮기거나, `/docs` 폴더로 옮겨 지정)
+
+**Cloudflare Pages / Vercel**
+- 새 프로젝트 → 저장소 연결 → Framework preset: `None`
+- Build command: 비움 / Output directory: `site` (또는 파일을 루트에 올렸다면 `.`)
+
+## 3. 제품 목록 갱신
+
+```bash
+# downloads/ali_tech_sheet_20261216.xlsx 를 새 사본으로 바꾼 뒤
+python3 site/tools/build_products.py
+```
+
+`data/products.json` 이 다시 만들어집니다. 카테고리 분류는 스크립트의 `RULES`(키워드 규칙)와
+`OVERRIDES`(개별 지정)에서 고치면 됩니다. 카테고리 칩 7종은 `CATEGORIES` 목록 그대로 화면에 나옵니다.
+
+카드에 표시되는 값:
+
+| 필드 | 의미 |
+|---|---|
+| `sale` | 시트의 `최대 할인가`(또는 `$가격`) |
+| `regular` | 시트의 `상시가` |
+| `krw` | 정렬·환산용 원화 참고값 (달러는 환율 1,340.71원 적용) |
+| `feature` | `sns 워딩` 설명 줄 → 없으면 자막의 설명 문장 |
+| `url` | `s.click.aliexpress.com` 어필리에이트 링크 우선 |
+
+## 4. 할인코드 넣기
+
+`data/codes.json` 만 고치면 사이트에 바로 반영됩니다.
+
+```json
+{
+  "updated": "2026-12-20",
+  "codes": [
+    { "code": "KR12OFF", "label": "12월 12% 할인 (최소 $30)", "until": "2026-12-31" }
+  ]
+}
+```
+
+- `until` 이 지난 코드는 사이트에서 자동으로 빠집니다.
+- `codes` 가 비어 있으면 "확인된 코드만 올립니다 / 새 코드는 영상·블로그에서 공개" 안내가 나옵니다.
+- **확인되지 않은 코드나 만료된 코드는 넣지 마세요.** 그게 이 사이트의 신뢰도입니다.
+
+## 5. 브랜드·문구 바꾸기
+
+- 채널 링크(유튜브·블로그·링크트리): `index.html` 의 `youtube.com/@직구가이드`, `blog.naver.com/rankingshortss`, `linktr.ee/jikguguide`
+- 제휴 고지 문구: `index.html` 의 `.disclosure`
+- 브랜드 색: `styles.css` 의 `--red` (기본 `#E52528`)

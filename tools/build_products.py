@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""직구가이드 딜 허브 — 제품 데이터 생성기
+
+`downloads/ali_tech_sheet_20261216.xlsx` (구글 드라이브 '직구가이드' 시트의 사본)를 읽어
+`site/data/products.json` 과 `site/data/meta.json` 을 만든다.
+
+사용법:
+    python3 site/tools/build_products.py
+
+시트를 새로 내려받았으면 경로만 바꿔 실행하면 사이트 제품 목록이 그대로 갱신된다.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+import openpyxl
+
+ROOT = Path(__file__).resolve().parents[1]          # site/
+WORKSPACE = ROOT.parent                              # workspace root
+SHEET = WORKSPACE / "downloads" / "ali_tech_sheet_20261216.xlsx"
+OUT_PRODUCTS = ROOT / "data" / "products.json"
+
+# 2026-12-16 open.er-api.com 기준 USD/KRW. 표시용 참고 환율.
+USD_KRW = 1340.71
+RATE_NOTE = "2026-12-16 기준"
+
+CATEGORIES = [
+    ("all", "전체", "#E52528"),
+    ("mini-pc", "미니PC·태블릿", "#4F63E8"),
+    ("tech", "테크·가젯", "#7B5BF5"),
+    ("power", "충전·전원", "#E9A11B"),
+    ("living", "생활·조명", "#F0722F"),
+    ("av", "카메라·오디오", "#0E9AA7"),
+    ("outdoor", "아웃도어·캠핑", "#2E9E5B"),
+    ("car", "자동차·드라이브", "#5A6B85"),
+]
+CAT_LABEL = {c[0]: c[1] for c in CATEGORIES}
+
+# 이름에 이 단어가 있으면 해당 카테고리 (위에서부터 먼저 맞는 규칙 적용)
+RULES = [
+    ("car", r"차량|카플레이|블랙박스|시거잭|점프\s?스타터|HUD|룸미러|오토캐스트|핸들 거치|컵홀더|투키"),
+    ("mini-pc", r"미니PC|GMKtec|FIREBAT|샤오신 패드|패드 프로|리전 Y700|iPlay|킹콩 미니 러기드|태블릿|게임기|아야네오|레트로이드|앤버닉|리전 C700|전자책|MP4 플레이어"),
+    ("av", r"카메라|웹캠|이어폰|헤드폰|스피커|사운드바|마이크|앰프|서브우퍼|망원경|뷰파인더|망원 렌즈|내시경|에디파이어|사운드|오디오|QCY|HTC 디스플레이"),
+    ("outdoor", r"캠핑|네이처하이크|폴대|스토브|낚싯대|백팩|휠 가방|담요|방수 폰 케이스|헤드램프|손전등|블로어|에어펌프|에어 펌프|FLEXTAIL|울프박스|웍스|에어 컴프레서|모기 킬러|랜턴"),
+    ("power", r"충전|보조배터리|멀티탭|어댑터|케이블|건전지|전원|발전|스테이션|Qi2|무선 충전|릴선"),
+    ("living", r"다리미|청소기|선풍기|가습기|드라이어|면도기|트리머|구강세정기|무드등|조명|랜턴|캔들|실링팬|저울|커피|그라인더|전기포트|디스펜서|손난로|온열|마사지건|모기|물총|보온병|돋보기|프린터|공기질|장미|수납|행거|정리"),
+]
+# 위 규칙에 걸리지 않는 제품은 아래 기본값
+DEFAULT_CAT = "tech"
+
+# 규칙보다 우선하는 개별 지정 (제품명만 보고 애매한 것들)
+OVERRIDES = {
+    13: "living",    # 맥큐빅 HY300 Max (미니 프로젝터)
+    17: "power",     # 실내 걸이형 다기능 릴선
+    70: "outdoor",   # 태양광 충전식 캠핑 랜턴
+    121: "tech",     # 맥 미니 디스플레이 도킹 스테이션
+    137: "tech",     # 디스플레이 SATA USB 어댑터
+    171: "living",   # 충전식 초미니 계란형 무드등
+    108: "outdoor",  # 무선 터보 송풍기
+    16: "tech",      # 초소형 컬러 사진 프린터
+    18: "living",    # 카드형 다목적 라이트
+    22: "outdoor",   # WUBEN G5 EDC 손전등
+    23: "tech",      # 분실 방지 손목시계
+    30: "av",        # 초미니 클립 라이트 (촬영 조명)
+    31: "outdoor",   # 휴대용 미니 모기 퇴치기
+    39: "tech",      # GT3 스크린 미니 드론
+    56: "living",    # 유원트 V500 무선청소기
+    57: "living",    # 유원트 V500 Ultra
+    58: "living",    # 조너 P20 Pro 로봇청소기
+    65: "outdoor",   # 버니플라이 알루미늄 캐리어
+    72: "car",       # 브러시리스 무선 고압 세차건
+    73: "outdoor",   # 진공 압축 백팩
+    74: "living",    # 파나소시 방수 전기면도기
+    77: "tech",      # 울란지 자동 폰 삼각대
+    80: "outdoor",   # 울프박스 DF200 블로어
+    83: "tech",      # 아코 에어 키보드
+    85: "tech",      # 8BitDo Pro 3 게임패드
+    88: "tech",      # 어메이즈핏 헬리오 링
+    99: "living",    # DOCO 헤어드라이어
+    101: "tech",     # 투버튼 페이지 터너 리모컨
+    102: "living",   # 다기능 전동 청소 브러시
+    104: "mini-pc",  # 4인치 MP4 플레이어
+    110: "tech",     # 알루미늄 접이식 거치대
+    112: "living",   # 다기능 전동 바디 트리머
+    115: "outdoor",  # 네이처하이크 88L 접이식 휠 가방
+    122: "tech",     # 오리코 5베이 DAS
+    130: "living",   # 미니 컵 정밀 커피 저울
+    134: "tech",     # 레노버 Y700 아케이드 조이스틱 베이스
+    139: "outdoor",  # 디지털 주야간 망원경 → 야외 관측
+    141: "tech",     # 1.8인치 귀 내시경 카메라
+    144: "av",       # 게이밍 스트리밍 마이크
+    145: "tech",     # ALIENTEK USB 테스터
+    148: "living",   # LED 조명 내장 실링팬
+    149: "power",    # 스컬앤코 점프게이트 독
+    150: "tech",     # 마그네틱 스마트폰 플로어 스탠드
+    156: "tech",     # 델리 무선 전동 드라이버 세트
+    158: "car",      # 올인원 점프 스타터
+    159: "tech",     # 썬딜 TD80 Pro 프로젝터
+    160: "tech",     # 베이스어스 카메라 탐지기
+    161: "tech",     # 접이식 실리콘 휴대폰 거치대
+    162: "living",   # 샤오미 미지아 코털 트리머
+    167: "living",   # 충전식 전동 원두 그라인더
+    169: "av",       # 고독스 투명 뷰파인더 카메라
+    172: "outdoor",  # 마그네틱 미니 플래시
+    175: "outdoor",  # 텔레신 다이빙 방수 폰 케이스
+    181: "tech",     # 무브스피드 LCD SSD 스틱
+    183: "living",   # 유원트 M50 침구 청소기
+    184: "tech",     # 오리코 초슬림 마그네틱 인클로저
+    185: "outdoor",  # 웍스 WU094 미니 블로어
+    186: "car",      # 베이스어스 120W 차량용 충전기
+    188: "outdoor",  # 충전식 슬림 미니 손전등
+    191: "power",    # 노혼 충전식 건전지 세트
+    193: "car",      # 샤오미 미지아 차량용 청소기
+    194: "living",   # 샤오미 미스트프리 가습기 3세대
+    195: "tech",     # 샤오미 전동 드라이버 3세대
+    196: "living",   # 샤오미 텀블러형 전기포트
+    197: "living",   # 샤오미 온수 디스펜서 S1
+    199: "living",   # 듀얼 마그네틱 충전 손난로
+    201: "living",   # 샤오미 F400 구강세정기
+    202: "outdoor",  # 네이처하이크 전기 가열 담요
+    203: "living",   # 타임모어 블랙미러 베이직 3 저울
+    204: "living",   # 가정용 고압 스팀청소기
+    205: "car",      # 점프스타터 에어 컴프레서
+    206: "tech",     # 스위치2 쿨링 도킹스테이션
+    208: "power",    # 오리코 데스크톱 멀티탭
+    209: "living",   # 디지털 온열 데스크 패드
+    211: "tech",     # 유그린 HDMI 스위처
+    214: "tech",     # 로지텍 MX 마스터 4 마우스
+    215: "tech",     # Biwin MS100 마이크로SD 카드
+    216: "tech",     # 유그린 카드형 스마트 트래커
+    217: "outdoor",  # 울프박스 에어 블로어
+    218: "tech",     # 23.8인치 포터블 터치 모니터
+    219: "tech",     # 울란지 MA39 마그네틱 거치대
+    220: "tech",     # 웍스 WX242 전동 드라이버
+    221: "power",    # 유그린 100W 6포트 충전기
+    227: "outdoor",  # 네이처하이크 모기 킬러 램프
+    229: "car",      # 디지털 룸미러 블랙박스
+    232: "av",       # XIKCU 사운드바
+    233: "living",   # 샤오미 DC 공기 순환 선풍기
+    234: "tech",     # 맥세이프 삼각대 마운트
+    235: "outdoor",  # 수동 발전식 비상 라디오
+    236: "living",   # 샤오미 H501 SE 드라이어
+    237: "outdoor",  # 탄소섬유 낚싯대 릴 세트
+    238: "tech",     # 침대 태블릿 관절 거치대
+    239: "living",   # 충전식 다용도 미니 조명
+    240: "tech",     # 핸들 거치형 노트북 스탠드
+    241: "tech",     # 카라비너 스마트폰 스탠드
+    242: "outdoor",  # RGB 충전식 캠핑 조명
+    243: "outdoor",  # 충전식 고전압 모기 살충기
+    244: "living",   # LED 전동 물총
+    245: "outdoor",  # 신발 수납 대용량 백팩
+    246: "living",   # 완전 접이식 무선 선풍기
+    247: "living",   # 냉각 패드 접이식 휴대용 선풍기
+    248: "living",   # 대용량 스테인리스 보온병
+    249: "living",   # ㄱ자형 핸들 마사지건
+    250: "car",      # 피온레이 카플레이 모니터
+    252: "av",       # 스마트폰 고배율 망원 렌즈
+    253: "outdoor",  # 배터리 교체형 경량 헤드램프
+    255: "tech",     # 펜형 정밀 전동 드라이버 세트
+    258: "outdoor",  # DUKA 헤드램프 키트
+    259: "outdoor",  # FLEXTAIL 초소형 에어펌프
+    260: "tech",     # 각도 조절 전동 드라이버 세트
+    261: "power",    # 자동 전원 차단 충전 케이블
+}
+
+# 가격대 정렬용 어림값 (원). "20만원대 중반" → 250,000
+BAND_OFFSET = {"초반": 20_000, "초중반": 35_000, "중반": 50_000, "중후반": 65_000, "후반": 80_000, "": 5_000}
+
+
+def clean(text) -> str:
+    if text is None:
+        return ""
+    s = str(text).replace("\r\n", "\n").replace("\r", "\n")
+    s = unicodedata.normalize("NFC", s)
+    return s.strip()
+
+
+def one_line(text: str, limit: int = 64) -> str:
+    """카드용 한 줄 소개. 이모지·해시태그·링크를 걷어내고 문장 단위로 자른다."""
+    s = clean(text).split("\n")[0]
+    s = re.sub(r"https?://\S+", "", s)
+    s = re.sub(r"#\S+", "", s)
+    s = re.sub(r"^[^\w가-힣(]+", "", s)          # 앞쪽 이모지 제거
+    s = re.sub(r"\s+", " ", s).strip()
+    if len(s) <= limit:
+        return s
+    cut = s[:limit]
+    m = re.search(r".*[.!?。](?=\s|$)", cut)
+    if m and len(m.group(0)) > 18:
+        return m.group(0).strip()
+    return cut.rstrip() + "…"
+
+
+def parse_price(raw):
+    """(할인가문구, 상시가문구, 원화어림값) 반환"""
+    if raw is None:
+        return "", "", None
+    if isinstance(raw, (int, float)):
+        usd = float(raw)
+        return f"${usd:,.2f}".replace(".00", ""), "", round(usd * USD_KRW)
+    s = clean(raw)
+    m = re.fullmatch(r"\$\s*([\d,]+(?:\.\d+)?)", s)
+    if m:
+        usd = float(m.group(1).replace(",", ""))
+        return f"${usd:,.2f}".replace(".00", ""), "", round(usd * USD_KRW)
+
+    # "1TB: 최대 할인가 9만원대 (상시가 15만원) / 2TB: ..." 같은 복수 옵션
+    if "\n" not in s and " / " in s:
+        parts = [p.strip() for p in s.split(" / ") if p.strip()]
+        if len(parts) > 1:
+            short = []
+            for p in parts:
+                opt, _, rest = p.partition(":")
+                m2 = re.search(r"([\d.]+\s*(?:만원대[^()]*|TB|GB))", rest or p)
+                label = (opt.strip() + " ") if rest else ""
+                short.append(label + (m2.group(1).strip() if m2 else p))
+            sale = " · ".join(short)
+            return sale, "", approx_krw(parts[0])
+
+    m = re.search(r"최대\s*할인가\s*([^()]+?)\s*(?:\((.*?)\))?\s*$", s)
+    sale = m.group(1).strip() if m else s
+    regular = ""
+    if m and m.group(2):
+        reg = m.group(2).strip()
+        rm = re.search(r"상시가\s*([^)]+)", reg)
+        regular = rm.group(1).strip() if rm else ""
+    return sale, regular, approx_krw(sale)
+
+
+def approx_krw(text: str):
+    """'20만원대 중반' → 250000, '$79' → 환율 적용, 숫자 없으면 None"""
+    t = text.replace(" ", "")
+    m = re.search(r"(\d+(?:\.\d+)?)만원대(초중반|초반|중후반|중반|후반)?", t)
+    if m:
+        base = int(float(m.group(1)) * 10_000)
+        return base + BAND_OFFSET.get(m.group(2) or "", 5_000)
+    m = re.search(r"\$\s*([\d,]+(?:\.\d+)?)", t)
+    if m:
+        return round(float(m.group(1).replace(",", "")) * USD_KRW)
+    return None
+
+
+def pick_url(buy, video):
+    buy, video = clean(buy), clean(video)
+    for u in (video, buy):
+        if u.startswith("https://s.click.aliexpress.com"):
+            return u
+    for u in (buy, video):
+        if u.startswith("http"):
+            return u
+    return ""
+
+
+def feature_of(sns: str, subtitle: str) -> str:
+    """sns 워딩의 설명 줄 → 없으면 자막에서 후킹 질문이 아닌 설명 문장"""
+    lines = [l.strip() for l in clean(sns).split("\n")]
+    for i, l in enumerate(lines):
+        if re.match(r"^\d{3}｜", l):
+            rest = [x for x in lines[i + 1:] if x]
+            if len(rest) >= 2:
+                return one_line(rest[1])
+            if rest:
+                return one_line(rest[0])
+            break
+
+    sub = [x.strip() for x in clean(subtitle).split("\n") if x.strip()]
+    for line in sub[1:5]:
+        if line.endswith(("?", "까?")) or line.endswith("인데요."):
+            continue
+        if re.search(r"(에요|아요|해요|합니다|습니다|돼요|네요|죠|다)\.$", line) and 14 <= len(line) <= 80:
+            return one_line(line)
+    return one_line(sub[1] if len(sub) > 1 else (sub[0] if sub else ""))
+
+
+def classify(idx: int, name: str) -> str:
+    if idx in OVERRIDES:
+        return OVERRIDES[idx]
+    for cat, pattern in RULES:
+        if re.search(pattern, name, re.IGNORECASE):
+            return cat
+    return DEFAULT_CAT
+
+
+def main() -> int:
+    if not SHEET.exists():
+        print(f"시트를 찾을 수 없습니다: {SHEET}", file=sys.stderr)
+        return 1
+    wb = openpyxl.load_workbook(SHEET, data_only=True)
+    ws = wb.worksheets[0]
+    rows = [r for r in ws.iter_rows(min_row=2, values_only=True) if r[2]]
+
+    products = []
+    for r in rows:
+        idx = int(r[0])
+        name = clean(r[2])
+        sale, regular, krw = parse_price(r[4])
+        products.append({
+            "n": idx,
+            "id": f"{idx:03d}",
+            "name": name,
+            "nameEn": clean(r[3]),
+            "cat": classify(idx, name),
+            "feature": feature_of(r[14], r[5]),
+            "sale": sale,
+            "regular": regular,
+            "krw": krw,
+            "url": pick_url(r[11], r[12]),
+        })
+
+    missing = [p["id"] for p in products if not p["url"]]
+    products.sort(key=lambda p: p["n"])
+
+    OUT_PRODUCTS.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PRODUCTS.write_text(
+        json.dumps({
+            "generatedAt": "2026-12-16",
+            "usdKrw": round(USD_KRW, 2),
+            "rateNote": RATE_NOTE,
+            "categories": [{"id": c[0], "label": c[1], "color": c[2]} for c in CATEGORIES],
+            "products": products,
+        }, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
+    counts = {}
+    for p in products:
+        counts[p["cat"]] = counts.get(p["cat"], 0) + 1
+    print(f"제품 {len(products)}개 → {OUT_PRODUCTS.relative_to(WORKSPACE)}")
+    for cid, label in CAT_LABEL.items():
+        if cid != "all":
+            print(f"  {label:<12} {counts.get(cid, 0):>3}")
+    if missing:
+        print("구매 링크 없음:", missing)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
