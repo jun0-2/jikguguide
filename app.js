@@ -69,7 +69,7 @@
 
   /* ---------------- 데이터 ---------------- */
   async function loadData() {
-    const res = await fetch('data/products.json', { cache: 'force-cache' });
+    const res = await fetch('data/products.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(`products.json ${res.status}`);
     const data = await res.json();
     state.all = data.products || [];
