@@ -1051,3 +1051,6 @@ button { cursor: pointer; }
 /* --- 콘텐츠 페이지: 표가 들어가도록 조금 넓게(920px), 표 글자는 13px --- */
 .doc-wrap--wide { max-width: 920px; }
 @media (min-width: 680px) { .article-body .doc-table { font-size: 13px; } }
+
+/* --- 한글 줄바꿈: 단어 중간에서 끊기지 않게 --- */
+.article-body, .doc-lead, .hub-card p, .brand-card p { word-break: keep-all; overflow-wrap: break-word; }
