@@ -68,7 +68,7 @@ def render_hub() -> None:
             breadcrumbs=[("직구가이드", "/"), ("매거진", "")],
         ),
     )}{nav(up, "magazine")}
-<main class="wrap doc-wrap" id="top">
+<main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("매거진", "")])}
   <div class="doc-head">
     <span class="doc-eyebrow"><i></i>TECH MAGAZINE · 2026.12</span>
@@ -149,7 +149,7 @@ def render_chips() -> None:
             breadcrumbs=[("직구가이드", "/"), ("매거진", "/magazine/"), ("미니PC 칩 비교", "")],
         ),
     )}{nav(up, "magazine")}
-<main class="wrap doc-wrap" id="top">
+<main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("매거진", up + "magazine/"), ("미니PC 칩 비교", "")])}
   <div class="doc-head">
     <span class="doc-eyebrow"><i></i>CHIPSET · 2026.12.17</span>
@@ -282,7 +282,7 @@ def render_sale() -> None:
             breadcrumbs=[("직구가이드", "/"), ("매거진", "/magazine/"), ("12월 알리 세일 전략", "")],
         ),
     )}{nav(up, "magazine")}
-<main class="wrap doc-wrap" id="top">
+<main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("매거진", up + "magazine/"), ("12월 알리 세일 전략", "")])}
   <div class="doc-head">
     <span class="doc-eyebrow"><i></i>SALE · 2026.12.17</span>
@@ -427,7 +427,7 @@ def render_gan() -> None:
             breadcrumbs=[("직구가이드", "/"), ("매거진", "/magazine/"), ("GaN·PD 3.1 가이드", "")],
         ),
     )}{nav(up, "magazine")}
-<main class="wrap doc-wrap" id="top">
+<main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("매거진", up + "magazine/"), ("GaN·PD 3.1 가이드", "")])}
   <div class="doc-head">
     <span class="doc-eyebrow"><i></i>CHARGING · 2026.12.17</span>

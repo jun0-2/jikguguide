@@ -73,7 +73,7 @@ def render_hub() -> None:
             breadcrumbs=[("직구가이드", "/"), ("비교표", "")],
         ),
     )}{nav(up, "curations")}
-<main class="wrap doc-wrap" id="top">
+<main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("비교표", "")])}
   <div class="doc-head">
     <span class="doc-eyebrow"><i></i>BUYING GUIDE · 2026.12</span>
@@ -118,7 +118,7 @@ def render_mini_pc() -> None:
     rows_budget = [
         ["1", model_cell(46, up, "N95 · DDR4 8/16GB · 256GB"), "4코어 4스레드 / 16EU", "256GB (M.2 2슬롯)", "HDMI 2.0 ×2 (4K60)", price_cell(46), "웹서핑·문서·영상 감상, 모니터 2대"],
         ["2", model_cell(48, up, "Ryzen 5 PRO 6650H · 16GB LPDDR5"), "6코어 12스레드 / Radeon 660M", "512GB~1TB", "USB4 · OCuLink · 2.5G LAN ×2", price_cell(48), "가벼운 편집·게임, 외장 GPU 확장"],
-        ["3", model_cell(45, up, "올도큐브 iPlay 80 미니 프로"), "안드로이드 태블릿", "옵션에 따름", "USB-C, 무선", price_cell(45), "영상·독서용 보조 화면(PC 아님)"],
+        ["3", model_cell(45, up, "안드로이드 태블릿 · 10만원대 초반"), "안드로이드 태블릿", "옵션에 따름", "USB-C, 무선", price_cell(45), "영상·독서용 보조 화면(PC 아님)"],
     ]
     rows_upper = [
         ["1", model_cell(47, up, "Pentium Gold 7505 · 16GB LPDDR4"), "2코어 4스레드 / 48EU", "256GB~1TB (M.2 2슬롯)", "HDMI 2.0 ×2 · WiFi 6", price_cell(47), "문서·인강·사무용, 램 고정"],
@@ -159,7 +159,7 @@ def render_mini_pc() -> None:
             breadcrumbs=[("직구가이드", "/"), ("비교표", "/curations/"), ("10만~20만원대 미니PC", "")],
         ),
     )}{nav(up, "curations")}
-<main class="wrap doc-wrap" id="top">
+<main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("비교표", up + "curations/"), ("10만~20만원대 미니PC", "")])}
   <div class="doc-head">
     <span class="doc-eyebrow"><i></i>MINI PC · 2026.12.17</span>
@@ -276,7 +276,7 @@ def render_desk() -> None:
             breadcrumbs=[("직구가이드", "/"), ("비교표", "/curations/"), ("데스크셋업·충전 가젯", "")],
         ),
     )}{nav(up, "curations")}
-<main class="wrap doc-wrap" id="top">
+<main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("비교표", up + "curations/"), ("데스크셋업·충전 가젯", "")])}
   <div class="doc-head">
     <span class="doc-eyebrow"><i></i>DESK SETUP · 2026.12.17</span>
@@ -397,7 +397,7 @@ def render_camping() -> None:
             breadcrumbs=[("직구가이드", "/"), ("비교표", "/curations/"), ("차박·캠핑 필수템", "")],
         ),
     )}{nav(up, "curations")}
-<main class="wrap doc-wrap" id="top">
+<main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("비교표", up + "curations/"), ("차박·캠핑 필수템", "")])}
   <div class="doc-head">
     <span class="doc-eyebrow"><i></i>CAMPING &amp; CAR · 2026.12.17</span>

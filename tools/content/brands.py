@@ -373,7 +373,7 @@ def render_hub() -> None:
             breadcrumbs=[("직구가이드", "/"), ("브랜드관", "")],
         ),
     )}{nav(up, "brands")}
-<main class="wrap doc-wrap" id="top">
+<main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("브랜드관", "")])}
   <div class="doc-head">
     <span class="doc-eyebrow"><i></i>BRAND GUIDE · 2026.12</span>
@@ -481,7 +481,7 @@ def render_brand(b: dict) -> None:
             breadcrumbs=[("직구가이드", "/"), ("브랜드관", "/brands/"), (b["ko"], "")],
         ),
     )}{nav(up, "brands")}
-<main class="wrap doc-wrap" id="top">
+<main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("브랜드관", up + "brands/"), (b["ko"], "")])}
   <div class="doc-head">
     <span class="doc-eyebrow"><i></i>BRAND · {esc(b['en']).upper()}</span>
