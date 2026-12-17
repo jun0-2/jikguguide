@@ -611,6 +611,16 @@ def main() -> None:
 
     print(f"Generated {len(products)} product pages, {len(cats)} category pages, and sitemap.xml ({len(urls)} URLs).")
 
+    # 5. 콘텐츠 허브(브랜드관·비교표·매거진) 재생성 + styles.css 캐시 버전 갱신
+    #    제품 데이터가 바뀌면 브랜드 페이지의 제품 목록·개수도 같이 따라간다.
+    try:
+        import build_content
+
+        build_content.rebuild(verbose=False)
+        print("Rebuilt /brands/, /curations/, /magazine/ content pages.")
+    except Exception as exc:  # 콘텐츠 생성 실패가 제품 페이지 배포를 막지 않게
+        print(f"content rebuild skipped: {exc}")
+
 
 if __name__ == "__main__":
     main()

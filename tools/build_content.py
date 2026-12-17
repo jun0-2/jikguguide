@@ -4,25 +4,58 @@
     python3 tools/build_content.py
 
 제품 정보는 data/products.json 만 읽는다. 새 제품·가격을 코드에 직접 쓰지 않는다.
+styles.css 가 바뀌면 모든 index.html 의 `styles.css?v=` 값을 새 해시로 바꿔
+배포 직후 예전 CSS가 캐시에 남는 문제를 막는다.
 """
+import hashlib
+import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "content"))
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE / "content"))
 
 import brands  # noqa: E402
 import curations  # noqa: E402
 import magazine  # noqa: E402
 
 
-def main() -> None:
+def css_version() -> str:
+    css = (ROOT / "styles.css").read_bytes()
+    return hashlib.md5(css).hexdigest()[:10]
+
+
+def apply_css_version() -> int:
+    """모든 index.html 의 styles.css 링크에 현재 CSS 해시를 붙인다."""
+    ver = css_version()
+    changed = 0
+    for f in ROOT.rglob("index.html"):
+        text = f.read_text(encoding="utf-8")
+        if "styles.css" not in text:
+            continue
+        new = re.sub(r'href="((?:\.\./)*)styles\.css(?:\?v=[\w.]+)?"', rf'href="\1styles.css?v={ver}"', text)
+        if new != text:
+            f.write_text(new, encoding="utf-8")
+            changed += 1
+    return changed
+
+
+def rebuild(verbose: bool = True) -> list[str]:
     urls: list[str] = []
     urls += brands.build()
     urls += curations.build()
     urls += magazine.build()
-    print(f"Generated {len(urls)} content pages:")
-    for u in urls:
-        print(f"  /{u}")
+    apply_css_version()
+    if verbose:
+        print(f"Generated {len(urls)} content pages (css v{css_version()}):")
+        for u in urls:
+            print(f"  /{u}")
+    return urls
+
+
+def main() -> None:
+    rebuild()
 
 
 if __name__ == "__main__":
