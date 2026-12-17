@@ -1330,3 +1330,6 @@ button { cursor: pointer; }
 
 /* 섹션 밴드 여백 보정 */
 .band-soft { padding-bottom: 26px; }
+.tools-wrap { padding-bottom: 22px; }
+.promo-grid { align-items: start; }
+@media (min-width: 680px) { .hero-mark { opacity: .11; } }
