@@ -1264,3 +1264,46 @@ button { cursor: pointer; }
   .card-link:hover .thumb-img, .pick-card:hover .pick-img img { transform: none !important; }
   .scroll-progress { display: none; }
 }
+
+/* ---------- 히어로 우측 추천 패널(데스크톱) ---------- */
+.hero-panel {
+  display: none; position: relative; z-index: 2;
+  border-radius: 18px; padding: 14px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+@media (min-width: 1000px) {
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    gap: 32px; align-items: center;
+  }
+  .hero-inner { max-width: none; }
+  .hero-panel { display: block; }
+  .js .hero-panel { opacity: 0; translate: 16px 0; animation: heroPanelIn .9s var(--ease-out) .3s forwards; }
+}
+@keyframes heroPanelIn { to { opacity: 1; translate: 0 0; } }
+.hp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 4px 10px; }
+.hp-head b { font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.hp-head span { font-size: 9.5px; font-weight: 800; letter-spacing: .1em; color: rgba(255, 255, 255, .45); }
+.hp-list { display: grid; gap: 8px; }
+.hp-item {
+  display: flex; align-items: center; gap: 10px; padding: 8px;
+  border-radius: 12px; background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .08);
+  transition: background-color .25s ease, border-color .25s ease, transform .3s var(--ease-out);
+}
+.hp-item:hover { background: rgba(255, 255, 255, .13); border-color: rgba(255, 255, 255, .2); transform: translateY(-2px); }
+.hp-thumb { width: 46px; height: 46px; border-radius: 10px; overflow: hidden; background: #fff; flex: none; }
+.hp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hp-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hp-name { font-size: 12.5px; font-weight: 800; color: #fff; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hp-price { font-size: 10.5px; font-weight: 700; color: rgba(255, 255, 255, .58); }
+.hp-arrow { margin-left: auto; flex: none; width: 16px; height: 16px; color: rgba(255, 255, 255, .45); transition: transform .3s var(--ease-out), color .2s ease; }
+.hp-item:hover .hp-arrow { transform: translateX(3px); color: #fff; }
+.hp-more { margin-top: 11px; display: flex; align-items: center; justify-content: center; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, .1); font-size: 11.5px; font-weight: 800; color: #fff; transition: background-color .2s ease, transform .25s var(--ease-out); }
+.hp-more:hover { background: rgba(255, 255, 255, .2); transform: translateY(-1px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-panel { opacity: 1 !important; translate: none !important; animation: none !important; }
+}

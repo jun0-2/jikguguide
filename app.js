@@ -237,6 +237,30 @@
     render(false);
   }
 
+  /* ---------------- 히어로 추천 패널 ---------------- */
+  const HERO_PICKS = [46, 48, 224];
+
+  function renderHeroPanel() {
+    const box = $('#hp-list');
+    if (!box) return;
+    const items = HERO_PICKS.map((n) => state.all.find((p) => p.n === n)).filter(Boolean);
+    if (!items.length) {
+      const panel = $('#hero-panel');
+      if (panel) panel.remove();
+      return;
+    }
+    box.innerHTML = items
+      .map((p) => {
+        const price = [p.sale, p.krw ? krwText(p.krw) : ''].filter(Boolean).join(' · ');
+        return `<a class="hp-item" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener" data-name="${esc(p.name)}">
+          <span class="hp-thumb">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}</span>
+          <span class="hp-body"><span class="hp-name">${esc(p.name)}</span><span class="hp-price">${esc(price)}</span></span>
+          <svg class="hp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>`;
+      })
+      .join('');
+  }
+
   /* ---------------- 할인코드 ---------------- */
   function renderCodes() {
     const body = $('#coupon-body');
@@ -359,6 +383,10 @@
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('.copy-btn');
       if (btn) copyCode(btn);
+      const hp = e.target.closest('.hp-item');
+      if (hp && typeof gtag === 'function') {
+        gtag('event', 'select_product', { product_name: hp.dataset.name || '', link_url: hp.href });
+      }
     });
 
     // 스크롤 시 상단바 그림자 + 맨 위로 버튼 + 진행 바
@@ -437,6 +465,7 @@
       return;
     }
     state.codes = await loadCodes();
+    renderHeroPanel();
     renderCodes();
     buildChips();
     bind();
