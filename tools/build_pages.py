@@ -2,6 +2,7 @@
 """Generate 311 individual product SEO pages (/p/{n}/), 7 category pages (/c/{cat}/), and sitemap.xml."""
 import html
 import json
+import re
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -97,6 +98,187 @@ PAGE_CSS = """
   .coupon-chip{transition:background-color .2s ease,border-color .2s ease,transform .2s ease;}
   .coupon-chip:hover{transform:translateY(-1px);border-color:#E52528;}
 """
+
+# 사이트 카테고리 → Google Product Taxonomy(영문 표준 경로)
+CAT_TO_GPC = {
+    "mini-pc": "Electronics > Computers > Desktop Computers",
+    "tech": "Electronics",
+    "power": "Electronics > Electronics Accessories > Power",
+    "living": "Home & Garden > Lighting",
+    "av": "Electronics > Audio",
+    "outdoor": "Sporting Goods > Outdoor Recreation",
+    "car": "Vehicles & Parts",
+}
+GPC_CODESET = "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt"
+
+# 제품명(국문·영문)에서 브랜드를 판별하는 규칙. 앞에 있는 규칙이 우선한다.
+BRAND_PATTERNS = [
+    # 국문 표기 브랜드
+    (r"레노버", "Lenovo"),
+    (r"샤오미|미지아", "Xiaomi"),
+    (r"베이스어스", "Baseus"),
+    (r"유그린", "UGREEN"),
+    (r"오리코", "ORICO"),
+    (r"네이처하이크", "Naturehike"),
+    (r"에디파이어", "Edifier"),
+    (r"하기비스", "Hagibis"),
+    (r"어썸테크|어썸텍", "Awesometech"),
+    (r"에사거", "Essager"),
+    (r"유원트", "uwant"),
+    (r"앤커", "Anker"),
+    (r"앤버닉", "Anbernic"),
+    (r"아야네오", "AYANEO"),
+    (r"레트로이드", "Retroid"),
+    (r"오토캐스트", "Ottocast"),
+    (r"울란지", "Ulanzi"),
+    (r"울프박스", "Wolfbox"),
+    (r"이튼울프", "ETENWOLF"),
+    (r"타임모어", "TIMEMORE"),
+    (r"로지텍", "Logitech"),
+    (r"샥즈", "Shokz"),
+    (r"코닥", "Kodak"),
+    (r"파나소닉", "Panasonic"),
+    (r"빅미", "Bigme"),
+    (r"조너", "JONR"),
+    (r"투키", "Tooky"),
+    (r"벤션", "Vention"),
+    (r"올도큐브", "ALLDOCUBE"),
+    (r"블랙뷰", "Blackview"),
+    (r"웍스", "WORX"),
+    (r"노혼", "NOHON"),
+    (r"피온레이", "Pionray"),
+    (r"오니쿠마", "ONIKUMA"),
+    (r"좀비캣", "ZOMBIES CAT"),
+    (r"라우니", "ROUNY"),
+    (r"이닉", "inic"),
+    (r"이놀", "Innol"),
+    (r"삼성", "Samsung"),
+    (r"무브스피드", "Movespeed"),
+    # 영문 표기 브랜드
+    (r"\bLenovo\b", "Lenovo"),
+    (r"\bXiaomi\b|\bRedmi\b|\bMijia\b", "Xiaomi"),
+    (r"\bBaseus\b", "Baseus"),
+    (r"\bUGREEN\b", "UGREEN"),
+    (r"\bOrico\b", "ORICO"),
+    (r"\bGMKtec\b", "GMKtec"),
+    (r"\bFIREBAT\b", "FIREBAT"),
+    (r"\bBlackview\b", "Blackview"),
+    (r"\bLDNIO\b", "LDNIO"),
+    (r"\bXPPen\b", "XPPen"),
+    (r"\bAlldocube\b", "ALLDOCUBE"),
+    (r"\bKingSpec\b", "KingSpec"),
+    (r"\bNetac\b", "Netac"),
+    (r"\bAnker\b", "Anker"),
+    (r"\bEdifier\b", "Edifier"),
+    (r"\bNaturehike\b", "Naturehike"),
+    (r"\bQCY\b", "QCY"),
+    (r"\bHTC\b", "HTC"),
+    (r"\bAmazfit\b", "Amazfit"),
+    (r"\bAMD\b", "AMD"),
+    (r"\bKodak\b", "Kodak"),
+    (r"\bPanasonic\b", "Panasonic"),
+    (r"\bTooky\b", "Tooky"),
+    (r"\bUlanzi\b", "Ulanzi"),
+    (r"\bFLEXTAIL\b", "FLEXTAIL"),
+    (r"\bWolfbox\b", "Wolfbox"),
+    (r"\bUperfect\b", "Uperfect"),
+    (r"\b70mai\b", "70mai"),
+    (r"\bAkko\b", "Akko"),
+    (r"\bAttack\s*Shark\b", "Attack Shark"),
+    (r"\b8BitDo\b", "8BitDo"),
+    (r"\bAULA\b", "AULA"),
+    (r"\bRetroid\b", "Retroid"),
+    (r"\bEWA\b", "EWA"),
+    (r"\bMCHOSE\b", "MCHOSE"),
+    (r"\bDOCO\b", "DOCO"),
+    (r"\bAYANEO\b", "AYANEO"),
+    (r"\bZeuslap\b", "Zeuslap"),
+    (r"\bHiBy\b", "HiBy"),
+    (r"\bMonster\b", "Monster"),
+    (r"\bALIENTEK\b", "ALIENTEK"),
+    (r"\bSkull\b", "Skull & Co."),
+    (r"\bETENWOLF\b", "ETENWOLF"),
+    (r"\bDeli\b", "Deli"),
+    (r"\bThundeal\b", "Thundeal"),
+    (r"\bJoyroom\b", "Joyroom"),
+    (r"\bDivoom\b", "Divoom"),
+    (r"\bGodox\b", "Godox"),
+    (r"\bVGN\b", "VGN"),
+    (r"\bTelesin\b", "Telesin"),
+    (r"\bMovespeed\b", "Movespeed"),
+    (r"\bBiwin\b", "Biwin"),
+    (r"\bXIKCU\b", "XIKCU"),
+    (r"\bDUKA\b", "DUKA"),
+    (r"\bMLLSE\b", "MLLSE"),
+    (r"\bPipo\b", "Pipo"),
+    (r"\bGenMachine\b", "GenMachine"),
+    (r"\bCHUWI\b", "CHUWI"),
+    (r"\bCubot\b", "Cubot"),
+    (r"\bKingKong\b|\bKingkong\b", "Kingkong"),
+    (r"\bPRITOM\b", "PRITOM"),
+    (r"\bROUNY\b", "ROUNY"),
+    (r"\bInnol\b", "Innol"),
+    (r"\binic\b", "inic"),
+    (r"\bSJCAM\b", "SJCAM"),
+    (r"\bOurlife\b", "Ourlife"),
+    (r"\bDrift\b", "Drift"),
+    (r"\bJIUYIN\b", "JIUYIN"),
+    (r"\bDaveluck\b", "Daveluck"),
+    (r"\bNaviFly\b", "NaviFly"),
+    (r"\bHippcron\b", "Hippcron"),
+    (r"\bTARKA\b", "TARKA"),
+    (r"\bDotwise\b", "Dotwise"),
+    (r"\bWidesea\b", "Widesea"),
+    (r"\bHagibis\b", "Hagibis"),
+    (r"\bEssager\b", "Essager"),
+    (r"\bCMF\b", "CMF"),
+    (r"\bZeblaze\b", "Zeblaze"),
+    (r"\bBunnyfly\b", "Bunnyfly"),
+    (r"\bQOOVI\b", "QOOVI"),
+    (r"\bElight\b", "Elight"),
+    (r"\bMagcubic\b", "Magcubic"),
+    (r"\bVention\b", "Vention"),
+    (r"\bWUBEN\b", "WUBEN"),
+    (r"\bDDPAI\b", "DDPAI"),
+    (r"\bOttocast\b", "Ottocast"),
+    (r"\bAnbernic\b", "Anbernic"),
+]
+
+# 브랜드 표기가 없는 무브랜드/공용 제품에서 영문명 첫 단어를 브랜드로 오인하지 않기 위한 목록
+GENERIC_BRAND_WORDS = {
+    "mini", "fhd", "vacuum", "universal", "laptop", "wireless", "multi-function", "magnetic",
+    "solar", "portable", "2.8-inch", "11.3-inch", "2500w", "72w", "card-style", "anti-loss",
+    "carplay", "10-outlet", "ultra-mini", "ai", "e", "gt3", "brushless", "60000mah",
+    "two-button", "multi-purpose", "cordless", "550w", "aluminum", "59-key", "auto", "cw15",
+    "mac", "6-inch", "liquid-cooled", "cube", "high-capacity", "genuine-recognized",
+    "sata-to-usb", "bluetooth", "digital", "nfc", "1.8-inch", "4.3-inch", "gaming", "140w",
+    "ceiling", "cylindrical", "all-in-one", "foldable", "5-in-1", "power", "dual-head", "cup",
+    "smart", "240w", "i3", "ryzen", "usb-c", "65w", "10l", "6.5l", "5k", "1080p",
+    "10.26\"", "6.5\"", "orientation", "i9-10980hk", "i9", "led", "rgb", "pc", "usb",
+    "iphone", "n150", "usb-c", "gan", "dock", "din", "ssd", "pro", "lcd", "qi2", "mah",
+}
+
+
+def product_brand(p: dict) -> str:
+    """제품명에서 브랜드를 판별한다. 판별 불가한 공용 제품은 'Unbranded'."""
+    text = f"{p.get('name', '')} {p.get('nameEn', '')}"
+    for pattern, brand in BRAND_PATTERNS:
+        if re.search(pattern, text):
+            return brand
+    # 매핑에 없는 신규 제품: 영문명 첫 단어가 브랜드처럼 보일 때만(약어·카멜표기·모델숫자 포함) 추출
+    for word in re.findall(r"[A-Za-z][A-Za-z0-9&+.\-]*", p.get("nameEn") or ""):
+        clean = word.strip(".-")
+        if len(clean) < 4 or clean.lower() in GENERIC_BRAND_WORDS:
+            continue
+        brandish = (
+            bool(re.search(r"[a-z][A-Z]", clean))
+            or clean.isupper()
+            or (bool(re.search(r"\d", clean)) and bool(re.search(r"[A-Za-z]", clean)))
+        )
+        if brandish:
+            return clean
+    return "Unbranded"
+
 
 # 사이트 카테고리 → 관부가세 계산기 품목 구분
 CAT_TO_DUTY = {
@@ -198,6 +380,7 @@ def main() -> None:
             for x in siblings
         )
 
+        gpc_path = CAT_TO_GPC.get(cat_id, "Electronics")
         ld_json = json.dumps(
             {
                 "@context": "https://schema.org",
@@ -209,13 +392,57 @@ def main() -> None:
                         "description": feat,
                         "image": img_abs,
                         "sku": f"JG-{pid}",
-                        "category": cat_label,
+                        "brand": {"@type": "Brand", "name": product_brand(p)},
+                        "category": [
+                            {
+                                "@type": "CategoryCode",
+                                "inCodeSet": GPC_CODESET,
+                                "codeValue": gpc_path,
+                            }
+                        ],
                         "offers": {
                             "@type": "Offer",
                             "url": p["url"],
                             "priceCurrency": "KRW",
                             "price": krw if krw else 0,
                             "availability": "https://schema.org/InStock",
+                            "itemCondition": "https://schema.org/NewCondition",
+                            # 알리익스프레스 한국 배송 기준: 무료배송(0원), 배송 통화는 Offer와 동일하게 KRW
+                            "shippingDetails": {
+                                "@type": "OfferShippingDetails",
+                                "shippingRate": {
+                                    "@type": "MonetaryAmount",
+                                    "value": 0,
+                                    "currency": "KRW",
+                                },
+                                "shippingDestination": {
+                                    "@type": "DefinedRegion",
+                                    "addressCountry": "KR",
+                                },
+                                "deliveryTime": {
+                                    "@type": "ShippingDeliveryTime",
+                                    "handlingTime": {
+                                        "@type": "QuantitativeValue",
+                                        "minValue": 1,
+                                        "maxValue": 3,
+                                        "unitCode": "DAY",
+                                    },
+                                    "transitTime": {
+                                        "@type": "QuantitativeValue",
+                                        "minValue": 7,
+                                        "maxValue": 15,
+                                        "unitCode": "DAY",
+                                    },
+                                },
+                            },
+                            "hasMerchantReturnPolicy": {
+                                "@type": "MerchantReturnPolicy",
+                                "applicableCountry": "KR",
+                                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                                "merchantReturnDays": 15,
+                                "returnMethod": "https://schema.org/ReturnByMail",
+                                "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+                            },
                         },
                         **(
                             {
