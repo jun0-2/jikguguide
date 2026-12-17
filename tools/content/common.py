@@ -97,7 +97,7 @@ def head(*, title: str, desc: str, canonical: str, up: str, extra_jsonld: dict, 
 <meta name="twitter:image" content="{SITE}/assets/logo.png">
 <link rel="icon" href="{up}assets/favicon.png">
 <link rel="apple-touch-icon" href="{up}assets/logo-256.png">
-<link rel="stylesheet" href="{up}styles.css">
+<link rel="stylesheet" href="{up}styles.css?v=20261217">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
