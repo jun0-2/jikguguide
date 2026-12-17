@@ -6,6 +6,7 @@
 <title>직구가이드 — 알리익스프레스 가성비 테크·생활 직구 허브</title>
 <meta name="description" content="직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 261개. 미니PC·태블릿부터 캠핑 장비까지, 최저가 확인 링크를 한 페이지에 모았습니다.">
 <meta name="theme-color" content="#E52528">
+<script>document.documentElement.classList.add('js');</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YHLMG7GFSZ"></script>
 <script>
@@ -31,7 +32,7 @@
 <meta name="twitter:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo-256.png">
-<link rel="stylesheet" href="styles.css?v=ec0dc7b6e9">
+<link rel="stylesheet" href="styles.css?v=f11717e0c1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -106,6 +107,7 @@
 </head>
 <body>
 <a class="skip" href="#products">제품 목록으로 바로가기</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 <header class="topbar" id="topbar">
   <div class="wrap topbar-in">
@@ -139,9 +141,18 @@
     <div class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-inner">
-        <span class="eyebrow"><i></i>ALIEXPRESS DEAL HUB</span>
+        <span class="live-pill"><i class="live-dot" aria-hidden="true"></i>LIVE · 매일 19:00 새 영상</span>
+        <span class="eyebrow" style="margin-top:12px;"><i></i>ALIEXPRESS DEAL HUB</span>
         <h1>알리 가성비<br><em>테크·생활</em> 직구 허브</h1>
         <p class="hero-sub">직접 뜯어보고 추천하는 직구 꿀템 <b>261개</b>.<br>매일 저녁 7시, 새 제품 영상이 올라옵니다.</p>
+        <div class="quick-tags" role="group" aria-label="인기 검색어">
+          <button type="button" class="quick-tag" data-q="미니PC">미니PC</button>
+          <button type="button" class="quick-tag" data-q="태블릿">태블릿</button>
+          <button type="button" class="quick-tag" data-q="충전기">GaN 층전기</button>
+          <button type="button" class="quick-tag" data-q="캠핑">캠핑</button>
+          <button type="button" class="quick-tag" data-q="모니터">모니터</button>
+          <button type="button" class="quick-tag" data-q="무드등">무드등</button>
+        </div>
         <div class="hero-cta">
           <a class="btn btn-red" href="https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/></svg>
@@ -160,7 +171,7 @@
   </section>
 
   <!-- 직구 도구 · 가이드 -->
-  <section class="wrap tools-wrap" aria-labelledby="tools-title">
+  <section class="wrap tools-wrap reveal" aria-labelledby="tools-title">
     <div class="section-head">
       <div>
         <span class="eyebrow"><i></i>TOOLS</span>
@@ -197,7 +208,7 @@
   </section>
 
   <!-- 콘텐츠: 브랜드관 · 비교표 · 매거진 -->
-  <section class="wrap tools-wrap" aria-labelledby="content-title">
+  <section class="wrap tools-wrap band-soft reveal" aria-labelledby="content-title">
     <div class="section-head">
       <div>
         <span class="eyebrow"><i></i>GUIDE &amp; MAGAZINE</span>
@@ -228,7 +239,7 @@
   </section>
 
   <!-- 프로모션 · 할인코드 -->
-  <section class="wrap promo-wrap" aria-labelledby="promo-title">
+  <section class="wrap promo-wrap reveal" aria-labelledby="promo-title">
     <h2 class="sr-only" id="promo-title">프로모션과 할인코드</h2>
     <div class="promo-grid">
       <article class="panel promo-main">
@@ -285,7 +296,7 @@
   </section>
 
   <!-- 제품 -->
-  <section class="wrap products" id="products" aria-labelledby="products-title">
+  <section class="wrap products band-soft" id="products" aria-labelledby="products-title">
     <div class="section-head">
       <div>
         <span class="eyebrow"><i></i>PRODUCTS</span>

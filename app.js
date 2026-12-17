@@ -6,6 +6,35 @@
 
   const PAGE = 48;               // 한 번에 그리는 카드 수
   const $ = (sel, el = document) => el.querySelector(sel);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- 스크롤 등장(리빌) ---------------- */
+  let revealIO = null;
+
+  function setupReveal() {
+    const els = document.querySelectorAll('.reveal:not(.is-visible)');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    revealIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-visible');
+        revealIO.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    els.forEach((el) => revealIO.observe(el));
+  }
+
+  function revealCards(container) {
+    container.querySelectorAll('.card:not(.reveal)').forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.setProperty('--d', `${Math.min(i, 8) * 40}ms`);
+      if (revealIO) revealIO.observe(el);
+      else el.classList.add('is-visible');
+    });
+  }
 
   const state = {
     all: [],
@@ -197,6 +226,7 @@
       grid.insertAdjacentHTML('beforeend', slice.map(cardHTML).join(''));
       state.shown += slice.length;
     }
+    revealCards(grid);
     const empty = $('#empty');
     empty.hidden = state.view.length !== 0;
     grid.hidden = state.view.length === 0;
@@ -331,16 +361,51 @@
       if (btn) copyCode(btn);
     });
 
-    // 스크롤 시 상단바 그림자 + 맨 위로 버튼
+    // 스크롤 시 상단바 그림자 + 맨 위로 버튼 + 진행 바
     const topbar = $('#topbar');
     const toTop = $('#to-top');
+    const progress = $('#scroll-progress');
     toTop.hidden = false;
-    const onScroll = throttle(() => {
-      topbar.classList.toggle('scrolled', window.scrollY > 6);
-      toTop.classList.toggle('show', window.scrollY > 900);
-    }, 120);
+    let rafPending = false;
+    const onScrollNow = () => {
+      rafPending = false;
+      const y = window.scrollY;
+      topbar.classList.toggle('scrolled', y > 6);
+      toTop.classList.toggle('show', y > 900);
+      if (progress) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, y / max)) : 0})`;
+      }
+    };
+    const onScroll = () => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(onScrollNow);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScrollNow();
+
+    // 인기 키워드 퀵 태그 → 바로 검색·이동
+    document.querySelectorAll('.quick-tag').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.q || '';
+        const cat = btn.dataset.cat || 'all';
+        search.value = q;
+        state.q = q;
+        state.cat = cat;
+        clear.hidden = !q;
+        document.querySelectorAll('.chip').forEach((c) => {
+          const on = c.dataset.cat === cat;
+          c.setAttribute('aria-selected', String(on));
+          c.tabIndex = on ? 0 : -1;
+        });
+        apply();
+        const target = $('#products');
+        if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        if (typeof gtag === 'function') gtag('event', 'quick_tag', { keyword: q || cat });
+      });
+    });
 
     $('#to-top').addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -375,6 +440,7 @@
     renderCodes();
     buildChips();
     bind();
+    setupReveal();
     apply();
   }
 

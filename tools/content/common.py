@@ -79,6 +79,7 @@ def head(*, title: str, desc: str, canonical: str, up: str, extra_jsonld: dict, 
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#E52528">
+<script>document.documentElement.classList.add('js');</script>
 {kw}<!-- Google tag (gtag.js) -->
 {ga_snippet()}
 <link rel="canonical" href="{canonical}">
@@ -148,15 +149,32 @@ def foot(up: str) -> str:
     <a href="{up}tracking/">통관·배송 조회</a> ·
     <a href="{up}qna/">문의 · Q&amp;A</a>
   </footer>
+  <script>
+  (function () {{
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {{
+      els.forEach(function (e) {{ e.classList.add('is-visible'); }});
+      return;
+    }}
+    var io = new IntersectionObserver(function (entries) {{
+      entries.forEach(function (en) {{
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-visible');
+        io.unobserve(en.target);
+      }});
+    }}, {{ rootMargin: '0px 0px -6% 0px', threshold: 0.06 }});
+    els.forEach(function (e) {{ io.observe(e); }});
+  }})();
+  </script>
 """
 
 
-def pick_card(p: dict, up: str, note: str = "") -> str:
+def pick_card(p: dict, up: str, note: str = "", delay: int = 0) -> str:
     """제품 카드 — 사진, 번호, 이름, 참고가, 상세(/p/n/) + 알리 구매(s.click) 두 링크."""
     img = f"{up}{p['img']}" if p.get("img") else f"{up}assets/logo.png"
     note_html = f'<p class="pick-note">{note}</p>' if note else ""
     return (
-        f'<article class="pick-card">\n'
+        f'<article class="pick-card reveal" style="--d:{delay}ms">\n'
         f'  <a class="pick-img" href="{up}p/{p["n"]}/"><img src="{esc(img)}" alt="{esc(p["name"])}" loading="lazy" decoding="async"></a>\n'
         f'  <div class="pick-body">\n'
         f'    <span class="pick-no">#{esc(p["id"])} · {esc(CATS.get(p["cat"], ""))}</span>\n'
@@ -176,9 +194,9 @@ def pick_card(p: dict, up: str, note: str = "") -> str:
 def pick_grid(nums: list[int], up: str, notes: dict[int, str] | None = None) -> str:
     notes = notes or {}
     cards = []
-    for n in nums:
+    for i, n in enumerate(nums):
         p = BY_N[n]
-        cards.append(pick_card(p, up, notes.get(n, "")))
+        cards.append(pick_card(p, up, notes.get(n, ""), delay=min(i, 8) * 45))
     return '<div class="pick-grid">\n' + "\n".join(cards) + "\n</div>"
 
 

@@ -332,8 +332,8 @@ def render_hub() -> None:
         ])
 
     cards = []
-    for b in BRANDS:
-        cards.append(f"""      <a class="brand-card" href="{up}brands/{b['slug']}/">
+    for bi, b in enumerate(BRANDS):
+        cards.append(f"""      <a class="brand-card reveal" style="--d:{bi * 45}ms" href="{up}brands/{b['slug']}/">
         <div class="brand-top">
           <span class="brand-logo-chip" aria-hidden="true">{esc(b['chip'])}</span>
           <div class="brand-title"><h3>{esc(b['ko'])}</h3><small>{esc(b['en'])}</small></div>
@@ -375,13 +375,13 @@ def render_hub() -> None:
     )}{nav(up, "brands")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("브랜드관", "")])}
-  <div class="doc-head">
+  <div class="doc-head reveal">
     <span class="doc-eyebrow"><i></i>BRAND GUIDE · 2026.12</span>
     <h1 class="doc-title">알리 핵심 브랜드 5곳 비교</h1>
     <p class="doc-lead">알리에서 같은 이름의 제품이 가격만 다르게 여러 개 보이는 이유는 <b>셀러가 다르기 때문</b>입니다. 등록 제품이 많은 브랜드 <b>{len(BRANDS)}곳</b>을 골라, 무엇을 잘하고 어디서 사야 정품인지, A/S와 관세는 어떻게 되는지 정리했습니다.</p>
   </div>
 
-  <article class="article">
+  <article class="article reveal">
     <div class="article-body" id="body">
       <p>직구가이드에 등록된 261개 제품 중 <b>{total}개</b>가 이 5개 브랜드 제품입니다. 브랜드를 기준으로 묶어 보면 같은 브랜드 안에서도 <b>용도가 완전히 다른 제품군</b>이 있다는 점이 보입니다. 예를 들어 샤오미는 생활가전과 웨어러블, 레노버는 태블릿, 유그린은 허브·충전기로 사야 할 제품이 다릅니다.</p>
 
@@ -490,13 +490,13 @@ def render_brand(b: dict) -> None:
     )}{nav(up, "brands")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("브랜드관", up + "brands/"), (b["ko"], "")])}
-  <div class="doc-head">
+  <div class="doc-head reveal">
     <span class="doc-eyebrow"><i></i>BRAND · {esc(b['en']).upper()}</span>
     <h1 class="doc-title">{esc(b['ko'])} 직구 가이드</h1>
     <p class="doc-lead">{b['lead']}</p>
   </div>
 
-  <article class="article">
+  <article class="article reveal">
     <div class="article-body" id="body">
 {body_html}
       <h2>한눈에 보기</h2>

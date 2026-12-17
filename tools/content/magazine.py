@@ -37,8 +37,8 @@ def render_hub() -> None:
     up = "../"
     base = f"{SITE}/magazine/"
     cards = []
-    for a in ARTICLES:
-        cards.append(f"""      <a class="hub-card" href="{up}magazine/{a['slug']}/">
+    for ai, a in enumerate(ARTICLES):
+        cards.append(f"""      <a class="hub-card reveal" style="--d:{ai * 45}ms" href="{up}magazine/{a['slug']}/">
         <span class="hub-tag">{esc(a['tag'])}</span>
         <h3>{esc(a['title'])}</h3>
         <p>{esc(a['desc'])}</p>
@@ -70,13 +70,13 @@ def render_hub() -> None:
     )}{nav(up, "magazine")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("매거진", "")])}
-  <div class="doc-head">
+  <div class="doc-head reveal">
     <span class="doc-eyebrow"><i></i>TECH MAGAZINE · 2026.12</span>
     <h1 class="doc-title">알리 신상·테크 트렌드 매거진</h1>
     <p class="doc-lead">스펙 표는 읽기 어렵고, 리뷰는 광고가 많습니다. 이 매거진은 <b>직구로 사는 사람이 실제로 판단해야 하는 지점</b>만 골라 다시 씁니다.</p>
   </div>
 
-  <article class="article">
+  <article class="article reveal">
     <div class="article-body" id="body">
       <p>세 편 모두 <b>제품을 고르는 순간에 쓰는 글</b>입니다. 칩 이름이 헷갈릴 때, 세일이 시작됐는데 뭘 사야 할지 모를 때, 충전기 표기가 이해되지 않을 때 바로 꺼내 보세요.</p>
       <div class="hub-grid hub-grid--3">
@@ -151,13 +151,13 @@ def render_chips() -> None:
     )}{nav(up, "magazine")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("매거진", up + "magazine/"), ("미니PC 칩 비교", "")])}
-  <div class="doc-head">
+  <div class="doc-head reveal">
     <span class="doc-eyebrow"><i></i>CHIPSET · 2026.12.17</span>
     <h1 class="doc-title">N100 vs N150 vs 라이젠 — 미니PC 칩 비교</h1>
     <p class="doc-lead">미니PC 광고는 <b>"N100"과 "N150"을 같은 급처럼</b> 씁니다. 실제로는 같은 실리콘의 다른 이름이고, 진짜 차이는 <b>코어 수와 전력</b>에서 납니다.</p>
   </div>
 
-  <article class="article">
+  <article class="article reveal">
     <div class="article-body" id="body">
       <p>2026년 알리 미니PC 시장은 세 갈래입니다. <b>① 인텔 N 계열</b>(N95·N100·N150) <b>② 펜티엄·셀러론 리프레시</b>(7505 등) <b>③ 라이젠 H 계열</b>(6650H·7640HS·H255). 가격은 10만원대부터 40만원대까지 벌어지지만, 표에 적힌 숫자만 보면 차이가 잘 드러나지 않습니다.</p>
       <p>이 글은 <b>칩 사양 → 실제 제품 → 용도</b> 순서로 정리했습니다. 칩 이름만 보고 고르면 "N100인데 왜 느리지" 같은 일이 생기므로, 코어·GPU·램 구성까지 같이 봐야 합니다.</p>
@@ -284,13 +284,13 @@ def render_sale() -> None:
     )}{nav(up, "magazine")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("매거진", up + "magazine/"), ("12월 알리 세일 전략", "")])}
-  <div class="doc-head">
+  <div class="doc-head reveal">
     <span class="doc-eyebrow"><i></i>SALE · 2026.12.17</span>
     <h1 class="doc-title">12월 알리 세일에서 손해 안 보는 법</h1>
     <p class="doc-lead">12월 알리는 <b>세 번의 세일</b>로 나뉩니다. 쿠폰이 가장 많이 풀리는 구간은 첫 세일이고, <b>가격이 가장 애매한 구간도 첫 세일</b>입니다.</p>
   </div>
 
-  <article class="article">
+  <article class="article reveal">
     <div class="article-body" id="body">
       <p>연말 알리 세일은 이름만 다르고 구조는 비슷합니다. <b>플랫폼 쿠폰 + 셀러 쿠폰 + 카드 할인</b>을 겹쳐 쓰는 방식이고, 세일마다 쿠폰 총량과 적용 조건이 다릅니다. 문제는 <b>"최대 60% 할인"</b> 같은 표기가 정가를 부풀린 경우가 많다는 점입니다.</p>
 
@@ -429,13 +429,13 @@ def render_gan() -> None:
     )}{nav(up, "magazine")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("매거진", up + "magazine/"), ("GaN·PD 3.1 가이드", "")])}
-  <div class="doc-head">
+  <div class="doc-head reveal">
     <span class="doc-eyebrow"><i></i>CHARGING · 2026.12.17</span>
     <h1 class="doc-title">GaN 충전기와 PD 3.1 — 실패 없이 고르는 법</h1>
     <p class="doc-lead">충전기 스펙에서 중요한 건 <b>W 숫자 하나</b>가 아닙니다. <b>전압·전류·케이블·포트 분배</b> 네 가지가 맞아야 표기만큼 나옵니다.</p>
   </div>
 
-  <article class="article">
+  <article class="article reveal">
     <div class="article-body" id="body">
       <p>알리 충전기 목록에는 <b>"100W", "PD 3.1", "GaN", "초고속"</b>이 함께 붙습니다. 그런데 100W라고 적힌 충전기로 100W가 나오지 않는 경우가 흔합니다. 이유는 대부분 <b>케이블</b>이거나 <b>포트 분배</b>입니다.</p>
       <p>이 글은 규격 → 케이블 → 제품 순서로, 충전기가 표기대로 동작하는 조건을 정리합니다.</p>

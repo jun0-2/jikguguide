@@ -42,8 +42,8 @@ def render_hub() -> None:
     up = "../"
     base = f"{SITE}/curations/"
     cards = []
-    for h in HUBS:
-        cards.append(f"""      <a class="hub-card" href="{up}curations/{h['slug']}/">
+    for hi, h in enumerate(HUBS):
+        cards.append(f"""      <a class="hub-card reveal" style="--d:{hi * 45}ms" href="{up}curations/{h['slug']}/">
         <span class="hub-tag">{esc(h['tag'])}</span>
         <h3>{esc(h['title'])}</h3>
         <p>{esc(h['desc'])}</p>
@@ -75,13 +75,13 @@ def render_hub() -> None:
     )}{nav(up, "curations")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("비교표", "")])}
-  <div class="doc-head">
+  <div class="doc-head reveal">
     <span class="doc-eyebrow"><i></i>BUYING GUIDE · 2026.12</span>
     <h1 class="doc-title">예산·용도별 TOP 비교표</h1>
     <p class="doc-lead">"이 예산이면 뭐가 좋은가"에 답하는 <b>3편의 비교표</b>입니다. 스펙표만 늘어놓지 않고, <b>무엇에 쓰면 되고 무엇에는 부족한지</b>를 함께 적었습니다.</p>
   </div>
 
-  <article class="article">
+  <article class="article reveal">
     <div class="article-body" id="body">
       <p>비교표는 <b>직구가이드에 등록된 실제 제품</b>만 씁니다. 등록되지 않은 모델은 가격·스펙을 확인할 수 없어 넣지 않았습니다. 세 편 모두 표 아래에 <b>구매 전 확인 항목</b>과 <b>자주 하는 실패</b>를 함께 정리했으니, 표만 보고 끝내지 마세요.</p>
       <div class="hub-grid hub-grid--3">
@@ -161,13 +161,13 @@ def render_mini_pc() -> None:
     )}{nav(up, "curations")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("비교표", up + "curations/"), ("10만~20만원대 미니PC", "")])}
-  <div class="doc-head">
+  <div class="doc-head reveal">
     <span class="doc-eyebrow"><i></i>MINI PC · 2026.12.17</span>
     <h1 class="doc-title">10만~20만원대 가성비 미니PC 비교표</h1>
     <p class="doc-lead">미니PC는 <b>칩보다 램이 먼저</b> 발목을 잡습니다. 같은 가격대에서 <b>램 16GB·온보드 여부·M.2 슬롯 수</b>를 기준으로 6종을 비교했습니다.</p>
   </div>
 
-  <article class="article">
+  <article class="article reveal">
     <div class="article-body" id="body">
       <p>10만~20만원대 미니PC는 용도가 분명합니다. <b>웹·문서·영상 감상</b>은 N95·N100·N150급으로 충분하고, <b>게임·편집</b>은 라이젠 H 계열이 필요합니다. 이 글은 예산 구간을 둘로 나눠, 각 구간에서 실제로 등록된 모델을 비교합니다.</p>
 
@@ -278,13 +278,13 @@ def render_desk() -> None:
     )}{nav(up, "curations")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("비교표", up + "curations/"), ("데스크셋업·충전 가젯", "")])}
-  <div class="doc-head">
+  <div class="doc-head reveal">
     <span class="doc-eyebrow"><i></i>DESK SETUP · 2026.12.17</span>
     <h1 class="doc-title">직장인 데스크셋업·충전 가젯 비교</h1>
     <p class="doc-lead">데스크셋업은 <b>비싼 장비</b>보다 <b>선 정리와 충전</b>에서 만족도가 갈립니다. 예산 3단계로 나눠, 실제로 등록된 제품만 골라 배치했습니다.</p>
   </div>
 
-  <article class="article">
+  <article class="article reveal">
     <div class="article-body" id="body">
       <p>책상 위 장비는 크게 네 덩어리입니다 — <b>① 포트 확장(허브·독) ② 전원(충전기·멀티탭) ③ 화면(모니터·암) ④ 입력·소리(키보드·마우스·스피커)</b>. 순서를 지켜야 합니다. 허브를 먼저 정하지 않으면 모니터·SSD·충전기가 서로 맞지 않아 케이블만 늘어납니다.</p>
 
@@ -399,13 +399,13 @@ def render_camping() -> None:
     )}{nav(up, "curations")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("비교표", up + "curations/"), ("차박·캠핑 필수템", "")])}
-  <div class="doc-head">
+  <div class="doc-head reveal">
     <span class="doc-eyebrow"><i></i>CAMPING &amp; CAR · 2026.12.17</span>
     <h1 class="doc-title">차박·캠핑·자동차 가성비 필수템 비교</h1>
     <p class="doc-lead">캠핑 장비는 <b>한 번에 다 사면 안 쓰는 것</b>이 생깁니다. 시나리오 3개로 나눠 <b>먼저 사야 하는 것</b>부터 정리했습니다.</p>
   </div>
 
-  <article class="article">
+  <article class="article reveal">
     <div class="article-body" id="body">
       <p>차박·캠핑 장비는 무게와 부피가 곧 만족도입니다. 알리에서 사면 가격은 낮지만 <b>배터리 용량·전원 규격·호환</b>을 놓치면 현장에서 못 쓰는 일이 생깁니다. 아래 표는 시나리오별 최소 구성과, 각 품목에서 확인해야 할 숫자입니다.</p>
 

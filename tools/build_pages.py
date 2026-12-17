@@ -13,6 +13,26 @@ QNA_PATH = ROOT / "data" / "qna.json"
 GA_ID = "G-YHLMG7GFSZ"
 FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSd4XE8Lvcp1Ds2sIzU2bOXLHFE2T3GQefHIA2XMUX6eyck4ig/formResponse"
 
+# 생성 페이지 공통: 스크롤 등장(.reveal) + 모션 최소화 대응
+UI_JS = """<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(function (e) { e.classList.add('is-visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('is-visible');
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>"""
+
 PAGE_CSS = """
   .seo-wrap{max-width:960px;margin:0 auto;padding:18px 16px 56px;}
   .seo-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line,#e5e7eb);background:var(--surface,#fff);}
@@ -57,6 +77,21 @@ PAGE_CSS = """
   .tool-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;}
   .tool-links a{color:#374151;text-decoration:underline;text-underline-offset:3px;}
   .tool-links a:hover{color:#E52528;}
+  .prod-hero{transition:box-shadow .35s cubic-bezier(0.22,1,0.36,1);}
+  .prod-hero:hover{box-shadow:0 22px 48px -34px rgba(20,22,27,.45);}
+  .rel-card{transition:transform .35s cubic-bezier(0.22,1,0.36,1),box-shadow .35s cubic-bezier(0.22,1,0.36,1),border-color .25s ease;}
+  .rel-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -26px rgba(20,22,27,.5);border-color:#dde0e6;}
+  .rel-card img{transition:transform .4s cubic-bezier(0.22,1,0.36,1);}
+  .rel-card:hover img{transform:scale(1.04);}
+  .cta-buy,.cta-duty{transition:transform .25s cubic-bezier(0.22,1,0.36,1),background-color .2s ease,box-shadow .3s ease,color .2s ease;}
+  .cta-buy:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(229,37,40,.8);}
+  .cta-duty:hover{transform:translateY(-2px);}
+  .cat-chip{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s cubic-bezier(0.22,1,0.36,1);}
+  .cat-chip:hover{transform:translateY(-1px);border-color:#cfd4dc;}
+  .qna-card{transition:box-shadow .35s cubic-bezier(0.22,1,0.36,1),transform .35s cubic-bezier(0.22,1,0.36,1);}
+  .qna-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -28px rgba(20,22,27,.45);}
+  .coupon-chip{transition:background-color .2s ease,border-color .2s ease,transform .2s ease;}
+  .coupon-chip:hover{transform:translateY(-1px);border-color:#E52528;}
 """
 
 # 사이트 카테고리 → 관부가세 계산기 품목 구분
@@ -179,6 +214,7 @@ def main() -> None:
 <title>{esc(name)} 알리 직구 최저가·핵심 요약 | 직구가이드 #{esc(pid)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#E52528">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="product">
 <meta property="og:url" content="{canonical}">
@@ -204,7 +240,7 @@ def main() -> None:
     <span>#{esc(pid)} {esc(name)}</span>
   </nav>
 
-  <section class="prod-hero">
+  <section class="prod-hero reveal">
     <div class="prod-img">
       <img src="{esc(img_rel)}" alt="{esc(name)}">
     </div>
@@ -226,8 +262,8 @@ def main() -> None:
     </div>
   </section>
 
-  <h2 class="sec-title">같은 '{esc(cat_label)}' 추천 제품</h2>
-  <section class="rel-grid">{rel_cards}</section>
+  <h2 class="sec-title reveal">같은 '{esc(cat_label)}' 추천 제품</h2>
+  <section class="rel-grid reveal">{rel_cards}</section>
 
   <footer class="seo-foot">
     ※ 이 페이지의 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다. 실제 판매가·옵션·배송비는 결제 시점의 알리익스프레스 화면에서 확인해 주세요.<br>
@@ -239,6 +275,7 @@ def main() -> None:
       콘텐츠: <a href="../../brands/">브랜드관</a> <a href="../../curations/">예산·용도별 비교표</a> <a href="../../magazine/">테크 매거진</a>
     </div>
   </footer>
+{UI_JS}
 </main>
 </body>
 </html>
@@ -285,6 +322,7 @@ def main() -> None:
 <title>알리익스프레스 {esc(cat_label)} 추천 모음 ({len(items)}종) | 직구가이드</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#E52528">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
@@ -309,7 +347,7 @@ def main() -> None:
   <h1 class="prod-title" style="margin-bottom:8px;">알리익스프레스 {esc(cat_label)} 추천 {len(items)}종</h1>
   <p class="prod-feat">{esc(desc)}</p>
   <div class="cat-chips">{chips_html}</div>
-  <section class="rel-grid">{cards_html}</section>
+  <section class="rel-grid reveal">{cards_html}</section>
   <footer class="seo-foot">
     ※ 이 페이지의 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
     <a href="../../">직구가이드 홈으로 돌아가기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a>
@@ -320,6 +358,7 @@ def main() -> None:
       콘텐츠: <a href="../../brands/">브랜드관</a> <a href="../../curations/">예산·용도별 비교표</a> <a href="../../magazine/">테크 매거진</a>
     </div>
   </footer>
+{UI_JS}
 </main>
 </body>
 </html>
@@ -437,6 +476,7 @@ def main() -> None:
 <title>직구가이드 문의 · 제품 추천 요청 · 협업 제안 &amp; Q&amp;A</title>
 <meta name="description" content="알리익스프레스 가성비 제품 추천 요청, 할인코드·직구 문의, 브랜드 협업 제안을 남기고 자주 묻는 질문과 추천 답변을 확인하세요.">
 <meta name="theme-color" content="#E52528">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="canonical" href="https://jikguguide.com/qna/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jikguguide.com/qna/">
@@ -459,7 +499,7 @@ def main() -> None:
     <a href="../">홈</a> › <span>문의 · Q&amp;A</span>
   </nav>
 
-  <section class="qna-hero" id="inquiry-form">
+  <section class="qna-hero reveal" id="inquiry-form">
     <span class="prod-badge">소통 창구 · 24시간 접수</span>
     <h1 class="prod-title">제품 추천 요청 · 구매 문의 · 협업 제안</h1>
     <p class="prod-feat" style="margin-bottom:0;">찾으시는 알리 직구 제품 추천, 할인코드 문의, 브랜드·채널 협업 제안을 남겨 주세요. 추천 요청과 자주 묻는 질문은 아래 공개 Q&amp;A에도 답변과 함께 올라갑니다.</p>
@@ -501,7 +541,7 @@ def main() -> None:
 
   <h2 class="sec-title">자주 묻는 질문 &amp; 추천 Q&amp;A ({len(qna_items)}건)</h2>
   <div class="cat-chips" id="qna-chips">{qna_cat_chips}</div>
-  <section class="qna-list" id="qna-list">{''.join(qna_cards_html)}</section>
+  <section class="qna-list reveal" id="qna-list">{''.join(qna_cards_html)}</section>
 
   <footer class="seo-foot">
     ※ 이 페이지의 추천 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
@@ -556,6 +596,7 @@ def main() -> None:
   }}
 }})();
 </script>
+{UI_JS}
 </body>
 </html>
 """
