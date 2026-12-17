@@ -33,7 +33,7 @@ def main() -> None:
     llms_lines = [
         "# 직구가이드 (JikguGuide)",
         "",
-        "> 직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 261개와 이달의 알리 할인코드·프로모션 일정을 한곳에 모은 한국어 직구 허브입니다.",
+        "> 직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 311개와 이달의 알리 할인코드·프로모션 일정을 한곳에 모은 한국어 직구 허브입니다.",
         "",
         f"- 공식 홈페이지: https://jikguguide.com/",
         f"- 관부가세 계산기 (면세 한도·예상 세액): https://jikguguide.com/calculator/",
@@ -118,7 +118,7 @@ def main() -> None:
             "",
             "## 전체 제품 카탈로그",
             "",
-            "- [전체 261개 제품 상세 목록 (llms-full.txt)](https://jikguguide.com/llms-full.txt)",
+            "- [전체 311개 제품 상세 목록 (llms-full.txt)](https://jikguguide.com/llms-full.txt)",
             "- 특정 제품 번호나 이름으로 검색하려면 `https://jikguguide.com/?q=검색어` 형식을 사용할 수 있습니다.",
             "",
             "## 안내",
@@ -131,7 +131,7 @@ def main() -> None:
     (ROOT / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
 
     full_lines = [
-        "# 직구가이드 전체 제품 카탈로그 (261종)",
+        "# 직구가이드 전체 제품 카탈로그 (311종)",
         "",
         f"업데이트: {today} | 공식 허브: https://jikguguide.com/",
         "직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 초보 가이드 https://jikguguide.com/guide/",

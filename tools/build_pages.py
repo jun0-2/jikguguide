@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 261 individual product SEO pages (/p/{n}/), 7 category pages (/c/{cat}/), and sitemap.xml."""
+"""Generate 311 individual product SEO pages (/p/{n}/), 7 category pages (/c/{cat}/), and sitemap.xml."""
 import html
 import json
 from collections import defaultdict
@@ -138,7 +138,7 @@ def main() -> None:
     for p in products:
         by_cat[p["cat"]].append(p)
 
-    # 1. Generate 261 individual product pages: site/p/{n}/index.html
+    # 1. Generate 311 individual product pages: site/p/{n}/index.html
     p_dir = ROOT / "p"
     p_dir.mkdir(parents=True, exist_ok=True)
     coupon_html_items = "".join(
@@ -231,7 +231,7 @@ def main() -> None:
 <body>
 <header class="seo-nav">
   <a class="seo-brand" href="../../"><img src="../../assets/logo.png" alt="직구가이드">직구가이드</a>
-  <a class="seo-back" href="../../">전체 261개 보기 →</a>
+  <a class="seo-back" href="../../">전체 311개 보기 →</a>
 </header>
 <main class="seo-wrap">
   <nav class="crumb" aria-label="경로">
@@ -492,7 +492,7 @@ def main() -> None:
 <body>
 <header class="seo-nav">
   <a class="seo-brand" href="../"><img src="../assets/logo.png" alt="직구가이드">직구가이드</a>
-  <a class="seo-back" href="../">전체 261개 보기 →</a>
+  <a class="seo-back" href="../">전체 311개 보기 →</a>
 </header>
 <main class="seo-wrap">
   <nav class="crumb" aria-label="경로">

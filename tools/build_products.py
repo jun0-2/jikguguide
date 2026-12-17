@@ -21,7 +21,9 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parents[1]          # site/
 WORKSPACE = ROOT.parent                              # workspace root
-SHEET = WORKSPACE / "downloads" / "ali_tech_sheet_20261216.xlsx"
+SHEET_DIR = WORKSPACE / "downloads"
+_sheets = sorted(SHEET_DIR.glob("ali_tech_sheet*.xlsx"), key=lambda f: f.stat().st_mtime)
+SHEET = _sheets[-1] if _sheets else SHEET_DIR / "ali_tech_sheet.xlsx"   # 가장 최근 내려받은 시트 사본
 OUT_PRODUCTS = ROOT / "data" / "products.json"
 IMAGES = ROOT / "data" / "images.json"          # {"images": {"001": {"file": "assets/products/001.jpg", "src": "aliexpress"}}}
 ASSET_DIR = ROOT / "assets" / "products"
@@ -167,6 +169,57 @@ OVERRIDES = {
     259: "outdoor",  # FLEXTAIL 초소형 에어펌프
     260: "tech",     # 각도 조절 전동 드라이버 세트
     261: "power",    # 자동 전원 차단 충전 케이블
+    # 2026-12-17 신규 50종(#262~#311)
+    262: "mini-pc",
+    263: "mini-pc",
+    264: "mini-pc",
+    265: "mini-pc",
+    266: "mini-pc",
+    267: "mini-pc",
+    268: "mini-pc",
+    269: "mini-pc",
+    270: "mini-pc",
+    271: "mini-pc",
+    272: "mini-pc",
+    273: "tech",
+    274: "tech",
+    275: "tech",
+    276: "tech",
+    277: "tech",
+    278: "tech",
+    279: "power",
+    280: "power",
+    281: "power",
+    282: "power",
+    283: "power",
+    284: "power",
+    285: "living",
+    286: "living",
+    287: "living",
+    288: "living",
+    289: "living",
+    290: "living",
+    291: "av",
+    292: "av",
+    293: "av",
+    294: "av",
+    295: "av",
+    296: "av",
+    297: "av",
+    298: "car",
+    299: "car",
+    300: "car",
+    301: "car",
+    302: "car",
+    303: "car",
+    304: "car",
+    305: "car",
+    306: "car",
+    307: "outdoor",
+    308: "outdoor",
+    309: "outdoor",
+    310: "outdoor",
+    311: "outdoor",
 }
 
 # 가격대 정렬용 어림값 (원). "20만원대 중반" → 250,000
@@ -344,7 +397,7 @@ def main() -> int:
     OUT_PRODUCTS.parent.mkdir(parents=True, exist_ok=True)
     OUT_PRODUCTS.write_text(
         json.dumps({
-            "generatedAt": "2026-12-16",
+            "generatedAt": __import__("datetime").date.today().isoformat(),
             "usdKrw": round(USD_KRW, 2),
             "rateNote": RATE_NOTE,
             "categories": [{"id": c[0], "label": c[1], "color": c[2]} for c in CATEGORIES],

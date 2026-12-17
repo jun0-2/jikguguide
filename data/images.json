@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "note": "상품 대표 이미지 — 알리익스프레스 상품 페이지(PDP) 이미지 우선, 그 외는 상품명 기반 이미지 검색 결과",
  "images": {
   "001": {
@@ -1045,6 +1045,206 @@
   "261": {
    "file": "assets/products/261.jpg",
    "src": "web"
+  },
+  "262": {
+   "file": "assets/products/262.jpg",
+   "src": "aliexpress"
+  },
+  "263": {
+   "file": "assets/products/263.jpg",
+   "src": "aliexpress"
+  },
+  "264": {
+   "file": "assets/products/264.jpg",
+   "src": "aliexpress"
+  },
+  "265": {
+   "file": "assets/products/265.jpg",
+   "src": "aliexpress"
+  },
+  "266": {
+   "file": "assets/products/266.jpg",
+   "src": "aliexpress"
+  },
+  "267": {
+   "file": "assets/products/267.jpg",
+   "src": "aliexpress"
+  },
+  "268": {
+   "file": "assets/products/268.jpg",
+   "src": "aliexpress"
+  },
+  "269": {
+   "file": "assets/products/269.jpg",
+   "src": "aliexpress"
+  },
+  "270": {
+   "file": "assets/products/270.jpg",
+   "src": "aliexpress"
+  },
+  "271": {
+   "file": "assets/products/271.jpg",
+   "src": "aliexpress"
+  },
+  "272": {
+   "file": "assets/products/272.jpg",
+   "src": "aliexpress"
+  },
+  "273": {
+   "file": "assets/products/273.jpg",
+   "src": "aliexpress"
+  },
+  "274": {
+   "file": "assets/products/274.jpg",
+   "src": "aliexpress"
+  },
+  "275": {
+   "file": "assets/products/275.jpg",
+   "src": "aliexpress"
+  },
+  "276": {
+   "file": "assets/products/276.jpg",
+   "src": "aliexpress"
+  },
+  "277": {
+   "file": "assets/products/277.jpg",
+   "src": "aliexpress"
+  },
+  "278": {
+   "file": "assets/products/278.jpg",
+   "src": "aliexpress"
+  },
+  "279": {
+   "file": "assets/products/279.jpg",
+   "src": "aliexpress"
+  },
+  "280": {
+   "file": "assets/products/280.jpg",
+   "src": "aliexpress"
+  },
+  "281": {
+   "file": "assets/products/281.jpg",
+   "src": "aliexpress"
+  },
+  "282": {
+   "file": "assets/products/282.jpg",
+   "src": "aliexpress"
+  },
+  "283": {
+   "file": "assets/products/283.jpg",
+   "src": "aliexpress"
+  },
+  "284": {
+   "file": "assets/products/284.jpg",
+   "src": "aliexpress"
+  },
+  "285": {
+   "file": "assets/products/285.jpg",
+   "src": "aliexpress"
+  },
+  "286": {
+   "file": "assets/products/286.jpg",
+   "src": "aliexpress"
+  },
+  "287": {
+   "file": "assets/products/287.jpg",
+   "src": "aliexpress"
+  },
+  "288": {
+   "file": "assets/products/288.jpg",
+   "src": "aliexpress"
+  },
+  "289": {
+   "file": "assets/products/289.jpg",
+   "src": "aliexpress"
+  },
+  "290": {
+   "file": "assets/products/290.jpg",
+   "src": "aliexpress"
+  },
+  "291": {
+   "file": "assets/products/291.jpg",
+   "src": "aliexpress"
+  },
+  "292": {
+   "file": "assets/products/292.jpg",
+   "src": "aliexpress"
+  },
+  "293": {
+   "file": "assets/products/293.jpg",
+   "src": "aliexpress"
+  },
+  "294": {
+   "file": "assets/products/294.jpg",
+   "src": "aliexpress"
+  },
+  "295": {
+   "file": "assets/products/295.jpg",
+   "src": "aliexpress"
+  },
+  "296": {
+   "file": "assets/products/296.jpg",
+   "src": "aliexpress"
+  },
+  "297": {
+   "file": "assets/products/297.jpg",
+   "src": "aliexpress"
+  },
+  "298": {
+   "file": "assets/products/298.jpg",
+   "src": "aliexpress"
+  },
+  "299": {
+   "file": "assets/products/299.jpg",
+   "src": "aliexpress"
+  },
+  "300": {
+   "file": "assets/products/300.jpg",
+   "src": "aliexpress"
+  },
+  "301": {
+   "file": "assets/products/301.jpg",
+   "src": "aliexpress"
+  },
+  "302": {
+   "file": "assets/products/302.jpg",
+   "src": "aliexpress"
+  },
+  "303": {
+   "file": "assets/products/303.jpg",
+   "src": "aliexpress"
+  },
+  "304": {
+   "file": "assets/products/304.jpg",
+   "src": "aliexpress"
+  },
+  "305": {
+   "file": "assets/products/305.jpg",
+   "src": "aliexpress"
+  },
+  "306": {
+   "file": "assets/products/306.jpg",
+   "src": "aliexpress"
+  },
+  "307": {
+   "file": "assets/products/307.jpg",
+   "src": "aliexpress"
+  },
+  "308": {
+   "file": "assets/products/308.jpg",
+   "src": "aliexpress"
+  },
+  "309": {
+   "file": "assets/products/309.jpg",
+   "src": "aliexpress"
+  },
+  "310": {
+   "file": "assets/products/310.jpg",
+   "src": "aliexpress"
+  },
+  "311": {
+   "file": "assets/products/311.jpg",
+   "src": "aliexpress"
   }
  }
 }
