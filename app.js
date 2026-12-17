@@ -180,6 +180,19 @@
   }
 
   /* ---------------- 카드 ---------------- */
+  function rateBadge(p, cls = 'card-rate') {
+    const rating = Number(p.rating);
+    const hasRating = Number.isFinite(rating) && rating > 0;
+    const hasOrders = !!(p.orders && String(p.orders).trim());
+    if (!hasRating && !hasOrders) return '';
+    const parts = [];
+    if (hasRating) {
+      parts.push(`<span class="cr-star"><svg viewBox="0 0 24 24" aria-hidden="true" width="10" height="10"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9L12 2.6Z" fill="currentColor"/></svg>${rating.toFixed(1)}</span>`);
+    }
+    if (hasOrders) parts.push(`<span class="cr-sold">${esc(p.orders)} 판매</span>`);
+    return `<div class="${cls}" title="알리익스프레스 상품 페이지에서 확인한 실제 평점·판매량입니다">${parts.join('<span class="cr-dot" aria-hidden="true">·</span>')}</div>`;
+  }
+
   function cardHTML(p) {
     const cat = state.cats.find((c) => c.id === p.cat) || { label: '', color: '#6B7280' };
     const rgb = hexToRgb(cat.color);
@@ -202,6 +215,7 @@
         <div class="card-body">
           <h3 class="card-name">${esc(p.name)}</h3>
           <p class="card-feat">${esc(p.feature || '')}</p>
+          ${rateBadge(p)}
           <div class="card-price">
             <span class="sale${usd ? ' usd' : ''}">${esc(p.sale || '가격 확인')}</span>
             ${reg}
@@ -452,6 +466,83 @@
     }
   }
 
+  /* ---------------- 실제 방문자 카운터 --------------
+     abacus.jasoncameron.dev (공개 카운터, CORS 허용) — 값이 없거나 실패하면 가짜 숫자 없이 영역을 숨김 */
+  const VISIT_NS = 'jikguguide';
+  const VISIT_TIMEOUT = 7000;
+
+  function kstDayKey() {
+    const d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return d.toISOString().slice(0, 10).replace(/-/g, '');
+  }
+
+  async function abacus(kind, key) {
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), VISIT_TIMEOUT) : 0;
+    try {
+      const res = await fetch(`https://abacus.jasoncameron.dev/${kind}/${VISIT_NS}/${key}`, {
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      const v = Number(data && data.value);
+      return Number.isFinite(v) && v > 0 ? v : null;
+    } catch (err) {
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  function countUp(el, to) {
+    if (!el) return;
+    if (reduceMotion || to < 2) {
+      el.textContent = to.toLocaleString('ko-KR');
+      return;
+    }
+    const dur = 900;
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(to * eased).toLocaleString('ko-KR');
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  async function initVisitors() {
+    const box = $('#visitor-live');
+    if (!box) return;
+    const day = kstDayKey();
+    const SKEY = 'jgv-day';
+    let seen = null;
+    try { seen = sessionStorage.getItem(SKEY); } catch (e) {}
+    const firstInSession = seen !== day;
+    const mode = firstInSession ? 'hit' : 'get';   // 세션당 1회만 집계, 새로고침은 조회
+    const [total, today] = await Promise.all([
+      abacus(mode, 'visits'),
+      abacus(mode, 'visits-' + day),
+    ]);
+    if (!total && !today) {
+      box.hidden = true;   // 집계 실패 → 숨김 (가짜 숫자 금지)
+      return;
+    }
+    if (firstInSession) {
+      try { sessionStorage.setItem(SKEY, day); } catch (e) {}
+    }
+    const totalItem = $('#vl-item-total');
+    const todayItem = $('#vl-item-today');
+    const sep = $('#vl-sep');
+    if (total) countUp($('#vl-total'), total);
+    else if (totalItem) totalItem.hidden = true;
+    if (today) countUp($('#vl-today'), today);
+    else if (todayItem) todayItem.hidden = true;
+    if (!total || !today) { if (sep) sep.hidden = true; }
+    box.hidden = false;
+  }
+
   /* ---------------- 시작 ---------------- */
   async function init() {
     try {
@@ -471,6 +562,7 @@
     bind();
     setupReveal();
     apply();
+    initVisitors();
   }
 
   document.addEventListener('DOMContentLoaded', init);

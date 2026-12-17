@@ -53,6 +53,10 @@ PAGE_CSS = """
   .prod-price-box{display:flex;align-items:baseline;gap:10px;margin-bottom:16px;padding:12px 14px;background:#f9fafb;border-radius:10px;}
   .prod-price-krw{font-size:22px;font-weight:800;color:#E52528;}
   .prod-price-usd{font-size:14px;font-weight:600;color:#6b7280;}
+  .prod-rate{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:-8px 0 16px;font-size:13px;font-weight:700;color:#6b7280;}
+  .prod-rate .pr-star{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;background:#fff7e6;color:#996a00;font-weight:800;font-variant-numeric:tabular-nums;}
+  .prod-rate .pr-sold{color:#374151;font-variant-numeric:tabular-nums;}
+  .prod-rate .pr-note{font-weight:600;font-size:11.5px;color:#9ca3af;}
   .cta-buy{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:12px;background:#E52528;color:#fff;font-size:16px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(229,37,40,.25);}
   .cta-buy:hover{background:#c81e21;}
   .coupon-box{margin-top:16px;border:1px dashed #fca5a5;background:#fff5f5;border-radius:12px;padding:12px 14px;}
@@ -162,6 +166,27 @@ def main() -> None:
         img_rel = f"../../{p['img']}" if p.get("img") else "../../assets/logo.png"
         img_abs = f"https://jikguguide.com/{p['img']}" if p.get("img") else "https://jikguguide.com/assets/logo.png"
         canonical = f"https://jikguguide.com/p/{n}/"
+        # 알리 상품 페이지에서 실제 확인한 평점·판매량만 표기 (확인 안 된 제품은 비워 둠)
+        try:
+            rating_val = float(p.get("rating"))
+        except (TypeError, ValueError):
+            rating_val = 0.0
+        orders_txt = str(p.get("orders") or "").strip()
+        pr_parts = []
+        if rating_val > 0:
+            pr_parts.append(
+                '<span class="pr-star"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9L12 2.6Z" fill="currentColor"/></svg>'
+                f"{rating_val:.1f}</span>"
+            )
+        if rating_val > 0 and orders_txt:
+            pr_parts.append('<span class="pr-note">·</span>')
+        if orders_txt:
+            pr_parts.append(f'<span class="pr-sold">{esc(orders_txt)} 판매</span>')
+        prod_rate_html = (
+            '<div class="prod-rate">' + "".join(pr_parts) + '<span class="pr-note">알리익스프레스 실제 집계</span></div>'
+            if pr_parts
+            else ""
+        )
         desc = f"{name} ({name_en}) — {feat} 참고가 {krw_str}. 알리익스프레스 할인코드와 최저가 확인 링크를 한눈에 확인하세요."
 
         siblings = [x for x in by_cat[cat_id] if x["n"] != n][:4]
@@ -192,6 +217,22 @@ def main() -> None:
                             "price": krw if krw else 0,
                             "availability": "https://schema.org/InStock",
                         },
+                        **(
+                            {
+                                "aggregateRating": {
+                                    "@type": "AggregateRating",
+                                    "ratingValue": f"{rating_val:.1f}",
+                                    "bestRating": "5",
+                                    **(
+                                        {"reviewCount": int(p["reviews"])}
+                                        if str(p.get("reviews", "")).isdigit()
+                                        else {}
+                                    ),
+                                }
+                            }
+                            if rating_val > 0
+                            else {}
+                        ),
                     },
                     {
                         "@type": "BreadcrumbList",
@@ -253,6 +294,7 @@ def main() -> None:
         <span class="prod-price-krw">{esc(krw_str)}</span>
         {f'<span class="prod-price-usd">({esc(sale)})</span>' if sale else ''}
       </div>
+      {prod_rate_html}
       <a class="cta-buy" href="{esc(p['url'])}" target="_blank" rel="nofollow sponsored noopener"
          onclick="if(typeof gtag==='function')gtag('event','select_product',{{product_name:'{esc(name)}',link_url:this.href}});">
         알리익스프레스 최저가 보기 →
