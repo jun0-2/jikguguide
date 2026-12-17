@@ -235,6 +235,9 @@ def main() -> None:
     <div class="tool-links">
       직구 도구: <a href="../../calculator/">관부가세 계산기</a> <a href="../../tracking/">통관·배송 조회</a> <a href="../../sizechart/">사이즈 변환표</a> <a href="../../guide/">직구 초보 가이드</a>
     </div>
+    <div class="tool-links">
+      콘텐츠: <a href="../../brands/">브랜드관</a> <a href="../../curations/">예산·용도별 비교표</a> <a href="../../magazine/">테크 매거진</a>
+    </div>
   </footer>
 </main>
 </body>
@@ -312,6 +315,9 @@ def main() -> None:
     <a href="../../">직구가이드 홈으로 돌아가기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a>
     <div class="tool-links">
       직구 도구: <a href="../../calculator/">관부가세 계산기</a> <a href="../../tracking/">통관·배송 조회</a> <a href="../../sizechart/">사이즈 변환표</a> <a href="../../guide/">직구 초보 가이드</a>
+    </div>
+    <div class="tool-links">
+      콘텐츠: <a href="../../brands/">브랜드관</a> <a href="../../curations/">예산·용도별 비교표</a> <a href="../../magazine/">테크 매거진</a>
     </div>
   </footer>
 </main>
@@ -503,6 +509,9 @@ def main() -> None:
     <div class="tool-links">
       직구 도구: <a href="../calculator/">관부가세 계산기</a> <a href="../tracking/">통관·배송 조회</a> <a href="../sizechart/">사이즈 변환표</a> <a href="../guide/">직구 초보 가이드</a>
     </div>
+    <div class="tool-links">
+      콘텐츠: <a href="../brands/">브랜드관</a> <a href="../curations/">예산·용도별 비교표</a> <a href="../magazine/">테크 매거진</a>
+    </div>
   </footer>
 </main>
 <script>
@@ -554,7 +563,7 @@ def main() -> None:
     qna_dir.mkdir(parents=True, exist_ok=True)
     (qna_dir / "index.html").write_text(qna_html, encoding="utf-8")
 
-    # 4. Rebuild sitemap.xml with all 272 URLs
+    # 4. Rebuild sitemap.xml with all 295 URLs
     urls = [
         ("https://jikguguide.com/", "daily", "1.0"),
         ("https://jikguguide.com/calculator/", "weekly", "0.9"),
@@ -566,6 +575,23 @@ def main() -> None:
         ("https://jikguguide.com/guide/personal-customs-code/", "monthly", "0.8"),
         ("https://jikguguide.com/guide/mini-pc-tech-checklist/", "monthly", "0.8"),
         ("https://jikguguide.com/guide/coupon-refund-tips/", "monthly", "0.8"),
+        # 브랜드관
+        ("https://jikguguide.com/brands/", "weekly", "0.9"),
+        ("https://jikguguide.com/brands/xiaomi/", "weekly", "0.8"),
+        ("https://jikguguide.com/brands/baseus/", "weekly", "0.8"),
+        ("https://jikguguide.com/brands/lenovo/", "weekly", "0.8"),
+        ("https://jikguguide.com/brands/ugreen/", "weekly", "0.8"),
+        ("https://jikguguide.com/brands/orico/", "weekly", "0.8"),
+        # 예산·용도별 비교표
+        ("https://jikguguide.com/curations/", "weekly", "0.9"),
+        ("https://jikguguide.com/curations/budget-mini-pc/", "weekly", "0.8"),
+        ("https://jikguguide.com/curations/desk-setup-gadgets/", "weekly", "0.8"),
+        ("https://jikguguide.com/curations/camping-car-essentials/", "weekly", "0.8"),
+        # 매거진
+        ("https://jikguguide.com/magazine/", "weekly", "0.9"),
+        ("https://jikguguide.com/magazine/mini-pc-n100-n150-ryzen/", "weekly", "0.8"),
+        ("https://jikguguide.com/magazine/december-aliexpress-sale-strategy/", "weekly", "0.8"),
+        ("https://jikguguide.com/magazine/gan-charger-pd31-guide/", "weekly", "0.8"),
         ("https://jikguguide.com/qna/", "daily", "0.9"),
         ("https://jikguguide.com/llms.txt", "daily", "0.7"),
         ("https://jikguguide.com/llms-full.txt", "daily", "0.7"),
