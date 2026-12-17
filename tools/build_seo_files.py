@@ -13,11 +13,22 @@ CODES_PATH = ROOT / "data" / "codes.json"
 def main() -> None:
     raw_products = json.loads(PRODUCTS_PATH.read_text(encoding="utf-8"))
     products = raw_products.get("products", raw_products) if isinstance(raw_products, dict) else raw_products
+    cat_labels = {}
+    if isinstance(raw_products, dict):
+        for c in raw_products.get("categories", []):
+            if c.get("id") and c.get("id") != "all":
+                cat_labels[c["id"]] = c.get("label", c["id"])
     codes_data = json.loads(CODES_PATH.read_text(encoding="utf-8"))
     codes = codes_data.get("codes", [])
     today = datetime.now().strftime("%Y-%m-%d")
 
-    cat_counts = Counter(p.get("category", "기타") for p in products)
+    def cat_name(p):
+        return cat_labels.get(p.get("cat", ""), p.get("category", "기타"))
+
+    def code_benefit(c):
+        return c.get("label") or c.get("benefit", "")
+
+    cat_counts = Counter(cat_name(p) for p in products)
 
     llms_lines = [
         "# 직구가이드 (JikguGuide)",
@@ -45,8 +56,9 @@ def main() -> None:
     for c in codes:
         until = c.get("until", "")
         if not until or until >= today:
+            extra = c.get("note", "")
             llms_lines.append(
-                f"- 할인코드 `{c['code']}`: {c.get('benefit', '')} ({c.get('note', '')}) — ~{until}"
+                f"- 할인코드 `{c['code']}`: {code_benefit(c)}" + (f" ({extra})" if extra else "") + f" — ~{until}"
             )
 
     llms_lines.extend(
@@ -67,11 +79,13 @@ def main() -> None:
             "",
         ]
     )
-    for cat, cnt in cat_counts.most_common():
-        q = cat.split("·")[0]
-        llms_lines.append(
-            f"- **{cat}** ({cnt}개): https://jikguguide.com/?q={q}"
-        )
+    for cid, label in cat_labels.items():
+        cnt = cat_counts.get(label, 0)
+        llms_lines.append(f"- **{label}** ({cnt}개): https://jikguguide.com/c/{cid}/")
+    if not cat_labels:
+        for cat, cnt in cat_counts.most_common():
+            q = cat.split("·")[0]
+            llms_lines.append(f"- **{cat}** ({cnt}개): https://jikguguide.com/?q={q}")
 
     llms_lines.extend(
         [
@@ -102,22 +116,25 @@ def main() -> None:
     for c in codes:
         until = c.get("until", "")
         if not until or until >= today:
+            extra = c.get("note", "")
             full_lines.append(
-                f"- `{c['code']}`: {c.get('benefit', '')} ({c.get('note', '')}, ~{until})"
+                f"- `{c['code']}`: {code_benefit(c)}" + (f" ({extra})" if extra else "") + f", ~{until}"
             )
 
     full_lines.extend(["", "## 제품 목록", ""])
     for p in products:
-        num = p.get("num", "")
+        num = p.get("id") or p.get("num", "")
         name = p.get("name", "")
-        cat = p.get("category", "")
-        price = p.get("priceText", "") or p.get("krwText", "")
-        krw = p.get("krwText", "")
-        price_str = f"{price} ({krw})" if price and krw and price != krw else (price or krw or "가격 확인")
-        desc = p.get("desc", "").replace("\n", " ").strip()
+        cat = cat_name(p)
+        sale = p.get("sale") or p.get("priceText", "")
+        krw = p.get("krw")
+        krw_txt = (f"약 {krw:,}원" if isinstance(krw, int) and krw else p.get("krwText", ""))
+        price_str = f"{sale} ({krw_txt})" if sale and krw_txt else (sale or krw_txt or "가격 확인")
+        desc = (p.get("feature") or p.get("desc", "")).replace("\n", " ").strip()
         url = p.get("url", "")
+        page = f"https://jikguguide.com/p/{p.get('n')}/" if p.get("n") else ""
         full_lines.append(
-            f"- [{num}] **{name}** | {cat} | {price_str} | {desc} | 구매: {url}"
+            f"- [{num}] **{name}** | {cat} | {price_str} | {desc} | 상세: {page} | 구매: {url}"
         )
 
     (ROOT / "llms-full.txt").write_text("\n".join(full_lines) + "\n", encoding="utf-8")
