@@ -917,3 +917,8 @@ button { cursor: pointer; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--muted); }
 .foot-links a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 .foot-links a:hover { color: var(--red); }
+
+/* --- 표 가독성 보정 --- */
+.doc-table th, .doc-table td { padding: 11px 13px; }
+.doc-table td { border-bottom: 1px solid var(--line); }
+.doc-table thead th { border-bottom: 1px solid #dfe3e9; }
