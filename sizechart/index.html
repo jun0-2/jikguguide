@@ -222,8 +222,11 @@
             <option value="66">66 (M)</option>
             <option value="77">77 (L)</option>
             <option value="88">88 (XL)</option>
+            <option value="90">90 · 래쉬가드 XS</option>
+            <option value="95">95 · 래쉬가드 S</option>
             <option value="100">100 · 래쉬가드 M</option>
             <option value="105">105 · 래쉬가드 L</option>
+            <option value="110">110 · 래쉬가드 XL</option>
           </select>
         </div>
         <div class="field">
@@ -360,11 +363,11 @@
       <table class="doc-table">
         <thead><tr><th>한국</th><th>미국(US)</th><th>프랑스·유럽</th><th>일본(JP)</th><th>속옷 상의(S~XL)</th></tr></thead>
         <tbody>
-          <tr data-key="70"><td><b>70</b></td><td>32</td><td>85</td><td>65</td><td>S</td></tr>
-          <tr data-key="75"><td><b>75</b></td><td>34</td><td>90</td><td>70</td><td>M</td></tr>
-          <tr data-key="80"><td><b>80</b></td><td>36</td><td>95</td><td>75</td><td>L</td></tr>
-          <tr data-key="85"><td><b>85</b></td><td>38</td><td>100</td><td>80</td><td>XL</td></tr>
-          <tr data-key="90"><td><b>90</b></td><td>40</td><td>105</td><td>85</td><td>2XL</td></tr>
+          <tr data-key="U70"><td><b>70</b></td><td>32</td><td>85</td><td>65</td><td>S</td></tr>
+          <tr data-key="U75"><td><b>75</b></td><td>34</td><td>90</td><td>70</td><td>M</td></tr>
+          <tr data-key="U80"><td><b>80</b></td><td>36</td><td>95</td><td>75</td><td>L</td></tr>
+          <tr data-key="U85"><td><b>85</b></td><td>38</td><td>100</td><td>80</td><td>XL</td></tr>
+          <tr data-key="U90"><td><b>90</b></td><td>40</td><td>105</td><td>85</td><td>2XL</td></tr>
         </tbody>
       </table>
     </div>
@@ -402,11 +405,11 @@
       <table class="doc-table">
         <thead><tr><th>한국</th><th>미국</th><th>유럽</th><th>중국(알리)</th></tr></thead>
         <tbody>
-          <tr data-key="90"><td><b>90</b><span class="sub">XS</span></td><td>XS</td><td>44</td><td>M</td></tr>
-          <tr data-key="95"><td><b>95</b><span class="sub">S</span></td><td>S</td><td>46</td><td>L</td></tr>
-          <tr data-key="100"><td><b>100</b><span class="sub">M</span></td><td>M</td><td>48</td><td>XL</td></tr>
-          <tr data-key="105"><td><b>105</b><span class="sub">L</span></td><td>L</td><td>50</td><td>2XL</td></tr>
-          <tr data-key="110"><td><b>110</b><span class="sub">XL</span></td><td>XL</td><td>52</td><td>3XL</td></tr>
+          <tr data-key="R90"><td><b>90</b><span class="sub">XS</span></td><td>XS</td><td>44</td><td>M</td></tr>
+          <tr data-key="R95"><td><b>95</b><span class="sub">S</span></td><td>S</td><td>46</td><td>L</td></tr>
+          <tr data-key="R100"><td><b>100</b><span class="sub">M</span></td><td>M</td><td>48</td><td>XL</td></tr>
+          <tr data-key="R105"><td><b>105</b><span class="sub">L</span></td><td>L</td><td>50</td><td>2XL</td></tr>
+          <tr data-key="R110"><td><b>110</b><span class="sub">XL</span></td><td>XL</td><td>52</td><td>3XL</td></tr>
         </tbody>
       </table>
     </div>
@@ -600,7 +603,7 @@
         '<div class="cr-k">한국 ' + band + cup + '</div>' +
         '<div class="cr-v">미국 ' + u[0] + usCup + ' · 프랑스·유럽 ' + u[1] + cup + ' · 일본 ' + u[2] + cup + '</div>' +
         '<p class="cr-note">컵이 애매하면 밑가슴과 윗가슴 차이(10cm=A, 12.5cm=B, 15cm=C)로 다시 재 보세요.</p>';
-      highlight(band);
+      highlight('U' + band);
     } else if (tab === 'swim') {
       var sw = $('pick-swim').value;
       var kind = $('pick-swim-kind').value;
@@ -618,7 +621,7 @@
         '<p class="cr-note">' + (kind === 'rash'
           ? '래쉬가드는 몸에 붙게 나옵니다. 여유 있게 고르면 물이 차고 헐렁해지니 정사이즈나 한 치수 아래를 고려하세요.'
           : '훈련용 원피스는 타이트, 비치용 비키니는 여유 있게 나옵니다. 상·하의 실측을 각각 확인하세요.') + '</p>';
-      highlight(sw);
+      highlight(isRash ? 'R' + sw : sw);
     }
   }
 
