@@ -450,9 +450,16 @@ def render_brand(b: dict) -> None:
         nums = [n for n in nums if n in BY_N]
         if not nums:
             continue
-        names = "<br>".join(link_cell(n, up) for n in nums)
-        prices = "<br>".join(price_cell(n) for n in nums)
-        group_rows.append([f"<b>{esc(gname)}</b>", names, prices, esc(note)])
+        items = "".join(
+            '<span class="g-item"><a href="{up}p/{n}/">{name}</a><span class="g-price">{price}</span></span>'.format(
+                up=up,
+                n=n,
+                name=esc(BY_N[n]["name"]),
+                price=(f"{BY_N[n]['krw']:,}원" if BY_N[n].get("krw") else esc(BY_N[n].get("sale", ""))),
+            )
+            for n in nums
+        )
+        group_rows.append([f"<b>{esc(gname)}</b>", items, esc(note)])
 
     checks = "".join(
         f"        <li><b>{t}</b> — {d}</li>\n" for t, d in b["checks"]
@@ -497,7 +504,7 @@ def render_brand(b: dict) -> None:
 
       <h2>주력 제품군 비교표</h2>
       <p class="table-cap">직구가이드에 등록된 {esc(b['ko'])} 제품 {n_count}개를 용도별로 묶었습니다. 이름을 누르면 상세 페이지로 이동합니다.</p>
-      {table(["제품군", "모델", "참고가", "고를 때 기준"], group_rows, num_cols=(2,))}
+      {table(["제품군", "제품 · 참고가", "고를 때 기준"], group_rows)}
       <p class="table-note">참고가는 직구가이드 제품 데이터 기준이며 환율·옵션·세일에 따라 달라집니다. 실제 결제 금액은 알리익스프레스 결제 화면에서 확인하세요.</p>
 
       <h2>지금 등록된 {esc(b['ko'])} 추천 제품</h2>
