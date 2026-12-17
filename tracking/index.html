@@ -150,7 +150,7 @@
         17TRACK에서 해외 구간 조회
       </a>
     </div>
-    <p class="field-help" id="lookup-help" style="margin-top:10px;">유니패스는 관세청 통관 시스템이라 <b>화물관리번호(B/L)</b>가 가장 정확합니다. 택배 송장번호는 국내 택배사 조회가 빠릅니다.</p>
+    <p class="field-help" id="lookup-help" style="margin-top:10px;">유니패스 메인 화면의 <b>화물진행정보</b> 칸에 번호를 붙여 넣고 조회를 누르면 됩니다. 화물관리번호(B/L)가 가장 정확하고, 택배 송장번호는 국내 택배사 조회가 빠릅니다.</p>
   </section>
 
   <section class="doc-card">
@@ -172,7 +172,7 @@
         <span class="link-txt"><b>롯데택배</b><small>국내 택배 조회</small></span>
         <span class="link-go">조회</span>
       </a>
-      <a class="link-card" href="https://service.epost.go.kr/trace.RetrieveDomRgiTraceCommService.epost" target="_blank" rel="noopener" data-courier="우체국택배">
+      <a class="link-card" href="https://service.epost.go.kr/trace.RetrieveDomRgiTraceCommList.postal" target="_blank" rel="noopener" data-courier="우체국택배">
         <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
         <span class="link-txt"><b>우체국택배</b><small>EMS·국제우편 도착 확인</small></span>
         <span class="link-go">조회</span>
@@ -192,9 +192,14 @@
         <span class="link-txt"><b>17TRACK</b><small>중국·해외 구간 통합 조회</small></span>
         <span class="link-go">열기</span>
       </a>
-      <a class="link-card" href="https://unipass.customs.go.kr/csp/myc/bsop/main.do" target="_blank" rel="noopener" data-courier="유니패스">
+      <a class="link-card" href="https://unipass.customs.go.kr/csp/index.do" target="_blank" rel="noopener" data-courier="유니패스">
         <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M9.5 21v-6h5v6"/></svg></span>
-        <span class="link-txt"><b>유니패스 (관세청)</b><small>화물 진행·수입신고 확인</small></span>
+        <span class="link-txt"><b>유니패스 (관세청)</b><small>메인 '화물진행정보'에서 번호 조회</small></span>
+        <span class="link-go">열기</span>
+      </a>
+      <a class="link-card" href="https://ecos.customs.go.kr/ecp/index.do" target="_blank" rel="noopener" data-courier="전자상거래 통관포털">
+        <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg></span>
+        <span class="link-txt"><b>전자상거래 통관포털</b><small>개인통관고유부호·수입통관 정보</small></span>
         <span class="link-go">열기</span>
       </a>
     </div>
@@ -383,7 +388,7 @@
   $('btn-unipass').addEventListener('click', function () {
     var v = billValue();
     var year = $('year').value;
-    var url = 'https://unipass.customs.go.kr/csp/myc/bsop/main.do';
+    var url = 'https://unipass.customs.go.kr/csp/index.do';
     if (!v) {
       toast('운송장 번호를 먼저 입력해 주세요.');
       $('bill').focus();
@@ -391,7 +396,7 @@
       return;
     }
     copyText(v).then(function () {
-      toast('송장번호 ' + v + ' 복사 완료 · 유니패스에서 ' + year + '년으로 조회하세요.');
+      toast('송장번호 ' + v + ' 복사 완료 · 유니패스 화면의 “화물진행정보” 칸에 붙여 넣고 조회하세요. (' + year + '년 입항 기준)');
       track('track_unipass', { bill: v, year: year });
     });
     window.open(url, '_blank', 'noopener');
