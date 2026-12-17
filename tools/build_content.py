@@ -22,8 +22,13 @@ import magazine  # noqa: E402
 
 
 def css_version() -> str:
-    css = (ROOT / "styles.css").read_bytes()
-    return hashlib.md5(css).hexdigest()[:10]
+    """styles.css + app.js 묶음 해시 — 둘 중 하나만 바뀌어도 버전이 올라간다."""
+    h = hashlib.md5()
+    for name in ("styles.css", "app.js"):
+        f = ROOT / name
+        if f.exists():
+            h.update(f.read_bytes())
+    return h.hexdigest()[:10]
 
 
 def apply_css_version() -> int:
@@ -35,6 +40,7 @@ def apply_css_version() -> int:
         if "styles.css" not in text:
             continue
         new = re.sub(r'href="((?:\.\./)*)styles\.css(?:\?v=[\w.]+)?"', rf'href="\1styles.css?v={ver}"', text)
+        new = re.sub(r'src="((?:\.\./)*)app\.js(?:\?v=[\w.]+)?"', rf'src="\1app.js?v={ver}"', new)
         if new != text:
             f.write_text(new, encoding="utf-8")
             changed += 1
