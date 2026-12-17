@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo-256.png">
-<link rel="stylesheet" href="styles.css?v=ad02eeb99c">
+<link rel="stylesheet" href="styles.css?v=4dd417a0c6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -136,6 +136,44 @@
 </header>
 
 <main id="top">
+  <!-- 상단 슬림 프로모션 배너 -->
+  <a class="promo-strip" href="#promo" aria-label="12월 메리 윈터 세일 최대 60% 할인 — 할인코드 보기">
+    <span class="wrap promo-strip-in">
+      <span class="ps-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5h6L9.5 21.5 19 10h-6.5l.5-7.5Z" fill="currentColor"/></svg>12월 메리 윈터 세일</span>
+      <span class="ps-txt"><b>~12/18</b> 최대 <em>60%</em> 할인 <span class="ps-plus">+</span> 선착순 할인코드</span>
+      <span class="ps-cta">할인코드 받기
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </span>
+  </a>
+
+  <!-- 실시간 인기 검색어 롤링 티커 -->
+  <div class="ticker-bar" role="region" aria-label="실시간 인기 검색어">
+    <div class="wrap ticker-in">
+      <span class="tk-label"><i class="tk-dot" aria-hidden="true"></i>실시간 인기 검색어</span>
+      <div class="tk-viewport">
+        <ol class="tk-track" id="tk-track">
+          <li class="tk-page">
+            <button type="button" class="tk-kw" data-q="GMKtec"><em>1</em>GMKtec 미니PC</button>
+            <button type="button" class="tk-kw" data-q="베이스어스"><em>2</em>베이스어스 100W</button>
+            <button type="button" class="tk-kw" data-q="레노버"><em>3</em>레노버 Y700</button>
+          </li>
+          <li class="tk-page">
+            <button type="button" class="tk-kw" data-q="무드등"><em>4</em>샤오미 무드등</button>
+            <button type="button" class="tk-kw" data-q="충전기"><em>5</em>GaN 충전기</button>
+            <button type="button" class="tk-kw" data-q="미니PC"><em>6</em>미니PC</button>
+          </li>
+          <li class="tk-page">
+            <button type="button" class="tk-kw" data-q="태블릿"><em>7</em>태블릿</button>
+            <button type="button" class="tk-kw" data-q="캠핑"><em>8</em>캠핑</button>
+            <button type="button" class="tk-kw" data-q="모니터"><em>9</em>모니터</button>
+          </li>
+        </ol>
+      </div>
+      <a class="tk-all" href="#products">전체 보기 →</a>
+    </div>
+  </div>
+
   <!-- 히어로 -->
   <section class="wrap hero-wrap">
     <div class="hero">
@@ -184,6 +222,163 @@
     </div>
   </section>
 
+  <!-- 커머스 스타일 롤링 쇼케이스 -->
+  <section class="wrap showcase reveal" id="showcase" aria-labelledby="showcase-title">
+    <div class="section-head showcase-head">
+      <div>
+        <span class="eyebrow"><i></i>TRENDING NOW</span>
+        <h2 id="showcase-title">이번 주 인기 특가</h2>
+      </div>
+      <p class="section-desc">영상에 소개된 실제 판매 제품을 롤링 배너로. 제품을 누르면 확인 페이지로 이어집니다.</p>
+    </div>
+
+    <div class="showcase-grid" style="margin-top:14px;">
+      <!-- 좌측 메인 롤링 배너 -->
+      <div class="show-main" id="show-main" role="region" aria-roledescription="carousel" aria-label="이번 주 인기 특가 롤링 배너">
+        <div class="show-viewport">
+          <article class="show-slide show-slide--lav is-active" data-slide="0" aria-hidden="false">
+            <div class="show-copy">
+              <span class="show-badge">에디터 픽 · 태블릿</span>
+              <h3 class="show-title">레노버 리전 Y700 5세대</h3>
+              <p class="show-desc">70만원 대비 40만원대 후반. 12월 세일 기간 눈여겨볼 리전 Y700 5세대 특가예요.</p>
+              <div class="show-price"><span class="sp-now">40만원대 후반</span><s class="sp-was">70만원</s></div>
+              <a class="show-cta" href="p/44/" data-name="레노버 리전 Y700 5세대">최저가 확인
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="show-media">
+              <span class="show-blob" aria-hidden="true"></span>
+              <img src="assets/products/044.jpg" alt="레노버 리전 Y700 5세대" width="680" height="680" decoding="async">
+              <span class="show-sticker" aria-hidden="true">12월 특가</span>
+            </div>
+          </article>
+
+          <article class="show-slide show-slide--navy" data-slide="1" aria-hidden="true">
+            <div class="show-copy">
+              <span class="show-badge">에디터 픽 · 미니PC</span>
+              <h3 class="show-title">GMKtec G3 Ultra 미니PC</h3>
+              <p class="show-desc">48만원 대비 20만원대 후반. 작업에 필요한 메모리·저장공간 옵션을 비교해 보세요.</p>
+              <div class="show-price"><span class="sp-now">20만원대 후반</span><s class="sp-was">48만원</s></div>
+              <a class="show-cta" href="p/47/" data-name="GMKtec G3 Ultra 미니PC">최저가 확인
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="show-media">
+              <span class="show-blob" aria-hidden="true"></span>
+              <img src="assets/products/047.jpg" alt="GMKtec G3 Ultra 미니PC" width="900" height="900" decoding="async">
+              <span class="show-sticker" aria-hidden="true">12월 특가</span>
+            </div>
+          </article>
+
+          <article class="show-slide show-slide--mint" data-slide="2" aria-hidden="true">
+            <div class="show-copy">
+              <span class="show-badge">★ 4.9 · 판매 2,000+</span>
+              <h3 class="show-title">LDNIO 45W GaN 큐브 멀티탭</h3>
+              <p class="show-desc">한 뼘 크기 큐브에 2구 콘센트와 USB-C 2개·USB-A 1개를 담았어요.</p>
+              <div class="show-price"><span class="sp-now">$18.57</span><span class="sp-krw">약 2만 5천원</span></div>
+              <a class="show-cta" href="p/17/" data-name="LDNIO 45W GaN 큐브 멀티탭">최저가 확인
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="show-media">
+              <span class="show-blob" aria-hidden="true"></span>
+              <img src="assets/products/017.jpg" alt="LDNIO 45W GaN 큐브 멀티탭" width="900" height="900" loading="lazy" decoding="async">
+              <span class="show-sticker" aria-hidden="true">베스트</span>
+            </div>
+          </article>
+
+          <article class="show-slide show-slide--amber" data-slide="3" aria-hidden="true">
+            <div class="show-copy">
+              <span class="show-badge">★ 4.9 · 판매 2,000+</span>
+              <h3 class="show-title">샤오미 야간 무드등 3</h3>
+              <p class="show-desc">움직임을 감지해 켜지는 샤오미 센서등이에요. 침실·복도에 딱 맞는 가성비 조명.</p>
+              <div class="show-price"><span class="sp-now">$10.65</span><span class="sp-krw">약 1만 4천원</span></div>
+              <a class="show-cta" href="p/5/" data-name="샤오미 야간 무드등 3">최저가 확인
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="show-media">
+              <span class="show-blob" aria-hidden="true"></span>
+              <img src="assets/products/005.jpg" alt="샤오미 야간 무드등 3" width="900" height="900" loading="lazy" decoding="async">
+              <span class="show-sticker" aria-hidden="true">베스트</span>
+            </div>
+          </article>
+
+          <article class="show-slide show-slide--sky" data-slide="4" aria-hidden="true">
+            <div class="show-copy">
+              <span class="show-badge">★ 4.8 · 판매 600+</span>
+              <h3 class="show-title">블랙뷰 MEGA 5 AI 태블릿</h3>
+              <p class="show-desc">키보드·펜·마우스까지 기본 구성으로 들어오는 블랙뷰 MEGA 5예요.</p>
+              <div class="show-price"><span class="sp-now">$261.58</span><span class="sp-krw">약 35만 1천원</span></div>
+              <a class="show-cta" href="p/14/" data-name="블랙뷰 MEGA 5 AI 태블릿">최저가 확인
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="show-media">
+              <span class="show-blob" aria-hidden="true"></span>
+              <img src="assets/products/014.jpg" alt="블랙뷰 MEGA 5 AI 태블릿" width="900" height="900" loading="lazy" decoding="async">
+              <span class="show-sticker" aria-hidden="true">세일</span>
+            </div>
+          </article>
+
+          <article class="show-slide show-slide--lime" data-slide="5" aria-hidden="true">
+            <div class="show-copy">
+              <span class="show-badge">★ 4.9 · 판매 3,000+</span>
+              <h3 class="show-title">XPPen Deco 640 타블릿</h3>
+              <p class="show-desc">필압·기울기 인식과 단축키를 갖춘 XPPen Deco 640이에요.</p>
+              <div class="show-price"><span class="sp-now">$26.71</span><span class="sp-krw">약 3만 6천원</span></div>
+              <a class="show-cta" href="p/9/" data-name="XPPen Deco 640 타블릿">최저가 확인
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="show-media">
+              <span class="show-blob" aria-hidden="true"></span>
+              <img src="assets/products/009.jpg" alt="XPPen Deco 640 타블릿" width="900" height="900" loading="lazy" decoding="async">
+              <span class="show-sticker" aria-hidden="true">인기</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="show-ctrl">
+          <span class="show-count" aria-live="polite"><b id="show-cur">1</b><span class="show-slash">/</span><span id="show-total">6</span></span>
+          <div class="show-dots" id="show-dots" aria-label="슬라이드 선택"></div>
+          <button type="button" class="sc-btn" id="show-prev" aria-label="이전 슬라이드">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="sc-btn sc-toggle" id="show-toggle" aria-label="자동 재생 일시정지" aria-pressed="false">
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12 8 5.2Z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="sc-btn" id="show-next" aria-label="다음 슬라이드">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 우측 오늘의 추천 특가 3카드 캐러셀 -->
+      <aside class="show-side" aria-labelledby="rec-title">
+        <div class="rec-head">
+          <div class="rec-head-txt">
+            <h3 class="rec-eyebrow" id="rec-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5h6L9.5 21.5 19 10h-6.5l.5-7.5Z" fill="currentColor"/></svg>오늘의 추천 특가</h3>
+            <p class="rec-sub">알리 실제 평점·판매량으로 고른 인기템</p>
+          </div>
+          <div class="rec-nav">
+            <span class="rec-count" aria-live="polite"><b id="rec-cur">1</b>/<span id="rec-total">4</span></span>
+            <button type="button" class="sc-btn" id="rec-prev" aria-label="이전 추천 상품">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="sc-btn" id="rec-next" aria-label="다음 추천 상품">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="rec-viewport">
+          <div class="rec-track" id="rec-track"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <!-- 직구 도구 · 가이드 -->
   <section class="wrap tools-wrap reveal" aria-labelledby="tools-title">
     <div class="section-head">
@@ -194,25 +389,29 @@
       <p class="section-desc">세금 계산부터 통관 조회, 사이즈 변환까지 — 사기 전에 확인하세요.</p>
     </div>
     <div class="tool-grid tool-grid--4" style="margin-top:14px;">
-      <a class="tool-card-lg" href="calculator/">
+      <a class="tool-card-lg tool-card--duty" href="calculator/">
+        <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h3M13 12h3M8 16.5h3M13 16.5h3"/></svg></span>
         <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h3M13 12h3M8 16.5h3M13 16.5h3"/></svg></span>
         <b>관부가세 계산기</b>
         <p>면세 한도 $150 초과 여부와 예상 관세·부가세를 바로 계산</p>
         <span class="tc-more">계산하기 →</span>
       </a>
-      <a class="tool-card-lg" href="tracking/">
+      <a class="tool-card-lg tool-card--track" href="tracking/">
+        <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h10v10H5z"/><path d="M15 10h3.5l2.5 3v4h-6z"/><circle cx="8.5" cy="18.5" r="1.7"/><circle cx="17.8" cy="18.5" r="1.7"/><path d="M1.5 10h2M1 13.5h2.5"/></svg></span>
         <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18.5" r="1.6"/><circle cx="17.5" cy="18.5" r="1.6"/></svg></span>
         <b>화물 통관·배송 조회</b>
         <p>송장번호 복사 한 번으로 유니패스·택배사 조회</p>
         <span class="tc-more">조회하기 →</span>
       </a>
-      <a class="tool-card-lg" href="sizechart/">
+      <a class="tool-card-lg tool-card--size" href="sizechart/">
+        <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 7v3.5M10 7v5M14 7v3.5M18 7v5"/><path d="M6 17v-2M10 17v-3M14 17v-2M18 17v-3"/></svg></span>
         <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg></span>
         <b>사이즈 변환표</b>
         <p>의류·신발·속옷·수영복을 한·미·유럽·일본·중국으로</p>
         <span class="tc-more">변환하기 →</span>
       </a>
-      <a class="tool-card-lg" href="guide/">
+      <a class="tool-card-lg tool-card--guide" href="guide/">
+        <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 4.8 7 4.5 4 5v13c3-.5 6-.2 8 1.5 2-1.7 5-2 8-1.5V5c-3-.5-6-.2-8 1.5Z"/><path d="M12 6.5v13"/><path d="M17 3v5l1.6-1.4L20.2 8V3"/></svg></span>
         <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h7v15H4zM13 4.5h7v15h-7z"/></svg></span>
         <b>직구 초보 가이드</b>
         <p>알리 시작부터 관부가세·환불까지 5편 정리</p>
@@ -231,19 +430,22 @@
       <p class="section-desc">어떤 브랜드를 사야 할지, 예산별로 뭐가 나은지, 칩·규격은 어떻게 다른지.</p>
     </div>
     <div class="hub-grid hub-grid--3" style="margin-top:14px;">
-      <a class="hub-card" href="brands/">
+      <a class="hub-card hub-card--brands" href="brands/">
+        <span class="hub-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 5 4.5h14l1.5 5"/><path d="M4.5 9.5v10h15v-10"/><path d="M9.5 19.5v-5h5v5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.8 0"/></svg></span>
         <span class="hub-tag">브랜드관</span>
         <h3>알리 핵심 브랜드 5곳 비교</h3>
         <p>샤오미·베이스어스·레노버·유그린·오리코. 정품 공식 스토어 판별법과 AS·관세까지.</p>
         <span class="hub-meta">브랜드 가이드 5편 열기 →</span>
       </a>
-      <a class="hub-card" href="curations/">
+      <a class="hub-card hub-card--curation" href="curations/">
+        <span class="hub-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9.5h18M9 9.5v10M15 9.5v10"/><path d="M5.5 7h1.5M11 7h1.5M16.5 7h2"/></svg></span>
         <span class="hub-tag">비교표</span>
         <h3>예산·용도별 TOP 비교표</h3>
         <p>10만~20만원대 미니PC, 직장인 데스크셋업, 차박·캠핑 필수템을 스펙·가격으로.</p>
         <span class="hub-meta">비교표 3편 열기 →</span>
       </a>
-      <a class="hub-card" href="magazine/">
+      <a class="hub-card hub-card--magazine" href="magazine/">
+        <span class="hub-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Z"/><path d="M17 8h3v9a2 2 0 0 1-2 2h-1"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg></span>
         <span class="hub-tag">매거진</span>
         <h3>알리 테크 매거진</h3>
         <p>N100 vs N150 vs 라이젠, 12월 세일 전략, GaN·PD 3.1 충전 규격 해설.</p>
@@ -253,7 +455,7 @@
   </section>
 
   <!-- 프로모션 · 할인코드 -->
-  <section class="wrap promo-wrap reveal" aria-labelledby="promo-title">
+  <section class="wrap promo-wrap reveal" id="promo" aria-labelledby="promo-title">
     <h2 class="sr-only" id="promo-title">프로모션과 할인코드</h2>
     <div class="promo-grid">
       <article class="panel promo-main">
@@ -402,7 +604,7 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=ad02eeb99c" defer></script>
+<script src="app.js?v=4dd417a0c6" defer></script>
 <script>
 /* SearchAction 지원: /?q=키워드 가 들어오면 검색창에 자동 반영 (앱 초기화 시점에 맞춰 재시도) */
 (function () {
@@ -432,7 +634,7 @@
     var a = e.target.closest('a[href]');
     if (a) {
       var href = a.getAttribute('href') || '';
-      if (href.indexOf('aliexpress.com') !== -1 || href.indexOf('s.click') !== -1) {
+      if ((href.indexOf('aliexpress.com') !== -1 || href.indexOf('s.click') !== -1) && !a.closest('.rec-card')) {
         var card = a.closest('article, .card, .product-card, li');
         var titleEl = card ? card.querySelector('h2, h3, .title, .name') : null;
         gtag('event', 'select_product', {

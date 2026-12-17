@@ -401,6 +401,14 @@
       if (hp && typeof gtag === 'function') {
         gtag('event', 'select_product', { product_name: hp.dataset.name || '', link_url: hp.href });
       }
+      const rc = e.target.closest('.rec-card');
+      if (rc && typeof gtag === 'function') {
+        gtag('event', 'select_product', { product_name: rc.dataset.name || '', link_url: rc.href });
+      }
+      const sc = e.target.closest('.show-cta');
+      if (sc && typeof gtag === 'function') {
+        gtag('event', 'showcase_click', { product_name: sc.dataset.name || '', link_url: sc.href });
+      }
     });
 
     // 스크롤 시 상단바 그림자 + 맨 위로 버튼 + 진행 바
@@ -428,8 +436,8 @@
     window.addEventListener('resize', onScroll, { passive: true });
     onScrollNow();
 
-    // 인기 키워드 퀵 태그 → 바로 검색·이동
-    document.querySelectorAll('.quick-tag').forEach((btn) => {
+    // 인기 키워드 퀵 태그 · 실시간 인기 검색어 → 바로 검색·이동
+    document.querySelectorAll('.quick-tag, .tk-kw').forEach((btn) => {
       btn.addEventListener('click', () => {
         const q = btn.dataset.q || '';
         const cat = btn.dataset.cat || 'all';
@@ -543,8 +551,247 @@
     box.hidden = false;
   }
 
+  /* ---------------- 롤링 쇼케이스 (좌측 메인 배너) ---------------- */
+  function initShowcase() {
+    const root = document.getElementById('show-main');
+    if (!root) return;
+    const slides = [...root.querySelectorAll('.show-slide')];
+    if (!slides.length) return;
+    const curEl = document.getElementById('show-cur');
+    const totalEl = document.getElementById('show-total');
+    const dotsBox = document.getElementById('show-dots');
+    const prevBtn = document.getElementById('show-prev');
+    const nextBtn = document.getElementById('show-next');
+    const toggleBtn = document.getElementById('show-toggle');
+    const INTERVAL = 5200;
+    let idx = 0;
+    let timer = 0;
+    let playing = !reduceMotion;
+    let hovering = false;
+    let focused = false;
+
+    if (totalEl) totalEl.textContent = String(slides.length);
+    if (dotsBox) {
+      dotsBox.innerHTML = slides
+        .map((_, i) => `<button type="button" class="show-dot" aria-label="${i + 1}번째 슬라이드"${i === 0 ? ' aria-current="true"' : ''}></button>`)
+        .join('');
+    }
+    const dots = dotsBox ? [...dotsBox.children] : [];
+
+    function paint() {
+      slides.forEach((s, k) => {
+        const on = k === idx;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-hidden', String(!on));
+        s.querySelectorAll('a, button').forEach((el) => { el.tabIndex = on ? 0 : -1; });
+      });
+      dots.forEach((d, k) => {
+        if (k === idx) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+      if (curEl) curEl.textContent = String(idx + 1);
+    }
+
+    function stop() {
+      if (timer) clearInterval(timer);
+      timer = 0;
+    }
+
+    function start() {
+      stop();
+      if (!playing || hovering || focused || document.hidden) return;
+      timer = setInterval(() => {
+        idx = (idx + 1) % slides.length;
+        paint();
+      }, INTERVAL);
+    }
+
+    function go(n, user) {
+      idx = (n + slides.length) % slides.length;
+      paint();
+      if (user) start();
+    }
+
+    function syncToggle() {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-pressed', String(!playing));
+      toggleBtn.setAttribute('aria-label', playing ? '자동 재생 일시정지' : '자동 재생 시작');
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => go(idx - 1, true));
+    if (nextBtn) nextBtn.addEventListener('click', () => go(idx + 1, true));
+    if (dotsBox) {
+      dotsBox.addEventListener('click', (e) => {
+        const b = e.target.closest('.show-dot');
+        if (b) go(dots.indexOf(b), true);
+      });
+    }
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        playing = !playing;
+        syncToggle();
+        if (playing) start();
+        else stop();
+      });
+    }
+
+    // 슬라이드 안쪽(CTA 등)에 포커스가 있을 때만 멈춘다 — 재생/다음 버튼에 포커스가 남아도 계속 넘어가도록.
+    const isSlideFocus = (el) => !!(el && el.closest && el.closest('.show-slide'));
+    root.addEventListener('mouseenter', () => { hovering = true; stop(); });
+    root.addEventListener('mouseleave', () => { hovering = false; start(); });
+    root.addEventListener('focusin', (e) => {
+      if (!isSlideFocus(e.target)) return;
+      focused = true;
+      stop();
+    });
+    root.addEventListener('focusout', (e) => {
+      if (focused && !isSlideFocus(e.relatedTarget)) { focused = false; start(); }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    // 터치 스와이프
+    let sx = 0;
+    let sy = 0;
+    root.addEventListener('touchstart', (e) => {
+      const t = e.changedTouches[0];
+      sx = t.clientX;
+      sy = t.clientY;
+    }, { passive: true });
+    root.addEventListener('touchend', (e) => {
+      const t = e.changedTouches[0];
+      const dx = t.clientX - sx;
+      const dy = t.clientY - sy;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) go(idx + (dx < 0 ? 1 : -1), true);
+    }, { passive: true });
+
+    syncToggle();
+    paint();
+    start();
+  }
+
+  /* ---------------- 오늘의 추천 특가 (우측 3카드 캐러셀) ---------------- */
+  const REC_PICKS = [17, 5, 9, 44, 47, 14, 13, 11, 4, 7, 6, 10];
+
+  function recCardHTML(p) {
+    const krw = p.krw ? krwText(p.krw) : '';
+    return `<a class="rec-card" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener" data-name="${esc(p.name)}" aria-label="${esc(p.name)} — 알리익스프레스 최저가 확인 (새 창)">
+      <span class="rec-thumb">
+        ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}
+        <span class="rec-badge">인기 추천</span>
+      </span>
+      <span class="rec-body">
+        <span class="rec-name">${esc(p.name)}</span>
+        ${rateBadge(p, 'rec-rate')}
+        <span class="rec-price"><span class="rp-sale">${esc(p.sale || '가격 확인')}</span>${krw ? `<span class="rp-krw">${krw}</span>` : ''}</span>
+      </span>
+    </a>`;
+  }
+
+  function renderRec() {
+    const track = document.getElementById('rec-track');
+    if (!track) return;
+    const items = REC_PICKS.map((n) => state.all.find((p) => p.n === n)).filter(Boolean);
+    if (!items.length) {
+      const side = track.closest('.show-side');
+      if (side) side.hidden = true;
+      return;
+    }
+    const pages = [];
+    for (let i = 0; i < items.length; i += 3) pages.push(items.slice(i, i + 3));
+    track.innerHTML = pages
+      .map((pg, pi) => `<div class="rec-page" role="group" aria-roledescription="slide" aria-label="${pi + 1} / ${pages.length} 페이지">${pg.map(recCardHTML).join('')}</div>`)
+      .join('');
+    const pageEls = [...track.children];
+    const curEl = document.getElementById('rec-cur');
+    const totalEl = document.getElementById('rec-total');
+    const prev = document.getElementById('rec-prev');
+    const next = document.getElementById('rec-next');
+    let page = 0;
+
+    function paint() {
+      track.style.transform = `translateX(${-page * 100}%)`;
+      pageEls.forEach((pg, i) => {
+        const on = i === page;
+        pg.setAttribute('aria-hidden', String(!on));
+        pg.querySelectorAll('a, button').forEach((el) => { el.tabIndex = on ? 0 : -1; });
+      });
+      if (curEl) curEl.textContent = String(page + 1);
+      if (totalEl) totalEl.textContent = String(pages.length);
+    }
+
+    function go(d) {
+      page = (page + d + pages.length) % pages.length;
+      paint();
+    }
+
+    if (prev) prev.addEventListener('click', () => go(-1));
+    if (next) next.addEventListener('click', () => go(1));
+    if (pages.length < 2) {
+      if (prev) prev.hidden = true;
+      if (next) next.hidden = true;
+    }
+    paint();
+  }
+
+  /* ---------------- 실시간 인기 검색어 롤링 티커 ---------------- */
+  function initTicker() {
+    const track = document.getElementById('tk-track');
+    if (!track) return;
+    const pages = [...track.children];
+    if (pages.length < 2) return;
+    const bar = track.closest('.ticker-bar');
+    let i = 0;
+    let timer = 0;
+    let paused = reduceMotion;
+
+    function paint() {
+      const h = pages[0].getBoundingClientRect().height || 38;
+      track.style.transform = `translateY(${-i * h}px)`;
+      pages.forEach((pg, k) => {
+        const on = k === i;
+        pg.setAttribute('aria-hidden', String(!on));
+        pg.querySelectorAll('button').forEach((b) => { b.tabIndex = on ? 0 : -1; });
+      });
+    }
+
+    function stop() {
+      if (timer) clearInterval(timer);
+      timer = 0;
+    }
+
+    function start() {
+      stop();
+      if (paused || document.hidden) return;
+      timer = setInterval(() => {
+        i = (i + 1) % pages.length;
+        paint();
+      }, 3600);
+    }
+
+    if (bar) {
+      bar.addEventListener('mouseenter', () => { paused = true; stop(); });
+      bar.addEventListener('mouseleave', () => { paused = reduceMotion; start(); });
+      bar.addEventListener('focusin', () => { paused = true; stop(); });
+      bar.addEventListener('focusout', (e) => {
+        if (!bar.contains(e.relatedTarget)) { paused = reduceMotion; start(); }
+      });
+    }
+    window.addEventListener('resize', paint, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+    paint();
+    start();
+  }
+
   /* ---------------- 시작 ---------------- */
   async function init() {
+    initShowcase();
+    initTicker();
     try {
       await loadData();
     } catch (err) {
@@ -557,6 +804,7 @@
     }
     state.codes = await loadCodes();
     renderHeroPanel();
+    renderRec();
     renderCodes();
     buildChips();
     bind();
