@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>관부가세 계산기 — 해외직구 예상 관세·부가세 1초 계산 | 직구가이드</title>
+<meta name="description" content="물품 종류와 금액만 넣으면 면세 한도($150 / 미국발 $200) 초과 여부와 예상 관세·부가세를 바로 계산합니다. 미니PC·태블릿·생활용품·의류 직구 전 필수 확인.">
+<meta name="theme-color" content="#E52528">
+<meta name="keywords" content="관부가세 계산기, 해외직구 세금 계산, 면세 한도 150달러, 목록통관, 알리익스프레스 관세, 직구 부가세">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YHLMG7GFSZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YHLMG7GFSZ');
+</script>
+<link rel="canonical" href="https://jikguguide.com/calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jikguguide.com/calculator/">
+<meta property="og:title" content="관부가세 계산기 — 해외직구 예상 관세·부가세 1초 계산 | 직구가이드">
+<meta property="og:description" content="면세 한도($150 / 미국발 $200) 초과 여부와 예상 관세·부가세를 바로 계산합니다.">
+<meta property="og:image" content="https://jikguguide.com/assets/logo.png">
+<meta property="og:site_name" content="직구가이드">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="관부가세 계산기 | 직구가이드">
+<meta name="twitter:description" content="면세 한도($150 / 미국발 $200) 초과 여부와 예상 관세·부가세를 바로 계산합니다.">
+<meta name="twitter:image" content="https://jikguguide.com/assets/logo.png">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/logo-256.png">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://jikguguide.com/calculator/#app",
+      "name": "관부가세 계산기",
+      "url": "https://jikguguide.com/calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "해외직구 물품의 면세 한도 초과 여부와 예상 관세·부가세를 계산하는 참고용 도구입니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@id": "https://jikguguide.com/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "직구가이드", "item": "https://jikguguide.com/" },
+        { "@type": "ListItem", "position": 2, "name": "관부가세 계산기", "item": "https://jikguguide.com/calculator/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jikguguide.com/calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "면세 한도는 150달러인가요, 200달러인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기본은 물품가격 미화 150달러 이하일 때 관세와 부가세가 면세입니다. 미국에서 발송된 특송물품(한·미 FTA 목록통관 특례)은 200달러 이하까지 목록통관으로 면세 통관됩니다. 미국발이라도 우편(EMS 등)으로 오거나 목록통관 배제 품목이면 150달러 기준이 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "150달러를 넘으면 초과한 금액에만 세금을 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 한도를 1달러라도 넘으면 초과분이 아니라 과세가격 전체에 관세와 부가세가 부과됩니다. 과세가격은 물품가격에 우리나라까지 오는 국제운임과 보험료를 더한 금액입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전자기기는 관세가 0%인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "미니PC·태블릿·노트북·스마트폰처럼 세계무역기구 정보기술협정(ITA) 대상 품목은 관세율이 0%입니다. 다만 150달러를 넘으면 관세는 0원이어도 부가세 10%는 부과됩니다. 모니터·스피커·청소기 같은 일반 가전은 관세 8%가 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "같은 날 여러 개를 사면 세금이 합쳐지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 해외공급자에게 같은 날 주문했거나 하나의 운송장으로 나눠 들어온 물품은 물품가격을 합산해 면세 한도를 판정합니다(합산과세). 주문일이나 공급자를 나누면 합산 대상에서 벗어날 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과와 실제 고지서 금액이 다른 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 참고용입니다. 실제 세액은 통관 시점의 관세청 고시환율, 품목분류(HS코드)에 따른 세율, 국제운임·보험료 가산, 간이세율 적용 여부에 따라 달라집니다. 정확한 금액은 관세청 유니패스의 해외직구물품 예상세액 조회에서 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로가기</a>
+
+<header class="doc-nav">
+  <div class="wrap doc-nav-in">
+    <a class="doc-brand" href="../"><img src="../assets/logo.png" alt="">직구가이드</a>
+    <nav class="doc-links" aria-label="직구 도구">
+      <a class="doc-link is-active" href="../calculator/" aria-current="page">관부가세 계산기</a>
+      <a class="doc-link" href="../tracking/">통관·배송조회</a>
+      <a class="doc-link" href="../sizechart/">사이즈표</a>
+      <a class="doc-link" href="../guide/">가이드</a>
+      <a class="doc-link" href="../qna/">Q&amp;A</a>
+      <a class="doc-link" href="../">제품 261개</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc-wrap" id="top">
+  <nav class="doc-crumb" aria-label="경로">
+    <a href="../">홈</a> › <a href="../guide/">직구 도구</a> › <span>관부가세 계산기</span>
+  </nav>
+
+  <div class="doc-head">
+    <span class="doc-eyebrow"><i></i>DUTY CALCULATOR</span>
+    <h1 class="doc-title">관부가세 계산기</h1>
+    <p class="doc-lead">물품 종류와 금액만 넣으면 <b>면세 한도($150 · 미국발 $200) 초과 여부</b>와 <b>예상 관세·부가세</b>를 바로 보여줍니다. 결제 전에 총 결제액을 미리 확인하세요.</p>
+  </div>
+
+  <section class="doc-card" id="calc" aria-labelledby="calc-title">
+    <h2 class="doc-h2" id="calc-title">금액 입력</h2>
+
+    <div class="field">
+      <span class="field-label">1. 제품 종류</span>
+      <div class="seg seg--grid" id="cat-seg" role="group" aria-label="제품 종류">
+        <button type="button" class="seg-btn is-on" data-cat="ita">
+          전자기기 · ITA
+          <small>미니PC·태블릿·노트북·스마트폰 — 관세 0%</small>
+        </button>
+        <button type="button" class="seg-btn" data-cat="appliance">
+          일반가전 · 음향
+          <small>모니터·스피커·청소기 — 관세 8%</small>
+        </button>
+        <button type="button" class="seg-btn" data-cat="living">
+          생활용품 · 캠핑 · 자동차
+          <small>주방·캠핑·차량용품 — 관세 8%</small>
+        </button>
+        <button type="button" class="seg-btn" data-cat="fashion">
+          의류 · 신발
+          <small>옷·신발·가방 — 관세 13%</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">2. 구매처(발송 국가)</span>
+      <div class="seg" id="origin-seg" role="group" aria-label="발송 국가">
+        <button type="button" class="seg-btn is-on" data-origin="cn">
+          알리 · 중국 · 기타
+          <small>면세 한도 $150</small>
+        </button>
+        <button type="button" class="seg-btn" data-origin="us">
+          미국 특송 (한·미 FTA)
+          <small>면세 한도 $200</small>
+        </button>
+      </div>
+      <p class="field-help">미국발 200달러 특례는 특송(FedEx·DHL·UPS 등) 목록통관에만 적용됩니다. 미국발이라도 우편(EMS)이면 150달러 기준입니다.</p>
+    </div>
+
+    <div class="field field-inline">
+      <div>
+        <label class="field-label" for="currency">통화</label>
+        <select class="field-input" id="currency">
+          <option value="USD" selected>USD ($)</option>
+          <option value="KRW">KRW (원)</option>
+          <option value="CNY">CNY (위안)</option>
+          <option value="EUR">EUR (유로)</option>
+          <option value="JPY">JPY (엔)</option>
+        </select>
+      </div>
+      <div style="grid-column:span 2;">
+        <label class="field-label" for="amount">물품 가격 (배송비 제외)</label>
+        <input class="field-input" id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 129.99" value="">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="rate-usd">적용 환율 <span style="font-weight:600;color:var(--muted)">— 직접 수정할 수 있어요</span></label>
+      <div class="field-row">
+        <span class="field-unit">1 USD =</span>
+        <input class="field-input" id="rate-usd" type="text" inputmode="decimal" autocomplete="off" value="1,354">
+        <span class="field-unit">원</span>
+      </div>
+      <div class="field-row" id="cross-row" style="margin-top:8px;" hidden>
+        <span class="field-unit" id="cross-label">1 CNY =</span>
+        <input class="field-input" id="rate-cross" type="text" inputmode="decimal" autocomplete="off" value="201.7">
+        <span class="field-unit">원</span>
+      </div>
+      <p class="field-help" id="rate-source">실시간 공개 환율을 불러오는 중… 실패하면 참고 환율로 계산합니다. 실제 세액은 관세청 고시환율로 다시 계산됩니다.</p>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="shipping">국제 배송비 <span style="font-weight:600;color:var(--muted)">(선택)</span></label>
+      <div class="field-row">
+        <input class="field-input" id="shipping" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+        <span class="field-unit" id="shipping-unit">USD</span>
+      </div>
+      <p class="field-help">면세 판정에는 들어가지 않고, <b>과세될 때만</b> 과세가격에 더해집니다(관세법상 과세가격 = 물품가격 + 국제운임·보험료).</p>
+    </div>
+  </section>
+
+  <section class="doc-card" id="result-card" aria-live="polite" aria-atomic="true">
+    <div class="res-head">
+      <span class="badge badge-info" id="res-badge">금액을 입력하세요</span>
+      <span class="badge badge-info" id="res-cat">전자기기 · ITA</span>
+    </div>
+    <p class="res-note" id="res-note">물품 가격을 입력하면 면세 한도와 예상 세액이 바로 계산됩니다.</p>
+    <ul class="res-list">
+      <li class="res-row"><span>물품 가격(원화 환산)</span><b id="r-goods">—</b></li>
+      <li class="res-row"><span>미국 달러 환산</span><b id="r-usd">—</b></li>
+      <li class="res-row"><span>과세가격(운임 포함)</span><b id="r-base">—</b></li>
+      <li class="res-row"><span>예상 관세 <em id="r-duty-rate" style="font-style:normal;color:var(--muted);font-size:11.5px;font-weight:700;"></em></span><b id="r-duty">—</b></li>
+      <li class="res-row"><span>예상 부가세 (10%)</span><b id="r-vat">—</b></li>
+    </ul>
+    <div class="res-total"><span>총 예상 납부세액</span><b id="r-total">—</b></div>
+    <p class="res-foot">※ 참고용 계산기입니다. 실제 세액은 관세청 고시환율, 품목분류(HS코드)별 세율, 간이세율 적용 여부에 따라 달라질 수 있습니다. 정확한 예상세액은 <a href="https://customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do" target="_blank" rel="noopener" style="color:var(--red);font-weight:700;">관세청 해외직구물품 예상세액 조회</a>에서 확인하세요.</p>
+  </section>
+
+  <section class="doc-card">
+    <h2 class="doc-h2">합배송, 이렇게 하면 세금이 붙습니다</h2>
+    <p class="doc-sub">면세 한도는 <b>한 사람 · 한 날짜 · 한 공급자</b> 기준으로 합산됩니다.</p>
+    <div class="note note--warn">
+      <b>합산과세 대상</b>
+      <ul>
+        <li>같은 해외공급자(같은 셀러·같은 사이트)에서 <b>같은 날짜</b>에 산 물품을 면세 범위 안으로 나눠 반입한 경우</li>
+        <li>하나의 운송장(B/L·AWB)으로 들어온 물품을 여러 건으로 나눠 신고한 경우</li>
+      </ul>
+    </div>
+    <ul style="margin:12px 0 0;padding-left:20px;font-size:12.5px;line-height:1.7;color:var(--ink-2);">
+      <li>장바구니에 담아 한 번에 결제하면 <b>한 건으로 합산</b>됩니다. $90 + $90을 한 주문으로 결제하면 $180으로 과세 대상입니다.</li>
+      <li>같은 셀러에서 여러 개를 살 때는 <b>주문을 하루 이상 나누면</b> 합산과세를 피할 수 있는 경우가 많습니다. 다만 배송비가 더 들 수 있으니 총액으로 비교하세요.</li>
+      <li>이미 면세로 들어온 물건이 있어도, 같은 날 같은 셀러의 다른 주문이 통관되면 세관이 합쳐서 판정할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="doc-card">
+    <h2 class="doc-h2">통화별 면세 한도 환산표</h2>
+    <p class="doc-sub">위에서 입력한 환율 기준입니다. 통관 시점의 관세청 고시환율과는 다를 수 있습니다.</p>
+    <div class="table-wrap">
+      <table class="doc-table">
+        <thead>
+          <tr><th>통화</th><th class="num">$150 한도</th><th class="num">$200 (미국발)</th></tr>
+        </thead>
+        <tbody id="limit-table">
+          <tr><td>USD</td><td class="num">$150.00</td><td class="num">$200.00</td></tr>
+          <tr><td>KRW</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>CNY</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>EUR</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>JPY</td><td class="num">—</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="doc-card">
+    <h2 class="doc-h2">다음에 필요한 것</h2>
+    <div class="tool-grid">
+      <a class="link-card" href="../tracking/">
+        <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18.5" r="1.6"/><circle cx="17.5" cy="18.5" r="1.6"/></svg></span>
+        <span class="link-txt"><b>화물 통관·배송 조회</b><small>유니패스·택배사 바로가기</small></span>
+        <span class="link-go">조회</span>
+      </a>
+      <a class="link-card" href="../guide/customs-duty/">
+        <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h9L19 7v14.2H6z"/><path d="M9 11h7M9 15h5"/></svg></span>
+        <span class="link-txt"><b>관부가세 완벽 정리</b><small>목록통관 vs 일반통관</small></span>
+        <span class="link-go">읽기</span>
+      </a>
+      <a class="link-card" href="../guide/personal-customs-code/">
+        <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h4M7 14h7"/></svg></span>
+        <span class="link-txt"><b>개인통관고유부호 발급</b><small>P번호 1분 발급·조회</small></span>
+        <span class="link-go">보기</span>
+      </a>
+      <a class="link-card" href="../c/mini-pc/">
+        <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2.2"/><path d="M9 20.5h6M12 17v3.5"/></svg></span>
+        <span class="link-txt"><b>미니PC·태블릿 추천</b><small>관세 0% 품목 모음</small></span>
+        <span class="link-go">보기</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="doc-card" id="faq">
+    <h2 class="doc-h2">자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>면세 한도는 150달러인가요, 200달러인가요?</summary>
+        <p class="faq-a">기본은 물품가격 <b>미화 150달러 이하</b>일 때 관세와 부가세가 면세입니다. 미국에서 발송된 특송물품(한·미 FTA 목록통관 특례)은 <b>200달러 이하</b>까지 목록통관으로 면세 통관됩니다. 미국발이라도 우편(EMS 등)으로 오거나 목록통관 배제 품목이면 150달러 기준이 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>150달러를 넘으면 초과한 금액에만 세금을 내나요?</summary>
+        <p class="faq-a">아닙니다. 한도를 1달러라도 넘으면 초과분이 아니라 <b>과세가격 전체</b>에 관세와 부가세가 부과됩니다. 과세가격은 물품가격에 우리나라까지 오는 국제운임과 보험료를 더한 금액입니다.</p>
+      </details>
+      <details>
+        <summary>전자기기는 관세가 0%인가요?</summary>
+        <p class="faq-a">미니PC·태블릿·노트북·스마트폰처럼 세계무역기구 정보기술협정(ITA) 대상 품목은 관세율이 0%입니다. 다만 150달러를 넘으면 관세는 0원이어도 <b>부가세 10%</b>는 부과됩니다. 모니터·스피커·청소기 같은 일반 가전은 관세 8%가 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>같은 날 여러 개를 사면 세금이 합쳐지나요?</summary>
+        <p class="faq-a">같은 해외공급자에게 같은 날 주문했거나 하나의 운송장으로 나눠 들어온 물품은 물품가격을 합산해 면세 한도를 판정합니다(합산과세). 주문일이나 공급자를 나누면 합산 대상에서 벗어날 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>계산 결과와 실제 고지서 금액이 다른 이유는 무엇인가요?</summary>
+        <p class="faq-a">이 계산기는 참고용입니다. 실제 세액은 통관 시점의 관세청 고시환율, 품목분류(HS코드)에 따른 세율, 국제운임·보험료 가산, 간이세율 적용 여부에 따라 달라집니다. 정확한 금액은 관세청 유니패스의 해외직구물품 예상세액 조회에서 확인하세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="article-foot">
+    ※ 이 페이지의 일부 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다. 이 계산기는 참고용이며 세무·법률 자문이 아닙니다.<br>
+    <a href="../">직구가이드 홈</a> · <a href="../guide/">직구 가이드</a> · <a href="../tracking/">통관·배송 조회</a> · <a href="../sizechart/">사이즈표</a> · <a href="../qna/">문의 · Q&amp;A</a>
+  </footer>
+</main>
+
+<div class="toast doc-toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+
+  var CATS = {
+    ita:       { label: '전자기기 · ITA', duty: 0 },
+    appliance: { label: '일반가전 · 음향', duty: 8 },
+    living:    { label: '생활용품 · 캠핑 · 자동차', duty: 8 },
+    fashion:   { label: '의류 · 신발', duty: 13 }
+  };
+  var FALLBACK = { USD: 1354, CNY: 202, EUR: 1448, JPY: 8.36 }; // 원 / 1단위
+  var UNIT = { USD: '1 USD', CNY: '1 CNY', EUR: '1 EUR', JPY: '100 JPY' };
+  var CURRENCIES = ['USD', 'KRW', 'CNY', 'EUR', 'JPY'];
+
+  var state = {
+    currency: 'USD',
+    cat: 'ita',
+    origin: 'cn',
+    amount: 0,
+    shipping: 0,
+    usdKrw: 1354,
+    cross: 0,
+    rates: { USD: 1354, CNY: 202, EUR: 1448, JPY: 8.36 }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var nf = new Intl.NumberFormat('ko-KR');
+  var nf2 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+
+  function won(n) { return nf.format(Math.round(n)) + '원'; }
+  function usd(n) { return '$' + nf2.format(n); }
+  function parseNum(v) {
+    var s = String(v == null ? '' : v).replace(/[^0-9.\-]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function curRate(c) {
+    if (c === 'KRW') return 1;
+    if (c === 'USD') return state.usdKrw;
+    return state.cross;
+  }
+  function rateOf(c) {
+    if (c === 'KRW') return 1;
+    if (c === 'USD') return state.usdKrw;
+    return state.rates[c] || FALLBACK[c] || 1;
+  }
+  function track(name, params) {
+    if (typeof gtag === 'function') gtag('event', name, params || {});
+  }
+
+  /* ---------------- UI 상태 ---------------- */
+  function setSeg(container, attr, value) {
+    var btns = container.querySelectorAll('[' + attr + ']');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute(attr) === value;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function syncCurrencyUI() {
+    var c = state.currency;
+    var crossRow = $('cross-row');
+    if (c === 'CNY' || c === 'EUR' || c === 'JPY') {
+      crossRow.hidden = false;
+      $('cross-label').textContent = UNIT[c] + ' =';
+      $('rate-cross').value = nf2.format(c === 'JPY' ? state.cross * 100 : state.cross);
+    } else {
+      crossRow.hidden = true;
+    }
+    $('shipping-unit').textContent = c;
+    var ph = { USD: '예: 129.99', KRW: '예: 168,000', CNY: '예: 549', EUR: '예: 79.9', JPY: '예: 18,800' };
+    $('amount').placeholder = ph[c] || '';
+    $('amount').value = state.amount ? formatAmount(state.amount) : '';
+    $('shipping').value = state.shipping ? formatAmount(state.shipping) : '';
+  }
+
+  function formatAmount(n) {
+    var dec = (Math.round(n * 100) / 100) % 1 === 0 ? 0 : 2;
+    return new Intl.NumberFormat('ko-KR', { maximumFractionDigits: dec }).format(n);
+  }
+
+  /* ---------------- 계산 ---------------- */
+  function calc() {
+    var c = state.currency;
+    var rate = curRate(c);
+    var goodsKrw = state.amount * rate;
+    var usdAmt = state.usdKrw > 0 ? goodsKrw / state.usdKrw : 0;
+    var limit = state.origin === 'us' ? 200 : 150;
+    var hasAmount = state.amount > 0;
+    var free = hasAmount && usdAmt <= limit;
+    var dutyRate = CATS[state.cat].duty;
+    var baseKrw = free ? goodsKrw : goodsKrw + state.shipping * rate;
+    var duty = free ? 0 : baseKrw * dutyRate / 100;
+    var vat = free ? 0 : (baseKrw + duty) * 0.1;
+    var total = duty + vat;
+
+    var badge = $('res-badge');
+    badge.className = 'badge ' + (!hasAmount ? 'badge-info' : (free ? 'badge-free' : 'badge-tax'));
+    badge.textContent = !hasAmount ? '금액을 입력하세요' : (free ? '면세 · 한도 이내' : '과세 대상 · 한도 초과');
+
+    $('res-cat').textContent = CATS[state.cat].label + ' · 관세 ' + dutyRate + '%';
+    $('r-goods').textContent = hasAmount ? won(goodsKrw) : '—';
+    $('r-usd').textContent = hasAmount ? usd(usdAmt) + (state.origin === 'us' ? ' / 한도 $200' : ' / 한도 $150') : '—';
+    $('r-base').textContent = hasAmount ? won(baseKrw) + (free && state.shipping > 0 ? ' (면세라 운임 미가산)' : '') : '—';
+    $('r-duty-rate').textContent = '(' + dutyRate + '%)';
+    $('r-duty').textContent = hasAmount ? won(duty) : '—';
+    $('r-vat').textContent = hasAmount ? won(vat) : '—';
+    $('r-total').textContent = hasAmount ? won(total) : '—';
+
+    var note = $('res-note');
+    if (!hasAmount) {
+      note.textContent = '물품 가격을 입력하면 면세 한도와 예상 세액이 바로 계산됩니다.';
+    } else if (free) {
+      var roomUsd = limit - usdAmt;
+      var roomKrw = roomUsd * state.usdKrw;
+      note.innerHTML = '한도까지 <b>' + usd(roomUsd) + '</b>(약 ' + won(roomKrw) + ') 남았습니다. 이 범위 안에서는 관세·부가세가 부과되지 않습니다.';
+    } else {
+      var overUsd = usdAmt - limit;
+      note.innerHTML = '한도를 <b>' + usd(overUsd) + '</b> 초과했습니다. 초과분이 아니라 과세가격 전체 ' + won(baseKrw) + '에 세금이 붙습니다.';
+    }
+
+    renderLimitTable();
+    syncUrl();
+  }
+
+  function renderLimitTable() {
+    var tbody = $('limit-table');
+    var rows = '';
+    for (var i = 0; i < CURRENCIES.length; i++) {
+      var c = CURRENCIES[i];
+      var r = rateOf(c);
+      var v150 = r > 0 ? 150 * state.usdKrw / r : 0;
+      var v200 = r > 0 ? 200 * state.usdKrw / r : 0;
+      var dec = c === 'USD' ? 2 : (c === 'KRW' ? 0 : (c === 'JPY' ? 0 : 1));
+      var f = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: dec });
+      var prefix = c === 'USD' ? '$' : (c === 'KRW' ? '' : (c === 'EUR' ? '€' : ''));
+      var suffix = c === 'KRW' ? '원' : (c === 'CNY' ? '위안' : (c === 'JPY' ? '엔' : ''));
+      rows += '<tr><td>' + c + '</td><td class="num">' + prefix + f.format(v150) + suffix +
+              '</td><td class="num">' + prefix + f.format(v200) + suffix + '</td></tr>';
+    }
+    tbody.innerHTML = rows;
+  }
+
+  /* ---------------- URL 동기화 ---------------- */
+  function syncUrl() {
+    if (!window.history || !history.replaceState) return;
+    var p = new URLSearchParams();
+    if (state.amount > 0) p.set('price', state.amount);
+    p.set('currency', state.currency);
+    p.set('cat', state.cat);
+    if (state.origin === 'us') p.set('origin', 'us');
+    try { history.replaceState(null, '', location.pathname + '?' + p.toString()); } catch (e) {}
+  }
+
+  function readUrl() {
+    var p = new URLSearchParams(location.search);
+    var cur = (p.get('currency') || '').toUpperCase();
+    if (CURRENCIES.indexOf(cur) !== -1) state.currency = cur;
+    var cat = (p.get('cat') || '').toLowerCase();
+    var aliases = { electronics: 'ita', it: 'ita', tech: 'ita', pc: 'ita', mini: 'ita',
+                    home: 'appliance', av: 'appliance', speaker: 'appliance',
+                    general: 'living', outdoor: 'living', camp: 'living', car: 'living',
+                    clothes: 'fashion', shoes: 'fashion', clothing: 'fashion' };
+    if (CATS[cat]) state.cat = cat;
+    else if (aliases[cat]) state.cat = aliases[cat];
+    if ((p.get('origin') || '').toLowerCase() === 'us') state.origin = 'us';
+    var price = parseNum(p.get('price'));
+    if (price > 0) state.amount = price;
+  }
+
+  /* ---------------- 환율 ---------------- */
+  function setRates(krwPerUsd, table) {
+    if (krwPerUsd > 0) state.usdKrw = krwPerUsd;
+    if (table) {
+      state.rates = table;
+      if (CURRENCIES.indexOf(state.currency) === -1 || state.currency === 'USD') {
+        state.cross = table.CNY || state.cross;
+      }
+    }
+    if (!state.cross) {
+      var c = state.currency === 'KRW' ? 'USD' : state.currency;
+      state.cross = state.rates[c] || 202;
+    }
+  }
+
+  function loadRates() {
+    var url = 'https://open.er-api.com/v6/latest/USD';
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; fallbackRates('불러오기가 지연되어 참고 환율로 계산합니다.'); } }, 4000);
+    if (!window.fetch) { fallbackRates('이 브라우저에서는 실시간 환율을 불러올 수 없어 참고 환율로 계산합니다.'); return; }
+    fetch(url, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        if (!d || d.result !== 'success' || !d.rates || !d.rates.KRW) { fallbackRates('환율 정보를 받지 못해 참고 환율로 계산합니다.'); return; }
+        var perUsd = d.rates.KRW;
+        var table = { USD: perUsd };
+        ['CNY', 'EUR', 'JPY'].forEach(function (c) {
+          if (d.rates[c]) table[c] = perUsd / d.rates[c];
+        });
+        state.rates = table;
+        state.usdKrw = Math.round(perUsd * 100) / 100;
+        if (state.currency !== 'KRW' && state.currency !== 'USD' && table[state.currency]) {
+          state.cross = table[state.currency];
+        } else if (!state.cross) {
+          state.cross = table.CNY || 202;
+        }
+        $('rate-usd').value = nf2.format(state.usdKrw);
+        var stamp = d.time_last_update_utc ? ' · 기준 ' + d.time_last_update_utc : '';
+        $('rate-source').textContent = '실시간 공개 환율(open.er-api.com)' + stamp + '. 직접 수정할 수 있고, 실제 세액은 관세청 고시환율로 다시 계산됩니다.';
+        syncCurrencyUI();
+        calc();
+      })
+      .catch(function () {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        fallbackRates('실시간 환율을 불러오지 못해 참고 환율로 계산합니다.');
+      });
+  }
+
+  function fallbackRates(msg) {
+    state.rates = { USD: FALLBACK.USD, CNY: FALLBACK.CNY, EUR: FALLBACK.EUR, JPY: FALLBACK.JPY };
+    state.usdKrw = FALLBACK.USD;
+    if (state.currency !== 'KRW' && state.currency !== 'USD') state.cross = FALLBACK[state.currency];
+    if (!state.cross) state.cross = FALLBACK.CNY;
+    $('rate-usd').value = nf2.format(state.usdKrw);
+    $('rate-source').textContent = msg + ' 참고 환율(1 USD = 1,354원)로 계산합니다. 직접 수정할 수 있습니다.';
+    syncCurrencyUI();
+    calc();
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  $('cat-seg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]');
+    if (!b) return;
+    state.cat = b.getAttribute('data-cat');
+    setSeg($('cat-seg'), 'data-cat', state.cat);
+    calc();
+    track('calc_duty', { category: state.cat, currency: state.currency, free: $('res-badge').textContent.indexOf('면세') !== -1 });
+  });
+
+  $('origin-seg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-origin]');
+    if (!b) return;
+    state.origin = b.getAttribute('data-origin');
+    setSeg($('origin-seg'), 'data-origin', state.origin);
+    calc();
+  });
+
+  $('currency').addEventListener('change', function () {
+    state.currency = this.value;
+    state.amount = 0;
+    state.shipping = 0;
+    if (state.currency !== 'KRW' && state.currency !== 'USD') {
+      state.cross = state.rates[state.currency] || FALLBACK[state.currency];
+    }
+    syncCurrencyUI();
+    calc();
+  });
+
+  $('amount').addEventListener('input', function () {
+    state.amount = parseNum(this.value);
+    calc();
+  });
+  $('amount').addEventListener('change', function () {
+    this.value = state.amount ? formatAmount(state.amount) : '';
+    track('calc_duty', { category: state.cat, currency: state.currency, usd_krw: Math.round(state.usdKrw) });
+  });
+
+  $('shipping').addEventListener('input', function () {
+    state.shipping = parseNum(this.value);
+    calc();
+  });
+  $('shipping').addEventListener('change', function () {
+    this.value = state.shipping ? formatAmount(state.shipping) : '';
+  });
+
+  $('rate-usd').addEventListener('change', function () {
+    var v = parseNum(this.value);
+    if (v > 0) state.usdKrw = v;
+    state.rates.USD = state.usdKrw;
+    this.value = nf2.format(state.usdKrw);
+    if (state.currency === 'USD') state.cross = 0;
+    calc();
+  });
+
+  $('rate-cross').addEventListener('change', function () {
+    var v = parseNum(this.value);
+    if (v > 0) state.cross = state.currency === 'JPY' ? v / 100 : v;
+    if (state.currency !== 'USD' && state.currency !== 'KRW') state.rates[state.currency] = state.cross;
+    if (state.currency === 'JPY' && state.cross > 0) this.value = nf2.format(state.cross * 100);
+    calc();
+  });
+
+  /* ---------------- 초기화 ---------------- */
+  readUrl();
+  state.cross = state.rates[state.currency === 'KRW' ? 'USD' : state.currency] || FALLBACK.CNY;
+  if (state.currency === 'USD') state.cross = 0;
+  setSeg($('cat-seg'), 'data-cat', state.cat);
+  setSeg($('origin-seg'), 'data-origin', state.origin);
+  $('currency').value = state.currency;
+  syncCurrencyUI();
+  calc();
+  loadRates();
+})();
+</script>
+</body>
+</html>
