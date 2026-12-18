@@ -69,7 +69,7 @@ def normalize_counts(text: str) -> str:
     # '제품 261개', '전체 311개 보기', '꿀템 311개를', '(311종)' 등 — 숫자+개/종
     text = re.sub(rf"(?<![\d.,$])({num})(\s?)(개|종)", rf"{count}\2\3", text)
     # <b>311</b><span>제품</span> 같은 통계 표기
-    text = re.sub(rf"(?<![\d.,$])({num})(</b><span>제품</span>)", rf"{count}\1", text)
+    text = re.sub(rf"(?<![\d.,$])({num})(</b><span>제품</span>)", rf"{count}\2", text)
     return text
 
 

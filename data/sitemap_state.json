@@ -3,7 +3,7 @@
  "note": "URL 별 콘텐츠 해시. 해시가 바뀐 URL만 sitemap.xml lastmod 를 갱신하고 IndexNow 로 보낸다.",
  "urls": {
   "https://jikguguide.com/": {
-   "hash": "9a65ab9431a172093bc6cc2e2df0ffa0",
+   "hash": "edb74210ee695e4ef9ffad3a7648e43f",
    "lastmod": "2026-12-18"
   },
   "https://jikguguide.com/brands/": {
