@@ -3,7 +3,7 @@
  "note": "URL 별 콘텐츠 해시. 해시가 바뀐 URL만 sitemap.xml lastmod 를 갱신하고 IndexNow 로 보낸다.",
  "urls": {
   "https://jikguguide.com/": {
-   "hash": "dc88a09af73b545ac51484dd20d0c1b0",
+   "hash": "a3d0834e8a5726034f84f6aba2583a57",
    "lastmod": "2026-12-18"
   },
   "https://jikguguide.com/brands/": {
@@ -79,7 +79,11 @@
    "lastmod": "2026-12-18"
   },
   "https://jikguguide.com/guide/": {
-   "hash": "a9d94298596009369b0d78deac21ebce",
+   "hash": "2752d53acd54a02a4c84a728c1d744d3",
+   "lastmod": "2026-12-18"
+  },
+  "https://jikguguide.com/guide/aliexpress-coupon-stack/": {
+   "hash": "1f0243740fa22ebfb4b479e8b0c379e6",
    "lastmod": "2026-12-18"
   },
   "https://jikguguide.com/guide/coupon-refund-tips/": {
@@ -90,8 +94,28 @@
    "hash": "79e0fa3b82165201a486cfb16fc246e4",
    "lastmod": "2026-12-18"
   },
+  "https://jikguguide.com/guide/customs-refund/": {
+   "hash": "44db13d2516574993e637dedf2b214c7",
+   "lastmod": "2026-12-18"
+  },
+  "https://jikguguide.com/guide/dcc-block/": {
+   "hash": "c70d4bb802748712514ba962916b7edc",
+   "lastmod": "2026-12-18"
+  },
+  "https://jikguguide.com/guide/electronics-import/": {
+   "hash": "16aac5ed455c7fcffd28f3f4298acdbb",
+   "lastmod": "2026-12-18"
+  },
+  "https://jikguguide.com/guide/english-address-forwarder/": {
+   "hash": "54860ea83551d95786b55fb0c3801856",
+   "lastmod": "2026-12-18"
+  },
   "https://jikguguide.com/guide/first-aliexpress/": {
    "hash": "e62f31f64a3f6a8bad7833114ce7442f",
+   "lastmod": "2026-12-18"
+  },
+  "https://jikguguide.com/guide/hapsan-tax/": {
+   "hash": "49f1b5cbe58dbf88c46e37bf7490b90c",
    "lastmod": "2026-12-18"
   },
   "https://jikguguide.com/guide/mini-pc-tech-checklist/": {
@@ -107,7 +131,7 @@
    "lastmod": "2026-12-18"
   },
   "https://jikguguide.com/llms.txt": {
-   "hash": "3e28a3852adf618472d66d802eee227b",
+   "hash": "6d9f262d28e7422f049339ed09242087",
    "lastmod": "2026-12-18"
   },
   "https://jikguguide.com/magazine/": {
@@ -1379,7 +1403,7 @@
    "lastmod": "2026-12-18"
   },
   "https://jikguguide.com/rss.xml": {
-   "hash": "af3491eff7e351e791a884d4210c92a3",
+   "hash": "e8eea896a28707ab8211febbf940951d",
    "lastmod": "2026-12-18"
   },
   "https://jikguguide.com/sizechart/": {
@@ -1387,7 +1411,7 @@
    "lastmod": "2026-12-18"
   },
   "https://jikguguide.com/tracking/": {
-   "hash": "c976e01ba05e0084a0719c7c08e445d8",
+   "hash": "9c01f189d8599f6e591bcc4eabd571a4",
    "lastmod": "2026-12-18"
   }
  }
