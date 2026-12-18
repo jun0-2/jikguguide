@@ -223,7 +223,8 @@
 
     if (stripEl) {
       var stripNum = stripEl.querySelector('[data-cd-strip]');
-      if (stripEl.__key !== key || !stripNum) {
+      // 일정이 모두 지난 상태에서는 표시할 숫자가 없어 다시 그리지 않는다
+      if (stripEl.__key !== key || (!stripNum && ph.state !== 'none')) {
         paintStrip(stripEl, ph, p);
         stripEl.__key = key;
       } else {
