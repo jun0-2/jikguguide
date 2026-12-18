@@ -57,6 +57,7 @@
    "krw": 105916,
    "url": "https://s.click.aliexpress.com/e/_c2ubdFF5",
    "img": "assets/products/001.jpg",
+   "verifiedInUse": false,
    "rating": 4.7,
    "orders": "380",
    "reviews": "65",
@@ -75,6 +76,7 @@
    "krw": 56605,
    "url": "https://s.click.aliexpress.com/e/_c32yB1dh",
    "img": "assets/products/002.jpg",
+   "verifiedInUse": false,
    "rating": 4.9,
    "orders": "288",
    "reviews": "40",
@@ -93,6 +95,7 @@
    "krw": 16169,
    "url": "https://s.click.aliexpress.com/e/_c3aesPR5",
    "img": "assets/products/003.jpg",
+   "verifiedInUse": false,
    "rating": 4.8,
    "orders": "75",
    "reviews": "8",
@@ -111,6 +114,7 @@
    "krw": 24843,
    "url": "https://s.click.aliexpress.com/e/_c2QxsRkP",
    "img": "assets/products/004.jpg",
+   "verifiedInUse": false,
    "rating": 4.9,
    "orders": "1,000+",
    "reviews": "122",
@@ -129,6 +133,7 @@
    "krw": 14279,
    "url": "https://s.click.aliexpress.com/e/_c3KVnNTl",
    "img": "assets/products/005.jpg",
+   "verifiedInUse": false,
    "rating": 4.9,
    "orders": "2,000+",
    "reviews": "214",
@@ -147,6 +152,7 @@
    "krw": 42474,
    "url": "https://s.click.aliexpress.com/e/_c4nKd6kF",
    "img": "assets/products/006.jpg",
+   "verifiedInUse": false,
    "rating": 4.7,
    "orders": "1,000+",
    "reviews": "238",
@@ -165,6 +171,7 @@
    "krw": 37996,
    "url": "https://s.click.aliexpress.com/e/_c3PCgtVt",
    "img": "assets/products/007.jpg",
+   "verifiedInUse": false,
    "rating": 4.9,
    "orders": "1,000+",
    "reviews": "179",
@@ -183,6 +190,7 @@
    "krw": 17617,
    "url": "https://s.click.aliexpress.com/e/_c4BF5YAX",
    "img": "assets/products/008.jpg",
+   "verifiedInUse": false,
    "rating": 4.5,
    "orders": "193",
    "reviews": "38",
@@ -201,6 +209,7 @@
    "krw": 35810,
    "url": "https://s.click.aliexpress.com/e/_c3Yrvbq7",
    "img": "assets/products/009.jpg",
+   "verifiedInUse": false,
    "rating": 4.9,
    "orders": "3,000+",
    "reviews": "422",
@@ -219,6 +228,7 @@
    "krw": 221204,
    "url": "https://s.click.aliexpress.com/e/_c3rzKZmF",
    "img": "assets/products/010.jpg",
+   "verifiedInUse": false,
    "rating": 4.8,
    "orders": "700+",
    "reviews": "113",
@@ -237,6 +247,7 @@
    "krw": 119444,
    "url": "https://s.click.aliexpress.com/e/_c4qxIDEb",
    "img": "assets/products/011.jpg",
+   "verifiedInUse": false,
    "rating": 4.9,
    "orders": "364",
    "reviews": "46",
@@ -255,6 +266,7 @@
    "krw": 83915,
    "url": "https://s.click.aliexpress.com/e/_c3Sehb8B",
    "img": "assets/products/012.jpg",
+   "verifiedInUse": false,
    "rating": 5.0,
    "orders": "44",
    "reviews": "1",
@@ -273,6 +285,7 @@
    "krw": 68980,
    "url": "https://s.click.aliexpress.com/e/_c3X4RR6T",
    "img": "assets/products/013.jpg",
+   "verifiedInUse": false,
    "rating": 4.8,
    "orders": "800+",
    "reviews": "215",
@@ -291,6 +304,7 @@
    "krw": 350700,
    "url": "https://s.click.aliexpress.com/e/_c40njp09",
    "img": "assets/products/014.jpg",
+   "verifiedInUse": false,
    "rating": 4.8,
    "orders": "600+",
    "reviews": "135",
@@ -309,6 +323,7 @@
    "krw": 32432,
    "url": "https://s.click.aliexpress.com/e/_c4POx6en",
    "img": "assets/products/015.jpg",
+   "verifiedInUse": false,
    "rating": 4.5,
    "orders": "383",
    "reviews": "87",
@@ -327,6 +342,7 @@
    "krw": 84545,
    "url": "https://s.click.aliexpress.com/e/_c3zytwZV",
    "img": "assets/products/016.jpg",
+   "verifiedInUse": false,
    "rating": 4.9,
    "orders": "17",
    "reviews": "2",
@@ -345,6 +361,7 @@
    "krw": 24900,
    "url": "https://s.click.aliexpress.com/e/_c2yDYt89",
    "img": "assets/products/017.jpg",
+   "verifiedInUse": false,
    "rating": 4.9,
    "orders": "2,000+",
    "reviews": "311",
@@ -362,7 +379,13 @@
    "regular": "",
    "krw": 20768,
    "url": "https://s.click.aliexpress.com/e/_c3ay1YUb",
-   "img": "assets/products/018.jpg"
+   "img": "assets/products/018.jpg",
+   "verifiedInUse": false,
+   "rating": 4.9,
+   "orders": "2,000+",
+   "reviews": "292",
+   "itemId": "1005010754043859",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 19,
@@ -375,7 +398,13 @@
    "regular": "",
    "krw": 66700,
    "url": "https://s.click.aliexpress.com/e/_c3ingQPD",
-   "img": "assets/products/019.jpg"
+   "img": "assets/products/019.jpg",
+   "verifiedInUse": false,
+   "rating": 4.9,
+   "orders": "161",
+   "reviews": "22",
+   "itemId": "1005009515431729",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 20,
@@ -388,7 +417,13 @@
    "regular": "",
    "krw": 3969,
    "url": "https://s.click.aliexpress.com/e/_c2zWENR9",
-   "img": "assets/products/020.jpg"
+   "img": "assets/products/020.jpg",
+   "verifiedInUse": false,
+   "rating": 4.9,
+   "orders": "5,000+",
+   "reviews": "1155",
+   "itemId": "1005006985564389",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 21,
@@ -401,7 +436,13 @@
    "regular": "",
    "krw": 53280,
    "url": "https://s.click.aliexpress.com/e/_c35xS8pd",
-   "img": "assets/products/021.jpg"
+   "img": "assets/products/021.jpg",
+   "verifiedInUse": false,
+   "rating": 5.0,
+   "orders": "31",
+   "reviews": "1",
+   "itemId": "1005013013920640",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 22,
@@ -414,7 +455,8 @@
    "regular": "",
    "krw": 26801,
    "url": "https://s.click.aliexpress.com/e/_c3dfnUqr",
-   "img": "assets/products/022.jpg"
+   "img": "assets/products/022.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 23,
@@ -427,7 +469,13 @@
    "regular": "",
    "krw": 14212,
    "url": "https://s.click.aliexpress.com/e/_c4N2nxjd",
-   "img": "assets/products/023.jpg"
+   "img": "assets/products/023.jpg",
+   "verifiedInUse": false,
+   "rating": 4.5,
+   "orders": "82",
+   "reviews": "13",
+   "itemId": "1005012904603052",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 24,
@@ -440,7 +488,13 @@
    "regular": "",
    "krw": 34791,
    "url": "https://s.click.aliexpress.com/e/_c45ZK1ux",
-   "img": "assets/products/024.jpg"
+   "img": "assets/products/024.jpg",
+   "verifiedInUse": false,
+   "rating": 4.8,
+   "orders": "2,000+",
+   "reviews": "241",
+   "itemId": "1005012040233419",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 25,
@@ -453,7 +507,8 @@
    "regular": "",
    "krw": 102336,
    "url": "https://s.click.aliexpress.com/e/_c3h4AfY3",
-   "img": "assets/products/025.jpg"
+   "img": "assets/products/025.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 26,
@@ -466,7 +521,13 @@
    "regular": "",
    "krw": 18301,
    "url": "https://s.click.aliexpress.com/e/_c3xxJOWn",
-   "img": "assets/products/026.jpg"
+   "img": "assets/products/026.jpg",
+   "verifiedInUse": false,
+   "rating": 4.9,
+   "orders": "1,000+",
+   "reviews": "127",
+   "itemId": "1005012471555554",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 27,
@@ -479,7 +540,13 @@
    "regular": "",
    "krw": 123144,
    "url": "https://s.click.aliexpress.com/e/_c4ptIsZd",
-   "img": "assets/products/027.jpg"
+   "img": "assets/products/027.jpg",
+   "verifiedInUse": false,
+   "rating": 4.8,
+   "orders": "2,000+",
+   "reviews": "436",
+   "itemId": "1005010028797706",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 28,
@@ -492,7 +559,13 @@
    "regular": "",
    "krw": 28812,
    "url": "https://s.click.aliexpress.com/e/_c3DAbRYR",
-   "img": "assets/products/028.jpg"
+   "img": "assets/products/028.jpg",
+   "verifiedInUse": false,
+   "rating": 4.9,
+   "orders": "263",
+   "reviews": "29",
+   "itemId": "1005009940495047",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 29,
@@ -505,7 +578,13 @@
    "regular": "",
    "krw": 168192,
    "url": "https://s.click.aliexpress.com/e/_c3btiR2x",
-   "img": "assets/products/029.jpg"
+   "img": "assets/products/029.jpg",
+   "verifiedInUse": false,
+   "rating": 4.7,
+   "orders": "2,000+",
+   "reviews": "273",
+   "itemId": "1005004986939798",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 30,
@@ -518,7 +597,13 @@
    "regular": "",
    "krw": 24227,
    "url": "https://s.click.aliexpress.com/e/_c4MBG5wT",
-   "img": "assets/products/030.jpg"
+   "img": "assets/products/030.jpg",
+   "verifiedInUse": false,
+   "rating": 4.9,
+   "orders": "5,000+",
+   "reviews": "1719",
+   "itemId": "1005004622384106",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 31,
@@ -531,7 +616,13 @@
    "regular": "",
    "krw": 26747,
    "url": "https://s.click.aliexpress.com/e/_c3Jw2R5p",
-   "img": "assets/products/031.jpg"
+   "img": "assets/products/031.jpg",
+   "verifiedInUse": false,
+   "rating": 4.6,
+   "orders": "188",
+   "reviews": "36",
+   "itemId": "1005009613364759",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 32,
@@ -544,7 +635,13 @@
    "regular": "",
    "krw": 41978,
    "url": "https://s.click.aliexpress.com/e/_c3bVvZqj",
-   "img": "assets/products/032.jpg"
+   "img": "assets/products/032.jpg",
+   "verifiedInUse": false,
+   "rating": 4.8,
+   "orders": "428",
+   "reviews": "113",
+   "itemId": "1005007061847291",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 33,
@@ -557,7 +654,13 @@
    "regular": "",
    "krw": 10216,
    "url": "https://s.click.aliexpress.com/e/_c4cHbQDH",
-   "img": "assets/products/033.jpg"
+   "img": "assets/products/033.jpg",
+   "verifiedInUse": false,
+   "rating": 4.8,
+   "orders": "361",
+   "reviews": "48",
+   "itemId": "1005007315024817",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 34,
@@ -570,7 +673,13 @@
    "regular": "",
    "krw": 16665,
    "url": "https://s.click.aliexpress.com/e/_c4k1PBAx",
-   "img": "assets/products/034.jpg"
+   "img": "assets/products/034.jpg",
+   "verifiedInUse": false,
+   "rating": 4.5,
+   "orders": "1,000+",
+   "reviews": "369",
+   "itemId": "1005007622153868",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 35,
@@ -583,7 +692,13 @@
    "regular": "",
    "krw": 76005,
    "url": "https://s.click.aliexpress.com/e/_c4O8ELbz",
-   "img": "assets/products/035.jpg"
+   "img": "assets/products/035.jpg",
+   "verifiedInUse": false,
+   "rating": 4.8,
+   "orders": "357",
+   "reviews": "22",
+   "itemId": "1005013091357551",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 36,
@@ -596,7 +711,13 @@
    "regular": "",
    "krw": 22993,
    "url": "https://s.click.aliexpress.com/e/_c2zhVUYF",
-   "img": "assets/products/036.jpg"
+   "img": "assets/products/036.jpg",
+   "verifiedInUse": false,
+   "rating": 4.9,
+   "orders": "500+",
+   "reviews": "114",
+   "itemId": "1005012176992722",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 37,
@@ -609,7 +730,13 @@
    "regular": "",
    "krw": 35073,
    "url": "https://s.click.aliexpress.com/e/_c3dbHQy7",
-   "img": "assets/products/037.jpg"
+   "img": "assets/products/037.jpg",
+   "verifiedInUse": false,
+   "rating": 4.9,
+   "orders": "209",
+   "reviews": "21",
+   "itemId": "1005006918051486",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 38,
@@ -622,7 +749,13 @@
    "regular": "",
    "krw": 22283,
    "url": "https://s.click.aliexpress.com/e/_c4XaV4fD",
-   "img": "assets/products/038.jpg"
+   "img": "assets/products/038.jpg",
+   "verifiedInUse": false,
+   "rating": 5.0,
+   "orders": "29",
+   "reviews": "4",
+   "itemId": "1005013321484144",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 39,
@@ -635,7 +768,8 @@
    "regular": "",
    "krw": 45839,
    "url": "https://s.click.aliexpress.com/e/_c3LCxaBp",
-   "img": "assets/products/039.jpg"
+   "img": "assets/products/039.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 40,
@@ -648,7 +782,11 @@
    "regular": "",
    "krw": 160201,
    "url": "https://s.click.aliexpress.com/e/_c4EJEvOF",
-   "img": "assets/products/040.jpg"
+   "img": "assets/products/040.jpg",
+   "verifiedInUse": false,
+   "orders": "4",
+   "itemId": "1005012411563673",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 41,
@@ -661,7 +799,8 @@
    "regular": "34만원",
    "krw": 250000,
    "url": "https://s.click.aliexpress.com/e/_c4LtBA1N",
-   "img": "assets/products/041.jpg"
+   "img": "assets/products/041.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 42,
@@ -674,7 +813,8 @@
    "regular": "53만원",
    "krw": 350000,
    "url": "https://s.click.aliexpress.com/e/_c3543yZV",
-   "img": "assets/products/042.jpg"
+   "img": "assets/products/042.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 43,
@@ -687,7 +827,13 @@
    "regular": "55만원",
    "krw": 380000,
    "url": "https://s.click.aliexpress.com/e/_c3NZq61N",
-   "img": "assets/products/043.jpg"
+   "img": "assets/products/043.jpg",
+   "verifiedInUse": false,
+   "rating": 4.7,
+   "orders": "187",
+   "reviews": "45",
+   "itemId": "1005009502104847",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 44,
@@ -700,7 +846,8 @@
    "regular": "70만원",
    "krw": 480000,
    "url": "https://s.click.aliexpress.com/e/_c303c0dd",
-   "img": "assets/products/044.jpg"
+   "img": "assets/products/044.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 45,
@@ -713,7 +860,8 @@
    "regular": "22만원",
    "krw": 120000,
    "url": "https://s.click.aliexpress.com/e/_c2v4lOsF",
-   "img": "assets/products/045.jpg"
+   "img": "assets/products/045.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 46,
@@ -726,7 +874,8 @@
    "regular": "23만원",
    "krw": 135000,
    "url": "https://s.click.aliexpress.com/e/_c4cnez3z",
-   "img": "assets/products/046.jpg"
+   "img": "assets/products/046.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 47,
@@ -739,7 +888,13 @@
    "regular": "48만원",
    "krw": 280000,
    "url": "https://s.click.aliexpress.com/e/_c3fFjX35",
-   "img": "assets/products/047.jpg"
+   "img": "assets/products/047.jpg",
+   "verifiedInUse": false,
+   "rating": 4.3,
+   "orders": "103",
+   "reviews": "3",
+   "itemId": "1005013221946389",
+   "statsSource": "aliexpress-pdp"
   },
   {
    "n": 48,
@@ -752,7 +907,8 @@
    "regular": "34만원",
    "krw": 180000,
    "url": "https://s.click.aliexpress.com/e/_c4atRXJd",
-   "img": "assets/products/048.jpg"
+   "img": "assets/products/048.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 49,
@@ -765,7 +921,8 @@
    "regular": "35만원",
    "krw": 235000,
    "url": "https://s.click.aliexpress.com/e/_c4W3I9qb",
-   "img": "assets/products/049.jpg"
+   "img": "assets/products/049.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 50,
@@ -778,7 +935,8 @@
    "regular": "63만원",
    "krw": 380000,
    "url": "https://s.click.aliexpress.com/e/_c3JfOVgf",
-   "img": "assets/products/050.jpg"
+   "img": "assets/products/050.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 51,
@@ -791,7 +949,8 @@
    "regular": "",
    "krw": 95000,
    "url": "https://s.click.aliexpress.com/e/_c4nDHyCT",
-   "img": "assets/products/051.jpg"
+   "img": "assets/products/051.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 52,
@@ -804,7 +963,8 @@
    "regular": "38만원",
    "krw": 235000,
    "url": "https://s.click.aliexpress.com/e/_c3ycoGbv",
-   "img": "assets/products/052.jpg"
+   "img": "assets/products/052.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 53,
@@ -817,7 +977,8 @@
    "regular": "16만원",
    "krw": 120000,
    "url": "https://s.click.aliexpress.com/e/_c4KcWwxD",
-   "img": "assets/products/053.jpg"
+   "img": "assets/products/053.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 54,
@@ -830,7 +991,8 @@
    "regular": "35만원",
    "krw": 235000,
    "url": "https://s.click.aliexpress.com/e/_c3PcZ5VZ",
-   "img": "assets/products/054.jpg"
+   "img": "assets/products/054.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 55,
@@ -843,7 +1005,8 @@
    "regular": "30만원",
    "krw": 220000,
    "url": "https://s.click.aliexpress.com/e/_c3xHIw1V",
-   "img": "assets/products/055.jpg"
+   "img": "assets/products/055.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 56,
@@ -856,7 +1019,8 @@
    "regular": "20만원",
    "krw": 75000,
    "url": "https://s.click.aliexpress.com/e/_c4WUoFNp",
-   "img": "assets/products/056.jpg"
+   "img": "assets/products/056.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 57,
@@ -869,7 +1033,8 @@
    "regular": "",
    "krw": 95000,
    "url": "https://s.click.aliexpress.com/e/_c32ZHz0X",
-   "img": "assets/products/057.jpg"
+   "img": "assets/products/057.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 58,
@@ -882,7 +1047,8 @@
    "regular": "24만원",
    "krw": 150000,
    "url": "https://s.click.aliexpress.com/e/_c3A2ABHZ",
-   "img": "assets/products/058.jpg"
+   "img": "assets/products/058.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 59,
@@ -895,7 +1061,8 @@
    "regular": "13만원",
    "krw": 85000,
    "url": "https://s.click.aliexpress.com/e/_c3ygb1Mr",
-   "img": "assets/products/059.jpg"
+   "img": "assets/products/059.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 60,
@@ -908,7 +1075,8 @@
    "regular": "19만원",
    "krw": 150000,
    "url": "https://s.click.aliexpress.com/e/_c3fmo6SP",
-   "img": "assets/products/060.jpg"
+   "img": "assets/products/060.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 61,
@@ -921,7 +1089,8 @@
    "regular": "14만원",
    "krw": 95000,
    "url": "https://s.click.aliexpress.com/e/_c4UZj3Zt",
-   "img": "assets/products/061.jpg"
+   "img": "assets/products/061.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 62,
@@ -934,7 +1103,8 @@
    "regular": "23만원",
    "krw": 150000,
    "url": "https://s.click.aliexpress.com/e/_c3wCRZrd",
-   "img": "assets/products/062.jpg"
+   "img": "assets/products/062.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 63,
@@ -947,7 +1117,8 @@
    "regular": "12만원",
    "krw": 75000,
    "url": "https://s.click.aliexpress.com/e/_c3kAzyv5",
-   "img": "assets/products/063.jpg"
+   "img": "assets/products/063.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 64,
@@ -960,7 +1131,8 @@
    "regular": "7만원",
    "krw": 45000,
    "url": "https://s.click.aliexpress.com/e/_c4l3K7gR",
-   "img": "assets/products/064.jpg"
+   "img": "assets/products/064.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 65,
@@ -973,7 +1145,8 @@
    "regular": "11만원",
    "krw": 75000,
    "url": "https://s.click.aliexpress.com/e/_c3mdOgPZ",
-   "img": "assets/products/065.jpg"
+   "img": "assets/products/065.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 66,
@@ -986,7 +1159,8 @@
    "regular": "",
    "krw": 36186,
    "url": "https://s.click.aliexpress.com/e/_c39Jr3a3",
-   "img": "assets/products/066.jpg"
+   "img": "assets/products/066.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 67,
@@ -999,7 +1173,8 @@
    "regular": "",
    "krw": 19051,
    "url": "https://s.click.aliexpress.com/e/_c4tm94RD",
-   "img": "assets/products/067.jpg"
+   "img": "assets/products/067.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 68,
@@ -1012,7 +1187,8 @@
    "regular": "",
    "krw": 19346,
    "url": "https://s.click.aliexpress.com/e/_c4Vhi0eP",
-   "img": "assets/products/068.jpg"
+   "img": "assets/products/068.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 69,
@@ -1025,7 +1201,8 @@
    "regular": "",
    "krw": 23235,
    "url": "https://s.click.aliexpress.com/e/_c3AOMYHz",
-   "img": "assets/products/069.jpg"
+   "img": "assets/products/069.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 70,
@@ -1038,7 +1215,8 @@
    "regular": "",
    "krw": 13059,
    "url": "https://s.click.aliexpress.com/e/_c3kcgrix",
-   "img": "assets/products/070.jpg"
+   "img": "assets/products/070.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 71,
@@ -1051,7 +1229,8 @@
    "regular": "",
    "krw": 45852,
    "url": "https://s.click.aliexpress.com/e/_c2IGwKlH",
-   "img": "assets/products/071.jpg"
+   "img": "assets/products/071.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 72,
@@ -1064,7 +1243,8 @@
    "regular": "",
    "krw": 44498,
    "url": "https://s.click.aliexpress.com/e/_c3oB8fQT",
-   "img": "assets/products/072.jpg"
+   "img": "assets/products/072.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 73,
@@ -1077,7 +1257,8 @@
    "regular": "",
    "krw": 54540,
    "url": "https://s.click.aliexpress.com/e/_c3aJOO5V",
-   "img": "assets/products/073.jpg"
+   "img": "assets/products/073.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 74,
@@ -1090,7 +1271,8 @@
    "regular": "",
    "krw": 64729,
    "url": "https://s.click.aliexpress.com/e/_c4FTTdr5",
-   "img": "assets/products/074.jpg"
+   "img": "assets/products/074.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 75,
@@ -1103,7 +1285,8 @@
    "regular": "",
    "krw": 30662,
    "url": "https://s.click.aliexpress.com/e/_c4UDO3j9",
-   "img": "assets/products/075.jpg"
+   "img": "assets/products/075.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 76,
@@ -1116,7 +1299,8 @@
    "regular": "",
    "krw": 19708,
    "url": "https://s.click.aliexpress.com/e/_c4ERUAnD",
-   "img": "assets/products/076.jpg"
+   "img": "assets/products/076.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 77,
@@ -1129,7 +1313,8 @@
    "regular": "",
    "krw": 38599,
    "url": "https://s.click.aliexpress.com/e/_c3hlejur",
-   "img": "assets/products/077.jpg"
+   "img": "assets/products/077.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 78,
@@ -1142,7 +1327,8 @@
    "regular": "",
    "krw": 27297,
    "url": "https://s.click.aliexpress.com/e/_c4eDJKh5",
-   "img": "assets/products/078.jpg"
+   "img": "assets/products/078.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 79,
@@ -1155,7 +1341,8 @@
    "regular": "",
    "krw": 30810,
    "url": "https://s.click.aliexpress.com/e/_c3gHz8M3",
-   "img": "assets/products/079.jpg"
+   "img": "assets/products/079.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 80,
@@ -1168,7 +1355,8 @@
    "regular": "",
    "krw": 80952,
    "url": "https://s.click.aliexpress.com/e/_c4mjmHPN",
-   "img": "assets/products/080.jpg"
+   "img": "assets/products/080.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 81,
@@ -1181,7 +1369,8 @@
    "regular": "",
    "krw": 152559,
    "url": "https://s.click.aliexpress.com/e/_c4rc9MTp",
-   "img": "assets/products/081.jpg"
+   "img": "assets/products/081.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 82,
@@ -1194,7 +1383,8 @@
    "regular": "",
    "krw": 112070,
    "url": "https://s.click.aliexpress.com/e/_c3VptZVh",
-   "img": "assets/products/082.jpg"
+   "img": "assets/products/082.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 83,
@@ -1207,7 +1397,8 @@
    "regular": "",
    "krw": 121616,
    "url": "https://s.click.aliexpress.com/e/_c4qIWsOP",
-   "img": "assets/products/083.jpg"
+   "img": "assets/products/083.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 84,
@@ -1220,7 +1411,8 @@
    "regular": "",
    "krw": 25165,
    "url": "https://s.click.aliexpress.com/e/_c3gkEYKr",
-   "img": "assets/products/084.jpg"
+   "img": "assets/products/084.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 85,
@@ -1233,7 +1425,8 @@
    "regular": "",
    "krw": 71312,
    "url": "https://s.click.aliexpress.com/e/_c3okMOkj",
-   "img": "assets/products/085.jpg"
+   "img": "assets/products/085.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 86,
@@ -1246,7 +1439,8 @@
    "regular": "",
    "krw": 176719,
    "url": "https://s.click.aliexpress.com/e/_c3i9ewoF",
-   "img": "assets/products/086.jpg"
+   "img": "assets/products/086.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 87,
@@ -1259,7 +1453,8 @@
    "regular": "",
    "krw": 61190,
    "url": "https://s.click.aliexpress.com/e/_c41hrr3d",
-   "img": "assets/products/087.jpg"
+   "img": "assets/products/087.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 88,
@@ -1272,7 +1467,8 @@
    "regular": "",
    "krw": 112057,
    "url": "https://s.click.aliexpress.com/e/_c3ongd5t",
-   "img": "assets/products/088.jpg"
+   "img": "assets/products/088.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 89,
@@ -1285,7 +1481,8 @@
    "regular": "",
    "krw": 335915,
    "url": "https://s.click.aliexpress.com/e/_c3M8fX3H",
-   "img": "assets/products/089.jpg"
+   "img": "assets/products/089.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 90,
@@ -1298,7 +1495,8 @@
    "regular": "",
    "krw": 97563,
    "url": "https://s.click.aliexpress.com/e/_c3xevXmx",
-   "img": "assets/products/090.jpg"
+   "img": "assets/products/090.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 91,
@@ -1311,7 +1509,8 @@
    "regular": "",
    "krw": 17389,
    "url": "https://s.click.aliexpress.com/e/_c3vS7cdd",
-   "img": "assets/products/091.jpg"
+   "img": "assets/products/091.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 92,
@@ -1324,7 +1523,8 @@
    "regular": "",
    "krw": 47783,
    "url": "https://s.click.aliexpress.com/e/_c31u25MB",
-   "img": "assets/products/092.jpg"
+   "img": "assets/products/092.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 93,
@@ -1337,7 +1537,8 @@
    "regular": "",
    "krw": 40208,
    "url": "https://s.click.aliexpress.com/e/_c3hWfdBV",
-   "img": "assets/products/093.jpg"
+   "img": "assets/products/093.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 94,
@@ -1350,7 +1551,8 @@
    "regular": "",
    "krw": 35395,
    "url": "https://s.click.aliexpress.com/e/_c3LBlMRt",
-   "img": "assets/products/094.jpg"
+   "img": "assets/products/094.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 95,
@@ -1363,7 +1565,8 @@
    "regular": "",
    "krw": 56296,
    "url": "https://s.click.aliexpress.com/e/_c3sfa459",
-   "img": "assets/products/095.jpg"
+   "img": "assets/products/095.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 96,
@@ -1376,7 +1579,8 @@
    "regular": "",
    "krw": 16102,
    "url": "https://s.click.aliexpress.com/e/_c3TZh3E3",
-   "img": "assets/products/096.jpg"
+   "img": "assets/products/096.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 97,
@@ -1389,7 +1593,8 @@
    "regular": "",
    "krw": 66338,
    "url": "https://s.click.aliexpress.com/e/_c3Lsoj91",
-   "img": "assets/products/097.jpg"
+   "img": "assets/products/097.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 98,
@@ -1402,7 +1607,8 @@
    "regular": "",
    "krw": 49593,
    "url": "https://s.click.aliexpress.com/e/_c4UYAjCX",
-   "img": "assets/products/098.jpg"
+   "img": "assets/products/098.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 99,
@@ -1415,7 +1621,8 @@
    "regular": "",
    "krw": 28517,
    "url": "https://s.click.aliexpress.com/e/_c3sOFSc7",
-   "img": "assets/products/099.jpg"
+   "img": "assets/products/099.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 100,
@@ -1428,7 +1635,8 @@
    "regular": "",
    "krw": 19722,
    "url": "https://s.click.aliexpress.com/e/_c3pkRrBv",
-   "img": "assets/products/100.jpg"
+   "img": "assets/products/100.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 101,
@@ -1441,7 +1649,8 @@
    "regular": "",
    "krw": 15686,
    "url": "https://s.click.aliexpress.com/e/_c4MniZzV",
-   "img": "assets/products/101.jpg"
+   "img": "assets/products/101.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 102,
@@ -1454,7 +1663,8 @@
    "regular": "",
    "krw": 31587,
    "url": "https://s.click.aliexpress.com/e/_c2wDSOvZ",
-   "img": "assets/products/102.jpg"
+   "img": "assets/products/102.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 103,
@@ -1467,7 +1677,8 @@
    "regular": "",
    "krw": 170042,
    "url": "https://s.click.aliexpress.com/e/_c4KVd2GX",
-   "img": "assets/products/103.jpg"
+   "img": "assets/products/103.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 104,
@@ -1480,7 +1691,8 @@
    "regular": "",
    "krw": 52221,
    "url": "https://s.click.aliexpress.com/e/_c4q3hrgF",
-   "img": "assets/products/104.jpg"
+   "img": "assets/products/104.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 105,
@@ -1493,7 +1705,8 @@
    "regular": "",
    "krw": 22055,
    "url": "https://s.click.aliexpress.com/e/_c3sHqKkR",
-   "img": "assets/products/105.jpg"
+   "img": "assets/products/105.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 106,
@@ -1506,7 +1719,8 @@
    "regular": "",
    "krw": 200074,
    "url": "https://s.click.aliexpress.com/e/_c2zsS3VN",
-   "img": "assets/products/106.jpg"
+   "img": "assets/products/106.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 107,
@@ -1519,7 +1733,8 @@
    "regular": "",
    "krw": 145373,
    "url": "https://s.click.aliexpress.com/e/_c4EWvBrZ",
-   "img": "assets/products/107.jpg"
+   "img": "assets/products/107.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 108,
@@ -1532,7 +1747,8 @@
    "regular": "",
    "krw": 35730,
    "url": "https://s.click.aliexpress.com/e/_c4dHvkqb",
-   "img": "assets/products/108.jpg"
+   "img": "assets/products/108.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 109,
@@ -1545,7 +1761,8 @@
    "regular": "",
    "krw": 56444,
    "url": "https://s.click.aliexpress.com/e/_c3dzzOyX",
-   "img": "assets/products/109.jpg"
+   "img": "assets/products/109.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 110,
@@ -1558,7 +1775,8 @@
    "regular": "",
    "krw": 7937,
    "url": "https://s.click.aliexpress.com/e/_c3LFTIYf",
-   "img": "assets/products/110.jpg"
+   "img": "assets/products/110.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 111,
@@ -1571,7 +1789,8 @@
    "regular": "",
    "krw": 224194,
    "url": "https://s.click.aliexpress.com/e/_c38J51AR",
-   "img": "assets/products/111.jpg"
+   "img": "assets/products/111.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 112,
@@ -1584,7 +1803,8 @@
    "regular": "",
    "krw": 27659,
    "url": "https://s.click.aliexpress.com/e/_c3skl3Xt",
-   "img": "assets/products/112.jpg"
+   "img": "assets/products/112.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 113,
@@ -1597,7 +1817,8 @@
    "regular": "",
    "krw": 31373,
    "url": "https://s.click.aliexpress.com/e/_c3ffI4cB",
-   "img": "assets/products/113.jpg"
+   "img": "assets/products/113.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 114,
@@ -1610,7 +1831,8 @@
    "regular": "",
    "krw": 21746,
    "url": "https://s.click.aliexpress.com/e/_c4TUZ3Bt",
-   "img": "assets/products/114.jpg"
+   "img": "assets/products/114.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 115,
@@ -1623,7 +1845,8 @@
    "regular": "",
    "krw": 31949,
    "url": "https://s.click.aliexpress.com/e/_c36vM9rv",
-   "img": "assets/products/115.jpg"
+   "img": "assets/products/115.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 116,
@@ -1636,7 +1859,8 @@
    "regular": "",
    "krw": 19105,
    "url": "https://s.click.aliexpress.com/e/_c3HGl8kP",
-   "img": "assets/products/116.jpg"
+   "img": "assets/products/116.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 117,
@@ -1649,7 +1873,8 @@
    "regular": "",
    "krw": 135841,
    "url": "https://s.click.aliexpress.com/e/_c32iT1Kr",
-   "img": "assets/products/117.jpg"
+   "img": "assets/products/117.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 118,
@@ -1662,7 +1887,8 @@
    "regular": "",
    "krw": 25648,
    "url": "https://s.click.aliexpress.com/e/_c39eCT2B",
-   "img": "assets/products/118.jpg"
+   "img": "assets/products/118.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 119,
@@ -1675,7 +1901,8 @@
    "regular": "",
    "krw": 8031,
    "url": "https://s.click.aliexpress.com/e/_c4L7LDzl",
-   "img": "assets/products/119.jpg"
+   "img": "assets/products/119.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 120,
@@ -1688,7 +1915,8 @@
    "regular": "",
    "krw": 43560,
    "url": "https://s.click.aliexpress.com/e/_c3BEWB3D",
-   "img": "assets/products/120.jpg"
+   "img": "assets/products/120.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 121,
@@ -1701,7 +1929,8 @@
    "regular": "",
    "krw": 195422,
    "url": "https://s.click.aliexpress.com/e/_c3Cfc9oF",
-   "img": "assets/products/121.jpg"
+   "img": "assets/products/121.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 122,
@@ -1714,7 +1943,8 @@
    "regular": "",
    "krw": 172496,
    "url": "https://s.click.aliexpress.com/e/_c3IvJVIf",
-   "img": "assets/products/122.jpg"
+   "img": "assets/products/122.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 123,
@@ -1727,7 +1957,8 @@
    "regular": "",
    "krw": 123895,
    "url": "https://s.click.aliexpress.com/e/_c2x32D5H",
-   "img": "assets/products/123.jpg"
+   "img": "assets/products/123.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 124,
@@ -1740,7 +1971,8 @@
    "regular": "",
    "krw": 78753,
    "url": "https://s.click.aliexpress.com/e/_c2ztmpbh",
-   "img": "assets/products/124.jpg"
+   "img": "assets/products/124.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 125,
@@ -1753,7 +1985,8 @@
    "regular": "",
    "krw": 131524,
    "url": "https://s.click.aliexpress.com/e/_c3Jie0TV",
-   "img": "assets/products/125.jpg"
+   "img": "assets/products/125.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 126,
@@ -1766,7 +1999,8 @@
    "regular": "",
    "krw": 77761,
    "url": "https://s.click.aliexpress.com/e/_c3qIsNPt",
-   "img": "assets/products/126.jpg"
+   "img": "assets/products/126.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 127,
@@ -1779,7 +2013,8 @@
    "regular": "",
    "krw": 148631,
    "url": "https://s.click.aliexpress.com/e/_c37bUmHh",
-   "img": "assets/products/127.jpg"
+   "img": "assets/products/127.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 128,
@@ -1792,7 +2027,8 @@
    "regular": "",
    "krw": 10967,
    "url": "https://s.click.aliexpress.com/e/_c3Fa8AE7",
-   "img": "assets/products/128.jpg"
+   "img": "assets/products/128.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 129,
@@ -1805,7 +2041,8 @@
    "regular": "",
    "krw": 67585,
    "url": "https://s.click.aliexpress.com/e/_c3hYRKmx",
-   "img": "assets/products/129.jpg"
+   "img": "assets/products/129.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 130,
@@ -1818,7 +2055,8 @@
    "regular": "",
    "krw": 23503,
    "url": "https://s.click.aliexpress.com/e/_c3ttQ8h1",
-   "img": "assets/products/130.jpg"
+   "img": "assets/products/130.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 131,
@@ -1831,7 +2069,8 @@
    "regular": "",
    "krw": 98730,
    "url": "https://s.click.aliexpress.com/e/_c4nXWOkf",
-   "img": "assets/products/131.jpg"
+   "img": "assets/products/131.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 132,
@@ -1844,7 +2083,8 @@
    "regular": "",
    "krw": 48292,
    "url": "https://s.click.aliexpress.com/e/_c4atHTSR",
-   "img": "assets/products/132.jpg"
+   "img": "assets/products/132.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 133,
@@ -1857,7 +2097,8 @@
    "regular": "",
    "krw": 13260,
    "url": "https://s.click.aliexpress.com/e/_c44DB1Hz",
-   "img": "assets/products/133.jpg"
+   "img": "assets/products/133.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 134,
@@ -1870,7 +2111,8 @@
    "regular": "",
    "krw": 75308,
    "url": "https://s.click.aliexpress.com/e/_c3Yy4cWF",
-   "img": "assets/products/134.jpg"
+   "img": "assets/products/134.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 135,
@@ -1883,7 +2125,8 @@
    "regular": "",
    "krw": 24119,
    "url": "https://s.click.aliexpress.com/e/_c3vVXqYf",
-   "img": "assets/products/135.jpg"
+   "img": "assets/products/135.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 136,
@@ -1896,7 +2139,8 @@
    "regular": "",
    "krw": 147465,
    "url": "https://s.click.aliexpress.com/e/_c4BLuH2f",
-   "img": "assets/products/136.jpg"
+   "img": "assets/products/136.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 137,
@@ -1909,7 +2153,8 @@
    "regular": "",
    "krw": 10913,
    "url": "https://s.click.aliexpress.com/e/_c3zYerjD",
-   "img": "assets/products/137.jpg"
+   "img": "assets/products/137.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 138,
@@ -1922,7 +2167,8 @@
    "regular": "",
    "krw": 65990,
    "url": "https://s.click.aliexpress.com/e/_c4dG2uIF",
-   "img": "assets/products/138.jpg"
+   "img": "assets/products/138.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 139,
@@ -1935,7 +2181,8 @@
    "regular": "",
    "krw": 79088,
    "url": "https://s.click.aliexpress.com/e/_c3FqpqoR",
-   "img": "assets/products/139.jpg"
+   "img": "assets/products/139.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 140,
@@ -1948,7 +2195,8 @@
    "regular": "",
    "krw": 39967,
    "url": "https://s.click.aliexpress.com/e/_c3eydIqF",
-   "img": "assets/products/140.jpg"
+   "img": "assets/products/140.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 141,
@@ -1961,7 +2209,8 @@
    "regular": "",
    "krw": 34537,
    "url": "https://s.click.aliexpress.com/e/_c2JmhniP",
-   "img": "assets/products/141.jpg"
+   "img": "assets/products/141.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 142,
@@ -1974,7 +2223,8 @@
    "regular": "",
    "krw": 60332,
    "url": "https://s.click.aliexpress.com/e/_c3j0iVPD",
-   "img": "assets/products/142.jpg"
+   "img": "assets/products/142.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 143,
@@ -1987,7 +2237,8 @@
    "regular": "",
    "krw": 71540,
    "url": "https://s.click.aliexpress.com/e/_c3d0xIO7",
-   "img": "assets/products/143.jpg"
+   "img": "assets/products/143.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 144,
@@ -2000,7 +2251,8 @@
    "regular": "",
    "krw": 58737,
    "url": "https://s.click.aliexpress.com/e/_c3PsbJrv",
-   "img": "assets/products/144.jpg"
+   "img": "assets/products/144.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 145,
@@ -2013,7 +2265,8 @@
    "regular": "",
    "krw": 39216,
    "url": "https://s.click.aliexpress.com/e/_c3E3znIr",
-   "img": "assets/products/145.jpg"
+   "img": "assets/products/145.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 146,
@@ -2026,7 +2279,8 @@
    "regular": "",
    "krw": 42487,
    "url": "https://s.click.aliexpress.com/e/_c4sf3zxt",
-   "img": "assets/products/146.jpg"
+   "img": "assets/products/146.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 147,
@@ -2039,7 +2293,8 @@
    "regular": "",
    "krw": 11450,
    "url": "https://s.click.aliexpress.com/e/_c44QYPeP",
-   "img": "assets/products/147.jpg"
+   "img": "assets/products/147.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 148,
@@ -2052,7 +2307,8 @@
    "regular": "",
    "krw": 40918,
    "url": "https://s.click.aliexpress.com/e/_c2upf3ZN",
-   "img": "assets/products/148.jpg"
+   "img": "assets/products/148.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 149,
@@ -2065,7 +2321,8 @@
    "regular": "",
    "krw": 24428,
    "url": "https://s.click.aliexpress.com/e/_c2vu9URV",
-   "img": "assets/products/149.jpg"
+   "img": "assets/products/149.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 150,
@@ -2078,7 +2335,8 @@
    "regular": "",
    "krw": 30742,
    "url": "https://s.click.aliexpress.com/e/_c4lUsk4B",
-   "img": "assets/products/150.jpg"
+   "img": "assets/products/150.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 151,
@@ -2091,7 +2349,8 @@
    "regular": "",
    "krw": 45410,
    "url": "https://s.click.aliexpress.com/e/_c4BdaYbH",
-   "img": "assets/products/151.jpg"
+   "img": "assets/products/151.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 152,
@@ -2104,7 +2363,8 @@
    "regular": "",
    "krw": 87146,
    "url": "https://s.click.aliexpress.com/e/_c3bTih8b",
-   "img": "assets/products/152.jpg"
+   "img": "assets/products/152.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 153,
@@ -2117,7 +2377,8 @@
    "regular": "",
    "krw": 43385,
    "url": "https://s.click.aliexpress.com/e/_c40r7qiT",
-   "img": "assets/products/153.jpg"
+   "img": "assets/products/153.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 154,
@@ -2130,7 +2391,8 @@
    "regular": "",
    "krw": 13970,
    "url": "https://s.click.aliexpress.com/e/_c3a0g18b",
-   "img": "assets/products/154.jpg"
+   "img": "assets/products/154.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 155,
@@ -2143,7 +2405,8 @@
    "regular": "",
    "krw": 29201,
    "url": "https://s.click.aliexpress.com/e/_c3IR3p15",
-   "img": "assets/products/155.jpg"
+   "img": "assets/products/155.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 156,
@@ -2156,7 +2419,8 @@
    "regular": "",
    "krw": 20406,
    "url": "https://s.click.aliexpress.com/e/_c2wgoSoB",
-   "img": "assets/products/156.jpg"
+   "img": "assets/products/156.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 157,
@@ -2169,7 +2433,8 @@
    "regular": "",
    "krw": 37433,
    "url": "https://s.click.aliexpress.com/e/_c39yRLLp",
-   "img": "assets/products/157.jpg"
+   "img": "assets/products/157.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 158,
@@ -2182,7 +2447,8 @@
    "regular": "",
    "krw": 80241,
    "url": "https://s.click.aliexpress.com/e/_c3obJNQR",
-   "img": "assets/products/158.jpg"
+   "img": "assets/products/158.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 159,
@@ -2195,7 +2461,8 @@
    "regular": "",
    "krw": 95164,
    "url": "https://s.click.aliexpress.com/e/_c3B6R1c7",
-   "img": "assets/products/159.jpg"
+   "img": "assets/products/159.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 160,
@@ -2208,7 +2475,8 @@
    "regular": "",
    "krw": 14104,
    "url": "https://s.click.aliexpress.com/e/_c3CDzrKP",
-   "img": "assets/products/160.jpg"
+   "img": "assets/products/160.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 161,
@@ -2221,7 +2489,8 @@
    "regular": "",
    "krw": 2883,
    "url": "https://s.click.aliexpress.com/e/_c3FL6RvV",
-   "img": "assets/products/161.jpg"
+   "img": "assets/products/161.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 162,
@@ -2234,7 +2503,8 @@
    "regular": "",
    "krw": 16290,
    "url": "https://s.click.aliexpress.com/e/_c3fiUDJt",
-   "img": "assets/products/162.jpg"
+   "img": "assets/products/162.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 163,
@@ -2247,7 +2517,8 @@
    "regular": "",
    "krw": 13045,
    "url": "https://s.click.aliexpress.com/e/_c2ya7VeP",
-   "img": "assets/products/163.jpg"
+   "img": "assets/products/163.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 164,
@@ -2260,7 +2531,8 @@
    "regular": "",
    "krw": 6167,
    "url": "https://s.click.aliexpress.com/e/_c4bP1Nnp",
-   "img": "assets/products/164.jpg"
+   "img": "assets/products/164.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 165,
@@ -2273,7 +2545,8 @@
    "regular": "",
    "krw": 49633,
    "url": "https://s.click.aliexpress.com/e/_c4O8dLgF",
-   "img": "assets/products/165.jpg"
+   "img": "assets/products/165.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 166,
@@ -2286,7 +2559,8 @@
    "regular": "",
    "krw": 56350,
    "url": "https://s.click.aliexpress.com/e/_c3PIYLmP",
-   "img": "assets/products/166.jpg"
+   "img": "assets/products/166.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 167,
@@ -2299,7 +2573,8 @@
    "regular": "",
    "krw": 91718,
    "url": "https://s.click.aliexpress.com/e/_c4pj8LEX",
-   "img": "assets/products/167.jpg"
+   "img": "assets/products/167.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 168,
@@ -2312,7 +2587,8 @@
    "regular": "",
    "krw": 197875,
    "url": "https://s.click.aliexpress.com/e/_c3oCXklp",
-   "img": "assets/products/168.jpg"
+   "img": "assets/products/168.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 169,
@@ -2325,7 +2601,8 @@
    "regular": "",
    "krw": 60198,
    "url": "https://s.click.aliexpress.com/e/_c44FDKmx",
-   "img": "assets/products/169.jpg"
+   "img": "assets/products/169.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 170,
@@ -2338,7 +2615,8 @@
    "regular": "",
    "krw": 54902,
    "url": "https://s.click.aliexpress.com/e/_c3U3tg7N",
-   "img": "assets/products/170.jpg"
+   "img": "assets/products/170.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 171,
@@ -2351,7 +2629,8 @@
    "regular": "",
    "krw": 9251,
    "url": "https://s.click.aliexpress.com/e/_c4SIVgpt",
-   "img": "assets/products/171.jpg"
+   "img": "assets/products/171.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 172,
@@ -2364,7 +2643,8 @@
    "regular": "",
    "krw": 15606,
    "url": "https://s.click.aliexpress.com/e/_c3LbsERH",
-   "img": "assets/products/172.jpg"
+   "img": "assets/products/172.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 173,
@@ -2377,7 +2657,8 @@
    "regular": "",
    "krw": 12991,
    "url": "https://s.click.aliexpress.com/e/_c4knWWDZ",
-   "img": "assets/products/173.jpg"
+   "img": "assets/products/173.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 174,
@@ -2390,7 +2671,8 @@
    "regular": "",
    "krw": 9211,
    "url": "https://s.click.aliexpress.com/e/_c4NNWdD9",
-   "img": "assets/products/174.jpg"
+   "img": "assets/products/174.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 175,
@@ -2403,7 +2685,8 @@
    "regular": "",
    "krw": 45758,
    "url": "https://s.click.aliexpress.com/e/_c2xoU30T",
-   "img": "assets/products/175.jpg"
+   "img": "assets/products/175.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 176,
@@ -2416,7 +2699,8 @@
    "regular": "",
    "krw": 7615,
    "url": "https://s.click.aliexpress.com/e/_c3yHzenl",
-   "img": "assets/products/176.jpg"
+   "img": "assets/products/176.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 177,
@@ -2429,7 +2713,8 @@
    "regular": "",
    "krw": 42353,
    "url": "https://s.click.aliexpress.com/e/_c4pyL7xh",
-   "img": "assets/products/177.jpg"
+   "img": "assets/products/177.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 178,
@@ -2442,7 +2727,8 @@
    "regular": "",
    "krw": 141512,
    "url": "https://s.click.aliexpress.com/e/_c4XmXtSB",
-   "img": "assets/products/178.jpg"
+   "img": "assets/products/178.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 179,
@@ -2455,7 +2741,8 @@
    "regular": "",
    "krw": 15968,
    "url": "https://s.click.aliexpress.com/e/_c4bf3BFh",
-   "img": "assets/products/179.jpg"
+   "img": "assets/products/179.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 180,
@@ -2468,7 +2755,8 @@
    "regular": "",
    "krw": 54688,
    "url": "https://s.click.aliexpress.com/e/_c3cKFfgV",
-   "img": "assets/products/180.jpg"
+   "img": "assets/products/180.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 181,
@@ -2481,7 +2769,8 @@
    "regular": "",
    "krw": 60975,
    "url": "https://s.click.aliexpress.com/e/_c2xqwc1F",
-   "img": "assets/products/181.jpg"
+   "img": "assets/products/181.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 182,
@@ -2494,7 +2783,8 @@
    "regular": "",
    "krw": 85953,
    "url": "https://s.click.aliexpress.com/e/_c3MjRi1F",
-   "img": "assets/products/182.jpg"
+   "img": "assets/products/182.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 183,
@@ -2507,7 +2797,8 @@
    "regular": "",
    "krw": 53870,
    "url": "https://s.click.aliexpress.com/e/_c430bHBx",
-   "img": "assets/products/183.jpg"
+   "img": "assets/products/183.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 184,
@@ -2520,7 +2811,8 @@
    "regular": "",
    "krw": 44243,
    "url": "https://s.click.aliexpress.com/e/_c33eqtbL",
-   "img": "assets/products/184.jpg"
+   "img": "assets/products/184.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 185,
@@ -2533,7 +2825,8 @@
    "regular": "",
    "krw": 73887,
    "url": "https://s.click.aliexpress.com/e/_c30Shj3F",
-   "img": "assets/products/185.jpg"
+   "img": "assets/products/185.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 186,
@@ -2546,7 +2839,8 @@
    "regular": "",
    "krw": 36668,
    "url": "https://s.click.aliexpress.com/e/_c3wxitkN",
-   "img": "assets/products/186.jpg"
+   "img": "assets/products/186.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 187,
@@ -2559,7 +2853,8 @@
    "regular": "",
    "krw": 23771,
    "url": "https://s.click.aliexpress.com/e/_c40JfTFL",
-   "img": "assets/products/187.jpg"
+   "img": "assets/products/187.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 188,
@@ -2572,7 +2867,8 @@
    "regular": "",
    "krw": 8178,
    "url": "https://s.click.aliexpress.com/e/_c2xAWX0N",
-   "img": "assets/products/188.jpg"
+   "img": "assets/products/188.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 189,
@@ -2585,7 +2881,8 @@
    "regular": "",
    "krw": 31520,
    "url": "https://s.click.aliexpress.com/e/_c3CZrW5b",
-   "img": "assets/products/189.jpg"
+   "img": "assets/products/189.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 190,
@@ -2598,7 +2895,8 @@
    "regular": "",
    "krw": 28651,
    "url": "https://s.click.aliexpress.com/e/_c3XAgh5f",
-   "img": "assets/products/190.jpg"
+   "img": "assets/products/190.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 191,
@@ -2611,7 +2909,8 @@
    "regular": "",
    "krw": 36883,
    "url": "https://s.click.aliexpress.com/e/_c34ZiOjJ",
-   "img": "assets/products/191.jpg"
+   "img": "assets/products/191.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 192,
@@ -2624,7 +2923,8 @@
    "regular": "",
    "krw": 19762,
    "url": "https://s.click.aliexpress.com/e/_c3yx9dw1",
-   "img": "assets/products/192.jpg"
+   "img": "assets/products/192.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 193,
@@ -2637,7 +2937,8 @@
    "regular": "",
    "krw": 62946,
    "url": "https://s.click.aliexpress.com/e/_c2uSwtzn",
-   "img": "assets/products/193.jpg"
+   "img": "assets/products/193.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 194,
@@ -2650,7 +2951,8 @@
    "regular": "",
    "krw": 73846,
    "url": "https://s.click.aliexpress.com/e/_c3jGX5PF",
-   "img": "assets/products/194.jpg"
+   "img": "assets/products/194.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 195,
@@ -2663,7 +2965,8 @@
    "regular": "",
    "krw": 21545,
    "url": "https://s.click.aliexpress.com/e/_c3Qfs43f",
-   "img": "assets/products/195.jpg"
+   "img": "assets/products/195.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 196,
@@ -2676,7 +2979,8 @@
    "regular": "",
    "krw": 33209,
    "url": "https://s.click.aliexpress.com/e/_c39JFwmd",
-   "img": "assets/products/196.jpg"
+   "img": "assets/products/196.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 197,
@@ -2689,7 +2993,8 @@
    "regular": "",
    "krw": 57865,
    "url": "https://s.click.aliexpress.com/e/_c3oBVV5r",
-   "img": "assets/products/197.jpg"
+   "img": "assets/products/197.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 198,
@@ -2702,7 +3007,8 @@
    "regular": "",
    "krw": 174560,
    "url": "https://s.click.aliexpress.com/e/_c33rx4vj",
-   "img": "assets/products/198.jpg"
+   "img": "assets/products/198.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 199,
@@ -2715,7 +3021,8 @@
    "regular": "",
    "krw": 13380,
    "url": "https://s.click.aliexpress.com/e/_c3kyXlXL",
-   "img": "assets/products/199.jpg"
+   "img": "assets/products/199.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 200,
@@ -2728,7 +3035,8 @@
    "regular": "",
    "krw": 40141,
    "url": "https://s.click.aliexpress.com/e/_c3uzFLlR",
-   "img": "assets/products/200.jpg"
+   "img": "assets/products/200.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 201,
@@ -2741,7 +3049,8 @@
    "regular": "",
    "krw": 46831,
    "url": "https://s.click.aliexpress.com/e/_c3pBFHu9",
-   "img": "assets/products/201.jpg"
+   "img": "assets/products/201.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 202,
@@ -2754,7 +3063,8 @@
    "regular": "",
    "krw": 33250,
    "url": "https://s.click.aliexpress.com/e/_c36BXJNf",
-   "img": "assets/products/202.jpg"
+   "img": "assets/products/202.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 203,
@@ -2767,7 +3077,8 @@
    "regular": "",
    "krw": 37915,
    "url": "https://s.click.aliexpress.com/e/_c45Iuxnx",
-   "img": "assets/products/203.jpg"
+   "img": "assets/products/203.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 204,
@@ -2780,7 +3091,8 @@
    "regular": "",
    "krw": 26305,
    "url": "https://s.click.aliexpress.com/e/_c3WoiTqv",
-   "img": "assets/products/204.jpg"
+   "img": "assets/products/204.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 205,
@@ -2793,7 +3105,8 @@
    "regular": "",
    "krw": 45866,
    "url": "https://s.click.aliexpress.com/e/_c42CBcez",
-   "img": "assets/products/205.jpg"
+   "img": "assets/products/205.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 206,
@@ -2806,7 +3119,8 @@
    "regular": "",
    "krw": 50960,
    "url": "https://s.click.aliexpress.com/e/_c4rgZiAd",
-   "img": "assets/products/206.jpg"
+   "img": "assets/products/206.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 207,
@@ -2819,7 +3133,8 @@
    "regular": "",
    "krw": 61632,
    "url": "https://s.click.aliexpress.com/e/_c4qIPlj3",
-   "img": "assets/products/207.jpg"
+   "img": "assets/products/207.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 208,
@@ -2832,7 +3147,8 @@
    "regular": "",
    "krw": 23194,
    "url": "https://s.click.aliexpress.com/e/_c2xY0QtT",
-   "img": "assets/products/208.jpg"
+   "img": "assets/products/208.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 209,
@@ -2845,7 +3161,8 @@
    "regular": "",
    "krw": 12375,
    "url": "https://s.click.aliexpress.com/e/_c2zSpHJ7",
-   "img": "assets/products/209.jpg"
+   "img": "assets/products/209.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 210,
@@ -2858,7 +3175,8 @@
    "regular": "",
    "krw": 56310,
    "url": "https://s.click.aliexpress.com/e/_c3yglhFb",
-   "img": "assets/products/210.jpg"
+   "img": "assets/products/210.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 211,
@@ -2871,7 +3189,8 @@
    "regular": "",
    "krw": 29750,
    "url": "https://s.click.aliexpress.com/e/_c41hokXJ",
-   "img": "assets/products/211.jpg"
+   "img": "assets/products/211.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 212,
@@ -2884,7 +3203,8 @@
    "regular": "",
    "krw": 19910,
    "url": "https://s.click.aliexpress.com/e/_c4CRdPiZ",
-   "img": "assets/products/212.jpg"
+   "img": "assets/products/212.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 213,
@@ -2897,7 +3217,8 @@
    "regular": "",
    "krw": 89090,
    "url": "https://s.click.aliexpress.com/e/_c4P0O9Wh",
-   "img": "assets/products/213.jpg"
+   "img": "assets/products/213.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 214,
@@ -2910,7 +3231,8 @@
    "regular": "",
    "krw": 136819,
    "url": "https://s.click.aliexpress.com/e/_c3B2eggt",
-   "img": "assets/products/214.jpg"
+   "img": "assets/products/214.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 215,
@@ -2923,7 +3245,8 @@
    "regular": "",
    "krw": 10230,
    "url": "https://s.click.aliexpress.com/e/_c2zqgTCl",
-   "img": "assets/products/215.jpg"
+   "img": "assets/products/215.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 216,
@@ -2936,7 +3259,8 @@
    "regular": "",
    "krw": 30313,
    "url": "https://s.click.aliexpress.com/e/_c3Ep11wh",
-   "img": "assets/products/216.jpg"
+   "img": "assets/products/216.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 217,
@@ -2949,7 +3273,8 @@
    "regular": "",
    "krw": 70481,
    "url": "https://s.click.aliexpress.com/e/_c4dSKB85",
-   "img": "assets/products/217.jpg"
+   "img": "assets/products/217.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 218,
@@ -2962,7 +3287,8 @@
    "regular": "",
    "krw": 158391,
    "url": "https://s.click.aliexpress.com/e/_c4m5p2Vb",
-   "img": "assets/products/218.jpg"
+   "img": "assets/products/218.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 219,
@@ -2975,7 +3301,8 @@
    "regular": "",
    "krw": 17577,
    "url": "https://s.click.aliexpress.com/e/_c3duDzfL",
-   "img": "assets/products/219.jpg"
+   "img": "assets/products/219.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 220,
@@ -2988,7 +3315,8 @@
    "regular": "",
    "krw": 39095,
    "url": "https://s.click.aliexpress.com/e/_c4toaptX",
-   "img": "assets/products/220.jpg"
+   "img": "assets/products/220.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 221,
@@ -3001,7 +3329,8 @@
    "regular": "",
    "krw": 46107,
    "url": "https://s.click.aliexpress.com/e/_c3hTFuRf",
-   "img": "assets/products/221.jpg"
+   "img": "assets/products/221.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 222,
@@ -3014,7 +3343,8 @@
    "regular": "",
    "krw": 9667,
    "url": "https://s.click.aliexpress.com/e/_c3RHclzR",
-   "img": "assets/products/222.jpg"
+   "img": "assets/products/222.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 223,
@@ -3027,7 +3357,8 @@
    "regular": "",
    "krw": 441496,
    "url": "https://s.click.aliexpress.com/e/_c4PJLCQ9",
-   "img": "assets/products/223.jpg"
+   "img": "assets/products/223.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 224,
@@ -3040,7 +3371,8 @@
    "regular": "",
    "krw": 59045,
    "url": "https://s.click.aliexpress.com/e/_c3zFQK65",
-   "img": "assets/products/224.jpg"
+   "img": "assets/products/224.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 225,
@@ -3053,7 +3385,8 @@
    "regular": "",
    "krw": 65963,
    "url": "https://s.click.aliexpress.com/e/_c4XsqxG5",
-   "img": "assets/products/225.jpg"
+   "img": "assets/products/225.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 226,
@@ -3066,7 +3399,8 @@
    "regular": "",
    "krw": 47247,
    "url": "https://s.click.aliexpress.com/e/_c37l3hDR",
-   "img": "assets/products/226.jpg"
+   "img": "assets/products/226.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 227,
@@ -3079,7 +3413,8 @@
    "regular": "",
    "krw": 34215,
    "url": "https://s.click.aliexpress.com/e/_c4kZVFtX",
-   "img": "assets/products/227.jpg"
+   "img": "assets/products/227.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 228,
@@ -3092,7 +3427,8 @@
    "regular": "",
    "krw": 12831,
    "url": "https://s.click.aliexpress.com/e/_c2JLmXvR",
-   "img": "assets/products/228.jpg"
+   "img": "assets/products/228.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 229,
@@ -3105,7 +3441,8 @@
    "regular": "",
    "krw": 101076,
    "url": "https://s.click.aliexpress.com/e/_c35T3C25",
-   "img": "assets/products/229.jpg"
+   "img": "assets/products/229.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 230,
@@ -3118,7 +3455,8 @@
    "regular": "",
    "krw": 19601,
    "url": "https://s.click.aliexpress.com/e/_c3QoQqup",
-   "img": "assets/products/230.jpg"
+   "img": "assets/products/230.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 231,
@@ -3131,7 +3469,8 @@
    "regular": "",
    "krw": 122487,
    "url": "https://s.click.aliexpress.com/e/_c2zMkmgh",
-   "img": "assets/products/231.jpg"
+   "img": "assets/products/231.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 232,
@@ -3144,7 +3483,8 @@
    "regular": "",
    "krw": 25259,
    "url": "https://s.click.aliexpress.com/e/_c3K5hq0Z",
-   "img": "assets/products/232.jpg"
+   "img": "assets/products/232.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 233,
@@ -3157,7 +3497,8 @@
    "regular": "",
    "krw": 88192,
    "url": "https://s.click.aliexpress.com/e/_c4T2agrB",
-   "img": "assets/products/233.jpg"
+   "img": "assets/products/233.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 234,
@@ -3170,7 +3511,8 @@
    "regular": "",
    "krw": 29764,
    "url": "https://s.click.aliexpress.com/e/_c3wvg0jP",
-   "img": "assets/products/234.jpg"
+   "img": "assets/products/234.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 235,
@@ -3183,7 +3525,8 @@
    "regular": "",
    "krw": 16504,
    "url": "https://s.click.aliexpress.com/e/_c3GiIBEh",
-   "img": "assets/products/235.jpg"
+   "img": "assets/products/235.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 236,
@@ -3196,7 +3539,8 @@
    "regular": "",
    "krw": 46938,
    "url": "https://s.click.aliexpress.com/e/_c3CNI3TT",
-   "img": "assets/products/236.jpg"
+   "img": "assets/products/236.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 237,
@@ -3209,7 +3553,8 @@
    "regular": "",
    "krw": 17335,
    "url": "https://s.click.aliexpress.com/e/_c4o0XdxT",
-   "img": "assets/products/237.jpg"
+   "img": "assets/products/237.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 238,
@@ -3222,7 +3567,8 @@
    "regular": "",
    "krw": 10793,
    "url": "https://s.click.aliexpress.com/e/_c4FFf58H",
-   "img": "assets/products/238.jpg"
+   "img": "assets/products/238.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 239,
@@ -3235,7 +3581,8 @@
    "regular": "",
    "krw": 4170,
    "url": "https://s.click.aliexpress.com/e/_c33sX2sD",
-   "img": "assets/products/239.jpg"
+   "img": "assets/products/239.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 240,
@@ -3248,7 +3595,8 @@
    "regular": "",
    "krw": 23556,
    "url": "https://s.click.aliexpress.com/e/_c3xRMKPf",
-   "img": "assets/products/240.jpg"
+   "img": "assets/products/240.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 241,
@@ -3261,7 +3609,8 @@
    "regular": "",
    "krw": 21907,
    "url": "https://s.click.aliexpress.com/e/_c43GysCv",
-   "img": "assets/products/241.jpg"
+   "img": "assets/products/241.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 242,
@@ -3274,7 +3623,8 @@
    "regular": "",
    "krw": 25755,
    "url": "https://s.click.aliexpress.com/e/_c37BmEbB",
-   "img": "assets/products/242.jpg"
+   "img": "assets/products/242.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 243,
@@ -3287,7 +3637,8 @@
    "regular": "",
    "krw": 7803,
    "url": "https://s.click.aliexpress.com/e/_c4qe041L",
-   "img": "assets/products/243.jpg"
+   "img": "assets/products/243.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 244,
@@ -3300,7 +3651,8 @@
    "regular": "",
    "krw": 12294,
    "url": "https://s.click.aliexpress.com/e/_c3B7JKp7",
-   "img": "assets/products/244.jpg"
+   "img": "assets/products/244.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 245,
@@ -3313,7 +3665,8 @@
    "regular": "",
    "krw": 20808,
    "url": "https://s.click.aliexpress.com/e/_c3b5HgQz",
-   "img": "assets/products/245.jpg"
+   "img": "assets/products/245.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 246,
@@ -3326,7 +3679,8 @@
    "regular": "",
    "krw": 19561,
    "url": "https://s.click.aliexpress.com/e/_c4lxU9Vf",
-   "img": "assets/products/246.jpg"
+   "img": "assets/products/246.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 247,
@@ -3339,7 +3693,8 @@
    "regular": "",
    "krw": 13219,
    "url": "https://s.click.aliexpress.com/e/_c4mDearn",
-   "img": "assets/products/247.jpg"
+   "img": "assets/products/247.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 248,
@@ -3352,7 +3707,8 @@
    "regular": "",
    "krw": 13488,
    "url": "https://s.click.aliexpress.com/e/_c31yG6GD",
-   "img": "assets/products/248.jpg"
+   "img": "assets/products/248.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 249,
@@ -3365,7 +3721,8 @@
    "regular": "",
    "krw": 16115,
    "url": "https://s.click.aliexpress.com/e/_c4nxLmkh",
-   "img": "assets/products/249.jpg"
+   "img": "assets/products/249.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 250,
@@ -3378,7 +3735,8 @@
    "regular": "",
    "krw": 37272,
    "url": "https://s.click.aliexpress.com/e/_c3ZCbWut",
-   "img": "assets/products/250.jpg"
+   "img": "assets/products/250.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 251,
@@ -3391,7 +3749,8 @@
    "regular": "",
    "krw": 55505,
    "url": "https://s.click.aliexpress.com/e/_c3Qp64qV",
-   "img": "assets/products/251.jpg"
+   "img": "assets/products/251.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 252,
@@ -3404,7 +3763,8 @@
    "regular": "",
    "krw": 96477,
    "url": "https://s.click.aliexpress.com/e/_c3GaiV8z",
-   "img": "assets/products/252.jpg"
+   "img": "assets/products/252.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 253,
@@ -3417,7 +3777,8 @@
    "regular": "",
    "krw": 28396,
    "url": "https://s.click.aliexpress.com/e/_c34fDy5L",
-   "img": "assets/products/253.jpg"
+   "img": "assets/products/253.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 254,
@@ -3430,7 +3791,8 @@
    "regular": "",
    "krw": 8594,
    "url": "https://s.click.aliexpress.com/e/_c3NM1pK1",
-   "img": "assets/products/254.jpg"
+   "img": "assets/products/254.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 255,
@@ -3443,7 +3805,8 @@
    "regular": "",
    "krw": 14158,
    "url": "https://s.click.aliexpress.com/e/_c2uMuyRr",
-   "img": "assets/products/255.jpg"
+   "img": "assets/products/255.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 256,
@@ -3456,7 +3819,8 @@
    "regular": "",
    "krw": 22645,
    "url": "https://s.click.aliexpress.com/e/_c2RXSaD3",
-   "img": "assets/products/256.jpg"
+   "img": "assets/products/256.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 257,
@@ -3469,7 +3833,8 @@
    "regular": "",
    "krw": 19869,
    "url": "https://s.click.aliexpress.com/e/_c4The7mv",
-   "img": "assets/products/257.jpg"
+   "img": "assets/products/257.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 258,
@@ -3482,7 +3847,8 @@
    "regular": "",
    "krw": 42501,
    "url": "https://s.click.aliexpress.com/e/_c36UZvyV",
-   "img": "assets/products/258.jpg"
+   "img": "assets/products/258.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 259,
@@ -3495,7 +3861,8 @@
    "regular": "",
    "krw": 37097,
    "url": "https://s.click.aliexpress.com/e/_c3GGlWc1",
-   "img": "assets/products/259.jpg"
+   "img": "assets/products/259.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 260,
@@ -3508,7 +3875,8 @@
    "regular": "",
    "krw": 37459,
    "url": "https://s.click.aliexpress.com/e/_c3ul4wml",
-   "img": "assets/products/260.jpg"
+   "img": "assets/products/260.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 261,
@@ -3521,7 +3889,8 @@
    "regular": "",
    "krw": 12562,
    "url": "https://s.click.aliexpress.com/e/_c4oYihUN",
-   "img": "assets/products/261.jpg"
+   "img": "assets/products/261.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 262,
@@ -3534,7 +3903,8 @@
    "regular": "",
    "krw": 127796,
    "url": "https://s.click.aliexpress.com/e/_c3acquQ5",
-   "img": "assets/products/262.jpg"
+   "img": "assets/products/262.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 263,
@@ -3547,7 +3917,8 @@
    "regular": "",
    "krw": 522394,
    "url": "https://s.click.aliexpress.com/e/_c4ETWE8v",
-   "img": "assets/products/263.jpg"
+   "img": "assets/products/263.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 264,
@@ -3560,7 +3931,8 @@
    "regular": "",
    "krw": 383805,
    "url": "https://s.click.aliexpress.com/e/_c3O1RJjx",
-   "img": "assets/products/264.jpg"
+   "img": "assets/products/264.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 265,
@@ -3573,7 +3945,8 @@
    "regular": "",
    "krw": 265595,
    "url": "https://s.click.aliexpress.com/e/_c3MzzvBF",
-   "img": "assets/products/265.jpg"
+   "img": "assets/products/265.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 266,
@@ -3586,7 +3959,8 @@
    "regular": "",
    "krw": 596603,
    "url": "https://s.click.aliexpress.com/e/_c38qIE3r",
-   "img": "assets/products/266.jpg"
+   "img": "assets/products/266.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 267,
@@ -3599,7 +3973,8 @@
    "regular": "",
    "krw": 340406,
    "url": "https://s.click.aliexpress.com/e/_c3axHSMh",
-   "img": "assets/products/267.jpg"
+   "img": "assets/products/267.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 268,
@@ -3612,7 +3987,8 @@
    "regular": "",
    "krw": 310294,
    "url": "https://s.click.aliexpress.com/e/_c4Ds0Vsd",
-   "img": "assets/products/268.jpg"
+   "img": "assets/products/268.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 269,
@@ -3625,7 +4001,8 @@
    "regular": "",
    "krw": 517796,
    "url": "https://s.click.aliexpress.com/e/_c3ZMgIY1",
-   "img": "assets/products/269.jpg"
+   "img": "assets/products/269.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 270,
@@ -3638,7 +4015,8 @@
    "regular": "",
    "krw": 414601,
    "url": "https://s.click.aliexpress.com/e/_c443pUkZ",
-   "img": "assets/products/270.jpg"
+   "img": "assets/products/270.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 271,
@@ -3651,7 +4029,8 @@
    "regular": "",
    "krw": 277795,
    "url": "https://s.click.aliexpress.com/e/_c3PVZvDn",
-   "img": "assets/products/271.jpg"
+   "img": "assets/products/271.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 272,
@@ -3664,7 +4043,8 @@
    "regular": "",
    "krw": 72103,
    "url": "https://s.click.aliexpress.com/e/_c4SaTg9L",
-   "img": "assets/products/272.jpg"
+   "img": "assets/products/272.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 273,
@@ -3677,7 +4057,8 @@
    "regular": "",
    "krw": 30501,
    "url": "https://s.click.aliexpress.com/e/_c4UwZcsp",
-   "img": "assets/products/273.jpg"
+   "img": "assets/products/273.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 274,
@@ -3690,7 +4071,8 @@
    "regular": "",
    "krw": 23449,
    "url": "https://s.click.aliexpress.com/e/_c2IxR4E5",
-   "img": "assets/products/274.jpg"
+   "img": "assets/products/274.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 275,
@@ -3703,7 +4085,8 @@
    "regular": "",
    "krw": 31507,
    "url": "https://s.click.aliexpress.com/e/_c348wi7X",
-   "img": "assets/products/275.jpg"
+   "img": "assets/products/275.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 276,
@@ -3716,7 +4099,8 @@
    "regular": "",
    "krw": 65802,
    "url": "https://s.click.aliexpress.com/e/_c4BdR5mD",
-   "img": "assets/products/276.jpg"
+   "img": "assets/products/276.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 277,
@@ -3729,7 +4113,8 @@
    "regular": "",
    "krw": 17952,
    "url": "https://s.click.aliexpress.com/e/_c3sD0Cpx",
-   "img": "assets/products/277.jpg"
+   "img": "assets/products/277.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 278,
@@ -3742,7 +4127,8 @@
    "regular": "",
    "krw": 7897,
    "url": "https://s.click.aliexpress.com/e/_c4oNZg8t",
-   "img": "assets/products/278.jpg"
+   "img": "assets/products/278.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 279,
@@ -3755,7 +4141,8 @@
    "regular": "",
    "krw": 34094,
    "url": "https://s.click.aliexpress.com/e/_c37ngDTL",
-   "img": "assets/products/279.jpg"
+   "img": "assets/products/279.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 280,
@@ -3768,7 +4155,8 @@
    "regular": "",
    "krw": 7106,
    "url": "https://s.click.aliexpress.com/e/_c4mw3fLx",
-   "img": "assets/products/280.jpg"
+   "img": "assets/products/280.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 281,
@@ -3781,7 +4169,8 @@
    "regular": "",
    "krw": 14547,
    "url": "https://s.click.aliexpress.com/e/_c31oVI93",
-   "img": "assets/products/281.jpg"
+   "img": "assets/products/281.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 282,
@@ -3794,7 +4183,8 @@
    "regular": "",
    "krw": 33397,
    "url": "https://s.click.aliexpress.com/e/_c4LsKf0z",
-   "img": "assets/products/282.jpg"
+   "img": "assets/products/282.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 283,
@@ -3807,7 +4197,8 @@
    "regular": "",
    "krw": 22055,
    "url": "https://s.click.aliexpress.com/e/_c35bz9QZ",
-   "img": "assets/products/283.jpg"
+   "img": "assets/products/283.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 284,
@@ -3820,7 +4211,8 @@
    "regular": "",
    "krw": 31399,
    "url": "https://s.click.aliexpress.com/e/_c2uL3U6H",
-   "img": "assets/products/284.jpg"
+   "img": "assets/products/284.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 285,
@@ -3833,7 +4225,8 @@
    "regular": "",
    "krw": 96397,
    "url": "https://s.click.aliexpress.com/e/_c4okiQLr",
-   "img": "assets/products/285.jpg"
+   "img": "assets/products/285.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 286,
@@ -3846,7 +4239,8 @@
    "regular": "",
    "krw": 89546,
    "url": "https://s.click.aliexpress.com/e/_c4Wa4yc1",
-   "img": "assets/products/286.jpg"
+   "img": "assets/products/286.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 287,
@@ -3859,7 +4253,8 @@
    "regular": "",
    "krw": 153511,
    "url": "https://s.click.aliexpress.com/e/_c3CoDHEp",
-   "img": "assets/products/287.jpg"
+   "img": "assets/products/287.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 288,
@@ -3872,7 +4267,8 @@
    "regular": "",
    "krw": 61096,
    "url": "https://s.click.aliexpress.com/e/_c3szSg3f",
-   "img": "assets/products/288.jpg"
+   "img": "assets/products/288.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 289,
@@ -3885,7 +4281,8 @@
    "regular": "",
    "krw": 34899,
    "url": "https://s.click.aliexpress.com/e/_c4tGsgil",
-   "img": "assets/products/289.jpg"
+   "img": "assets/products/289.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 290,
@@ -3898,7 +4295,8 @@
    "regular": "",
    "krw": 78405,
    "url": "https://s.click.aliexpress.com/e/_c3Tu3fC5",
-   "img": "assets/products/290.jpg"
+   "img": "assets/products/290.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 291,
@@ -3911,7 +4309,8 @@
    "regular": "",
    "krw": 52301,
    "url": "https://s.click.aliexpress.com/e/_c4LYbRFL",
-   "img": "assets/products/291.jpg"
+   "img": "assets/products/291.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 292,
@@ -3924,7 +4323,8 @@
    "regular": "",
    "krw": 57704,
    "url": "https://s.click.aliexpress.com/e/_c3k0figt",
-   "img": "assets/products/292.jpg"
+   "img": "assets/products/292.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 293,
@@ -3937,7 +4337,8 @@
    "regular": "",
    "krw": 62906,
    "url": "https://s.click.aliexpress.com/e/_c41tsqrf",
-   "img": "assets/products/293.jpg"
+   "img": "assets/products/293.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 294,
@@ -3950,7 +4351,8 @@
    "regular": "",
    "krw": 68095,
    "url": "https://s.click.aliexpress.com/e/_c31K7cLB",
-   "img": "assets/products/294.jpg"
+   "img": "assets/products/294.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 295,
@@ -3963,7 +4365,8 @@
    "regular": "",
    "krw": 90806,
    "url": "https://s.click.aliexpress.com/e/_c4bLWfpn",
-   "img": "assets/products/295.jpg"
+   "img": "assets/products/295.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 296,
@@ -3976,7 +4379,8 @@
    "regular": "",
    "krw": 115998,
    "url": "https://s.click.aliexpress.com/e/_c2JL94BP",
-   "img": "assets/products/296.jpg"
+   "img": "assets/products/296.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 297,
@@ -3989,7 +4393,8 @@
    "regular": "",
    "krw": 42997,
    "url": "https://s.click.aliexpress.com/e/_c3Zvp5zB",
-   "img": "assets/products/297.jpg"
+   "img": "assets/products/297.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 298,
@@ -4002,7 +4407,8 @@
    "regular": "",
    "krw": 53106,
    "url": "https://s.click.aliexpress.com/e/_c43ZpieV",
-   "img": "assets/products/298.jpg"
+   "img": "assets/products/298.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 299,
@@ -4015,7 +4421,8 @@
    "regular": "",
    "krw": 44203,
    "url": "https://s.click.aliexpress.com/e/_c4BUFtS1",
-   "img": "assets/products/299.jpg"
+   "img": "assets/products/299.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 300,
@@ -4028,7 +4435,8 @@
    "regular": "",
    "krw": 76300,
    "url": "https://s.click.aliexpress.com/e/_c4OUagvF",
-   "img": "assets/products/300.jpg"
+   "img": "assets/products/300.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 301,
@@ -4041,7 +4449,8 @@
    "regular": "",
    "krw": 52703,
    "url": "https://s.click.aliexpress.com/e/_c3u5IvA1",
-   "img": "assets/products/301.jpg"
+   "img": "assets/products/301.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 302,
@@ -4054,7 +4463,8 @@
    "regular": "",
    "krw": 46697,
    "url": "https://s.click.aliexpress.com/e/_c3jvFgKV",
-   "img": "assets/products/302.jpg"
+   "img": "assets/products/302.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 303,
@@ -4067,7 +4477,8 @@
    "regular": "",
    "krw": 39605,
    "url": "https://s.click.aliexpress.com/e/_c4aGNl21",
-   "img": "assets/products/303.jpg"
+   "img": "assets/products/303.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 304,
@@ -4080,7 +4491,8 @@
    "regular": "",
    "krw": 46697,
    "url": "https://s.click.aliexpress.com/e/_c3IJwUCZ",
-   "img": "assets/products/304.jpg"
+   "img": "assets/products/304.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 305,
@@ -4093,7 +4505,8 @@
    "regular": "",
    "krw": 72103,
    "url": "https://s.click.aliexpress.com/e/_c4MGPPKv",
-   "img": "assets/products/305.jpg"
+   "img": "assets/products/305.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 306,
@@ -4106,7 +4519,8 @@
    "regular": "",
    "krw": 52596,
    "url": "https://s.click.aliexpress.com/e/_c4KqiWUZ",
-   "img": "assets/products/306.jpg"
+   "img": "assets/products/306.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 307,
@@ -4119,7 +4533,8 @@
    "regular": "",
    "krw": 6543,
    "url": "https://s.click.aliexpress.com/e/_c4qZM8I5",
-   "img": "assets/products/307.jpg"
+   "img": "assets/products/307.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 308,
@@ -4132,7 +4547,8 @@
    "regular": "",
    "krw": 8232,
    "url": "https://s.click.aliexpress.com/e/_c3PqGRnF",
-   "img": "assets/products/308.jpg"
+   "img": "assets/products/308.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 309,
@@ -4145,7 +4561,8 @@
    "regular": "",
    "krw": 12656,
    "url": "https://s.click.aliexpress.com/e/_c2J7qTfx",
-   "img": "assets/products/309.jpg"
+   "img": "assets/products/309.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 310,
@@ -4158,7 +4575,8 @@
    "regular": "",
    "krw": 37151,
    "url": "https://s.click.aliexpress.com/e/_c3rqhds9",
-   "img": "assets/products/310.jpg"
+   "img": "assets/products/310.jpg",
+   "verifiedInUse": false
   },
   {
    "n": 311,
@@ -4171,8 +4589,17 @@
    "regular": "",
    "krw": 9894,
    "url": "https://s.click.aliexpress.com/e/_c36pVQbf",
-   "img": "assets/products/311.jpg"
+   "img": "assets/products/311.jpg",
+   "verifiedInUse": false
   }
  ],
- "statsCheckedAt": "2026-12-17"
+ "statsCheckedAt": "2026-12-17",
+ "priceChecked": "2026-12-17",
+ "meta": {
+  "priceChecked": "2026-12-17",
+  "priceCheckedNote": "알리익스프레스 판매 페이지에서 판매가를 마지막으로 확인한 날짜입니다. 옵션·세일·환율에 따라 결제 시점 금액은 달라질 수 있습니다.",
+  "affiliateDisclosure": "알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받을 수 있습니다.",
+  "verifiedInUse": [],
+  "productCount": 311
+ }
 }

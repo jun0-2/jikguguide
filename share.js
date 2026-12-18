@@ -42,6 +42,144 @@
 
   var SITE = 'https://jikguguide.com';
 
+  /* ====================================================================
+     0. GA4 이벤트 (JGTrack) — 사이트 공통
+        view_item · select_item · affiliate_click · coupon_copy
+        site_search · filter_use · share_click · calculator_use
+     모든 이벤트에 item_id · item_name · item_category · placement(또는
+     item_list_name) · traffic_source 를 함께 보낸다.
+     ==================================================================== */
+  var JGTrack = (function () {
+    var TRAFFIC_KEY = 'jg-traffic';
+    var trafficCache = null;
+
+    function qs(name) {
+      try {
+        return new URLSearchParams(location.search).get(name) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function computeTraffic() {
+      var src = qs('utm_source');
+      var med = qs('utm_medium');
+      if (src) return 'utm:' + src + (med ? '/' + med : '');
+      var ref = document.referrer || '';
+      if (!ref) return 'direct';
+      var host = '';
+      try { host = new URL(ref).hostname.replace(/^www\./, ''); } catch (e) { host = ''; }
+      if (!host) return 'direct';
+      if (/^localhost$|^127\./.test(host) || host === location.hostname) return 'internal';
+      if (/google\./.test(host)) return 'referrer:google';
+      if (/naver\./.test(host)) return 'referrer:naver';
+      if (/youtube\.|youtu\.be/.test(host)) return 'referrer:youtube';
+      if (/instagram\./.test(host)) return 'referrer:instagram';
+      if (/facebook\.|fb\.me/.test(host)) return 'referrer:facebook';
+      if (/(^|\.)x\.com$|twitter\.|t\.co$/.test(host)) return 'referrer:x';
+      if (/daum\.|kakao|band\./.test(host)) return 'referrer:daum';
+      if (/linktr\.ee/.test(host)) return 'referrer:linktree';
+      return 'referrer:' + host;
+    }
+
+    /* 세션 첫 진입의 유입 경로를 유지한다(내부 이동으로 referrer 가 사라져도 같은 값). */
+    function traffic() {
+      if (trafficCache) return trafficCache;
+      var stored = '';
+      try { stored = sessionStorage.getItem(TRAFFIC_KEY) || ''; } catch (e) { stored = ''; }
+      var now = computeTraffic();
+      if (!stored || (now !== 'direct' && now !== 'internal')) {
+        trafficCache = now;
+        try { sessionStorage.setItem(TRAFFIC_KEY, now); } catch (e) {}
+      } else {
+        trafficCache = stored;
+      }
+      return trafficCache;
+    }
+
+    function pageItem() {
+      var b = document.body;
+      if (!b || !b.getAttribute) return null;
+      var id = b.getAttribute('data-jg-item-id');
+      if (!id) return null;
+      return {
+        item_id: id,
+        item_name: b.getAttribute('data-jg-item-name') || '',
+        item_category: b.getAttribute('data-jg-item-category') || '',
+        placement: b.getAttribute('data-jg-placement') || 'product_page'
+      };
+    }
+
+    /* 클릭 대상에서 상품 정보를 찾는다: data 속성 → /p/{n}/ 링크 → 페이지 상품 */
+    function itemAt(el) {
+      var out = {};
+      var box = el && el.closest ? el.closest('[data-item-id]') : null;
+      if (box) {
+        out.item_id = box.getAttribute('data-item-id') || '';
+        out.item_name = box.getAttribute('data-item-name') || '';
+        out.item_category = box.getAttribute('data-item-category') || '';
+        out.placement = box.getAttribute('data-placement') || box.getAttribute('data-jg-placement') || '';
+        out.item_list_name = box.getAttribute('data-item-list-name') || box.getAttribute('data-list-name') || '';
+      } else {
+        var a = el && el.closest ? el.closest('a[href*="/p/"]') : null;
+        var m = a ? String(a.getAttribute('href') || '').match(/\/p\/(\d+)\//) : null;
+        if (m) out.item_id = m[1];
+      }
+      var page = pageItem();
+      if (page) {
+        for (var k in page) {
+          if (!out[k]) out[k] = page[k];
+        }
+      }
+      return out;
+    }
+
+    function normalize(params) {
+      var out = {};
+      for (var k in params) {
+        if (!Object.prototype.hasOwnProperty.call(params, k)) continue;
+        var v = params[k];
+        if (v === undefined || v === null || v === '') continue;
+        out[k] = v;
+      }
+      if (!out.traffic_source) out.traffic_source = traffic();
+      if (!out.placement && out.item_list_name) out.placement = out.item_list_name;
+      return out;
+    }
+
+    function send(name, params) {
+      var payload = normalize(params || {});
+      if (typeof window.gtag === 'function') window.gtag('event', name, payload);
+      return payload;
+    }
+
+    /* 상품 링크 클릭 — select_item + (제휴 링크면) affiliate_click */
+    function productClick(el, placement) {
+      var p = itemAt(el);
+      if (placement) p.placement = placement;
+      var a = el && el.closest ? el.closest('a[href]') : null;
+      var href = a ? a.getAttribute('href') || '' : '';
+      p.link_url = href;
+      if (p.item_id || p.item_name) send('select_item', p);
+      if (/s\.click\.aliexpress\.com|aliexpress\.com/.test(href)) {
+        p.affiliate_network = 'aliexpress';
+        send('affiliate_click', p);
+      }
+      return p;
+    }
+
+    return {
+      traffic: traffic,
+      itemAt: itemAt,
+      pageItem: pageItem,
+      normalize: normalize,
+      send: send,
+      productClick: productClick
+    };
+  })();
+
+  window.JGTrack = JGTrack;
+
   function ts(iso) { return Date.parse(iso); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function esc(s) {
@@ -317,21 +455,25 @@
     return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   }
 
+  /* 공유 클릭 — share_click (method: navigator_share / copy_link / copy_line) */
   function track(method, d, extra) {
-    if (typeof window.gtag !== 'function') return;
-    var opts = {
+    var page = JGTrack.itemAt(document.body) || {};
+    var params = {
       method: method,
-      content_type: d.type,
-      item_id: d.id,
-      item_name: String(d.title).slice(0, 90),
-      link_url: d.url
+      content_type: d.type || 'page',
+      item_id: d.id || page.item_id || '',
+      item_name: String(d.title || page.item_name || '').slice(0, 90),
+      item_category: page.item_category || '',
+      item_list_name: page.item_list_name || '',
+      link_url: d.url,
+      placement: 'share_bar'
     };
     if (extra) {
       for (var k in extra) {
-        if (Object.prototype.hasOwnProperty.call(extra, k)) opts[k] = extra[k];
+        if (Object.prototype.hasOwnProperty.call(extra, k)) params[k] = extra[k];
       }
     }
-    window.gtag('event', 'share', opts);
+    JGTrack.send('share_click', params);
   }
 
   var COPY_TOAST = '링크가 복사됐어요! 단톡방·커뮤니티에 붙여넣기 하세요';
@@ -379,12 +521,96 @@
     });
   }
 
+  /* ====================================================================
+     3. GA4 이벤트 위임 — 상품 클릭·제휴 클릭·쿠폰 복사
+     ==================================================================== */
+  function trackDelegatedClicks() {
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+
+      /* 쿠폰 복사 */
+      var cp = t.closest('[data-copy]');
+      if (cp) {
+        var code = cp.getAttribute('data-copy') || '';
+        var done = function () {
+          var label = cp.querySelector('span');
+          if (label) label.textContent = '복사됨!';
+          toast(code ? '할인코드 ' + code + ' 복사했어요' : '복사했어요');
+        };
+        copyText(code).then(function (ok) { if (ok) done(); });
+        var cpParams = JGTrack.itemAt(cp);
+        cpParams.coupon_code = code;
+        cpParams.placement = cp.getAttribute('data-placement') || cpParams.placement || 'coupon_box';
+        JGTrack.send('coupon_copy', cpParams);
+        return;
+      }
+
+      /* 제품 카드·상품 링크 클릭 */
+      var product = t.closest('[data-jg-select], .card-link, .rel-card, .rec-card, .hp-item, .show-cta, .buy, .pick-name, .pick-img, .qna-link');
+      if (product) {
+        var placement = product.getAttribute('data-placement') || product.getAttribute('data-jg-placement') || '';
+        var a = product.closest('a[href]') || product;
+        var href = a.getAttribute('href') || '';
+        if (/\/p\/\d+\//.test(href) || /s\.click\.aliexpress\.com|aliexpress\.com/.test(href)) {
+          JGTrack.productClick(product, placement);
+        }
+        return;
+      }
+
+      /* 그 밖의 제휴 링크(본문·표 안의 구매 버튼) */
+      var aff = t.closest('a[href*="s.click.aliexpress.com"], a[href*="aliexpress.com"]');
+      if (aff) JGTrack.productClick(aff);
+    }, true);
+  }
+
+  /* 카드 노출 — view_item (한 카드당 1회, 최대 32개) */
+  function watchImpressions(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var nodes = Array.prototype.slice.call(scope.querySelectorAll('[data-jg-view]'));
+    if (!nodes.length) return;
+    var cap = 32;
+    var fire = function (el) {
+      if (el.__jgSeen) return;
+      el.__jgSeen = true;
+      if (window.__jgViewCount >= cap) return;
+      window.__jgViewCount = (window.__jgViewCount || 0) + 1;
+      var p = JGTrack.itemAt(el);
+      p.placement = el.getAttribute('data-placement') || p.placement || 'home_grid';
+      p.item_list_name = el.getAttribute('data-item-list-name') || el.getAttribute('data-list-name') || p.item_list_name || 'home_grid';
+      JGTrack.send('view_item', p);
+    };
+    if (!('IntersectionObserver' in window)) {
+      nodes.slice(0, 8).forEach(fire);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        fire(en.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.35 });
+    nodes.forEach(function (n) { io.observe(n); });
+  }
+
+  /* 상품 상세 페이지 — 진입 시 view_item 1회 */
+  function trackPageViewItem() {
+    var page = JGTrack.pageItem();
+    if (!page) return;
+    JGTrack.send('view_item', page);
+  }
+
   /* ---------------- 시작 ---------------- */
   function boot() {
     badgeEls = Array.prototype.slice.call(document.querySelectorAll('[data-countdown]'));
     stripEl = document.querySelector('[data-promo-strip]');
     statusEls = Array.prototype.slice.call(document.querySelectorAll('[data-sale-status]'));
     headlineEls = Array.prototype.slice.call(document.querySelectorAll('[data-sale-headline]'));
+
+    trackDelegatedClicks();
+    watchImpressions();
+    trackPageViewItem();
 
     document.addEventListener('click', function (e) {
       var t = e.target;
@@ -414,6 +640,12 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  // 다른 스크립트(홈 app.js)가 할인코드 목록으로 공유 문구를 채울 때 쓰는 최소 창구
-  window.JGShare = { toast: toast, site: SITE };
+  // 다른 스크립트(홈 app.js)가 공유·카드 노출 추적을 쓸 때 여는 최소 창구
+  window.JGShare = {
+    toast: toast,
+    site: SITE,
+    observeImpressions: watchImpressions,
+    track: track,
+    productClick: function (el, placement) { return JGTrack.productClick(el, placement); }
+  };
 })();

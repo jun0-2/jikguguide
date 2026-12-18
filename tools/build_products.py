@@ -392,7 +392,60 @@ def main() -> int:
     for p in products:
         if p["id"] in imgs:
             p["img"] = imgs[p["id"]]
+
+    # 실측 통계(평점·판매량)는 시트에 없다 — 기존 products.json 값과 ali_stats.json 을 병합해 보존한다.
+    # (매일 운영 루틴이 갱신하는 값이므로 절대 지우지 않는다)
+    prev_stats: dict[str, dict] = {}
+    try:
+        prev = json.loads(OUT_PRODUCTS.read_text(encoding="utf-8"))
+        for row in prev.get("products", []):
+            keep = {k: row[k] for k in ("rating", "orders", "reviews", "itemId", "statsSource") if row.get(k) not in (None, "")}
+            if keep:
+                prev_stats[str(row.get("id"))] = keep
+    except Exception:
+        prev_stats = {}
+    try:
+        stats_file = WORKSPACE / "ali_stats.json"
+        stats_raw = json.loads(stats_file.read_text(encoding="utf-8"))
+        items = stats_raw.get("items") or stats_raw.get("stats")
+        if items is None and all(isinstance(v, dict) for v in stats_raw.values()):
+            items = stats_raw          # {"001": {"rating": ..., "orders": ...}, ...} 형태
+        items = items or []
+        if isinstance(items, dict):
+            items = [dict(v, id=k) for k, v in items.items()]
+        for row in items:
+            pid = str(row.get("id") or row.get("num") or row.get("product") or "").zfill(3)
+            keep = {k: row[k] for k in ("rating", "orders", "reviews") if row.get(k) not in (None, "")}
+            if row.get("item") and row.get("item") not in (None, ""):
+                keep["itemId"] = row["item"]
+            if row.get("checkedAt"):
+                keep["statsSource"] = f"aliexpress pdp {row['checkedAt']}"
+            if pid and keep:
+                prev_stats.setdefault(pid, {}).update(keep)
+    except Exception:
+        pass
+    for p in products:
+        for k, v in prev_stats.get(p["id"], {}).items():
+            p.setdefault(k, v)
     with_img = sum(1 for p in products if p.get("img"))
+
+    # 검증 배지·가격 확인일은 data/site_meta.json · data/product_details.json 이 단일 소스다.
+    meta = {}
+    verified: list[str] = []
+    try:
+        meta = json.loads((ROOT / "data" / "site_meta.json").read_text(encoding="utf-8"))
+    except Exception:
+        meta = {}
+    try:
+        details = json.loads((ROOT / "data" / "product_details.json").read_text(encoding="utf-8"))
+    except Exception:
+        details = {}
+    verified = [str(x) for x in (details.get("verifiedInUse") or [])]
+    for pid, item in (details.get("items") or {}).items():
+        if (item or {}).get("verifiedInUse") and str(pid) not in verified:
+            verified.append(str(pid))
+    for p in products:
+        p["verifiedInUse"] = p["id"] in verified
 
     OUT_PRODUCTS.parent.mkdir(parents=True, exist_ok=True)
     OUT_PRODUCTS.write_text(
@@ -400,6 +453,14 @@ def main() -> int:
             "generatedAt": __import__("datetime").date.today().isoformat(),
             "usdKrw": round(USD_KRW, 2),
             "rateNote": RATE_NOTE,
+            "priceChecked": meta.get("priceChecked", ""),
+            "meta": {
+                "priceChecked": meta.get("priceChecked", ""),
+                "priceCheckedNote": meta.get("priceCheckedNote", ""),
+                "affiliateDisclosure": meta.get("affiliateDisclosure", ""),
+                "verifiedInUse": verified,
+                "productCount": len(products),
+            },
             "categories": [{"id": c[0], "label": c[1], "color": c[2]} for c in CATEGORIES],
             "products": products,
         }, ensure_ascii=False, separators=(",", ":")),

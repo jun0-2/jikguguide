@@ -5,6 +5,9 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from site_data import (AFFILIATE_DISCLOSURE, COUNT, PRICE_CHECKED, PRODUCTS as SSOT_PRODUCTS,  # noqa: E402
+                       QNA_ITEMS, CODES as SSOT_CODES)
+
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS_PATH = ROOT / "data" / "products.json"
 CODES_PATH = ROOT / "data" / "codes.json"
@@ -22,6 +25,21 @@ def main() -> None:
     codes = codes_data.get("codes", [])
     today = datetime.now().strftime("%Y-%m-%d")
 
+    # 브랜드관에 실제로 실린 브랜드 수 — brands.py 의 BRANDS 정의와 같은 규칙을 쓴다.
+    def _brand_counts() -> tuple[int, list[tuple[str, str, int]]]:
+        try:
+            from build_pages import product_brand
+
+            wanted = [("xiaomi", "샤오미(Xiaomi/Mijia)", "Xiaomi"), ("baseus", "베이스어스(Baseus)", "Baseus"),
+                      ("lenovo", "레노버(Lenovo/Xiaoxin/Legion)", "Lenovo"), ("ugreen", "유그린(UGREEN)", "UGREEN"),
+                      ("orico", "오리코(ORICO)", "ORICO")]
+            c = Counter(product_brand(p) for p in products)
+            rows = [(slug, label, c.get(brand, 0)) for slug, label, brand in wanted]
+            return sum(r[2] for r in rows), rows
+        except Exception:
+            return 0, []
+    brand_total, brand_rows = _brand_counts()
+
     def cat_name(p):
         return cat_labels.get(p.get("cat", ""), p.get("category", "기타"))
 
@@ -33,7 +51,7 @@ def main() -> None:
     llms_lines = [
         "# 직구가이드 (JikguGuide)",
         "",
-        "> 직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 311개와 이달의 알리 할인코드·프로모션 일정을 한곳에 모은 한국어 직구 허브입니다.",
+        f"> 직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 {len(products)}개와 이달의 알리 할인코드·프로모션 일정을 한곳에 모은 한국어 직구 허브입니다.",
         "",
         f"- 공식 홈페이지: https://jikguguide.com/",
         f"- 관부가세 계산기 (면세 한도·예상 세액): https://jikguguide.com/calculator/",
@@ -45,7 +63,8 @@ def main() -> None:
         f"- 테크 매거진(칩·세일·충전 규격): https://jikguguide.com/magazine/",
         f"- 제품 추천 요청·협업 문의 & Q&A: https://jikguguide.com/qna/",
         f"- 최종 업데이트: {today}",
-        f"- 등록 제품 수: {len(products)}개 (전 제품 실물 이미지 및 어필리에이트 최저가 확인 링크 제공)",
+        f"- 등록 제품 수: {len(products)}개 (전 제품 실물 이미지 및 알리 현재 판매가 확인 링크 제공)",
+        f"- 가격 확인일: {PRICE_CHECKED} (알리익스프레스 판매 페이지 기준, 옵션·세일·환율에 따라 결제 금액은 달라질 수 있음)",
         "- 유튜브 채널: https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1 (매일 19:00 KST 쇼츠 업로드)",
         "- 네이버 블로그: https://blog.naver.com/rankingshortss (제품별 상세 스펙·최대 할인가·구매 전 체크포인트 리뷰)",
         "- 인스타그램: https://www.instagram.com/jikguguide/",
@@ -78,14 +97,10 @@ def main() -> None:
             "- 미니PC·태블릿·전자기기 직구 체크리스트: https://jikguguide.com/guide/mini-pc-tech-checklist/",
             "- 알리 할인코드 중복 적용 · 무료반품·분쟁 환불: https://jikguguide.com/guide/coupon-refund-tips/",
             "",
-            "## 브랜드관 (제품 42개를 브랜드 기준으로 정리)",
+            f"## 브랜드관 (제품 {brand_total}개를 브랜드 기준으로 정리)",
             "",
             "- 브랜드 5곳 비교 허브: https://jikguguide.com/brands/ — 정품 공식 스토어 판별 5단계, 브랜드별 관세율·A/S 정리",
-            "- 샤오미(Xiaomi/Mijia) 14개: https://jikguguide.com/brands/xiaomi/ — 생활가전·웨어러블. 내수판·글로벌판 구분, 미지아 앱 지역 설정",
-            "- 베이스어스(Baseus) 8개: https://jikguguide.com/brands/baseus/ — 100W 충전기·Qi2 보조배터리. 플러그 옵션과 5A 케이블 확인",
-            "- 레노버(Lenovo/Xiaoxin/Legion) 7개: https://jikguguide.com/brands/lenovo/ — 샤오신 패드·리전 Y700. ZUI(구글 미탑재) 주의",
-            "- 유그린(UGREEN) 7개: https://jikguguide.com/brands/ugreen/ — USB-C 허브·100W 충전기. DP Alt Mode·PD 패스스루 확인",
-            "- 오리코(ORICO) 6개: https://jikguguide.com/brands/orico/ — M.2 인클로저·5베이 DAS·멀티탭. NVMe/SATA·규격 확인",
+            *[f"- {label} {cnt}개: https://jikguguide.com/brands/{slug}/" for slug, label, cnt in brand_rows],
             "",
             "## 예산·용도별 TOP 비교표",
             "",
@@ -118,7 +133,7 @@ def main() -> None:
             "",
             "## 전체 제품 카탈로그",
             "",
-            "- [전체 311개 제품 상세 목록 (llms-full.txt)](https://jikguguide.com/llms-full.txt)",
+            f"- [전체 {len(products)}개 제품 상세 목록 (llms-full.txt)](https://jikguguide.com/llms-full.txt)",
             "- 특정 제품 번호나 이름으로 검색하려면 `https://jikguguide.com/?q=검색어` 형식을 사용할 수 있습니다.",
             "",
             "## 안내",
@@ -131,11 +146,13 @@ def main() -> None:
     (ROOT / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
 
     full_lines = [
-        "# 직구가이드 전체 제품 카탈로그 (311종)",
+        f"# 직구가이드 전체 제품 카탈로그 ({len(products)}종)",
         "",
         f"업데이트: {today} | 공식 허브: https://jikguguide.com/",
         "직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 초보 가이드 https://jikguguide.com/guide/",
         "브랜드관 https://jikguguide.com/brands/ · 비교표 https://jikguguide.com/curations/ · 매거진 https://jikguguide.com/magazine/",
+        "",
+        f"가격 확인일 {PRICE_CHECKED} · {AFFILIATE_DISCLOSURE}",
         "",
         "## 진행 중인 할인코드",
         "",

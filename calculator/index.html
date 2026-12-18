@@ -16,6 +16,7 @@
   gtag('config', 'G-YHLMG7GFSZ');
 </script>
 <link rel="canonical" href="https://jikguguide.com/calculator/">
+<link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jikguguide.com/calculator/">
 <meta property="og:title" content="관부가세 계산기 — 해외직구 예상 관세·부가세 1초 계산 | 직구가이드">
@@ -29,7 +30,7 @@
 <meta name="twitter:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/logo-256.png">
-<link rel="stylesheet" href="../styles.css?v=c845c5cfa0">
+<link rel="stylesheet" href="../styles.css?v=71d96e6deb">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -118,7 +119,7 @@
       <a class="doc-link" href="../brands/">브랜드관</a>
       <a class="doc-link" href="../curations/">비교표</a>
       <a class="doc-link" href="../magazine/">매거진</a>
-      <a class="doc-link" href="../">제품 261개</a>
+      <a class="doc-link" href="../">제품 311개</a>
     </nav>
   </div>
 </header>
@@ -360,11 +361,13 @@
   <footer class="article-foot">
     ※ 이 페이지의 일부 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다. 이 계산기는 참고용이며 세무·법률 자문이 아닙니다.<br>
     <a href="../">직구가이드 홈</a> · <a href="../guide/">직구 가이드</a> · <a href="../tracking/">통관·배송 조회</a> · <a href="../sizechart/">사이즈표</a> · <a href="../qna/">문의 · Q&amp;A</a>
+  
+    <p class="foot-links"><a href="../privacy/">개인정보 처리방침</a></p>
   </footer>
 </main>
 
 <div class="toast doc-toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../share.js?v=c845c5cfa0" defer></script>
+<script src="../share.js?v=71d96e6deb" defer></script>
 <script>
 (function () {
   'use strict';
@@ -380,6 +383,7 @@
   var CURRENCIES = ['USD', 'KRW', 'CNY', 'EUR', 'JPY'];
 
   var state = {
+    sourceProduct: '',
     currency: 'USD',
     cat: 'ita',
     origin: 'cn',
@@ -412,7 +416,33 @@
     return state.rates[c] || FALLBACK[c] || 1;
   }
   function track(name, params) {
-    if (typeof gtag === 'function') gtag('event', name, params || {});
+    var payload = params || {};
+    if (window.JGTrack) {
+      JGTrack.send(name, payload);
+      return;
+    }
+    if (typeof gtag === 'function') gtag('event', name, payload);
+  }
+
+  /* 계산기 사용 — 금액을 실제로 넣고 결과가 나온 시점에 1회 기록 */
+  var calcUseSent = 0;
+  function trackCalculatorUse(free, dutyRate) {
+    if (!(state.amount > 0)) return;
+    var now = Date.now();
+    if (now - calcUseSent < 4000) return;   // 연속 입력 중 중복 전송 방지
+    calcUseSent = now;
+    track('calculator_use', {
+      calculator: 'customs_duty',
+      placement: 'calculator_result',
+      category: state.cat,
+      origin: state.origin,
+      currency: state.currency,
+      amount: Math.round(state.amount),
+      free_limit: free,
+      duty_rate: dutyRate,
+      item_id: state.sourceProduct || '',
+      item_category: '관부가세 계산기'
+    });
   }
 
   /* ---------------- UI 상태 ---------------- */
@@ -461,6 +491,8 @@
     var duty = free ? 0 : baseKrw * dutyRate / 100;
     var vat = free ? 0 : (baseKrw + duty) * 0.1;
     var total = duty + vat;
+
+    if (hasAmount) trackCalculatorUse(free, dutyRate);
 
     var badge = $('res-badge');
     badge.className = 'badge ' + (!hasAmount ? 'badge-info' : (free ? 'badge-free' : 'badge-tax'));
@@ -534,6 +566,8 @@
     if ((p.get('origin') || '').toLowerCase() === 'us') state.origin = 'us';
     var price = parseNum(p.get('price'));
     if (price > 0) state.amount = price;
+    var n = (p.get('n') || '').replace(/\D/g, '');
+    if (n) state.sourceProduct = n.padStart(3, '0');
   }
 
   /* ---------------- 환율 ---------------- */

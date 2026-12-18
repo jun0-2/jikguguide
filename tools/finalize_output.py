@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""생성된 모든 페이지의 마지막 정리 단계.
+
+    python3 tools/finalize_output.py
+
+1) 페이지별 제품 수 표기를 len(products) 로 통일 (메뉴·푸터·메타·본문의 '261개'/'311개')
+2) '최저가' 표현을 '알리 현재 판매가 확인' 계열로 교체
+3) <head> 에 RSS 피드 링크가 없으면 삽입
+4) share.js 가 없으면 삽입 (GA4 이벤트 공통 수집)
+5) 푸터에 개인정보 처리방침 링크가 없으면 삽입
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+from site_data import COUNT, PRICE_CHECKED, SITE
+
+ROOT = Path(__file__).resolve().parent.parent
+SKIP_DIRS = {"tools", ".git", "__pycache__", "node_modules"}
+# 손대면 안 되는 파일 (검색엔진·포털 소유확인 토큰 페이지)
+SKIP_FILES = {"naver6a5a37259f0a71cdc85879b508aacb86.html", "7c9e2a4b1d8f3056a2c4e6b8d0f1a3c5.txt"}
+
+# 문맥에 맞춘 교체 — 위에서부터 먼저 적용한다 (긴 표현 우선)
+WORDING = [
+    ("알리익스프레스 최저가 보기", "알리익스프레스에서 현재 판매가 확인"),
+    ("최저가 확인 링크", "현재 판매가 확인 링크"),
+    ("최저가 페이지", "판매 페이지"),
+    ("최저가를 바로 확인", "현재 판매가를 바로 확인"),
+    ("최저가 링크", "현재 판매가 확인 링크"),
+    ("'일단 되는' 최저가", "'일단 되는' 가성비"),
+    ("램 교체 가능 · 최저가", "램 교체 가능 · 가성비"),
+    ("알리 직구 최저가", "알리 직구 현재가"),
+    ("알리 최저가", "알리 현재가"),
+    ("최저가 확인", "알리 현재가 확인"),
+    ("최저가", "현재 판매가"),
+]
+
+
+def _html_files() -> list[Path]:
+    out = []
+    for f in ROOT.rglob("*.html"):
+        rel = f.relative_to(ROOT)
+        if f.name in SKIP_FILES or any(part in SKIP_DIRS for part in rel.parts[:-1]):
+            continue
+        out.append(f)
+    return out
+
+
+def _text_files() -> list[Path]:
+    out = []
+    for name in ("llms.txt", "llms-full.txt", "rss.xml"):
+        p = ROOT / name
+        if p.exists():
+            out.append(p)
+    return out
+
+
+def _rel_prefix(path: Path) -> str:
+    depth = len(path.relative_to(ROOT).parts) - 1
+    return "../" * depth
+
+
+def normalize_counts(text: str) -> str:
+    count = str(COUNT)
+    known = sorted({"261", "311", "295", count}, key=len, reverse=True)
+    num = "|".join(known)
+    # '제품 261개', '전체 311개 보기', '꿀템 311개를', '(311종)' 등 — 숫자+개/종
+    text = re.sub(rf"(?<![\d.,$])({num})(\s?)(개|종)", rf"{count}\2\3", text)
+    # <b>311</b><span>제품</span> 같은 통계 표기
+    text = re.sub(rf"(?<![\d.,$])({num})(</b><span>제품</span>)", rf"{count}\1", text)
+    return text
+
+
+def sync_price_date(text: str) -> str:
+    """본문·푸터에 남은 '가격 확인일: YYYY-MM-DD' 를 data/site_meta.json 값으로 맞춘다."""
+    return re.sub(r"가격 확인일: \d{4}-\d{2}-\d{2}", f"가격 확인일: {PRICE_CHECKED}", text)
+
+
+def normalize_wording(text: str) -> str:
+    for old, new in WORDING:
+        text = text.replace(old, new)
+    return text
+
+
+def ensure_head_links(text: str) -> str:
+    if 'type="application/rss+xml"' in text or "</head>" not in text:
+        return text
+    link = (
+        f'<link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="{SITE}/rss.xml">'
+    )
+    m = re.search(r'(<link rel="canonical"[^>]*>)', text)
+    if m:
+        return text[: m.end()] + "\n" + link + text[m.end():]
+    return text.replace("</head>", link + "\n</head>", 1)
+
+
+def ensure_share_js(text: str, prefix: str) -> str:
+    if "share.js" in text or "</body>" not in text:
+        return text
+    return text.replace("</body>", f'<script src="{prefix}share.js" defer></script>\n</body>', 1)
+
+
+def ensure_privacy_link(text: str, prefix: str) -> str:
+    if "privacy/" in text or "</footer>" not in text:
+        return text
+    idx = text.rfind("</footer>")
+    block = f'\n    <p class="foot-links"><a href="{prefix}privacy/">개인정보 처리방침</a></p>\n  '
+    return text[:idx] + block + text[idx:]
+
+
+def run(verbose: bool = True) -> dict[str, int]:
+    stats = {"files": 0, "counts": 0, "wording": 0, "rss": 0, "share": 0, "privacy": 0}
+    for path in _html_files() + _text_files():
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        orig = text
+        before = text
+        text = normalize_counts(text)
+        if text != before:
+            stats["counts"] += 1
+        before = text
+        text = normalize_wording(text)
+        text = sync_price_date(text)
+        if text != before:
+            stats["wording"] += 1
+        if path.suffix == ".html":
+            prefix = _rel_prefix(path)
+            before = text
+            text = ensure_head_links(text)
+            if text != before:
+                stats["rss"] += 1
+            before = text
+            text = ensure_share_js(text, prefix)
+            if text != before:
+                stats["share"] += 1
+            before = text
+            text = ensure_privacy_link(text, prefix)
+            if text != before:
+                stats["privacy"] += 1
+        if text != orig:
+            import os
+            if os.environ.get("JG_DEBUG"):
+                print("CHANGED:", path)
+            path.write_text(text, encoding="utf-8")
+            stats["files"] += 1
+    if verbose:
+        print(
+            "finalize: {files} files updated · counts {counts} · wording {wording} · "
+            "rss {rss} · share.js {share} · privacy link {privacy}".format(**stats)
+        )
+    return stats
+
+
+def main() -> None:
+    run()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

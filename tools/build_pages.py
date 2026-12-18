@@ -1,5 +1,17 @@
 #!/usr/bin/env python3
-"""Generate 311 individual product SEO pages (/p/{n}/), 7 category pages (/c/{cat}/), and sitemap.xml."""
+"""직구가이드 정적 페이지 생성기.
+
+    python3 tools/build_pages.py
+
+- /p/{n}/   제품 상세 페이지 (products.json + product_details.json + videos.json)
+- /c/{cat}/ 카테고리 허브
+- /qna/     문의·Q&A (개인정보 수집 동의 포함)
+- /privacy/ 개인정보 처리방침
+- /rss.xml  RSS 2.0 피드
+- /sitemap.xml  실제 파일 해시가 바뀐 URL 만 lastmod 갱신(data/sitemap_state.json)
+
+상품 수·가격 확인일은 tools/site_data.py 한 곳에서만 가져온다.
+"""
 import html
 import json
 import re
@@ -7,11 +19,14 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from site_data import (AFFILIATE_DISCLOSURE, BY_CAT, BY_N, CATS, CODES, CONSENT, COUNT, DETAILS, GA_ID, PRICE_CHECKED,
+                       PRICE_NOTE, PRODUCTS, QNA_DATA, QNA_ITEMS, SITE, compare_for, detail_for, esc, krw_text,
+                       price_note_html, sale_usd, verification_badge, videos_for)
+
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS_PATH = ROOT / "data" / "products.json"
 CODES_PATH = ROOT / "data" / "codes.json"
 QNA_PATH = ROOT / "data" / "qna.json"
-GA_ID = "G-YHLMG7GFSZ"
 FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSd4XE8Lvcp1Ds2sIzU2bOXLHFE2T3GQefHIA2XMUX6eyck4ig/formResponse"
 
 # 생성 페이지 공통: 스크롤 등장(.reveal) + 모션 최소화 대응
@@ -99,6 +114,71 @@ PAGE_CSS = """
   .qna-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -28px rgba(20,22,27,.45);}
   .coupon-chip{transition:background-color .2s ease,border-color .2s ease,transform .2s ease;}
   .coupon-chip:hover{transform:translateY(-1px);border-color:#E52528;}
+  /* 검증 배지 */
+  .vbadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;vertical-align:middle;}
+  .vbadge svg{width:11px;height:11px;flex:0 0 auto;}
+  .vbadge--spec{background:#f3f4f6;color:#4b5563;border:1px solid #e5e7eb;}
+  .vbadge--used{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;}
+  .hero-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px;}
+  /* 가격 확인일 */
+  .price-checked{margin:6px 0 0;font-size:11.5px;font-weight:600;color:#9ca3af;}
+  .price-checked time{font-variant-numeric:tabular-nums;}
+  /* 상세 영역 */
+  .detail-sec{margin-top:8px;}
+  .dgrid{display:grid;grid-template-columns:1fr;gap:12px;}
+  @media(min-width:680px){.dgrid{grid-template-columns:1fr 1fr;}}
+  .dblock{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;margin-top:12px;}
+  .dblock h3{margin:0 0 8px;font-size:14.5px;font-weight:800;color:#111827;display:flex;align-items:center;gap:6px;}
+  .dblock p{margin:0;font-size:14px;line-height:1.65;color:#374151;}
+  .dblock ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;color:#374151;}
+  .dblock li+li{margin-top:4px;}
+  .dblock--pros{border-left:3px solid #10b981;}
+  .dblock--cons{border-left:3px solid #f59e0b;}
+  .dempty{margin:0;font-size:13px;color:#9ca3af;}
+  .dtable{width:100%;border-collapse:collapse;font-size:13px;}
+  .dtable th,.dtable td{text-align:left;padding:7px 8px;border-bottom:1px solid #f1f2f4;}
+  .dtable th{color:#6b7280;font-weight:700;white-space:nowrap;}
+  .dcheck{list-style:none;padding-left:0;}
+  .dcheck li{position:relative;padding-left:20px;}
+  .dcheck li::before{content:"✓";position:absolute;left:0;top:0;color:#E52528;font-weight:800;}
+  .vid-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+  @media(min-width:680px){.vid-grid{grid-template-columns:1fr 1fr;}}
+  .vid-item{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;text-decoration:none;color:inherit;}
+  .vid-item:hover{border-color:#fca5a5;}
+  .vid-play{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#E52528;color:#fff;flex:0 0 auto;}
+  .vid-play svg{width:14px;height:14px;}
+  .vid-title{font-size:13px;font-weight:700;line-height:1.4;}
+  .vid-sub{display:block;font-size:11.5px;color:#9ca3af;font-weight:600;margin-top:2px;}
+  .cmp-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;}
+  .cmp-table th{background:#f9fafb;font-size:11.5px;color:#6b7280;text-align:left;padding:9px 10px;white-space:nowrap;}
+  .cmp-table td{padding:10px;border-top:1px solid #f1f2f4;vertical-align:middle;}
+  .cmp-table .cmp-cur{background:#fff5f5;font-weight:800;color:#b91c1c;}
+  .cmp-name{font-weight:700;color:#111827;text-decoration:none;}
+  .cmp-name:hover{color:#E52528;}
+  .cmp-price{font-weight:800;color:#E52528;white-space:nowrap;}
+  /* 모바일 하단 고정 CTA */
+  .sticky-buy{display:none;}
+  @media(max-width:768px){
+    .sticky-buy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;flex-direction:column;gap:6px;
+      padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);
+      border-top:1px solid #e5e7eb;box-shadow:0 -6px 20px -14px rgba(20,22,27,.5);backdrop-filter:blur(8px);}
+    .sticky-buy .sb-note{margin:0;font-size:10.5px;line-height:1.3;color:#6b7280;text-align:center;}
+    .sticky-buy .sb-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 16px;border-radius:12px;
+      background:#E52528;color:#fff;font-size:15px;font-weight:800;text-decoration:none;}
+    .sticky-buy .sb-price{font-weight:700;font-size:12.5px;color:#fff;opacity:.92;}
+    body{padding-bottom:104px;}
+  }
+  /* 문의 폼 개인정보 동의 */
+  .privacy-box{margin-top:6px;border:1px solid #e5e7eb;background:#f9fafb;border-radius:12px;padding:13px 15px;}
+  .privacy-box h3{margin:0 0 8px;font-size:13px;font-weight:800;color:#111827;}
+  .privacy-box dl{margin:0;font-size:12.5px;line-height:1.6;color:#4b5563;}
+  .privacy-box dt{font-weight:800;color:#374151;margin-top:6px;}
+  .privacy-box dd{margin:0;}
+  .consent-row{display:flex;align-items:flex-start;gap:9px;margin-top:12px;font-size:13px;font-weight:700;color:#111827;}
+  .consent-row input{width:18px;height:18px;margin:1px 0 0;flex:0 0 auto;accent-color:#E52528;}
+  .consent-row a{color:#E52528;text-decoration:underline;text-underline-offset:2px;}
+  .consent-warn{display:none;margin:6px 0 0;font-size:12.5px;font-weight:700;color:#b91c1c;}
+  .consent-warn.show{display:block;}
 """
 
 # 사이트 카테고리 → Google Product Taxonomy(영문 표준 경로)
@@ -314,25 +394,108 @@ def esc(s: object) -> str:
     return html.escape(str(s or ""), quote=True)
 
 
+def rel_card_html(x: dict, up: str = "../") -> str:
+    """제품 카드(관련 상품·카테고리 목록 공용) — 검증 배지·가격 확인일을 포함한다."""
+    price = krw_text(x)
+    return (
+        f'<a class="rel-card" href="{up}{x["n"]}/" data-item-id="{esc(x["id"])}" '
+        f'data-item-name="{esc(x["name"])}" data-item-category="{esc(CATS.get(x["cat"], ""))}" data-jg-select>'
+        f'<img src="../../{esc(x.get("img") or "assets/logo.png")}" alt="{esc(x["name"])}" loading="lazy">'
+        f'<div class="rel-body"><div class="rel-name">#{esc(x["id"])} {esc(x["name"])}</div>'
+        f'<div class="rel-price">{esc(price)}</div>'
+        f'<div class="rel-vb">{verification_badge(x)}</div></div></a>'
+    )
+
+
+def detail_sections(p: dict) -> str:
+    """제품 상세 확장 영역 — 데이터가 없어도 카테고리 공통 안내로 채워진다."""
+    d = detail_for(p)
+    pros = "".join(f"<li>{esc(x)}</li>" for x in d["pros"])
+    cons = "".join(f"<li>{esc(x)}</li>" for x in d["cons"])
+    checks = "".join(f"<li>{esc(x)}</li>" for x in d["checks"])
+    if d["options"]:
+        rows = "".join(
+            f'<tr><th>{esc(o.get("name", ""))}</th><td>{esc(o.get("note", ""))}</td></tr>'
+            for o in d["options"]
+        )
+        options_html = f'<table class="dtable"><tbody>{rows}</tbody></table>'
+    else:
+        options_html = '<p class="dempty">옵션 구성과 금액 차이는 결제 화면에서 확인하세요.</p>'
+    cons_html = f'<ul>{cons}</ul>' if cons else '<p class="dempty">아직 정리된 단점 정보가 없어요. 영상·후기에서 확인한 내용을 추가해 업데이트합니다.</p>'
+    return f"""
+  <section class="detail-sec reveal" id="detail">
+    <h2 class="sec-title">이 제품, 어떤 분께 맞을까</h2>
+    <div class="dgrid">
+      <div class="dblock"><h3>추천 대상</h3><p>{esc(d["audience"])}</p></div>
+      <div class="dblock"><h3>추천 이유</h3><p>{esc(d["reason"])}</p></div>
+    </div>
+    <div class="dgrid">
+      <div class="dblock dblock--pros"><h3>장점</h3><ul>{pros}</ul></div>
+      <div class="dblock dblock--cons"><h3>단점 · 아쉬운 점</h3>{cons_html}</div>
+    </div>
+    <div class="dblock"><h3>옵션 차이</h3>{options_html}</div>
+    <div class="dblock"><h3>구매 전 확인사항</h3><ul class="dcheck">{checks}</ul></div>
+  </section>"""
+
+
+def videos_section(p: dict) -> str:
+    vids = videos_for(p)
+    if not vids:
+        return ""
+    items = "".join(
+        f'<a class="vid-item" href="{esc(v["url"])}" target="_blank" rel="noopener">'
+        f'<span class="vid-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></span>'
+        f'<span class="vid-title">{esc(v.get("title") or "관련 영상")}'
+        f'<span class="vid-sub">유튜브 직구가이드 · {esc(v.get("kind") or "영상")}</span></span></a>'
+        for v in vids
+    )
+    return f'<section class="reveal" id="videos"><h2 class="sec-title">관련 영상</h2><div class="vid-grid">{items}</div></section>'
+
+
+def compare_section(p: dict) -> str:
+    peers = compare_for(p, 4)
+    if not peers:
+        return ""
+    rows = "".join(
+        f'<tr><td><a class="cmp-name" href="../{x["n"]}/" data-item-id="{esc(x["id"])}" '
+        f'data-item-name="{esc(x["name"])}" data-item-category="{esc(CATS.get(x["cat"], ""))}" data-jg-select>'
+        f'#{esc(x["id"])} {esc(x["name"])}</a></td>'
+        f'<td class="cmp-price">{esc(krw_text(x))}</td>'
+        f'<td>{esc(CATS.get(x["cat"], ""))}</td>'
+        f'<td>{esc(x.get("sale") or "")}</td></tr>'
+        for x in peers
+    )
+    cur = (
+        f'<tr class="cmp-cur"><td>#{esc(p["id"])} {esc(p["name"])} <b>(이 제품)</b></td>'
+        f'<td class="cmp-price">{esc(krw_text(p))}</td>'
+        f'<td>{esc(CATS.get(p["cat"], ""))}</td><td>{esc(p.get("sale") or "")}</td></tr>'
+    )
+    note = price_note_html(cls="price-checked")
+    return f'''<section class="reveal" id="compare"><h2 class="sec-title">비교 상품</h2>
+    <table class="cmp-table"><thead><tr><th>제품</th><th>참고가</th><th>카테고리</th><th>가격 표기</th></tr></thead>
+    <tbody>{cur}{rows}</tbody></table>{note}</section>'''
+
+
 def main() -> None:
-    raw = json.loads(PRODUCTS_PATH.read_text(encoding="utf-8"))
-    products = raw["products"]
-    cats = {c["id"]: c for c in raw["categories"] if c["id"] != "all"}
-    codes_data = json.loads(CODES_PATH.read_text(encoding="utf-8"))
+    # 상품 데이터는 tools/site_data.py 한 곳에서만 읽는다 (단일 소스)
+    products = PRODUCTS
+    cats = {c["id"]: c for c in json.loads(PRODUCTS_PATH.read_text(encoding="utf-8"))["categories"] if c["id"] != "all"}
     today = datetime.now().strftime("%Y-%m-%d")
-    active_codes = [c for c in codes_data.get("codes", []) if not c.get("until") or c["until"] >= today]
+    active_codes = [c for c in CODES if not c.get("until") or c["until"] >= today]
+    total = COUNT
 
     by_cat = defaultdict(list)
     for p in products:
         by_cat[p["cat"]].append(p)
+
+    ref_issues: list[str] = []   # Q&A·링크 참조 검사에서 발견한 불일치 기록
 
     # 1. Generate 311 individual product pages: site/p/{n}/index.html
     p_dir = ROOT / "p"
     p_dir.mkdir(parents=True, exist_ok=True)
     coupon_html_items = "".join(
         f'<button type="button" class="coupon-chip" data-copy="{esc(c["code"])}" '
-        f'onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.copy);this.querySelector(\'span\').textContent=\'복사됨!\';if(typeof gtag===\'function\')gtag(\'event\',\'copy_coupon\',{{coupon_code:this.dataset.copy}});">'
-        f'<code>{esc(c["code"])}</code> · {esc(c.get("label") or c.get("benefit") or "")} <span>복사</span></button>'
+        f'data-placement="product_coupon"><code>{esc(c["code"])}</code> · {esc(c.get("label") or c.get("benefit") or "")} <span>복사</span></button>'
         for c in active_codes[:4]
     )
 
@@ -363,7 +526,7 @@ def main() -> None:
         feat = p.get("feature", "")
         sale = p.get("sale", "")
         krw = p.get("krw")
-        krw_str = f"약 {krw:,}원" if krw else (sale or "최저가 확인")
+        krw_str = f"약 {krw:,}원" if krw else (sale or "현재 판매가 확인")
         img_rel = f"../../{p['img']}" if p.get("img") else "../../assets/logo.png"
         img_abs = f"https://jikguguide.com/{p['img']}" if p.get("img") else "https://jikguguide.com/assets/logo.png"
         canonical = f"https://jikguguide.com/p/{n}/"
@@ -388,7 +551,7 @@ def main() -> None:
             if pr_parts
             else ""
         )
-        desc = f"{name} ({name_en}) — {feat} 참고가 {krw_str}. 알리익스프레스 할인코드와 최저가 확인 링크를 한눈에 확인하세요."
+        desc = f"{name} ({name_en}) — {feat} 참고가 {krw_str} (가격 확인일 {PRICE_CHECKED}). 알리익스프레스 할인코드와 현재 판매가 확인 링크를 한눈에 확인하세요."
         # 단톡방·커뮤니티 공유용 문구
         share_line = f"[직구가이드] {name} — {krw_str} 특가 & 할인코드 모아보기 👉 {canonical}"
         share_text = f"{krw_str} · {feat}"
@@ -408,12 +571,16 @@ def main() -> None:
         )
 
         siblings = [x for x in by_cat[cat_id] if x["n"] != n][:4]
-        rel_cards = "".join(
-            f'<a class="rel-card" href="../{x["n"]}/">'
-            f'<img src="../../{esc(x.get("img") or "assets/logo.png")}" alt="{esc(x["name"])}" loading="lazy">'
-            f'<div class="rel-body"><div class="rel-name">#{esc(x["id"])} {esc(x["name"])}</div>'
-            f'<div class="rel-price">{("약 " + format(x["krw"], ",") + "원") if x.get("krw") else esc(x.get("sale",""))}</div></div></a>'
-            for x in siblings
+        rel_cards = "".join(rel_card_html(x) for x in siblings)
+        detail_html = detail_sections(p)
+        videos_html = videos_section(p)
+        compare_html = compare_section(p)
+        sticky_html = (
+            '<div class="sticky-buy" role="complementary" aria-label="알리 현재가 확인">'
+            f'<p class="sb-note">{esc(AFFILIATE_DISCLOSURE)}</p>'
+            f'<a class="sb-btn" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener" '
+            f'data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="sticky_cta">'
+            f'알리 현재가 확인 <span class="sb-price">{esc(krw_str)}</span></a></div>'
         )
 
         gpc_path = CAT_TO_GPC.get(cat_id, "Electronics")
@@ -441,44 +608,7 @@ def main() -> None:
                             "url": p["url"],
                             "priceCurrency": "KRW",
                             "price": krw if krw else 0,
-                            "availability": "https://schema.org/InStock",
                             "itemCondition": "https://schema.org/NewCondition",
-                            # 알리익스프레스 한국 배송 기준: 무료배송(0원), 배송 통화는 Offer와 동일하게 KRW
-                            "shippingDetails": {
-                                "@type": "OfferShippingDetails",
-                                "shippingRate": {
-                                    "@type": "MonetaryAmount",
-                                    "value": 0,
-                                    "currency": "KRW",
-                                },
-                                "shippingDestination": {
-                                    "@type": "DefinedRegion",
-                                    "addressCountry": "KR",
-                                },
-                                "deliveryTime": {
-                                    "@type": "ShippingDeliveryTime",
-                                    "handlingTime": {
-                                        "@type": "QuantitativeValue",
-                                        "minValue": 1,
-                                        "maxValue": 3,
-                                        "unitCode": "DAY",
-                                    },
-                                    "transitTime": {
-                                        "@type": "QuantitativeValue",
-                                        "minValue": 7,
-                                        "maxValue": 15,
-                                        "unitCode": "DAY",
-                                    },
-                                },
-                            },
-                            "hasMerchantReturnPolicy": {
-                                "@type": "MerchantReturnPolicy",
-                                "applicableCountry": "KR",
-                                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-                                "merchantReturnDays": 15,
-                                "returnMethod": "https://schema.org/ReturnByMail",
-                                "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
-                            },
                         },
                         **(
                             {
@@ -515,27 +645,30 @@ def main() -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{esc(name)} 알리 직구 최저가·핵심 요약 | 직구가이드 #{esc(pid)}</title>
+<title>{esc(name)} 알리 직구 현재가·핵심 요약 | 직구가이드 #{esc(pid)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#E52528">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="canonical" href="{canonical}">
+<link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
 <meta property="og:type" content="product">
 <meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{esc(name)} | 직구가이드 #{esc(pid)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{esc(img_abs)}">
 <meta property="og:site_name" content="직구가이드">
+<meta property="product:price:amount" content="{esc(sale_usd(sale))}">
+<meta property="product:price:currency" content="USD">
 <link rel="icon" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../styles.css">
 {ga_snippet()}
 <script type="application/ld+json">{ld_json}</script>
 <style>{PAGE_CSS}</style>
 </head>
-<body>
+<body data-jg-item-id="{esc(pid)}" data-jg-item-name="{esc(name)}" data-jg-item-category="{esc(cat_label)}" data-jg-placement="product_page">
 <header class="seo-nav">
   <a class="seo-brand" href="../../"><img src="../../assets/logo.png" alt="직구가이드">직구가이드</a>
-  <a class="seo-back" href="../../">전체 311개 보기 →</a>
+  <a class="seo-back" href="../../">전체 {total}개 보기 →</a>
 </header>
 <main class="seo-wrap">
   <nav class="crumb" aria-label="경로">
@@ -549,7 +682,10 @@ def main() -> None:
       <img src="{esc(img_rel)}" alt="{esc(name)}">
     </div>
     <div>
-      <span class="prod-badge">#{esc(pid)} · {esc(cat_label)}</span>
+      <div class="hero-badges">
+        <span class="prod-badge">#{esc(pid)} · {esc(cat_label)}</span>
+        {verification_badge(p)}
+      </div>
       <h1 class="prod-title">{esc(name)}</h1>
       <p class="prod-en">{esc(name_en)}</p>
       <p class="prod-feat">{esc(feat)}</p>
@@ -557,23 +693,37 @@ def main() -> None:
         <span class="prod-price-krw">{esc(krw_str)}</span>
         {f'<span class="prod-price-usd">({esc(sale)})</span>' if sale else ''}
       </div>
+      {price_note_html()}
       {prod_rate_html}
       <a class="cta-buy" href="{esc(p['url'])}" target="_blank" rel="nofollow sponsored noopener"
-         onclick="if(typeof gtag==='function')gtag('event','select_product',{{product_name:'{esc(name)}',link_url:this.href}});">
-        알리익스프레스 최저가 보기 →
+         data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="product_cta">
+        알리익스프레스에서 현재 판매가 확인 →
       </a>
-      {f'<a class="cta-duty" href="../../calculator/?price={sale_usd(sale)}&currency=USD&cat={CAT_TO_DUTY.get(cat_id, "living")}">이 제품 관부가세 계산하기 →</a>' if sale_usd(sale) else ''}
+      {f'<a class="cta-duty" href="../../calculator/?price={sale_usd(sale)}&currency=USD&cat={CAT_TO_DUTY.get(cat_id, "living")}&n={n}">이 제품 관부가세 계산하기 →</a>' if sale_usd(sale) else ''}
       {share_html}
       {coupon_box_html}
     </div>
   </section>
 
+  {detail_html}
+  {videos_html}
+  {compare_html}
+
   <h2 class="sec-title reveal">같은 '{esc(cat_label)}' 추천 제품</h2>
   <section class="rel-grid reveal">{rel_cards}</section>
 
+  <div class="dblock" style="margin-top:22px;">
+    <h3>검증 표기 안내</h3>
+    <p style="font-size:12.5px;line-height:1.7;color:#4b5563;">
+      <span class="vbadge vbadge--used">직접 사용 확인</span> 직구가이드가 제품을 직접 사용해 확인한 내용입니다 ·
+      <span class="vbadge vbadge--spec">사양·영상 확인</span> 제조사 사양과 공개된 영상으로 확인한 정보입니다.
+      가격은 {esc(PRICE_CHECKED)}에 알리익스프레스 판매 페이지에서 확인한 참고가이며, 옵션·세일·환율에 따라 결제 금액이 달라집니다.
+    </p>
+  </div>
+
   <footer class="seo-foot">
-    ※ 이 페이지의 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다. 실제 판매가·옵션·배송비는 결제 시점의 알리익스프레스 화면에서 확인해 주세요.<br>
-    <a href="../../">직구가이드 홈</a> · <a href="../../c/{esc(cat_id)}/">{esc(cat_label)} 전체 보기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a> · <a href="https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1" target="_blank" rel="noopener">유튜브 직구가이드</a>
+    ※ {esc(AFFILIATE_DISCLOSURE)} 실제 판매가·옵션·배송비는 결제 시점의 알리익스프레스 화면에서 확인해 주세요.<br>
+    <a href="../../">직구가이드 홈</a> · <a href="../../c/{esc(cat_id)}/">{esc(cat_label)} 전체 보기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a> · <a href="../../privacy/">개인정보 처리방침</a> · <a href="https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1" target="_blank" rel="noopener">유튜브 직구가이드</a>
     <div class="tool-links">
       직구 도구: <a href="../../calculator/">관부가세 계산기</a> <a href="../../tracking/">통관·배송 조회</a> <a href="../../sizechart/">사이즈 변환표</a> <a href="../../guide/">직구 초보 가이드</a>
     </div>
@@ -584,6 +734,7 @@ def main() -> None:
 <script src="../../share.js" defer></script>
 {UI_JS}
 </main>
+{sticky_html}
 </body>
 </html>
 """
@@ -598,18 +749,12 @@ def main() -> None:
         cat_label = cat_info["label"]
         items = by_cat[cat_id]
         canonical = f"https://jikguguide.com/c/{cat_id}/"
-        desc = f"직구가이드가 직접 뜯어보고 엄선한 알리익스프레스 {cat_label} 추천 제품 {len(items)}종 모음. 최저가 확인 링크와 할인코드를 한눈에 확인하세요."
+        desc = f"직구가이드가 직접 뜯어보고 엄선한 알리익스프레스 {cat_label} 추천 제품 {len(items)}종 모음. 현재 판매가 확인 링크와 할인코드를 한눈에 확인하세요. (가격 확인일 {PRICE_CHECKED})"
         chips_html = "".join(
             f'<a class="cat-chip{" active" if cid == cat_id else ""}" href="../{esc(cid)}/">{esc(cinfo["label"])} ({len(by_cat[cid])})</a>'
             for cid, cinfo in cats.items()
         )
-        cards_html = "".join(
-            f'<a class="rel-card" href="../../p/{x["n"]}/">'
-            f'<img src="../../{esc(x.get("img") or "assets/logo.png")}" alt="{esc(x["name"])}" loading="lazy">'
-            f'<div class="rel-body"><div class="rel-name">#{esc(x["id"])} {esc(x["name"])}</div>'
-            f'<div class="rel-price">{("약 " + format(x["krw"], ",") + "원") if x.get("krw") else esc(x.get("sale",""))}</div></div></a>'
-            for x in items
-        )
+        cards_html = "".join(rel_card_html(x, "../../") for x in items)
         ld_json = json.dumps(
             {
                 "@context": "https://schema.org",
@@ -631,6 +776,7 @@ def main() -> None:
 <meta name="theme-color" content="#E52528">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="canonical" href="{canonical}">
+<link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
 <meta property="og:title" content="알리 {esc(cat_label)} 추천 {len(items)}종 | 직구가이드">
@@ -653,11 +799,12 @@ def main() -> None:
   </nav>
   <h1 class="prod-title" style="margin-bottom:8px;">알리익스프레스 {esc(cat_label)} 추천 {len(items)}종</h1>
   <p class="prod-feat">{esc(desc)}</p>
+  {price_note_html()}
   <div class="cat-chips">{chips_html}</div>
   <section class="rel-grid reveal">{cards_html}</section>
   <footer class="seo-foot">
     ※ 이 페이지의 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
-    <a href="../../">직구가이드 홈으로 돌아가기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a>
+    <a href="../../">직구가이드 홈으로 돌아가기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a> · <a href="../../privacy/">개인정보 처리방침</a>
     <div class="tool-links">
       직구 도구: <a href="../../calculator/">관부가세 계산기</a> <a href="../../tracking/">통관·배송 조회</a> <a href="../../sizechart/">사이즈 변환표</a> <a href="../../guide/">직구 초보 가이드</a>
     </div>
@@ -665,6 +812,7 @@ def main() -> None:
       콘텐츠: <a href="../../brands/">브랜드관</a> <a href="../../curations/">예산·용도별 비교표</a> <a href="../../magazine/">테크 매거진</a>
     </div>
   </footer>
+<script src="../../share.js" defer></script>
 {UI_JS}
 </main>
 </body>
@@ -690,12 +838,29 @@ def main() -> None:
         q_txt = qi.get("question", "")
         a_txt = qi.get("answer", "")
         q_date = qi.get("date", today)
-        links_html = "".join(
-            f'<a class="qna-link" href="{esc(lk["href"])}"'
-            + (' target="_blank" rel="noopener"' if str(lk["href"]).startswith("http") else "")
-            + f'>{esc(lk["label"])} →</a>'
-            for lk in qi.get("links", [])
-        )
+        link_parts = []
+        for lk in qi.get("links", []):
+            href = str(lk.get("href", ""))
+            label = lk.get("label", "")
+            # /p/{n}/ 링크의 이름표는 products.json 의 실제 제품명으로 맞춘다 (번호-이름 불일치 방지)
+            m = re.match(r"^/p/(\d+)/$", href)
+            if m:
+                prod = BY_N.get(int(m.group(1)))
+                if prod:
+                    fixed = f'#{prod["id"]} {prod["name"]}'
+                    if label and label.replace("#", "").split(" ")[0].lstrip("0") != prod["id"].lstrip("0"):
+                        ref_issues.append(
+                            f"Q&A {qi.get('id')}: 링크 이름표 '{label}' → #{prod['id']} {prod['name']} (자동 교정)"
+                        )
+                    label = fixed
+                else:
+                    ref_issues.append(f"Q&A {qi.get('id')}: 존재하지 않는 제품 링크 {href}")
+            link_parts.append(
+                f'<a class="qna-link" href="{esc(href)}" data-item-id="{esc(m.group(1) if m else "")}"'
+                + (' target="_blank" rel="noopener"' if href.startswith("http") else "")
+                + f'>{esc(label)} →</a>'
+            )
+        links_html = "".join(link_parts)
         qna_cards_html.append(
             f'<article class="qna-card" data-cat="{esc(q_cat)}">'
             f'<div class="qna-meta"><span class="qna-cat">{esc(q_cat)}</span><time datetime="{esc(q_date)}">{esc(q_date)}</time></div>'
@@ -785,6 +950,7 @@ def main() -> None:
 <meta name="theme-color" content="#E52528">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="canonical" href="https://jikguguide.com/qna/">
+<link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jikguguide.com/qna/">
 <meta property="og:title" content="직구가이드 문의 · 추천 요청 · 협업 제안 &amp; Q&amp;A">
@@ -799,7 +965,7 @@ def main() -> None:
 <body>
 <header class="seo-nav">
   <a class="seo-brand" href="../"><img src="../assets/logo.png" alt="직구가이드">직구가이드</a>
-  <a class="seo-back" href="../">전체 311개 보기 →</a>
+  <a class="seo-back" href="../">전체 {total}개 보기 →</a>
 </header>
 <main class="seo-wrap">
   <nav class="crumb" aria-label="경로">
@@ -837,6 +1003,21 @@ def main() -> None:
         <textarea id="f-body" name="entry.481053989" rows="4" required placeholder="원하시는 예산, 용도, 제품 번호(예: #044) 등을 함께 적어주시면 더 정확하게 답변해 드릴 수 있어요."></textarea>
       </div>
 
+      <div class="privacy-box" id="privacy-consent">
+        <h3>개인정보 수집·이용 안내</h3>
+        <dl>
+          <dt>수집 목적</dt><dd>{esc(CONSENT.get("purpose", ""))}</dd>
+          <dt>수집 항목</dt><dd>{esc(CONSENT.get("items", ""))}</dd>
+          <dt>보유·이용 기간</dt><dd>{esc(CONSENT.get("retention", ""))}</dd>
+          <dt>동의 거부 권리 및 불이익</dt><dd>{esc(CONSENT.get("refusal", ""))}</dd>
+        </dl>
+        <label class="consent-row">
+          <input type="checkbox" id="f-consent" name="entry.consent" value="동의" required>
+          <span>위 개인정보 수집·이용에 동의합니다. (필수) <a href="../privacy/" target="_blank" rel="noopener">개인정보 처리방침 전체 보기 →</a></span>
+        </label>
+        <p class="consent-warn" id="f-consent-warn">개인정보 수집·이용 동의에 체크해야 문의를 보낼 수 있습니다.</p>
+      </div>
+
       <button type="submit" class="qna-submit" id="f-submit">문의 보내기</button>
       <div class="qna-done" id="f-done" role="status">
         <b>접수가 완료되었습니다!</b><br>
@@ -852,7 +1033,7 @@ def main() -> None:
 
   <footer class="seo-foot">
     ※ 이 페이지의 추천 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
-    <a href="../">직구가이드 홈</a> · <a href="../c/mini-pc/">미니PC·태블릿</a> · <a href="https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1" target="_blank" rel="noopener">유튜브 @직구가이드</a>
+    <a href="../">직구가이드 홈</a> · <a href="../c/mini-pc/">미니PC·태블릿</a> · <a href="../privacy/">개인정보 처리방침</a> · <a href="https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1" target="_blank" rel="noopener">유튜브 @직구가이드</a>
     <div class="tool-links">
       직구 도구: <a href="../calculator/">관부가세 계산기</a> <a href="../tracking/">통관·배송 조회</a> <a href="../sizechart/">사이즈 변환표</a> <a href="../guide/">직구 초보 가이드</a>
     </div>
@@ -866,9 +1047,21 @@ def main() -> None:
   var form = document.getElementById('jg-form');
   var btn = document.getElementById('f-submit');
   var done = document.getElementById('f-done');
+  var consent = document.getElementById('f-consent');
+  var warn = document.getElementById('f-consent-warn');
   if (form) {{
+    if (consent) {{
+      consent.addEventListener('change', function () {{
+        if (consent.checked) warn.classList.remove('show');
+      }});
+    }}
     form.addEventListener('submit', function (e) {{
       e.preventDefault();
+      if (consent && !consent.checked) {{
+        warn.classList.add('show');
+        consent.focus();
+        return;
+      }}
       btn.disabled = true;
       btn.textContent = '전송 중...';
       var fd = new FormData(form);
@@ -899,10 +1092,14 @@ def main() -> None:
       document.querySelectorAll('#qna-list .qna-card').forEach(function (card) {{
         card.style.display = (f === 'all' || card.dataset.cat === f) ? '' : 'none';
       }});
+      if (window.JGTrack) {{
+        JGTrack.send('filter_use', {{ filter_type: 'qna_category', filter_value: f, placement: 'qna_chip' }});
+      }}
     }});
   }}
 }})();
 </script>
+<script src="../share.js" defer></script>
 {UI_JS}
 </body>
 </html>
@@ -911,56 +1108,9 @@ def main() -> None:
     qna_dir.mkdir(parents=True, exist_ok=True)
     (qna_dir / "index.html").write_text(qna_html, encoding="utf-8")
 
-    # 4. Rebuild sitemap.xml with all 295 URLs
-    urls = [
-        ("https://jikguguide.com/", "daily", "1.0"),
-        ("https://jikguguide.com/calculator/", "weekly", "0.9"),
-        ("https://jikguguide.com/tracking/", "weekly", "0.9"),
-        ("https://jikguguide.com/sizechart/", "weekly", "0.9"),
-        ("https://jikguguide.com/guide/", "weekly", "0.9"),
-        ("https://jikguguide.com/guide/first-aliexpress/", "monthly", "0.8"),
-        ("https://jikguguide.com/guide/customs-duty/", "monthly", "0.8"),
-        ("https://jikguguide.com/guide/personal-customs-code/", "monthly", "0.8"),
-        ("https://jikguguide.com/guide/mini-pc-tech-checklist/", "monthly", "0.8"),
-        ("https://jikguguide.com/guide/coupon-refund-tips/", "monthly", "0.8"),
-        # 브랜드관
-        ("https://jikguguide.com/brands/", "weekly", "0.9"),
-        ("https://jikguguide.com/brands/xiaomi/", "weekly", "0.8"),
-        ("https://jikguguide.com/brands/baseus/", "weekly", "0.8"),
-        ("https://jikguguide.com/brands/lenovo/", "weekly", "0.8"),
-        ("https://jikguguide.com/brands/ugreen/", "weekly", "0.8"),
-        ("https://jikguguide.com/brands/orico/", "weekly", "0.8"),
-        # 예산·용도별 비교표
-        ("https://jikguguide.com/curations/", "weekly", "0.9"),
-        ("https://jikguguide.com/curations/budget-mini-pc/", "weekly", "0.8"),
-        ("https://jikguguide.com/curations/desk-setup-gadgets/", "weekly", "0.8"),
-        ("https://jikguguide.com/curations/camping-car-essentials/", "weekly", "0.8"),
-        # 매거진
-        ("https://jikguguide.com/magazine/", "weekly", "0.9"),
-        ("https://jikguguide.com/magazine/mini-pc-n100-n150-ryzen/", "weekly", "0.8"),
-        ("https://jikguguide.com/magazine/december-aliexpress-sale-strategy/", "weekly", "0.8"),
-        ("https://jikguguide.com/magazine/gan-charger-pd31-guide/", "weekly", "0.8"),
-        ("https://jikguguide.com/qna/", "daily", "0.9"),
-        ("https://jikguguide.com/llms.txt", "daily", "0.7"),
-        ("https://jikguguide.com/llms-full.txt", "daily", "0.7"),
-    ]
-    for cid in cats:
-        urls.append((f"https://jikguguide.com/c/{cid}/", "weekly", "0.9"))
-    for p in products:
-        urls.append((f"https://jikguguide.com/p/{p['n']}/", "weekly", "0.8"))
+    print(f"제품 페이지 {len(products)}개, 카테고리 페이지 {len(cats)}개 생성")
 
-    sitemap_lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for loc, freq, prio in urls:
-        sitemap_lines.append(
-            f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
-        )
-    sitemap_lines.append("</urlset>\n")
-    (ROOT / "sitemap.xml").write_text("\n".join(sitemap_lines), encoding="utf-8")
-
-    print(f"Generated {len(products)} product pages, {len(cats)} category pages, and sitemap.xml ({len(urls)} URLs).")
-
-    # 5. 콘텐츠 허브(브랜드관·비교표·매거진) 재생성 + styles.css 캐시 버전 갱신
-    #    제품 데이터가 바뀌면 브랜드 페이지의 제품 목록·개수도 같이 따라간다.
+    # 4. Q&A·브랜드관·비교표·매거진·개인정보 처리방침·RSS
     try:
         import build_content
 
@@ -968,6 +1118,68 @@ def main() -> None:
         print("Rebuilt /brands/, /curations/, /magazine/ content pages.")
     except Exception as exc:  # 콘텐츠 생성 실패가 제품 페이지 배포를 막지 않게
         print(f"content rebuild skipped: {exc}")
+
+    try:
+        import build_seo_files
+
+        build_seo_files.main()
+    except Exception as exc:
+        print(f"llms rebuild skipped: {exc}")
+
+    try:
+        import build_privacy
+
+        build_privacy.build()
+        print("Generated /privacy/")
+    except Exception as exc:
+        print(f"privacy page skipped: {exc}")
+
+    try:
+        import build_feed
+
+        out = build_feed.build()
+        print(f"Generated {out.name} ({out.stat().st_size:,} bytes)")
+    except Exception as exc:
+        print(f"rss skipped: {exc}")
+
+    # IndexNow 소유 확인 키 파일 (사이트 루트 {key}.txt)
+    try:
+        from site_data import META as SITE_META
+
+        key = (SITE_META.get("indexNow") or {}).get("key")
+        if key:
+            (ROOT / f"{key}.txt").write_text(key, encoding="utf-8")
+            print(f"Generated {key}.txt (IndexNow key)")
+    except Exception as exc:
+        print(f"indexnow key skipped: {exc}")
+
+    # 5. 마지막 정리: 제품 수 표기 통일 · '최저가' 표현 교체 · RSS/share.js/개인정보 링크 삽입
+    try:
+        import finalize_output
+
+        finalize_output.run()
+    except Exception as exc:
+        print(f"finalize skipped: {exc}")
+
+    # 6. sitemap.xml — 실제 파일 해시가 바뀐 URL 만 lastmod 갱신 (data/sitemap_state.json)
+    try:
+        import build_sitemap
+
+        total_urls, changed = build_sitemap.write(today)
+        print(f"sitemap.xml: {total_urls} URLs, {len(changed)} changed")
+    except Exception as exc:
+        print(f"sitemap skipped: {exc}")
+
+    if ref_issues:
+        print(f"참조 불일치 {len(ref_issues)}건:")
+        for issue in ref_issues:
+            print("  -", issue)
+        (ROOT / "data" / "ref_issues.txt").write_text("\n".join(ref_issues) + "\n", encoding="utf-8")
+    else:
+        stale = ROOT / "data" / "ref_issues.txt"
+        if stale.exists():
+            stale.unlink()
+        print("참조 불일치 없음 (Q&A·/p/ 링크의 제품명·번호 일치)")
 
 
 if __name__ == "__main__":

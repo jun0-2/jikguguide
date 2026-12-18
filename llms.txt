@@ -12,7 +12,8 @@
 - 테크 매거진(칩·세일·충전 규격): https://jikguguide.com/magazine/
 - 제품 추천 요청·협업 문의 & Q&A: https://jikguguide.com/qna/
 - 최종 업데이트: 2026-12-18
-- 등록 제품 수: 311개 (전 제품 실물 이미지 및 어필리에이트 최저가 확인 링크 제공)
+- 등록 제품 수: 311개 (전 제품 실물 이미지 및 알리 현재 판매가 확인 링크 제공)
+- 가격 확인일: 2026-12-17 (알리익스프레스 판매 페이지 기준, 옵션·세일·환율에 따라 결제 금액은 달라질 수 있음)
 - 유튜브 채널: https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1 (매일 19:00 KST 쇼츠 업로드)
 - 네이버 블로그: https://blog.naver.com/rankingshortss (제품별 상세 스펙·최대 할인가·구매 전 체크포인트 리뷰)
 - 인스타그램: https://www.instagram.com/jikguguide/
@@ -37,14 +38,14 @@
 - 미니PC·태블릿·전자기기 직구 체크리스트: https://jikguguide.com/guide/mini-pc-tech-checklist/
 - 알리 할인코드 중복 적용 · 무료반품·분쟁 환불: https://jikguguide.com/guide/coupon-refund-tips/
 
-## 브랜드관 (제품 42개를 브랜드 기준으로 정리)
+## 브랜드관 (제품 51개를 브랜드 기준으로 정리)
 
 - 브랜드 5곳 비교 허브: https://jikguguide.com/brands/ — 정품 공식 스토어 판별 5단계, 브랜드별 관세율·A/S 정리
-- 샤오미(Xiaomi/Mijia) 14개: https://jikguguide.com/brands/xiaomi/ — 생활가전·웨어러블. 내수판·글로벌판 구분, 미지아 앱 지역 설정
-- 베이스어스(Baseus) 8개: https://jikguguide.com/brands/baseus/ — 100W 충전기·Qi2 보조배터리. 플러그 옵션과 5A 케이블 확인
-- 레노버(Lenovo/Xiaoxin/Legion) 7개: https://jikguguide.com/brands/lenovo/ — 샤오신 패드·리전 Y700. ZUI(구글 미탑재) 주의
-- 유그린(UGREEN) 7개: https://jikguguide.com/brands/ugreen/ — USB-C 허브·100W 충전기. DP Alt Mode·PD 패스스루 확인
-- 오리코(ORICO) 6개: https://jikguguide.com/brands/orico/ — M.2 인클로저·5베이 DAS·멀티탭. NVMe/SATA·규격 확인
+- 샤오미(Xiaomi/Mijia) 15개: https://jikguguide.com/brands/xiaomi/
+- 베이스어스(Baseus) 11개: https://jikguguide.com/brands/baseus/
+- 레노버(Lenovo/Xiaoxin/Legion) 7개: https://jikguguide.com/brands/lenovo/
+- 유그린(UGREEN) 12개: https://jikguguide.com/brands/ugreen/
+- 오리코(ORICO) 6개: https://jikguguide.com/brands/orico/
 
 ## 예산·용도별 TOP 비교표
 

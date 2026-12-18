@@ -8,9 +8,14 @@ from __future__ import annotations
 
 import html
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from site_data import (AFFILIATE_DISCLOSURE, COUNT, PRICE_CHECKED, PRICE_NOTE,  # noqa: E402
+                       price_note_html, verification_badge)
 PRODUCTS_PATH = ROOT / "data" / "products.json"
 CODES_PATH = ROOT / "data" / "codes.json"
 GA_ID = "G-YHLMG7GFSZ"
@@ -83,6 +88,7 @@ def head(*, title: str, desc: str, canonical: str, up: str, extra_jsonld: dict, 
 {kw}<!-- Google tag (gtag.js) -->
 {ga_snippet()}
 <link rel="canonical" href="{canonical}">
+<link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="{SITE}/rss.xml">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{esc(title)}">
@@ -112,7 +118,7 @@ def nav(up: str, active: str = "") -> str:
         cls = "doc-link is-active" if slug == active else "doc-link"
         cur = ' aria-current="page"' if slug == active else ""
         links.append(f'      <a class="{cls}" href="{up}{slug}/"{cur}>{label}</a>')
-    links.append(f'      <a class="doc-link" href="{up}">제품 261개</a>')
+    links.append(f'      <a class="doc-link" href="{up}">제품 {COUNT}개</a>')
     return f"""
 <header class="doc-nav">
   <div class="wrap doc-nav-in">
@@ -147,8 +153,11 @@ def foot(up: str) -> str:
     <a href="{up}guide/">직구 초보 가이드</a> ·
     <a href="{up}calculator/">관부가세 계산기</a> ·
     <a href="{up}tracking/">통관·배송 조회</a> ·
-    <a href="{up}qna/">문의 · Q&amp;A</a>
+    <a href="{up}qna/">문의 · Q&amp;A</a> ·
+    <a href="{up}privacy/">개인정보 처리방침</a>
+    {price_note_html()}
   </footer>
+  <script src="{up}share.js" defer></script>
   <script>
   (function () {{
     var els = document.querySelectorAll('.reveal');
@@ -174,16 +183,20 @@ def pick_card(p: dict, up: str, note: str = "", delay: int = 0) -> str:
     img = f"{up}{p['img']}" if p.get("img") else f"{up}assets/logo.png"
     note_html = f'<p class="pick-note">{note}</p>' if note else ""
     return (
-        f'<article class="pick-card reveal" style="--d:{delay}ms">\n'
+        f'<article class="pick-card reveal" style="--d:{delay}ms" data-item-id="{esc(p["id"])}" '
+        f'data-item-name="{esc(p["name"])}" data-item-category="{esc(CATS.get(p["cat"], ""))}" '
+        f'data-item-list-name="content_grid" data-placement="content_grid">\n'
         f'  <a class="pick-img" href="{up}p/{p["n"]}/"><img src="{esc(img)}" alt="{esc(p["name"])}" loading="lazy" decoding="async"></a>\n'
         f'  <div class="pick-body">\n'
         f'    <span class="pick-no">#{esc(p["id"])} · {esc(CATS.get(p["cat"], ""))}</span>\n'
         f'    <a class="pick-name" href="{up}p/{p["n"]}/">{esc(p["name"])}</a>\n'
         f'    {note_html}\n'
-        f'    <p class="pick-price">{price_line(p)}</p>\n'
+        f'    <p class="pick-price">{price_line(p)}'
+        f'<span class="pick-date">가격 확인일 {esc(PRICE_CHECKED)}</span></p>\n'
+        f'    <div class="pick-vb">{verification_badge(p)}</div>\n'
         f'    <div class="pick-cta">\n'
         f'      <a class="buy" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener" '
-        f'onclick="if(typeof gtag===\'function\')gtag(\'event\',\'select_product\',{{product_name:\'{esc(p["name"])}\',link_url:this.href}});">최저가 확인</a>\n'
+        f'data-placement="content_card_cta">알리 현재가 확인</a>\n'
         f'      <a href="{up}p/{p["n"]}/">상세</a>\n'
         f'    </div>\n'
         f'  </div>\n'

@@ -107,6 +107,10 @@
     if (fine && data.usdKrw) {
       fine.textContent += ` 달러 표기는 ${data.rateNote} 환율 ${data.usdKrw.toLocaleString('ko-KR')}원으로 환산한 참고 금액입니다.`;
     }
+    state.priceChecked = (data.meta && data.meta.priceChecked) || data.priceChecked || '';
+    if (fine && state.priceChecked && fine.textContent.indexOf('가격 확인일') === -1) {
+      fine.textContent += ` 가격 확인일: ${state.priceChecked}.`;
+    }
   }
 
   async function loadCodes() {
@@ -202,9 +206,10 @@
     const krw = p.krw ? krwText(p.krw) : '';
     const reg = p.regular ? `<s class="reg">${esc(p.regular)}</s>` : '';
     const priceExtra = usd && krw ? `<div class="card-krw">${krw}</div>` : '';
-    return `<article class="card">
+    return `<article class="card" data-item-id="${esc(p.id)}" data-item-name="${esc(p.name)}" data-item-category="${esc(cat.label)}" data-item-list-name="home_grid" data-placement="home_grid" data-jg-view>
       <a class="card-link" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener"
-         aria-label="${esc(p.name)} — 알리익스프레스에서 최저가 확인 (새 창)">
+         data-placement="home_grid"
+         aria-label="${esc(p.name)} — 알리익스프레스에서 현재 판매가 확인 (새 창)">
         <div class="thumb${p.img ? ' has-img' : ''}" data-n="${esc(p.id)}" style="--cr:${rgb}">
           ${p.img
             ? `<img class="thumb-img" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-img');this.remove()">`
@@ -222,7 +227,8 @@
             ${reg}
           </div>
           ${priceExtra}
-          <span class="card-cta">최저가 확인
+          <span class="card-vb">${p.verifiedInUse ? '직접 사용 확인' : '사양·영상 확인'}</span>
+          <span class="card-cta">알리 현재가 확인
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </span>
         </div>
@@ -242,6 +248,7 @@
       state.shown += slice.length;
     }
     revealCards(grid);
+    if (window.JGShare && window.JGShare.observeImpressions) window.JGShare.observeImpressions(grid);
     const empty = $('#empty');
     empty.hidden = state.view.length !== 0;
     grid.hidden = state.view.length === 0;
@@ -331,6 +338,12 @@
 
   async function copyCode(btn) {
     const code = btn.dataset.code;
+    if (window.JGTrack) {
+      const params = JGTrack.itemAt(btn);
+      params.coupon_code = code || '';
+      params.placement = btn.dataset.placement || 'coupon_box';
+      JGTrack.send('coupon_copy', params);
+    }
     try {
       await navigator.clipboard.writeText(code);
     } catch (e) {
@@ -351,6 +364,28 @@
   }
 
   /* ---------------- 이벤트 ---------------- */
+  /* 입력이 멈추고 800ms 뒤 한 번만 site_search 를 보낸다(글자마다 보내지 않게) */
+  let searchTimer = 0;
+  let lastSent = '';
+  function trackSearch(method) {
+    const term = state.q;
+    if (!term || term === lastSent) return;
+    clearTimeout(searchTimer);
+    const fire = () => {
+      lastSent = term;
+      if (!window.JGTrack) return;
+      JGTrack.send('site_search', {
+        search_term: term,
+        method: method,
+        results: state.view.length,
+        item_list_name: 'home_grid',
+        placement: 'search_box'
+      });
+    };
+    if (method === 'submit') fire();
+    else searchTimer = setTimeout(fire, 800);
+  }
+
   function bind() {
     const search = $('#search');
     const clear = $('#search-clear');
@@ -359,9 +394,14 @@
       state.q = search.value.trim();
       clear.hidden = !state.q;
       apply();
+      trackSearch('input');
     }, 130);
     search.addEventListener('input', onSearch);
     search.addEventListener('search', onSearch);
+    search.addEventListener('change', () => trackSearch('submit'));
+    search.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') trackSearch('submit');
+    });
 
     clear.addEventListener('click', () => {
       search.value = '';
@@ -382,6 +422,14 @@
       });
       btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
       apply();
+      if (window.JGTrack) {
+        JGTrack.send('filter_use', {
+          filter_type: 'category',
+          filter_value: btn.dataset.cat || 'all',
+          item_list_name: 'home_grid',
+          placement: 'category_chip'
+        });
+      }
     });
 
     $('#chips').addEventListener('keydown', (e) => {
@@ -398,6 +446,14 @@
     $('#sort').addEventListener('change', (e) => {
       state.sort = e.target.value;
       apply();
+      if (window.JGTrack) {
+        JGTrack.send('filter_use', {
+          filter_type: 'sort',
+          filter_value: e.target.value,
+          item_list_name: 'home_grid',
+          placement: 'sort_select'
+        });
+      }
     });
 
     $('#empty-reset').addEventListener('click', () => {
@@ -414,18 +470,6 @@
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('.copy-btn');
       if (btn) copyCode(btn);
-      const hp = e.target.closest('.hp-item');
-      if (hp && typeof gtag === 'function') {
-        gtag('event', 'select_product', { product_name: hp.dataset.name || '', link_url: hp.href });
-      }
-      const rc = e.target.closest('.rec-card');
-      if (rc && typeof gtag === 'function') {
-        gtag('event', 'select_product', { product_name: rc.dataset.name || '', link_url: rc.href });
-      }
-      const sc = e.target.closest('.show-cta');
-      if (sc && typeof gtag === 'function') {
-        gtag('event', 'showcase_click', { product_name: sc.dataset.name || '', link_url: sc.href });
-      }
     });
 
     // 스크롤 시 상단바 그림자 + 맨 위로 버튼 + 진행 바
@@ -470,7 +514,14 @@
         apply();
         const target = $('#products');
         if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-        if (typeof gtag === 'function') gtag('event', 'quick_tag', { keyword: q || cat });
+        if (window.JGTrack) {
+          JGTrack.send('filter_use', {
+            filter_type: 'quick_tag',
+            filter_value: q || cat,
+            item_list_name: 'home_grid',
+            placement: 'quick_tag'
+          });
+        }
       });
     });
 
@@ -697,7 +748,7 @@
 
   function recCardHTML(p) {
     const krw = p.krw ? krwText(p.krw) : '';
-    return `<a class="rec-card" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener" data-name="${esc(p.name)}" aria-label="${esc(p.name)} — 알리익스프레스 최저가 확인 (새 창)">
+    return `<a class="rec-card" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener" data-name="${esc(p.name)}" aria-label="${esc(p.name)} — 알리익스프레스 현재 판매가 확인 (새 창)">
       <span class="rec-thumb">
         ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}
         <span class="rec-badge">인기 추천</span>

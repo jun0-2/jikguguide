@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""RSS 2.0 피드(/rss.xml) 생성.
+
+    python3 tools/build_feed.py
+
+최신 Q&A·매거진·가이드·비교표·브랜드관·제품을 한 피드에 담는다.
+lastBuildDate 는 가격 확인일 기준으로 고정해, 내용이 바뀌지 않으면 파일도 바뀌지 않게 한다
+(sitemap lastmod 가 매번 흔들리지 않도록).
+"""
+from __future__ import annotations
+
+import sys
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
+from pathlib import Path
+
+from site_data import COUNT, PRICE_CHECKED, PRODUCTS, QNA_ITEMS, SITE, esc, krw_text
+
+ROOT = Path(__file__).resolve().parent.parent
+KST = timezone(timedelta(hours=9))
+
+GUIDES = [
+    ("guide/", "직구 초보 가이드 — 처음 알리익스프레스를 시작하는 순서", "guide"),
+    ("guide/first-aliexpress/", "알리익스프레스 처음 하는 법 — 가입부터 첫 주문까지", "guide"),
+    ("guide/customs-duty/", "해외직구 관부가세 완벽 정리 — 면세 한도와 계산법", "guide"),
+    ("guide/personal-customs-code/", "개인통관고유부호(P번호) 발급·조회·변경", "guide"),
+    ("guide/mini-pc-tech-checklist/", "미니PC·태블릿·전자기기 직구 체크리스트", "guide"),
+    ("guide/coupon-refund-tips/", "알리 할인코드 중복 적용 · 무료반환·분쟁 환불", "guide"),
+]
+
+MAGAZINE = [
+    ("magazine/mini-pc-n100-n150-ryzen/", "인텔 N100 vs N150 vs 라이젠 미니PC — 무엇이 다르고 무엇을 사야 하나"),
+    ("magazine/december-aliexpress-sale-strategy/", "12월 알리 세일 — 메리 윈터·브랜드 데이·페이데이에서 손해 안 보는 법"),
+    ("magazine/gan-charger-pd31-guide/", "GaN 충전기와 PD 3.1 — 100W·140W·240W를 실패 없이 고르는 법"),
+]
+
+CURATIONS = [
+    ("curations/budget-mini-pc/", "10만~20만원대 가성비 미니PC 비교표"),
+    ("curations/desk-setup-gadgets/", "직장인 데스크셋업·충전 가젯 필수품 비교"),
+    ("curations/camping-car-essentials/", "차박·캠핑·자동차 가성비 필수품 비교"),
+]
+
+BRANDS = [
+    ("brands/xiaomi/", "샤오미(Xiaomi/Mijia) 직구 가이드 — 생활가전·웨어러블"),
+    ("brands/baseus/", "베이스어스(Baseus) 직구 가이드 — 충전기·보조배터리"),
+    ("brands/lenovo/", "레노버(Lenovo) 직구 가이드 — 샤오신 패드·리전"),
+    ("brands/ugreen/", "유그린(UGREEN) 직구 가이드 — 허브·충전기"),
+    ("brands/orico/", "오리코(ORICO) 직구 가이드 — 인클로저·DAS"),
+]
+
+
+def _rfc2822(day: str, hour: int = 9) -> str:
+    """'2026-12-17' → RFC 822 (KST 오전 9시) 문자열."""
+    y, m, d = (int(x) for x in day.split("-"))
+    return format_datetime(datetime(y, m, d, hour, 0, 0, tzinfo=KST))
+
+
+def _item(title: str, link: str, desc: str, pub: str, category: str, guid: str | None = None) -> str:
+    return (
+        "<item>\n"
+        f"  <title>{esc(title)}</title>\n"
+        f"  <link>{esc(link)}</link>\n"
+        f"  <guid isPermaLink=\"{'true' if guid is None else 'false'}\">{esc(guid or link)}</guid>\n"
+        f"  <description>{esc(desc)}</description>\n"
+        f"  <category>{esc(category)}</category>\n"
+        f"  <pubDate>{_rfc2822(pub)}</pubDate>\n"
+        "</item>"
+    )
+
+
+def build() -> Path:
+    price_day = PRICE_CHECKED or datetime.now(KST).strftime("%Y-%m-%d")
+    items: list[str] = []
+
+    # 1) 공개 Q&A
+    for qi in QNA_ITEMS:
+        path = f"qna/#{qi.get('id', '')}"
+        items.append(
+            _item(
+                f"Q. {qi.get('question', '')}",
+                f"{SITE}/{path}",
+                qi.get("answer", ""),
+                qi.get("date", price_day),
+                "Q&A",
+            )
+        )
+
+    # 2) 매거진 · 가이드 · 비교표 · 브랜드관
+    for path, title in MAGAZINE:
+        items.append(_item(title, f"{SITE}/{path}", title, price_day, "매거진"))
+    for path, title, _cat in GUIDES:
+        items.append(_item(title, f"{SITE}/{path}", title, price_day, "가이드"))
+    for path, title in CURATIONS:
+        items.append(_item(title, f"{SITE}/{path}", title, price_day, "비교표"))
+    for path, title in BRANDS:
+        items.append(_item(title, f"{SITE}/{path}", title, price_day, "브랜드관"))
+
+    # 3) 최신 제품 (최근 번호 60개)
+    for p in sorted(PRODUCTS, key=lambda x: x["n"], reverse=True)[:60]:
+        items.append(
+            _item(
+                f"#{p['id']} {p['name']} — {krw_text(p)}",
+                f"{SITE}/p/{p['n']}/",
+                f"{p.get('nameEn', '')} · {p.get('feature', '')} 참고가 {krw_text(p)} (가격 확인일 {price_day})",
+                price_day,
+                "제품",
+            )
+        )
+
+    xml = "\n".join(
+        [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+            "<channel>",
+            "  <title>직구가이드 — 알리익스프레스 가성비 직구 허브</title>",
+            f"  <link>{SITE}/</link>",
+            "  <description>직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 "
+            f"{COUNT}개와 이달의 알리 할인코드, 관부가세·통관 도구를 한곳에 모았습니다.</description>",
+            "  <language>ko-KR</language>",
+            f"  <lastBuildDate>{_rfc2822(price_day)}</lastBuildDate>",
+            f"  <atom:link href=\"{SITE}/rss.xml\" rel=\"self\" type=\"application/rss+xml\"/>",
+            f"  <copyright>© 2026 직구가이드</copyright>",
+            "  <generator>jikguguide build_feed.py</generator>",
+            "  <image>",
+            f"    <url>{SITE}/assets/logo-256.png</url>",
+            "    <title>직구가이드</title>",
+            f"    <link>{SITE}/</link>",
+            "  </image>",
+            *("  " + line.replace("\n", "\n  ") for line in items),
+            "</channel>",
+            "</rss>",
+            "",
+        ]
+    )
+    out = ROOT / "rss.xml"
+    out.write_text(xml, encoding="utf-8")
+    return out
+
+
+def main() -> None:
+    out = build()
+    print(f"Generated {out.name} ({out.stat().st_size:,} bytes, {len(QNA_ITEMS)} Q&A + "
+          f"{len(MAGAZINE)} magazine + {len(GUIDES)} guides + {len(CURATIONS)} curations + {len(BRANDS)} brands + 60 products)")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

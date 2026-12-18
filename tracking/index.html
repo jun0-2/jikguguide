@@ -16,6 +16,7 @@
   gtag('config', 'G-YHLMG7GFSZ');
 </script>
 <link rel="canonical" href="https://jikguguide.com/tracking/">
+<link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jikguguide.com/tracking/">
 <meta property="og:title" content="화물 통관·배송 조회 — 유니패스·택배사 바로가기 | 직구가이드">
@@ -29,7 +30,7 @@
 <meta name="twitter:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/logo-256.png">
-<link rel="stylesheet" href="../styles.css?v=c845c5cfa0">
+<link rel="stylesheet" href="../styles.css?v=71d96e6deb">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -108,7 +109,7 @@
       <a class="doc-link" href="../brands/">브랜드관</a>
       <a class="doc-link" href="../curations/">비교표</a>
       <a class="doc-link" href="../magazine/">매거진</a>
-      <a class="doc-link" href="../">제품 261개</a>
+      <a class="doc-link" href="../">제품 311개</a>
     </nav>
   </div>
 </header>
@@ -376,11 +377,13 @@
   <footer class="article-foot">
     ※ 이 페이지는 관세청 유니패스와 각 택배사 조회 화면으로 이동하는 바로가기 도구입니다. 조회 결과와 통관 상태의 최종 기준은 해당 기관의 안내입니다.<br>
     <a href="../">직구가이드 홈</a> · <a href="../calculator/">관부가세 계산기</a> · <a href="../sizechart/">사이즈표</a> · <a href="../guide/">가이드</a> · <a href="../qna/">문의 · Q&amp;A</a>
+  
+    <p class="foot-links"><a href="../privacy/">개인정보 처리방침</a></p>
   </footer>
 </main>
 
 <div class="toast doc-toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../share.js?v=c845c5cfa0" defer></script>
+<script src="../share.js?v=71d96e6deb" defer></script>
 <script>
 (function () {
   'use strict';
@@ -422,7 +425,11 @@
   }
 
   function track(name, params) {
-    if (typeof gtag === 'function') gtag('event', name, params || {});
+    var payload = params || {};
+    payload.placement = payload.placement || 'tracking_tool';
+    payload.item_category = payload.item_category || '통관·배송 조회';
+    if (window.JGTrack) { JGTrack.send(name, payload); return; }
+    if (typeof gtag === 'function') gtag('event', name, payload);
   }
 
   $('btn-unipass').addEventListener('click', function () {

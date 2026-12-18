@@ -1,0 +1,293 @@
+{
+ "_note": "제품번호 -> 이미 공개된 유튜브 쇼츠. build_pages.py 가 /p/{n}/ 의 '관련 영상'에 자동 연결한다. 출처: work/yt_shorts_plan.json (skip_mismatch 표시 제외).",
+ "videos": {
+  "038": [
+   {
+    "title": "직구가이드 쇼츠 #038 E잉크 스마트 트래커",
+    "url": "https://www.youtube.com/shorts/eLbx3mZ7WqA",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "037": [
+   {
+    "title": "직구가이드 쇼츠 #037 이라이트 충전식 캔들 조명",
+    "url": "https://www.youtube.com/shorts/G3aNXMQ44PI",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "036": [
+   {
+    "title": "직구가이드 쇼츠 #036 HTC 디스플레이 이어폰",
+    "url": "https://www.youtube.com/shorts/SvnwbtMb-fY",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "035": [
+   {
+    "title": "직구가이드 쇼츠 #035 AI 음성 입력 키패드",
+    "url": "https://www.youtube.com/shorts/-R0ly13Pr5E",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "034": [
+   {
+    "title": "직구가이드 쇼츠 #034 QOOVI 미니 보조배터리",
+    "url": "https://www.youtube.com/shorts/W5CBjeU-nhE",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "033": [
+   {
+    "title": "직구가이드 쇼츠 #033 Baseus 이노크 유선 이어폰",
+    "url": "https://www.youtube.com/shorts/naecdWxShk4",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "032": [
+   {
+    "title": "직구가이드 쇼츠 #032 어택샤크 X6 마우스",
+    "url": "https://www.youtube.com/shorts/unTJjEsB1Yw",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "031": [
+   {
+    "title": "직구가이드 쇼츠 #031 휴대용 미니 모기 퇴치기",
+    "url": "https://www.youtube.com/shorts/3h4UNakhMOs",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "030": [
+   {
+    "title": "직구가이드 쇼츠 #030 초미니 클립 라이트",
+    "url": "https://www.youtube.com/shorts/WAZIleJuSYM",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "029": [
+   {
+    "title": "직구가이드 쇼츠 #029 DDPAI 3채널 블랙박스",
+    "url": "https://www.youtube.com/shorts/KwWkQHLOX7Q",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "028": [
+   {
+    "title": "직구가이드 쇼츠 #028 10구 유니버셜 멀티탭",
+    "url": "https://www.youtube.com/shorts/Z4zLzyBizQQ",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "027": [
+   {
+    "title": "직구가이드 쇼츠 #027 샤오미 사운드 파티 스피커",
+    "url": "https://www.youtube.com/shorts/i2ssJTNwEfM",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "026": [
+   {
+    "title": "직구가이드 쇼츠 #026 네이처하이크 초경량 폴대",
+    "url": "https://www.youtube.com/shorts/RkjMIOV4y58",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "025": [
+   {
+    "title": "직구가이드 쇼츠 #025 카플레이 HUD 모니터",
+    "url": "https://www.youtube.com/shorts/V-gH-sX--yc",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "024": [
+   {
+    "title": "직구가이드 쇼츠 #024 휴대용 미니 에어 펌프",
+    "url": "https://www.youtube.com/shorts/gyGEwyPm-0A",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "023": [
+   {
+    "title": "직구가이드 쇼츠 #023 분실 방지 손목시계",
+    "url": "https://www.youtube.com/shorts/TWfbKAJeaLw",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "022": [
+   {
+    "title": "직구가이드 쇼츠 #022 WUBEN G5 EDC 손전등",
+    "url": "https://www.youtube.com/shorts/hdggsr7cINs",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "021": [
+   {
+    "title": "직구가이드 쇼츠 #021 72W 듀얼 케이블 충전기",
+    "url": "https://www.youtube.com/shorts/06f4OpuwxVQ",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "020": [
+   {
+    "title": "직구가이드 쇼츠 #020 2500W 유니버셜 어댑터",
+    "url": "https://www.youtube.com/shorts/Mqouy6S_YBo",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "019": [
+   {
+    "title": "직구가이드 쇼츠 #019 노트북 거치 도킹 스테이션",
+    "url": "https://www.youtube.com/shorts/oFBrxGC8IsQ",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "018": [
+   {
+    "title": "직구가이드 쇼츠 #018 카드형 다목적 라이트",
+    "url": "https://www.youtube.com/shorts/RMSLDGNKal8",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "016": [
+   {
+    "title": "직구가이드 쇼츠 #016 초소형 컬러 사진 프린터",
+    "url": "https://www.youtube.com/shorts/yiWECD3J154",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "015": [
+   {
+    "title": "직구가이드 쇼츠 #015 자가 발전 보조배터리",
+    "url": "https://www.youtube.com/shorts/7nPEfjTMh6E",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "013": [
+   {
+    "title": "직구가이드 쇼츠 #013 맥큐빅 HY300 Max",
+    "url": "https://www.youtube.com/shorts/hRc1PAathNk",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "012": [
+   {
+    "title": "직구가이드 쇼츠 #012 11.3인치 슬림 보조모니터",
+    "url": "https://www.youtube.com/shorts/EX3QTiOEJrw",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "011": [
+   {
+    "title": "직구가이드 쇼츠 #011 베이스어스 도킹 스테이션",
+    "url": "https://www.youtube.com/shorts/uYdHY85svYE",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "010": [
+   {
+    "title": "직구가이드 쇼츠 #010 킹콩 미니 러기드 태블릿",
+    "url": "https://www.youtube.com/shorts/cVeIHQm38Mc",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "009": [
+   {
+    "title": "직구가이드 쇼츠 #009 XPPen Deco 640 타블릿",
+    "url": "https://www.youtube.com/shorts/n9VPEZSVEbw",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "008": [
+   {
+    "title": "직구가이드 쇼츠 #008 2.8인치 디지털 돋보기",
+    "url": "https://www.youtube.com/shorts/3eJ19R_wYsc",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "007": [
+   {
+    "title": "직구가이드 쇼츠 #007 진공 흡착 스팀 다리미",
+    "url": "https://www.youtube.com/shorts/998uQIJcorM",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "006": [
+   {
+    "title": "직구가이드 쇼츠 #006 무브스피드 스크린 인클로저",
+    "url": "https://www.youtube.com/shorts/iEVLojGQBNI",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "005": [
+   {
+    "title": "직구가이드 쇼츠 #005 샤오미 야간 무드등 3",
+    "url": "https://www.youtube.com/shorts/ISPxNlIuKII",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "004": [
+   {
+    "title": "직구가이드 쇼츠 #004 벤션 썬더볼트 도킹 허브",
+    "url": "https://www.youtube.com/shorts/NZE9QUOSuwM",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "003": [
+   {
+    "title": "직구가이드 쇼츠 #003 유니버셜 고속 충전기",
+    "url": "https://www.youtube.com/shorts/n5zWrVl8MIk",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "002": [
+   {
+    "title": "직구가이드 쇼츠 #002 코닥 밀레니엄 카메라",
+    "url": "https://www.youtube.com/shorts/GYFRExdzd84",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "001": [
+   {
+    "title": "직구가이드 쇼츠 #001 FHD AI 스트리밍 카메라",
+    "url": "https://www.youtube.com/shorts/LIOcEQwzcEs",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ]
+ }
+}

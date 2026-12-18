@@ -383,11 +383,11 @@ def render_hub() -> None:
 
   <article class="article reveal">
     <div class="article-body" id="body">
-      <p>직구가이드에 등록된 261개 제품 중 <b>{total}개</b>가 이 5개 브랜드 제품입니다. 브랜드를 기준으로 묶어 보면 같은 브랜드 안에서도 <b>용도가 완전히 다른 제품군</b>이 있다는 점이 보입니다. 예를 들어 샤오미는 생활가전과 웨어러블, 레노버는 태블릿, 유그린은 허브·충전기로 사야 할 제품이 다릅니다.</p>
+      <p>직구가이드에 등록된 {len(PRODUCTS)}개 제품 중 <b>{total}개</b>가 이 5개 브랜드 제품입니다. 브랜드를 기준으로 묶어 보면 같은 브랜드 안에서도 <b>용도가 완전히 다른 제품군</b>이 있다는 점이 보입니다. 예를 들어 샤오미는 생활가전과 웨어러블, 레노버는 태블릿, 유그린은 허브·충전기로 사야 할 제품이 다릅니다.</p>
 
       <h2>브랜드 한눈 비교</h2>
       {table(["브랜드", "등록 제품", "한 줄 특징", "관세(대표 품목)"], rows, num_cols=(1,))}
-      <p class="table-note">등록 제품 수는 직구가이드 제품 데이터(261개) 기준이며, 브랜드명이 제품명에 포함된 경우만 셉니다. 관세율은 품목 기준이고 물품가 $150 이하(미국발 $200)는 면세입니다.</p>
+      <p class="table-note">등록 제품 수는 직구가이드 제품 데이터({len(PRODUCTS)}개) 기준이며, 브랜드명이 제품명에 포함된 경우만 셉니다. 관세율은 품목 기준이고 물품가 $150 이하(미국발 $200)는 면세입니다.</p>
 
       <h2>브랜드별 페이지</h2>
       <div class="hub-grid">
@@ -425,7 +425,7 @@ def render_hub() -> None:
 
     <div class="cta-row">
       <a class="cta cta-red" href="{up}curations/budget-mini-pc/">예산별 미니PC 비교표</a>
-      <a class="cta cta-line" href="{up}c/mini-pc/">미니PC·태블릿 261개 보기</a>
+      <a class="cta cta-line" href="{up}c/mini-pc/">미니PC·태블릿 {len(PRODUCTS)}개 보기</a>
     </div>
   </article>
 

@@ -14,8 +14,17 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-YHLMG7GFSZ');
+
+  /* 도구 이벤트도 공통 파라미터(traffic_source·placement)를 붙여 보낸다 */
+  function jgEvent(name, params) {
+    var payload = params || {};
+    payload.placement = payload.placement || 'sizechart_tool';
+    if (window.JGTrack) { JGTrack.send(name, payload); return; }
+    if (typeof gtag === 'function') gtag('event', name, payload);
+  }
 </script>
 <link rel="canonical" href="https://jikguguide.com/sizechart/">
+<link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jikguguide.com/sizechart/">
 <meta property="og:title" content="해외직구 사이즈 변환표 — 의류·신발·속옷·수영복 | 직구가이드">
@@ -29,7 +38,7 @@
 <meta name="twitter:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/logo-256.png">
-<link rel="stylesheet" href="../styles.css?v=c845c5cfa0">
+<link rel="stylesheet" href="../styles.css?v=71d96e6deb">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -116,7 +125,7 @@
       <a class="doc-link" href="../brands/">브랜드관</a>
       <a class="doc-link" href="../curations/">비교표</a>
       <a class="doc-link" href="../magazine/">매거진</a>
-      <a class="doc-link" href="../">제품 261개</a>
+      <a class="doc-link" href="../">제품 311개</a>
     </nav>
   </div>
 </header>
@@ -512,6 +521,8 @@
   <footer class="article-foot">
     ※ 이 사이즈표는 여러 브랜드의 공개 사이즈 안내를 종합한 <b>참고용</b> 자료입니다. 같은 사이즈라도 제품·핏·소재에 따라 차이가 있으므로, 결제 전 상품 상세의 실측표를 확인하세요. 일부 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
     <a href="../">직구가이드 홈</a> · <a href="../calculator/">관부가세 계산기</a> · <a href="../tracking/">통관·배송 조회</a> · <a href="../guide/">가이드</a> · <a href="../qna/">문의 · Q&amp;A</a>
+  
+    <p class="foot-links"><a href="../privacy/">개인정보 처리방침</a></p>
   </footer>
 </main>
 
@@ -594,7 +605,7 @@
     if (scroll && window.history && history.replaceState) {
       try { history.replaceState(null, '', '#' + tab); } catch (e) {}
     }
-    if (typeof gtag === 'function') gtag('event', 'sizechart_tab', { tab: tab });
+    jgEvent('sizechart_tab', { tab: tab });
   }
 
   tabBar.addEventListener('click', function (e) {
@@ -684,7 +695,7 @@
   ['pick-clothing', 'pick-fit'].forEach(function (id) {
     $(id).addEventListener('change', function () {
       render('clothing');
-      if (typeof gtag === 'function') gtag('event', 'sizechart_convert', { tab: 'clothing', value: $('pick-clothing').value });
+      jgEvent('sizechart_convert', { tab: 'clothing', value: $('pick-clothing').value });
     });
   });
   $('pick-gender').addEventListener('change', function () {
@@ -693,18 +704,18 @@
   });
   $('pick-mm').addEventListener('change', function () {
     render('shoes');
-    if (typeof gtag === 'function') gtag('event', 'sizechart_convert', { tab: 'shoes', value: this.value });
+    jgEvent('sizechart_convert', { tab: 'shoes', value: this.value });
   });
   ['pick-band', 'pick-cup'].forEach(function (id) {
     $(id).addEventListener('change', function () {
       render('underwear');
-      if (typeof gtag === 'function') gtag('event', 'sizechart_convert', { tab: 'underwear', value: $('pick-band').value + $('pick-cup').value });
+      jgEvent('sizechart_convert', { tab: 'underwear', value: $('pick-band').value + $('pick-cup').value });
     });
   });
   ['pick-swim', 'pick-swim-kind'].forEach(function (id) {
     $(id).addEventListener('change', function () {
       render('swim');
-      if (typeof gtag === 'function') gtag('event', 'sizechart_convert', { tab: 'swim', value: $('pick-swim').value });
+      jgEvent('sizechart_convert', { tab: 'swim', value: $('pick-swim').value });
     });
   });
 
@@ -714,6 +725,6 @@
   activate(TABS.indexOf(hash) !== -1 ? hash : 'clothing', false);
 })();
 </script>
-<script src="../share.js?v=c845c5cfa0" defer></script>
+<script src="../share.js?v=71d96e6deb" defer></script>
 </body>
 </html>
