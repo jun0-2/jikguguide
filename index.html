@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo-256.png">
-<link rel="stylesheet" href="styles.css?v=4dd417a0c6">
+<link rel="stylesheet" href="styles.css?v=8706ac5264">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -137,7 +137,7 @@
 
 <main id="top">
   <!-- 상단 슬림 프로모션 배너 -->
-  <a class="promo-strip" href="#promo" aria-label="12월 메리 윈터 세일 최대 60% 할인 — 할인코드 보기">
+  <a class="promo-strip" href="#promo" data-promo-strip aria-label="12월 메리 윈터 세일 최대 60% 할인 — 할인코드 보기">
     <span class="wrap promo-strip-in">
       <span class="ps-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5h6L9.5 21.5 19 10h-6.5l.5-7.5Z" fill="currentColor"/></svg>12월 메리 윈터 세일</span>
       <span class="ps-txt"><b>~12/18</b> 최대 <em>60%</em> 할인 <span class="ps-plus">+</span> 선착순 할인코드</span>
@@ -461,32 +461,52 @@
       <article class="panel promo-main">
         <div class="panel-head">
           <span class="tag-red">12월 프로모션 일정</span>
-          <h3>메리 윈터 세일 진행 중 (~12.18)</h3>
+          <h3 data-sale-headline>메리 윈터 세일 진행 중 (~12.18)</h3>
           <p>진행 중인 특가와 다음 세일 일정입니다. 쿠폰·할인율은 알리 결제 화면에서 확인하세요.</p>
+          <div class="cd-badge" data-countdown aria-live="off" role="timer">
+            <span class="cd-label">마감까지 남은 시간 계산 중…</span>
+          </div>
         </div>
         <ul class="promo-links">
           <li>
             <a href="https://ko.aliexpress.com/" target="_blank" rel="noopener">
               <span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5h6L9.5 21.5 19 10h-6.5l.5-7.5Z"/></svg></span>
-              <span class="pl-txt"><b>[진행 중] 메리 윈터 · 12.15 ~ 12.18</b><small>최대 60% 할인 + 선착순 쿠폰 (~12/18 23:59)</small></span>
+              <span class="pl-txt"><b data-sale-status="merry-winter">[진행 중] 메리 윈터 · 12.15 ~ 12.18</b><small>최대 60% 할인 + 선착순 쿠폰 (~12/18 23:59)</small></span>
               <svg class="pl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </li>
           <li>
             <a href="#products">
               <span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M10.5 9.5v5l4.2-2.5-4.2-2.5Z" fill="currentColor" stroke="none"/></svg></span>
-              <span class="pl-txt"><b>[예정] 브랜드 데이 · 12.20 ~ 12.23</b><small>Brand+ 특가 · 영상 제품 311개 미리 보기</small></span>
+              <span class="pl-txt"><b data-sale-status="brand-day">[예정] 브랜드 데이 · 12.20 ~ 12.23</b><small>Brand+ 특가 · 영상 제품 311개 미리 보기</small></span>
               <svg class="pl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </li>
           <li>
             <a href="https://blog.naver.com/rankingshortss" target="_blank" rel="noopener">
               <span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h7.5L19 8.3V21.2H6z"/><path d="M13.2 2.8v5.6H19M9 12.5h6M9 16h4"/></svg></span>
-              <span class="pl-txt"><b>[예정] 페이데이 · 12.25 ~ 12.28</b><small>월말 특가 · 네이버 블로그 구매 가이드</small></span>
+              <span class="pl-txt"><b data-sale-status="payday">[예정] 페이데이 · 12.25 ~ 12.28</b><small>월말 특가 · 네이버 블로그 구매 가이드</small></span>
               <svg class="pl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </li>
         </ul>
+
+        <div class="share-block">
+          <div class="share-bar">
+            <button type="button" class="share-btn share-btn--primary" data-share data-share-type="promo"
+              data-share-title="직구가이드 — 12월 알리 세일 일정 &amp; 할인코드 총정리"
+              data-share-text="메리 윈터(12.15~18)·브랜드 데이(12.20~23)·페이데이(12.25~28) 일정과 지금 쓸 수 있는 선착순 할인코드를 한 페이지에 모았어요. 마감까지 실시간 카운트다운도 있어요.">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-3.9M8.6 13.4l6.8 3.9"/></svg>
+              공유하기
+            </button>
+            <button type="button" class="share-btn" data-share-line="[직구가이드] 알리 12월 세일 일정 &amp; 선착순 할인코드 모음 — 마감 카운트다운까지 한 페이지 👉 https://jikguguide.com/#promo"
+              data-share-title="직구가이드 — 알리 12월 세일 일정 &amp; 할인코드" data-share-type="promo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              카톡·단톡방 한 줄 복사
+            </button>
+          </div>
+          <p class="share-note">마감이 가까운 코드일수록 단톡방에 돌려 쓰기 좋아요. 만료된 코드는 사이트에서 자동으로 빠집니다.</p>
+        </div>
       </article>
 
       <article class="panel coupon" aria-labelledby="coupon-title">
@@ -506,6 +526,22 @@
             새 코드 알림 받기
           </a>
           <span class="coupon-note">만료·미확인 코드는 걸지 않습니다</span>
+          <div class="share-bar" style="margin-top:4px;">
+            <button type="button" class="share-btn share-btn--wide" id="coupon-share" data-share data-share-type="coupon"
+              data-share-title="이달의 알리익스프레스 할인코드 — 직구가이드"
+              data-share-text="지금 쓸 수 있는 알리 선착순 할인코드를 모았어요. 결제 전에 붙여 넣으면 끝."
+              data-share-url="https://jikguguide.com/#promo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-3.9M8.6 13.4l6.8 3.9"/></svg>
+              할인코드 단톡방에 공유하기
+            </button>
+          </div>
+          <div class="share-bar">
+            <button type="button" class="share-btn share-btn--wide" id="coupon-share-line" data-share-line="[직구가이드] 알리 할인코드 모음 — 결제 전에 붙여 넣으세요 👉 https://jikguguide.com/#promo"
+              data-share-title="이달의 알리익스프레스 할인코드" data-share-type="coupon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              카톡·단톡방 한 줄 복사
+            </button>
+          </div>
         </div>
       </article>
     </div>
@@ -519,6 +555,23 @@
         <h2 id="products-title">직구 꿀템 전체 보기</h2>
       </div>
       <p class="section-desc">제품을 누르면 알리익스프레스 최저가 페이지가 새 창으로 열립니다.</p>
+    </div>
+
+    <div class="share-band">
+      <span class="share-band-txt">찾는 제품이 있었나요?<small>단톡방·커뮤니티에 공유하면 가격 비교가 빨라져요.</small></span>
+      <div class="share-bar">
+        <button type="button" class="share-btn share-btn--primary" data-share data-share-type="hub"
+          data-share-title="직구가이드 — 알리 가성비 직구 꿀템 311개"
+          data-share-text="미니PC·태블릿·충전·생활·캠핑까지 직접 뜯어본 알리 꿀템 311개를 최저가 링크·할인코드와 함께 모았어요." data-share-url="https://jikguguide.com/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-3.9M8.6 13.4l6.8 3.9"/></svg>
+          이 페이지 공유
+        </button>
+        <button type="button" class="share-btn" data-share-line="[직구가이드] 알리 가성비 직구 꿀템 311개 — 최저가 링크 &amp; 할인코드 모음 👉 https://jikguguide.com/"
+          data-share-title="직구가이드 — 알리 가성비 직구 꿀템 311개" data-share-type="hub" data-share-url="https://jikguguide.com/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          카톡 한 줄 복사
+        </button>
+      </div>
     </div>
 
     <div class="controls" id="controls">
@@ -604,7 +657,8 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=4dd417a0c6" defer></script>
+<script src="share.js?v=8706ac5264" defer></script>
+<script src="app.js?v=8706ac5264" defer></script>
 <script>
 /* SearchAction 지원: /?q=키워드 가 들어오면 검색창에 자동 반영 (앱 초기화 시점에 맞춰 재시도) */
 (function () {

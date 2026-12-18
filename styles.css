@@ -1845,3 +1845,79 @@ button { cursor: pointer; }
   .show-slide.is-active .show-media img { animation: none !important; }
   .tool-card-lg:hover .tc-mark, .hub-card:hover .hub-mark { transform: none !important; }
 }
+
+/* ==========================================================================
+   할인코드 마감 카운트다운 · 단톡방 공유 버튼 (2026-12-18)
+   홈 · 제품 페이지(/p/{n}/) · 도구 페이지가 share.js 와 함께 쓴다
+   ========================================================================== */
+
+/* ---------- 카운트다운 배지 ---------- */
+.cd-badge {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 8px;
+  padding: 8px 12px; border-radius: 12px;
+  background: linear-gradient(100deg, #FFF4F2 0%, #FFF9F4 100%);
+  border: 1px solid #FFD9D3;
+  font-size: 12.5px; font-weight: 700; color: #8A1A1C;
+  line-height: 1.2;
+}
+.cd-badge .cd-ico { font-size: 13px; line-height: 1; flex: none; }
+.cd-badge .cd-label { font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.cd-badge .cd-time { display: inline-flex; align-items: center; gap: 2px; }
+.cd-badge .cd-u {
+  display: inline-flex; align-items: baseline; gap: 1px;
+  font-size: 10.5px; font-weight: 700; color: #B4443F;
+}
+.cd-badge .cd-u b {
+  display: inline-block; min-width: 22px; padding: 2px 3px; margin-right: 1px;
+  border-radius: 6px; background: #fff; color: var(--red);
+  font-size: 12.5px; font-weight: 900; text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px #FFD9D3;
+}
+.cd-badge .cd-left { margin-left: 2px; font-size: 11.5px; font-weight: 800; color: #8A1A1C; }
+.cd-badge .cd-note { font-size: 11px; font-weight: 600; color: var(--muted); }
+.cd-badge--sm { padding: 7px 10px; font-size: 12px; }
+.cd-badge--sm .cd-u { font-size: 10px; }
+.cd-badge--sm .cd-u b { min-width: 20px; font-size: 12px; }
+
+/* 상단 프로모션 배너 안의 카운트다운 숫자 */
+.ps-cd-num { font-weight: 900; color: #FFE27A; font-variant-numeric: tabular-nums; }
+
+/* ---------- 공유 버튼 ---------- */
+.share-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.share-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 13px; border-radius: 10px;
+  border: 1px solid var(--line); background: #fff;
+  font-size: 12.5px; font-weight: 700; color: var(--ink-2);
+  transition: transform .2s var(--ease-out, cubic-bezier(0.22,1,0.36,1)), border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+.share-btn svg { width: 14px; height: 14px; flex: none; }
+.share-btn:hover { border-color: var(--red); color: var(--red); transform: translateY(-1px); }
+.share-btn:active { transform: none; }
+.share-btn--primary { background: var(--red); border-color: var(--red); color: #fff; }
+.share-btn--primary:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
+.share-btn--wide { width: 100%; }
+.share-block {
+  margin-top: 14px; padding: 12px 13px;
+  border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--line);
+}
+.share-block .share-bar { gap: 8px; }
+.share-note { margin: 8px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted); }
+
+/* 제품 페이지 · 도구 페이지의 공유 줄 */
+.share-bar--prod { margin-top: 12px; }
+.share-bar--prod .share-btn { flex: 1 1 auto; }
+.share-band {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin: 0 0 18px; padding: 11px 13px;
+  border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--line);
+}
+.share-band--foot { margin: 26px 0 0; }
+.share-band .share-band-txt { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-right: auto; }
+.share-band .share-band-txt small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+@media (max-width: 480px) {
+  .share-bar .share-btn { flex: 1 1 100%; }
+  .cd-badge { width: 100%; }
+}

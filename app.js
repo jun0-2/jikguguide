@@ -114,7 +114,8 @@
       const res = await fetch('data/codes.json', { cache: 'no-cache' });
       if (!res.ok) return [];
       const data = await res.json();
-      const today = new Date().toISOString().slice(0, 10);
+      // 만료 판정은 KST 기준 — UTC 로 하면 자정~오전 9시 사이 만료 코드가 남는다
+      const today = kstDate();
       return (data.codes || []).filter((c) => c && c.code && (!c.until || c.until >= today));
     } catch (e) {
       return [];
@@ -276,7 +277,23 @@
   }
 
   /* ---------------- 할인코드 ---------------- */
+  /* 할인코드 공유 문구는 실제로 노출 중인 코드로 채운다 (만료된 코드가 문구에 남지 않도록) */
+  function syncCouponShare() {
+    const shareBtn = $('#coupon-share');
+    const lineBtn = $('#coupon-share-line');
+    const codes = state.codes;
+    if (!codes.length) return;
+    const until = codes[0].until ? ` (${codes[0].until}까지)` : '';
+    const summary = codes.map((c) => `${c.code}${c.label ? ` ${c.label}` : ''}`).join(' · ');
+    if (shareBtn) shareBtn.dataset.shareText = `지금 쓸 수 있는 알리익스프레스 선착순 할인코드 ${codes.length}개 — ${summary}${until}. 결제 전에 붙여 넣으면 끝.`;
+    if (lineBtn) {
+      lineBtn.dataset.shareLine = `[직구가이드] 알리 할인코드 ${codes.map((c) => c.code).join('·')}${until} — 결제 전에 붙여 넣으세요 👉 https://jikguguide.com/#promo`;
+      lineBtn.dataset.shareText = lineBtn.dataset.shareLine;
+    }
+  }
+
   function renderCodes() {
+    syncCouponShare();
     const body = $('#coupon-body');
     if (!state.codes.length) {
       body.innerHTML = `<div class="coupon-empty">
@@ -483,6 +500,9 @@
     const d = new Date(Date.now() + 9 * 60 * 60 * 1000);
     return d.toISOString().slice(0, 10).replace(/-/g, '');
   }
+
+  /* KST 기준 오늘 날짜 (YYYY-MM-DD) */
+  const kstDate = () => new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
   async function abacus(kind, key) {
     const ctrl = typeof AbortController === 'function' ? new AbortController() : null;

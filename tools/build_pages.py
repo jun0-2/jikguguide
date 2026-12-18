@@ -62,6 +62,8 @@ PAGE_CSS = """
   .cta-buy:hover{background:#c81e21;}
   .coupon-box{margin-top:16px;border:1px dashed #fca5a5;background:#fff5f5;border-radius:12px;padding:12px 14px;}
   .coupon-head{font-size:12.5px;font-weight:700;color:#b91c1c;margin-bottom:8px;}
+  .coupon-box .cd-badge{width:100%;margin-bottom:10px;}
+  .coupon-note{margin:0;font-size:11.5px;line-height:1.55;color:#9f1719;}
   .coupon-grid{display:flex;flex-wrap:wrap;gap:8px;}
   .coupon-chip{border:1px solid #fecaca;background:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:#111827;}
   .coupon-chip code{font-weight:800;color:#E52528;}
@@ -330,8 +332,25 @@ def main() -> None:
     coupon_html_items = "".join(
         f'<button type="button" class="coupon-chip" data-copy="{esc(c["code"])}" '
         f'onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.copy);this.querySelector(\'span\').textContent=\'복사됨!\';if(typeof gtag===\'function\')gtag(\'event\',\'copy_coupon\',{{coupon_code:this.dataset.copy}});">'
-        f'<code>{esc(c["code"])}</code> · {esc(c.get("benefit",""))} <span>복사</span></button>'
+        f'<code>{esc(c["code"])}</code> · {esc(c.get("label") or c.get("benefit") or "")} <span>복사</span></button>'
         for c in active_codes[:4]
+    )
+
+    # 세일 마감 카운트다운 — 할인코드 박스 안에 같은 배지를 넣는다 (share.js 가 1초마다 갱신)
+    countdown_html = (
+        '<div class="cd-badge cd-badge--sm" data-countdown aria-live="off" role="timer">'
+        '<span class="cd-label">마감까지 남은 시간 계산 중…</span></div>'
+    )
+    coupon_box_html = (
+        '<div class="coupon-box">'
+        '<div class="coupon-head">세일 마감 카운트다운 · 이달의 선착순 할인코드</div>'
+        f'{countdown_html}'
+        + (
+            f'<div class="coupon-grid">{coupon_html_items}</div>'
+            if coupon_html_items
+            else '<p class="coupon-note">확인된 코드는 다음 세일 오픈과 함께 공개됩니다 — 새 코드는 유튜브·블로그에서 가장 먼저 나와요.</p>'
+        )
+        + '</div>'
     )
 
     for p in products:
@@ -370,6 +389,23 @@ def main() -> None:
             else ""
         )
         desc = f"{name} ({name_en}) — {feat} 참고가 {krw_str}. 알리익스프레스 할인코드와 최저가 확인 링크를 한눈에 확인하세요."
+        # 단톡방·커뮤니티 공유용 문구
+        share_line = f"[직구가이드] {name} — {krw_str} 특가 & 할인코드 모아보기 👉 {canonical}"
+        share_text = f"{krw_str} · {feat}"
+        if len(share_text) > 130:
+            share_text = share_text[:129].rstrip() + "…"
+        share_html = (
+            '<div class="share-bar share-bar--prod">'
+            f'<button type="button" class="share-btn share-btn--primary" data-share data-share-type="product" data-share-id="{esc(pid)}" '
+            f'data-share-title="{esc(name)} | 직구가이드 #{esc(pid)}" data-share-text="{esc(share_text)}" data-share-url="{canonical}">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-3.9M8.6 13.4l6.8 3.9"/></svg>'
+            '공유하기</button>'
+            f'<button type="button" class="share-btn" data-share-line="{esc(share_line)}" data-share-type="product" data-share-id="{esc(pid)}" '
+            f'data-share-title="{esc(name)}" data-share-url="{canonical}">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'
+            '카톡·단톡방 한 줄 복사</button>'
+            '</div>'
+        )
 
         siblings = [x for x in by_cat[cat_id] if x["n"] != n][:4]
         rel_cards = "".join(
@@ -527,7 +563,8 @@ def main() -> None:
         알리익스프레스 최저가 보기 →
       </a>
       {f'<a class="cta-duty" href="../../calculator/?price={sale_usd(sale)}&currency=USD&cat={CAT_TO_DUTY.get(cat_id, "living")}">이 제품 관부가세 계산하기 →</a>' if sale_usd(sale) else ''}
-      {f'<div class="coupon-box"><div class="coupon-head">이달의 선착순 할인코드 (클릭해서 복사)</div><div class="coupon-grid">{coupon_html_items}</div></div>' if coupon_html_items else ''}
+      {share_html}
+      {coupon_box_html}
     </div>
   </section>
 
@@ -544,6 +581,7 @@ def main() -> None:
       콘텐츠: <a href="../../brands/">브랜드관</a> <a href="../../curations/">예산·용도별 비교표</a> <a href="../../magazine/">테크 매거진</a>
     </div>
   </footer>
+<script src="../../share.js" defer></script>
 {UI_JS}
 </main>
 </body>
