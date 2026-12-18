@@ -1,20 +1,20 @@
 {
-  "site": "https://jikguguide.com",
-  "gaId": "G-YHLMG7GFSZ",
-  "priceChecked": "2026-12-17",
-  "priceCheckedNote": "알리익스프레스 판매 페이지에서 판매가를 마지막으로 확인한 날짜입니다. 옵션·세일·환율에 따라 결제 시점 금액은 달라질 수 있습니다.",
-  "affiliateDisclosure": "알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받을 수 있습니다.",
-  "indexNow": {
-    "key": "85c1cedcf7f7e9a27277efeaa1d03922",
-    "keyLocation": "https://jikguguide.com/85c1cedcf7f7e9a27277efeaa1d03922.txt",
-    "host": "jikguguide.com",
-    "endpoint": "https://api.indexnow.org/indexnow"
-  },
-  "consent": {
-    "purpose": "제품 추천 요청·구매 문의·협업 제안에 대한 답변과, 공개 Q&A에 반영할 질문 정리",
-    "items": "닉네임 또는 회사·브랜드명(필수), 이메일 또는 연락처(선택), 문의 내용(필수)",
-    "retention": "접수일로부터 1년 또는 처리 목적 달성 시까지 보관 후 지체 없이 파기 (공개 Q&A에 반영된 내용은 작성자 식별 정보를 제외하고 보관)",
-    "refusal": "동의를 거부할 수 있습니다. 다만 필수 항목 동의를 거부하면 문의 접수와 답변이 불가능합니다.",
-    "version": "2026-12-18"
-  }
+ "site": "https://jikguguide.com",
+ "gaId": "G-YHLMG7GFSZ",
+ "priceChecked": "2026-12-18",
+ "priceCheckedNote": "알리익스프레스 판매 페이지에서 판매가를 마지막으로 확인한 날짜입니다. 옵션·세일·환율에 따라 결제 시점 금액은 달라질 수 있습니다.",
+ "affiliateDisclosure": "알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받을 수 있습니다.",
+ "indexNow": {
+  "key": "85c1cedcf7f7e9a27277efeaa1d03922",
+  "keyLocation": "https://jikguguide.com/85c1cedcf7f7e9a27277efeaa1d03922.txt",
+  "host": "jikguguide.com",
+  "endpoint": "https://api.indexnow.org/indexnow"
+ },
+ "consent": {
+  "purpose": "제품 추천 요청·구매 문의·협업 제안에 대한 답변과, 공개 Q&A에 반영할 질문 정리",
+  "items": "닉네임 또는 회사·브랜드명(필수), 이메일 또는 연락처(선택), 문의 내용(필수)",
+  "retention": "접수일로부터 1년 또는 처리 목적 달성 시까지 보관 후 지체 없이 파기 (공개 Q&A에 반영된 내용은 작성자 식별 정보를 제외하고 보관)",
+  "refusal": "동의를 거부할 수 있습니다. 다만 필수 항목 동의를 거부하면 문의 접수와 답변이 불가능합니다.",
+  "version": "2026-12-18"
+ }
 }

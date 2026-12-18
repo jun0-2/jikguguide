@@ -26,6 +26,12 @@ GUIDES = [
     ("guide/personal-customs-code/", "개인통관고유부호(P번호) 발급·조회·변경", "guide"),
     ("guide/mini-pc-tech-checklist/", "미니PC·태블릿·전자기기 직구 체크리스트", "guide"),
     ("guide/coupon-refund-tips/", "알리 할인코드 중복 적용 · 무료반환·분쟁 환불", "guide"),
+    ("guide/hapsan-tax/", "해외직구 합산과세 기준 — 예시 6개로 정리", "guide"),
+    ("guide/customs-refund/", "해외직구 관세환급 방법 — 반품하면 6개월 안에", "guide"),
+    ("guide/electronics-import/", "전자기기 직구 전 필수 확인 — 전파인증·전압·AS", "guide"),
+    ("guide/dcc-block/", "해외원화결제(DCC) 차단하고 3~8% 아끼는 법", "guide"),
+    ("guide/english-address-forwarder/", "해외직구 영문주소 쓰는 법 & 배대지 기본 7단계", "guide"),
+    ("guide/aliexpress-coupon-stack/", "알리 할인코드·코인·결제할인 중복 적용 팁", "guide"),
 ]
 
 MAGAZINE = [

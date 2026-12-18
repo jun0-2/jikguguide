@@ -13,7 +13,7 @@
 - 제품 추천 요청·협업 문의 & Q&A: https://jikguguide.com/qna/
 - 최종 업데이트: 2026-12-18
 - 등록 제품 수: 311개 (전 제품 실물 이미지 및 알리 현재 판매가 확인 링크 제공)
-- 가격 확인일: 2026-12-17 (알리익스프레스 판매 페이지 기준, 옵션·세일·환율에 따라 결제 금액은 달라질 수 있음)
+- 가격 확인일: 2026-12-18 (알리익스프레스 판매 페이지 기준, 옵션·세일·환율에 따라 결제 금액은 달라질 수 있음)
 - 유튜브 채널: https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1 (매일 19:00 KST 쇼츠 업로드)
 - 네이버 블로그: https://blog.naver.com/rankingshortss (제품별 상세 스펙·최대 할인가·구매 전 체크포인트 리뷰)
 - 인스타그램: https://www.instagram.com/jikguguide/
@@ -44,10 +44,10 @@
 - 영문주소 쓰는 법 & 배대지 7단계: https://jikguguide.com/guide/english-address-forwarder/
 - 알리 할인코드·코인·카드 할인 중복 적용: https://jikguguide.com/guide/aliexpress-coupon-stack/
 
-## 브랜드관 (제품 51개를 브랜드 기준으로 정리)
+## 브랜드관 (제품 52개를 브랜드 기준으로 정리)
 
 - 브랜드 5곳 비교 허브: https://jikguguide.com/brands/ — 정품 공식 스토어 판별 5단계, 브랜드별 관세율·A/S 정리
-- 샤오미(Xiaomi/Mijia) 15개: https://jikguguide.com/brands/xiaomi/
+- 샤오미(Xiaomi/Mijia) 16개: https://jikguguide.com/brands/xiaomi/
 - 베이스어스(Baseus) 11개: https://jikguguide.com/brands/baseus/
 - 레노버(Lenovo/Xiaoxin/Legion) 7개: https://jikguguide.com/brands/lenovo/
 - 유그린(UGREEN) 12개: https://jikguguide.com/brands/ugreen/
@@ -56,7 +56,7 @@
 ## 예산·용도별 TOP 비교표
 
 - 비교표 허브: https://jikguguide.com/curations/
-- 10만~20만원대 가성비 미니PC: https://jikguguide.com/curations/budget-mini-pc/ — GMKtec G3S·M8·올도큐브 비교
+- 10만~20만원대 가성비 미니PC: https://jikguguide.com/curations/budget-mini-pc/ — GMKtec G3S·BNCF BPad X1 비교
 - 직장인 데스크셋업·충전 가젯: https://jikguguide.com/curations/desk-setup-gadgets/ — 허브·100W 충전기·보조모니터
 - 차박·캠핑·자동차 필수템: https://jikguguide.com/curations/camping-car-essentials/ — 전원·조명·점프스타터
 
