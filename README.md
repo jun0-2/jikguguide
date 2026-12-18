@@ -9,7 +9,7 @@ site/
 ├─ styles.css            디자인 (모바일 우선)
 ├─ app.js                검색·카테고리 필터·정렬·무한스크롤·코드 복사
 ├─ data/
-│  ├─ products.json      제품 261개 (생성 파일)
+│  ├─ products.json      제품 311개 (생성 파일 · 유일한 제품 원본)
 │  └─ codes.json         할인코드 (직접 관리)
 ├─ assets/
 │  ├─ logo.png           헤더·파비콘용 96px
@@ -105,7 +105,7 @@ python3 site/tools/build_products.py
 - 사진이 없거나 로드가 실패하면(`onerror`) 카드는 기존 카테고리 아이콘 타일로 자동 대체됩니다.
 
 **수집 메모 (2026-12-16)**: 서버 IP에서는 알리 상품 페이지가 봇 차단(CAPTCHA, `rgv587`)이라
-261개 전부를 PDP에서 직접 받을 수 없었습니다. PDP로 받은 5개 외에는 제품 영문명 이미지 검색
+311개 전부를 PDP에서 직접 받을 수 없었습니다(당시 261개). PDP로 받은 5개 외에는 제품 영문명 이미지 검색
 결과 중 알리 CDN(`ae-pic`/`alicdn`) 이미지를 우선 사용했습니다. 사진을 더 정확히 하려면
 사람이 보는 브라우저에서 `https://www.aliexpress.com/item/{itemId}.html` 의 `og:image` 를
 받아 같은 경로로 덮어쓰면 됩니다(제품별 itemId는 `work/img/item_ids.json`).
