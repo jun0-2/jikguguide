@@ -1,7 +1,7 @@
 {
  "note": "IndexNow 로 전송에 성공한 URL 의 콘텐츠 해시. build_sitemap.py 의 해시와 다르면 다시 보낸다.",
  "notified": {
-  "https://jikguguide.com/": "dc88a09af73b545ac51484dd20d0c1b0",
+  "https://jikguguide.com/": "a3d0834e8a5726034f84f6aba2583a57",
   "https://jikguguide.com/brands/": "3ec44750d4e9dd286d8a8d6ac7a81318",
   "https://jikguguide.com/brands/baseus/": "d55f776b2525b671198cb99b6e53f1ee",
   "https://jikguguide.com/brands/lenovo/": "d321c09f2eaa425837520f6883c85102",
@@ -20,14 +20,20 @@
   "https://jikguguide.com/curations/budget-mini-pc/": "71a42dba249287e4bd5148336e7b46b9",
   "https://jikguguide.com/curations/camping-car-essentials/": "192af2b178e3b2154fb036c4c3105a0a",
   "https://jikguguide.com/curations/desk-setup-gadgets/": "28df184926a56d9b995467c876a4e606",
-  "https://jikguguide.com/guide/": "a9d94298596009369b0d78deac21ebce",
+  "https://jikguguide.com/guide/": "2752d53acd54a02a4c84a728c1d744d3",
+  "https://jikguguide.com/guide/aliexpress-coupon-stack/": "1f0243740fa22ebfb4b479e8b0c379e6",
   "https://jikguguide.com/guide/coupon-refund-tips/": "6349bf44bf05009d8d17c86264c7785f",
   "https://jikguguide.com/guide/customs-duty/": "79e0fa3b82165201a486cfb16fc246e4",
+  "https://jikguguide.com/guide/customs-refund/": "44db13d2516574993e637dedf2b214c7",
+  "https://jikguguide.com/guide/dcc-block/": "c70d4bb802748712514ba962916b7edc",
+  "https://jikguguide.com/guide/electronics-import/": "16aac5ed455c7fcffd28f3f4298acdbb",
+  "https://jikguguide.com/guide/english-address-forwarder/": "54860ea83551d95786b55fb0c3801856",
   "https://jikguguide.com/guide/first-aliexpress/": "e62f31f64a3f6a8bad7833114ce7442f",
+  "https://jikguguide.com/guide/hapsan-tax/": "49f1b5cbe58dbf88c46e37bf7490b90c",
   "https://jikguguide.com/guide/mini-pc-tech-checklist/": "2746e0c17f2092f82032a05f76a5bcf4",
   "https://jikguguide.com/guide/personal-customs-code/": "798f3a016d4e6b226a000ed1a608778d",
   "https://jikguguide.com/llms-full.txt": "165d695a13a9fca13bb464099a5df97d",
-  "https://jikguguide.com/llms.txt": "3e28a3852adf618472d66d802eee227b",
+  "https://jikguguide.com/llms.txt": "6d9f262d28e7422f049339ed09242087",
   "https://jikguguide.com/magazine/": "76217c33139b5c82e6ff01423b448d49",
   "https://jikguguide.com/magazine/december-aliexpress-sale-strategy/": "f7e8f974818948c708ef6829451dbae9",
   "https://jikguguide.com/magazine/gan-charger-pd31-guide/": "efe8661069e7954b7d06f11488aeff6f",
@@ -345,8 +351,8 @@
   "https://jikguguide.com/p/99/": "2c579f5f1450a25fa6ec6f568179fe3b",
   "https://jikguguide.com/privacy/": "a415f3e513bd003b62be4f354542590b",
   "https://jikguguide.com/qna/": "9c1421300d85cc32ae8e246d6561fafd",
-  "https://jikguguide.com/rss.xml": "af3491eff7e351e791a884d4210c92a3",
+  "https://jikguguide.com/rss.xml": "e8eea896a28707ab8211febbf940951d",
   "https://jikguguide.com/sizechart/": "9606f215d85f4e6d0ef5879c7226f9f3",
-  "https://jikguguide.com/tracking/": "c976e01ba05e0084a0719c7c08e445d8"
+  "https://jikguguide.com/tracking/": "9c01f189d8599f6e591bcc4eabd571a4"
  }
 }
