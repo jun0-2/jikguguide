@@ -129,13 +129,14 @@ def sale_usd(sale: str) -> str:
     return digits.rstrip(".")
 
 
-def price_note_html(prefix: str = "가격 확인일", cls: str = "price-checked") -> str:
-    """모든 가격 표기 옆/아래에 붙는 가격 확인일 한 줄."""
-    if not PRICE_CHECKED:
+def price_note_html(prefix: str = "가격 확인일", cls: str = "price-checked", day: str = "") -> str:
+    """모든 가격 표기 옆/아래에 붙는 가격 확인일 한 줄. day 를 주면 그 제품의 개별 확인일을 쓴다."""
+    checked = day or PRICE_CHECKED
+    if not checked:
         return ""
     return (
         f'<p class="{cls}" title="{esc(PRICE_NOTE)}">'
-        f'{esc(prefix)}: <time datetime="{esc(PRICE_CHECKED)}">{esc(PRICE_CHECKED)}</time>'
+        f'{esc(prefix)}: <time datetime="{esc(checked)}">{esc(checked)}</time>'
         f" · 알리 판매 페이지 기준</p>"
     )
 

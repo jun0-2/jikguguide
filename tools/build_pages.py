@@ -693,7 +693,7 @@ def main() -> None:
         <span class="prod-price-krw">{esc(krw_str)}</span>
         {f'<span class="prod-price-usd">({esc(sale)})</span>' if sale else ''}
       </div>
-      {price_note_html()}
+      {price_note_html(day=p.get("priceCheckedAt") or "")}
       {prod_rate_html}
       <a class="cta-buy" href="{esc(p['url'])}" target="_blank" rel="nofollow sponsored noopener"
          data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="product_cta">

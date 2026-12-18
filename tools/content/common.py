@@ -192,7 +192,7 @@ def pick_card(p: dict, up: str, note: str = "", delay: int = 0) -> str:
         f'    <a class="pick-name" href="{up}p/{p["n"]}/">{esc(p["name"])}</a>\n'
         f'    {note_html}\n'
         f'    <p class="pick-price">{price_line(p)}'
-        f'<span class="pick-date">가격 확인일 {esc(PRICE_CHECKED)}</span></p>\n'
+        f'<span class="pick-date">가격 확인일 {esc(p.get("priceCheckedAt") or PRICE_CHECKED)}</span></p>\n'
         f'    <div class="pick-vb">{verification_badge(p)}</div>\n'
         f'    <div class="pick-cta">\n'
         f'      <a class="buy" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener" '
