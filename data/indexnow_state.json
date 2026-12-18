@@ -1,7 +1,7 @@
 {
  "note": "IndexNow 로 전송에 성공한 URL 의 콘텐츠 해시. build_sitemap.py 의 해시와 다르면 다시 보낸다.",
  "notified": {
-  "https://jikguguide.com/": "6ff7fbe19066f14bca818c09886b1fb9",
+  "https://jikguguide.com/": "edb74210ee695e4ef9ffad3a7648e43f",
   "https://jikguguide.com/brands/": "b405981b3a4d0f88f0866f95c5c58f42",
   "https://jikguguide.com/brands/baseus/": "57bc0890adba0b4b13497f0dfcab0183",
   "https://jikguguide.com/brands/lenovo/": "23d2272dd02d0319678be5469b8a796f",
