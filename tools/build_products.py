@@ -416,6 +416,11 @@ def main() -> int:
         for row in items:
             pid = str(row.get("id") or row.get("num") or row.get("product") or "").zfill(3)
             keep = {k: row[k] for k in ("rating", "orders", "reviews") if row.get(k) not in (None, "")}
+            if keep.get("rating") is not None:
+                try:
+                    keep["rating"] = round(float(keep["rating"]), 1)   # 문자열 "4.9"가 아니라 숫자로 저장 (JSON-LD 값 일치)
+                except (TypeError, ValueError):
+                    keep.pop("rating", None)
             if row.get("item") and row.get("item") not in (None, ""):
                 keep["itemId"] = row["item"]
             if row.get("checkedAt"):
@@ -446,6 +451,26 @@ def main() -> int:
             verified.append(str(pid))
     for p in products:
         p["verifiedInUse"] = p["id"] in verified
+
+    # 실측 확인값(가격·링크·이름)은 시트에 없다 — data/product_overrides.json 값을 마지막에 덮어쓴다.
+    # (알리 판매 페이지에서 직접 확인한 값이라 시트 동기화로 되돌아가면 안 된다. 파일이 없으면 그냥 넘어간다)
+    try:
+        overrides = json.loads((ROOT / "data" / "product_overrides.json").read_text(encoding="utf-8"))
+        ov_items = overrides.get("items") or {}
+        ov_checked = overrides.get("_checkedAt") or ""
+    except Exception:
+        ov_items, ov_checked = {}, ""
+    for p in products:
+        patch = ov_items.get(p["id"]) or {}
+        for key, value in patch.items():
+            if key in ("note",):
+                continue
+            if value is not None:
+                p[key] = value
+        if patch:
+            p["statsSource"] = p.get("statsSource") or "aliexpress-pdp"
+            if ov_checked:
+                p["priceCheckedAt"] = ov_checked
 
     OUT_PRODUCTS.parent.mkdir(parents=True, exist_ok=True)
     OUT_PRODUCTS.write_text(

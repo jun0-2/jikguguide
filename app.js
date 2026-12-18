@@ -260,7 +260,7 @@
   }
 
   /* ---------------- 히어로 추천 패널 ---------------- */
-  const HERO_PICKS = [46, 48, 224];
+  const HERO_PICKS = [46, 47, 224];
 
   function renderHeroPanel() {
     const box = $('#hp-list');

@@ -1,0 +1,34 @@
+{
+ "_note": "알리 판매 페이지에서 직접 확인한 실측값. build_products.py 가 시트 값을 읽은 뒤 이 파일의 값을 덮어쓴다(시트에 없는 값이라 시트 동기화로 지워지면 안 됨). 여기서 항목을 지우면 다시 시트 값이 쓰인다.",
+ "_checkedAt": "2026-12-18",
+ "items": {
+  "046": {
+   "sale": "20만원대 초반",
+   "regular": "26만원",
+   "krw": 214707,
+   "url": "https://s.click.aliexpress.com/e/_c3MrGUnx",
+   "note": "시트 M열 링크(_c4cnez3z/_c4FoHoYR)는 GizmoForge Store 1005013266058135(₩607,600)로 연결됨. 공식 GMKtec Global Choice Store 1005009999376748(8GB/128GB ₩214,707, ★4.9 491리뷰)로 교체."
+  },
+  "047": {
+   "sale": "45만원대",
+   "regular": "",
+   "krw": 455918,
+   "note": "1005013221946389 실측 ₩455,918 (Choice 특가, ★4.3 103 sold)."
+  },
+  "048": {
+   "name": "GMKtec M10 미니PC",
+   "nameEn": "GMKtec M10 Mini PC",
+   "feature": "라이젠 5 6600H에 LPDDR5 24GB를 얹은 미니PC예요. 기본 선택은 SSD 없는 베어본이라 저장장치 옵션과 재고를 확인하세요.",
+   "sale": "60만원대",
+   "regular": "",
+   "krw": 675400,
+   "note": "링크(_c4atRXJd/_c3z2bPZH)가 가리키는 1005012757660479 상품이 GMKtec M10(라이젠5 6600H·LPDDR5 24GB)으로 바뀌어 있음. 시트 표기 'M8·10만원대 후반'은 실제 상품과 불일치."
+  },
+  "224": {
+   "sale": "6만원대",
+   "regular": "",
+   "krw": 69000,
+   "note": "1005010627780404 실측 ₩69,000 (BASEUS Official Store, ★4.9 1,092리뷰)."
+  }
+ }
+}
