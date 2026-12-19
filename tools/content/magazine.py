@@ -7,6 +7,7 @@ from datetime import datetime
 
 from common import (BY_N, CODES, SITE, article_jsonld, collection_jsonld, crumb, esc, faq_block, foot,
                     head, nav, pick_grid, price_line, table, write)
+import alt_text
 from brands import link_cell, price_cell
 
 ARTICLES = [
@@ -68,7 +69,7 @@ def render_hub() -> None:
             faqs=faqs,
             breadcrumbs=[("직구가이드", "/"), ("매거진", "")],
         ),
-    )}{nav(up, "magazine")}
+    )}{nav(up, "magazine", alt_text.hub_topic("magazine"))}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("매거진", "")])}
   <div class="doc-head reveal">
@@ -149,7 +150,7 @@ def render_chips() -> None:
             faqs=faqs,
             breadcrumbs=[("직구가이드", "/"), ("매거진", "/magazine/"), ("미니PC 칩 비교", "")],
         ),
-    )}{nav(up, "magazine")}
+    )}{nav(up, "magazine", "N100 vs N150 vs 라이젠 미니PC 칩 비교")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("매거진", up + "magazine/"), ("미니PC 칩 비교", "")])}
   <div class="doc-head reveal">
@@ -284,7 +285,7 @@ def render_sale() -> None:
             faqs=faqs,
             breadcrumbs=[("직구가이드", "/"), ("매거진", "/magazine/"), ("12월 알리 세일 전략", "")],
         ),
-    )}{nav(up, "magazine")}
+    )}{nav(up, "magazine", "12월 알리 세일 손해 안 보는 법")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("매거진", up + "magazine/"), ("12월 알리 세일 전략", "")])}
   <div class="doc-head reveal">
@@ -429,7 +430,7 @@ def render_gan() -> None:
             faqs=faqs,
             breadcrumbs=[("직구가이드", "/"), ("매거진", "/magazine/"), ("GaN·PD 3.1 가이드", "")],
         ),
-    )}{nav(up, "magazine")}
+    )}{nav(up, "magazine", "GaN 충전기와 PD 3.1 가이드")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("매거진", up + "magazine/"), ("GaN·PD 3.1 가이드", "")])}
   <div class="doc-head reveal">

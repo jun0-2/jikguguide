@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import html
 import re
 import sys
 from pathlib import Path
@@ -110,8 +111,46 @@ def ensure_privacy_link(text: str, prefix: str) -> str:
     return text[:idx] + block + text[idx:]
 
 
+# 정적 도구·가이드 페이지 상단 로고 alt 에 결합할 네이버 핵심 검색어 (data/naver_keywords.json 조사)
+STATIC_LOGO_TOPICS = {
+    "calculator": "해외직구 관부가세 계산기",
+    "tracking": "해외직구 통관조회",
+    "sizechart": "해외직구 사이즈표",
+    "guide": "알리익스프레스 직구하는법·직구 초보 가이드",
+}
+
+
+def ensure_doc_logo_alt(text: str, rel_dir: str = "") -> str:
+    """정적 페이지(doc-brand)의 빈 alt 로고를 페이지 핵심 검색어와 결합한 alt 로 채운다.
+
+    build_pages·build_content 가 만드는 페이지는 각 빌더가 alt 를 직접 넣으므로 여기서는
+    손대지 않는다. 정적 HTML(가이드·도구 페이지)만 빈 alt 로 남기 때문이다.
+    """
+    if 'class="doc-brand"' not in text:
+        return text
+    if not re.search(r'<a class="doc-brand"[^>]*>\s*<img [^>]*alt=""', text):
+        return text
+    top = rel_dir.split("/")[0] if rel_dir not in ("", ".") else ""
+    topic = STATIC_LOGO_TOPICS.get(top, "") if rel_dir == top else ""
+    if not topic:
+        m = re.search(r'<h1[^>]*class="doc-title"[^>]*>(.*?)</h1>', text, flags=re.S)
+        topic = re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
+    if not topic:
+        t = re.search(r"<title>(.*?)</title>", text, flags=re.S)
+        topic = re.sub(r"\s*\|.*$", "", re.sub(r"<[^>]+>", "", t.group(1))).strip() if t else ""
+    if not topic:
+        return text
+    alt = html.escape(f"직구가이드 로고 — {topic}", quote=True)
+    return re.sub(
+        r'(<a class="doc-brand"[^>]*>\s*<img [^>]*alt=")(")',
+        lambda mm: mm.group(1) + alt + mm.group(2),
+        text,
+        count=1,
+    )
+
+
 def run(verbose: bool = True) -> dict[str, int]:
-    stats = {"files": 0, "counts": 0, "wording": 0, "rss": 0, "share": 0, "privacy": 0}
+    stats = {"files": 0, "counts": 0, "wording": 0, "rss": 0, "share": 0, "privacy": 0, "logo_alt": 0}
     for path in _html_files() + _text_files():
         try:
             text = path.read_text(encoding="utf-8")
@@ -129,6 +168,10 @@ def run(verbose: bool = True) -> dict[str, int]:
             stats["wording"] += 1
         if path.suffix == ".html":
             prefix = _rel_prefix(path)
+            before = text
+            text = ensure_doc_logo_alt(text, str(path.relative_to(ROOT).parent).replace("\\", "/"))
+            if text != before:
+                stats["logo_alt"] += 1
             before = text
             text = ensure_head_links(text)
             if text != before:
@@ -150,7 +193,7 @@ def run(verbose: bool = True) -> dict[str, int]:
     if verbose:
         print(
             "finalize: {files} files updated · counts {counts} · wording {wording} · "
-            "rss {rss} · share.js {share} · privacy link {privacy}".format(**stats)
+            "rss {rss} · share.js {share} · privacy link {privacy} · logo alt {logo_alt}".format(**stats)
         )
     return stats
 

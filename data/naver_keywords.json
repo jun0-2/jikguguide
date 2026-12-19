@@ -1,0 +1,686 @@
+{
+  "generated": "2026-12-19",
+  "source": "네이버 검색 자동완성 API (https://ac.search.naver.com/nx/ac) 조사 결과 — 원본 tmp/naver_alt_keywords.json",
+  "note": "이미지 alt 텍스트에 결합하는 네이버 연관검색어. 상품명에 맞는 subtype 키워드가 있으면 그것을, 없으면 카테고리 keyword를 쓴다.",
+  "hub": {
+    "home": {
+      "topic": "알리익스프레스 직구·할인코드 허브",
+      "keywords": [
+        "알리익스프레스 직구",
+        "알리익스프레스 할인코드",
+        "알리 할인코드 12월",
+        "알리익스프레스 직구하는법",
+        "알리 직구 관세"
+      ]
+    },
+    "calculator": {
+      "topic": "해외직구 관부가세 계산기",
+      "keywords": [
+        "관부가세 계산기",
+        "해외직구 관부가세",
+        "관부가세 계산",
+        "관세 계산기",
+        "관부가세 한도"
+      ]
+    },
+    "tracking": {
+      "topic": "해외직구 통관조회",
+      "keywords": [
+        "해외직구 통관조회",
+        "유니패스 통관조회",
+        "통관조회",
+        "알리 통관 조회",
+        "배송조회"
+      ]
+    },
+    "sizechart": {
+      "topic": "해외직구 사이즈표",
+      "keywords": [
+        "해외직구 사이즈표",
+        "신발 사이즈표",
+        "옷 사이즈표",
+        "미국 사이즈표",
+        "유럽 신발 사이즈표"
+      ]
+    },
+    "guide": {
+      "topic": "알리익스프레스 직구하는법·직구 초보 가이드",
+      "keywords": [
+        "알리익스프레스 직구하는법",
+        "알리 직구 방법",
+        "알리 직구 관세",
+        "해외직구 관부가세"
+      ]
+    },
+    "brands": {
+      "topic": "알리익스프레스 핵심 브랜드 5곳 비교",
+      "keywords": [
+        "샤오미 직구",
+        "베이스어스 충전기",
+        "레노버 태블릿",
+        "유그린 허브",
+        "오리코 외장하드"
+      ]
+    },
+    "curations": {
+      "topic": "예산·용도별 알리 직구 비교표",
+      "keywords": [
+        "미니PC 추천",
+        "가성비 태블릿",
+        "차박 캠핑용품"
+      ]
+    },
+    "magazine": {
+      "topic": "알리 테크 매거진",
+      "keywords": [
+        "미니PC 추천",
+        "GaN 충전기",
+        "알리익스프레스 할인코드"
+      ]
+    },
+    "qna": {
+      "topic": "직구 제품 추천·문의 Q&A",
+      "keywords": [
+        "알리익스프레스 직구",
+        "제품 추천"
+      ]
+    },
+    "privacy": {
+      "topic": "개인정보 처리방침",
+      "keywords": [
+        "직구가이드"
+      ]
+    }
+  },
+  "categories": {
+    "mini-pc": {
+      "label": "미니PC·태블릿",
+      "keyword": "미니PC",
+      "logo_topic": "미니PC 추천·가성비 태블릿 모음",
+      "keywords": [
+        "미니PC 추천",
+        "n100 미니PC",
+        "사무용 미니PC",
+        "가성비 태블릿 추천",
+        "레노버 태블릿 추천"
+      ]
+    },
+    "tech": {
+      "label": "테크·가젯",
+      "keyword": "테크 가젯",
+      "logo_topic": "USB-C 허브·휴대용 모니터·테크 가젯 추천 모음",
+      "keywords": [
+        "USB-C 허브",
+        "휴대용 모니터",
+        "무선 마우스 추천",
+        "기계식 키보드 추천",
+        "외장 SSD"
+      ]
+    },
+    "power": {
+      "label": "충전·전원",
+      "keyword": "고속충전기",
+      "logo_topic": "GaN 충전기·고속충전기·보조배터리 추천 모음",
+      "keywords": [
+        "GaN 충전기",
+        "고속충전기 추천",
+        "보조배터리 추천",
+        "멀티탭 추천",
+        "무선 충전기"
+      ]
+    },
+    "living": {
+      "label": "생활·조명",
+      "keyword": "생활가전",
+      "logo_topic": "생활가전·무드등·에어프라이어 추천 모음",
+      "keywords": [
+        "생활가전 추천",
+        "무드등 추천",
+        "에어프라이어 추천",
+        "무선 청소기",
+        "선풍기 추천"
+      ]
+    },
+    "av": {
+      "label": "카메라·오디오",
+      "keyword": "카메라",
+      "logo_topic": "블루투스 스피커·무선 이어폰·카메라 추천 모음",
+      "keywords": [
+        "블루투스 스피커 추천",
+        "스피커 추천",
+        "무선 이어폰 추천",
+        "액션캠 추천",
+        "카메라 추천"
+      ]
+    },
+    "outdoor": {
+      "label": "아웃도어·캠핑",
+      "keyword": "차박 캠핑용품",
+      "logo_topic": "차박 캠핑용품·캠핑 랜턴 추천 모음",
+      "keywords": [
+        "차박 캠핑용품",
+        "차박 용품 추천",
+        "캠핑 랜턴 추천",
+        "휴대용 에어펌프",
+        "캠핑버너"
+      ]
+    },
+    "car": {
+      "label": "자동차·드라이브",
+      "keyword": "차량용품",
+      "logo_topic": "차량용 블랙박스·카플레이 모니터 추천 모음",
+      "keywords": [
+        "차량용 블랙박스 추천",
+        "카플레이 모니터",
+        "차량용 충전기",
+        "차량용 점프스타터",
+        "차량용품 추천"
+      ]
+    }
+  },
+  "brands": {
+    "xiaomi": {
+      "ko": "샤오미",
+      "keyword": "샤오미 직구",
+      "keywords": [
+        "샤오미 직구",
+        "샤오미 미지아",
+        "미지아 가습기",
+        "샤오미 보조배터리",
+        "샤오미 스마트밴드"
+      ]
+    },
+    "baseus": {
+      "ko": "베이스어스",
+      "keyword": "베이스어스 충전기",
+      "keywords": [
+        "베이스어스 충전기",
+        "베이스어스 충전기 100w",
+        "베이스어스 충전기 65w",
+        "베이스어스 보조배터리"
+      ]
+    },
+    "lenovo": {
+      "ko": "레노버",
+      "keyword": "레노버 태블릿",
+      "keywords": [
+        "레노버 태블릿",
+        "레노버 태블릿 추천",
+        "레노버 샤오신패드",
+        "레노버 y700"
+      ]
+    },
+    "ugreen": {
+      "ko": "유그린",
+      "keyword": "유그린 허브",
+      "keywords": [
+        "유그린 허브",
+        "유그린 허브 추천",
+        "유그린 충전기",
+        "유그린 100w 충전기"
+      ]
+    },
+    "orico": {
+      "ko": "오리코",
+      "keyword": "오리코 외장하드",
+      "keywords": [
+        "오리코 외장하드",
+        "오리코 외장하드 케이스",
+        "오리코 usb 허브",
+        "오리코 초슬림 인클로저"
+      ]
+    }
+  },
+  "subtypes": [
+    {
+      "cat": "mini-pc",
+      "pattern": "레노버|샤오신",
+      "keyword": "레노버 태블릿"
+    },
+    {
+      "cat": "mini-pc",
+      "pattern": "미니PC",
+      "keyword": "미니PC"
+    },
+    {
+      "cat": "mini-pc",
+      "pattern": "태블릿|패드",
+      "keyword": "가성비 태블릿"
+    },
+    {
+      "cat": "mini-pc",
+      "pattern": "전자책",
+      "keyword": "전자책 리더기"
+    },
+    {
+      "cat": "mini-pc",
+      "pattern": "게임기",
+      "keyword": "레트로 게임기"
+    },
+    {
+      "cat": "mini-pc",
+      "pattern": "MP4",
+      "keyword": "MP4 플레이어"
+    },
+    {
+      "cat": "tech",
+      "pattern": "도킹",
+      "keyword": "도킹스테이션"
+    },
+    {
+      "cat": "tech",
+      "pattern": "허브",
+      "keyword": "USB-C 허브"
+    },
+    {
+      "cat": "tech",
+      "pattern": "인클로저",
+      "keyword": "SSD 인클로저"
+    },
+    {
+      "cat": "tech",
+      "pattern": "SSD 스틱|USB 드라이브|USB-C 메모리",
+      "keyword": "USB 드라이브"
+    },
+    {
+      "cat": "tech",
+      "pattern": "NV3000|NVMe|SSD",
+      "keyword": "NVMe SSD"
+    },
+    {
+      "cat": "tech",
+      "pattern": "DDR5|노트북 램",
+      "keyword": "노트북 램"
+    },
+    {
+      "cat": "tech",
+      "pattern": "라이젠",
+      "keyword": "라이젠"
+    },
+    {
+      "cat": "tech",
+      "pattern": "모니터",
+      "keyword": "휴대용 모니터"
+    },
+    {
+      "cat": "tech",
+      "pattern": "AULA|기계식",
+      "keyword": "기계식 키보드"
+    },
+    {
+      "cat": "tech",
+      "pattern": "마우스",
+      "keyword": "무선 마우스"
+    },
+    {
+      "cat": "tech",
+      "pattern": "키보드|키패드",
+      "keyword": "무선 키보드"
+    },
+    {
+      "cat": "tech",
+      "pattern": "전동 드라이버|드라이버",
+      "keyword": "전동 드라이버"
+    },
+    {
+      "cat": "tech",
+      "pattern": "스마트워치|스마트 시계|손목시계|워치",
+      "keyword": "스마트워치"
+    },
+    {
+      "cat": "tech",
+      "pattern": "스마트밴드",
+      "keyword": "스마트밴드"
+    },
+    {
+      "cat": "tech",
+      "pattern": "헬리오 링|스마트링",
+      "keyword": "스마트링"
+    },
+    {
+      "cat": "tech",
+      "pattern": "타블렛|타블릿",
+      "keyword": "그림 태블릿"
+    },
+    {
+      "cat": "tech",
+      "pattern": "프로젝터",
+      "keyword": "미니 프로젝터"
+    },
+    {
+      "cat": "tech",
+      "pattern": "게임패드|조이스틱",
+      "keyword": "게임패드"
+    },
+    {
+      "cat": "tech",
+      "pattern": "게임기",
+      "keyword": "레트로 게임기"
+    },
+    {
+      "cat": "tech",
+      "pattern": "노트북 스탠드|노트북 거치",
+      "keyword": "노트북 거치대"
+    },
+    {
+      "cat": "tech",
+      "pattern": "태블릿",
+      "keyword": "태블릿 거치대"
+    },
+    {
+      "cat": "tech",
+      "pattern": "거치대|스탠드|삼각대|마운트",
+      "keyword": "스마트폰 거치대"
+    },
+    {
+      "cat": "tech",
+      "pattern": "트래커|스마트 태그",
+      "keyword": "스마트 태그"
+    },
+    {
+      "cat": "tech",
+      "pattern": "드론",
+      "keyword": "미니 드론"
+    },
+    {
+      "cat": "tech",
+      "pattern": "프린터",
+      "keyword": "포토 프린터"
+    },
+    {
+      "cat": "tech",
+      "pattern": "배터리",
+      "keyword": "아이폰 배터리"
+    },
+    {
+      "cat": "power",
+      "pattern": "도킹|독",
+      "keyword": "도킹스테이션"
+    },
+    {
+      "cat": "power",
+      "pattern": "멀티탭",
+      "keyword": "멀티탭"
+    },
+    {
+      "cat": "power",
+      "pattern": "보조배터리",
+      "keyword": "보조배터리"
+    },
+    {
+      "cat": "power",
+      "pattern": "무선 충전",
+      "keyword": "무선 충전기"
+    },
+    {
+      "cat": "power",
+      "pattern": "100W",
+      "keyword": "100W 충전기"
+    },
+    {
+      "cat": "power",
+      "pattern": "GaN",
+      "keyword": "GaN 충전기"
+    },
+    {
+      "cat": "power",
+      "pattern": "수납형 케이블|충전 케이블",
+      "keyword": "c타입 케이블"
+    },
+    {
+      "cat": "power",
+      "pattern": "충전 어댑터|충전기",
+      "keyword": "고속충전기"
+    },
+    {
+      "cat": "power",
+      "pattern": "어댑터",
+      "keyword": "여행용 어댑터"
+    },
+    {
+      "cat": "power",
+      "pattern": "케이블",
+      "keyword": "c타입 케이블"
+    },
+    {
+      "cat": "power",
+      "pattern": "건전지",
+      "keyword": "충전식 건전지"
+    },
+    {
+      "cat": "power",
+      "pattern": "캔들|조명",
+      "keyword": "무드등"
+    },
+    {
+      "cat": "living",
+      "pattern": "에어프라이어",
+      "keyword": "에어프라이어"
+    },
+    {
+      "cat": "living",
+      "pattern": "HY300|프로젝터",
+      "keyword": "미니 프로젝터"
+    },
+    {
+      "cat": "living",
+      "pattern": "무드등|계란형",
+      "keyword": "무드등"
+    },
+    {
+      "cat": "living",
+      "pattern": "스팀 다리미",
+      "keyword": "스팀 다리미"
+    },
+    {
+      "cat": "living",
+      "pattern": "무선청소기|무선 청소기|침구 청소기",
+      "keyword": "무선 청소기"
+    },
+    {
+      "cat": "living",
+      "pattern": "로봇청소기",
+      "keyword": "로봇청소기"
+    },
+    {
+      "cat": "living",
+      "pattern": "스팀청소기",
+      "keyword": "스팀청소기"
+    },
+    {
+      "cat": "living",
+      "pattern": "가습기",
+      "keyword": "가습기"
+    },
+    {
+      "cat": "living",
+      "pattern": "선풍기",
+      "keyword": "선풍기"
+    },
+    {
+      "cat": "living",
+      "pattern": "구강세정기",
+      "keyword": "구강세정기"
+    },
+    {
+      "cat": "living",
+      "pattern": "드라이어",
+      "keyword": "헤어드라이어"
+    },
+    {
+      "cat": "living",
+      "pattern": "전기면도기",
+      "keyword": "전기면도기"
+    },
+    {
+      "cat": "living",
+      "pattern": "조명|라이트|실링팬",
+      "keyword": "LED 조명"
+    },
+    {
+      "cat": "living",
+      "pattern": "커피 저울|저울",
+      "keyword": "커피 저울"
+    },
+    {
+      "cat": "living",
+      "pattern": "그라인더",
+      "keyword": "커피 그라인더"
+    },
+    {
+      "cat": "living",
+      "pattern": "전기포트",
+      "keyword": "전기포트"
+    },
+    {
+      "cat": "living",
+      "pattern": "마사지건",
+      "keyword": "마사지건"
+    },
+    {
+      "cat": "living",
+      "pattern": "손난로",
+      "keyword": "손난로"
+    },
+    {
+      "cat": "av",
+      "pattern": "액션캠",
+      "keyword": "액션캠"
+    },
+    {
+      "cat": "av",
+      "pattern": "사운드바",
+      "keyword": "사운드바"
+    },
+    {
+      "cat": "av",
+      "pattern": "마이크",
+      "keyword": "마이크"
+    },
+    {
+      "cat": "av",
+      "pattern": "헤드폰",
+      "keyword": "헤드폰"
+    },
+    {
+      "cat": "av",
+      "pattern": "서브우퍼",
+      "keyword": "스피커"
+    },
+    {
+      "cat": "av",
+      "pattern": "블루투스 스피커|파티 스피커|넥밴드 스피커",
+      "keyword": "블루투스 스피커"
+    },
+    {
+      "cat": "av",
+      "pattern": "스피커",
+      "keyword": "스피커"
+    },
+    {
+      "cat": "av",
+      "pattern": "무선 이어폰|오픈형 이어폰|Buds|오픈핏",
+      "keyword": "무선 이어폰"
+    },
+    {
+      "cat": "av",
+      "pattern": "이어폰",
+      "keyword": "이어폰"
+    },
+    {
+      "cat": "av",
+      "pattern": "스트리밍 카메라",
+      "keyword": "웹캠"
+    },
+    {
+      "cat": "av",
+      "pattern": "카메라|뷰파인더",
+      "keyword": "카메라"
+    },
+    {
+      "cat": "av",
+      "pattern": "라이트",
+      "keyword": "LED 조명"
+    },
+    {
+      "cat": "outdoor",
+      "pattern": "에어펌프|에어 펌프",
+      "keyword": "휴대용 에어펌프"
+    },
+    {
+      "cat": "outdoor",
+      "pattern": "캠핑 조명|캠핑 랜턴|랜턴",
+      "keyword": "캠핑 랜턴"
+    },
+    {
+      "cat": "outdoor",
+      "pattern": "헤드램프",
+      "keyword": "헤드랜턴"
+    },
+    {
+      "cat": "outdoor",
+      "pattern": "손전등|플래시",
+      "keyword": "손전등"
+    },
+    {
+      "cat": "outdoor",
+      "pattern": "버너|스토브",
+      "keyword": "캠핑버너"
+    },
+    {
+      "cat": "outdoor",
+      "pattern": "망원경",
+      "keyword": "망원경"
+    },
+    {
+      "cat": "car",
+      "pattern": "룸미러 블랙박스|블랙박스",
+      "keyword": "차량용 블랙박스"
+    },
+    {
+      "cat": "car",
+      "pattern": "카플레이.*모니터|모니터.*카플레이|카플레이 HUD",
+      "keyword": "카플레이 모니터"
+    },
+    {
+      "cat": "car",
+      "pattern": "카플레이",
+      "keyword": "무선 카플레이"
+    },
+    {
+      "cat": "car",
+      "pattern": "점프",
+      "keyword": "차량용 점프스타터"
+    },
+    {
+      "cat": "car",
+      "pattern": "세차건",
+      "keyword": "고압 세차건"
+    },
+    {
+      "cat": "car",
+      "pattern": "차량용 청소기",
+      "keyword": "차량용 청소기"
+    },
+    {
+      "cat": "car",
+      "pattern": "선풍기",
+      "keyword": "차량용 선풍기"
+    },
+    {
+      "cat": "car",
+      "pattern": "충전기|시거잭",
+      "keyword": "차량용 충전기"
+    },
+    {
+      "cat": "car",
+      "pattern": "거치대",
+      "keyword": "차량용 거치대"
+    },
+    {
+      "cat": "car",
+      "pattern": "블루투스",
+      "keyword": "차량용 블루투스"
+    }
+  ]
+}

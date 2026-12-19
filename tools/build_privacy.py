@@ -13,6 +13,7 @@ from datetime import datetime
 from pathlib import Path
 
 from site_data import AFFILIATE_DISCLOSURE, CONSENT, COUNT, GA_ID, META, PRICE_CHECKED, SITE, esc
+import alt_text
 
 ROOT = Path(__file__).resolve().parent.parent
 TODAY = datetime.now().strftime("%Y-%m-%d")
@@ -170,7 +171,7 @@ def build() -> Path:
 </head>
 <body>
 <header class="seo-nav">
-  <a class="seo-brand" href="../"><img src="../assets/logo.png" alt="직구가이드">직구가이드</a>
+  <a class="seo-brand" href="../"><img src="../assets/logo.png" alt="{esc(alt_text.logo_alt(alt_text.hub_topic('privacy')))}">직구가이드</a>
   <a class="seo-back" href="../">홈으로 →</a>
 </header>
 <main class="doc-wrap">

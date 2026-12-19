@@ -22,6 +22,7 @@ from pathlib import Path
 from site_data import (AFFILIATE_DISCLOSURE, BY_CAT, BY_N, CATS, CODES, CONSENT, COUNT, DETAILS, GA_ID, PRICE_CHECKED,
                        PRICE_NOTE, PRODUCTS, QNA_DATA, QNA_ITEMS, SITE, compare_for, detail_for, esc, krw_text,
                        price_note_html, sale_usd, verification_badge, videos_for)
+import alt_text
 
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS_PATH = ROOT / "data" / "products.json"
@@ -400,7 +401,7 @@ def rel_card_html(x: dict, up: str = "../") -> str:
     return (
         f'<a class="rel-card" href="{up}{x["n"]}/" data-item-id="{esc(x["id"])}" '
         f'data-item-name="{esc(x["name"])}" data-item-category="{esc(CATS.get(x["cat"], ""))}" data-jg-select>'
-        f'<img src="../../{esc(x.get("img") or "assets/logo.png")}" alt="{esc(x["name"])}" loading="lazy">'
+        f'<img src="../../{esc(x.get("img") or "assets/logo.png")}" alt="{esc(alt_text.product_card_alt(x))}" loading="lazy">'
         f'<div class="rel-body"><div class="rel-name">#{esc(x["id"])} {esc(x["name"])}</div>'
         f'<div class="rel-price">{esc(price)}</div>'
         f'<div class="rel-vb">{verification_badge(x)}</div></div></a>'
@@ -530,6 +531,7 @@ def main() -> None:
         img_rel = f"../../{p['img']}" if p.get("img") else "../../assets/logo.png"
         img_abs = f"https://jikguguide.com/{p['img']}" if p.get("img") else "https://jikguguide.com/assets/logo.png"
         canonical = f"https://jikguguide.com/p/{n}/"
+        page_logo_alt = alt_text.logo_alt(f"{name} 알리익스프레스 직구 페이지")
         # 알리 상품 페이지에서 실제 확인한 평점·판매량만 표기 (확인 안 된 제품은 비워 둠)
         try:
             rating_val = float(p.get("rating"))
@@ -667,7 +669,7 @@ def main() -> None:
 </head>
 <body data-jg-item-id="{esc(pid)}" data-jg-item-name="{esc(name)}" data-jg-item-category="{esc(cat_label)}" data-jg-placement="product_page">
 <header class="seo-nav">
-  <a class="seo-brand" href="../../"><img src="../../assets/logo.png" alt="직구가이드">직구가이드</a>
+  <a class="seo-brand" href="../../"><img src="../../assets/logo.png" alt="{esc(page_logo_alt)}">직구가이드</a>
   <a class="seo-back" href="../../">전체 {total}개 보기 →</a>
 </header>
 <main class="seo-wrap">
@@ -679,7 +681,7 @@ def main() -> None:
 
   <section class="prod-hero reveal">
     <div class="prod-img">
-      <img src="{esc(img_rel)}" alt="{esc(name)}">
+      <img src="{esc(img_rel)}" alt="{esc(alt_text.product_main_alt(p))}">
     </div>
     <div>
       <div class="hero-badges">
@@ -749,6 +751,7 @@ def main() -> None:
         cat_label = cat_info["label"]
         items = by_cat[cat_id]
         canonical = f"https://jikguguide.com/c/{cat_id}/"
+        cat_logo_alt = alt_text.logo_alt(alt_text.category_logo_topic(cat_id, cat_label))
         desc = f"직구가이드가 직접 뜯어보고 엄선한 알리익스프레스 {cat_label} 추천 제품 {len(items)}종 모음. 현재 판매가 확인 링크와 할인코드를 한눈에 확인하세요. (가격 확인일 {PRICE_CHECKED})"
         chips_html = "".join(
             f'<a class="cat-chip{" active" if cid == cat_id else ""}" href="../{esc(cid)}/">{esc(cinfo["label"])} ({len(by_cat[cid])})</a>'
@@ -790,7 +793,7 @@ def main() -> None:
 </head>
 <body>
 <header class="seo-nav">
-  <a class="seo-brand" href="../../"><img src="../../assets/logo.png" alt="직구가이드">직구가이드</a>
+  <a class="seo-brand" href="../../"><img src="../../assets/logo.png" alt="{esc(cat_logo_alt)}">직구가이드</a>
   <a class="seo-back" href="../../">전체 검색으로 →</a>
 </header>
 <main class="seo-wrap">
@@ -964,7 +967,7 @@ def main() -> None:
 </head>
 <body>
 <header class="seo-nav">
-  <a class="seo-brand" href="../"><img src="../assets/logo.png" alt="직구가이드">직구가이드</a>
+  <a class="seo-brand" href="../"><img src="../assets/logo.png" alt="{esc(alt_text.logo_alt(alt_text.hub_topic('qna')))}">직구가이드</a>
   <a class="seo-back" href="../">전체 {total}개 보기 →</a>
 </header>
 <main class="seo-wrap">

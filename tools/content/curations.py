@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from common import (BY_N, SITE, article_jsonld, collection_jsonld, crumb, esc, faq_block, foot, head,
                     nav, pick_grid, price_line, table, write)
+import alt_text
 from brands import link_cell, price_cell
 
 
@@ -72,7 +73,7 @@ def render_hub() -> None:
             faqs=faqs,
             breadcrumbs=[("직구가이드", "/"), ("비교표", "")],
         ),
-    )}{nav(up, "curations")}
+    )}{nav(up, "curations", alt_text.hub_topic("curations"))}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("비교표", "")])}
   <div class="doc-head reveal">
@@ -157,7 +158,7 @@ def render_mini_pc() -> None:
             faqs=faqs,
             breadcrumbs=[("직구가이드", "/"), ("비교표", "/curations/"), ("10만~20만원대 미니PC", "")],
         ),
-    )}{nav(up, "curations")}
+    )}{nav(up, "curations", "10만~20만원대 가성비 미니PC 비교표")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("비교표", up + "curations/"), ("10만~20만원대 미니PC", "")])}
   <div class="doc-head reveal">
@@ -274,7 +275,7 @@ def render_desk() -> None:
             faqs=faqs,
             breadcrumbs=[("직구가이드", "/"), ("비교표", "/curations/"), ("데스크셋업·충전 가젯", "")],
         ),
-    )}{nav(up, "curations")}
+    )}{nav(up, "curations", "직장인 데스크셋업·충전 가젯 비교")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("비교표", up + "curations/"), ("데스크셋업·충전 가젯", "")])}
   <div class="doc-head reveal">
@@ -395,7 +396,7 @@ def render_camping() -> None:
             faqs=faqs,
             breadcrumbs=[("직구가이드", "/"), ("비교표", "/curations/"), ("차박·캠핑 필수템", "")],
         ),
-    )}{nav(up, "curations")}
+    )}{nav(up, "curations", "차박·캠핑·자동차 가성비 필수템 비교")}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("비교표", up + "curations/"), ("차박·캠핑 필수템", "")])}
   <div class="doc-head reveal">

@@ -45,6 +45,7 @@
     shown: 0,
     cats: [],
     codes: [],
+    altKeywords: null,
   };
 
   /* ---------------- 카테고리 아이콘 (인라인 SVG) ---------------- */
@@ -68,6 +69,25 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const norm = (s) => String(s).toLowerCase().replace(/[\s·・.,()\-_/]/g, '');
+
+  /* ---------------- 이미지 alt (네이버 연관검색어 결합) ---------------- */
+  function keywordFor(p) {
+    const data = state.altKeywords;
+    if (data) {
+      for (const r of data.subtypes || []) {
+        if (r.cat && r.cat !== p.cat) continue;
+        try {
+          if (new RegExp(r.pattern).test(p.name || '')) return r.keyword;
+        } catch (e) { /* 패턴 오류는 건너뛴다 */ }
+      }
+      const c = (data.categories || {})[p.cat];
+      if (c && c.keyword) return c.keyword;
+    }
+    const cat = state.cats.find((x) => x.id === p.cat);
+    return (cat && cat.label) || '알리 직구';
+  }
+
+  const cardAlt = (p) => `${p.name} (${keywordFor(p)} · 알리 직구 추천)`;
 
   const ones = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
 
@@ -110,6 +130,12 @@
     state.priceChecked = (data.meta && data.meta.priceChecked) || data.priceChecked || '';
     if (fine && state.priceChecked && fine.textContent.indexOf('가격 확인일') === -1) {
       fine.textContent += ` 가격 확인일: ${state.priceChecked}.`;
+    }
+    try {
+      const kw = await fetch('data/naver_keywords.json', { cache: 'no-cache' });
+      state.altKeywords = kw.ok ? await kw.json() : null;
+    } catch (e) {
+      state.altKeywords = null;
     }
   }
 
@@ -212,7 +238,7 @@
          aria-label="${esc(p.name)} — 알리익스프레스에서 현재 판매가 확인 (새 창)">
         <div class="thumb${p.img ? ' has-img' : ''}" data-n="${esc(p.id)}" style="--cr:${rgb}">
           ${p.img
-            ? `<img class="thumb-img" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-img');this.remove()">`
+            ? `<img class="thumb-img" src="${esc(p.img)}" alt="${esc(cardAlt(p))}" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-img');this.remove()">`
             : ''}
           <span class="num">${esc(p.id)}</span>
           <span class="thumb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>
@@ -275,7 +301,7 @@
       .map((p) => {
         const price = [p.sale, p.krw ? krwText(p.krw) : ''].filter(Boolean).join(' · ');
         return `<a class="hp-item" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener" data-name="${esc(p.name)}">
-          <span class="hp-thumb">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}</span>
+          <span class="hp-thumb">${p.img ? `<img src="${esc(p.img)}" alt="${esc(cardAlt(p))}" loading="lazy" decoding="async">` : ''}</span>
           <span class="hp-body"><span class="hp-name">${esc(p.name)}</span><span class="hp-price">${esc(price)}</span></span>
           <svg class="hp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>`;
@@ -750,7 +776,7 @@
     const krw = p.krw ? krwText(p.krw) : '';
     return `<a class="rec-card" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener" data-name="${esc(p.name)}" aria-label="${esc(p.name)} — 알리익스프레스 현재 판매가 확인 (새 창)">
       <span class="rec-thumb">
-        ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}
+        ${p.img ? `<img src="${esc(p.img)}" alt="${esc(cardAlt(p))}" loading="lazy" decoding="async">` : ''}
         <span class="rec-badge">인기 추천</span>
       </span>
       <span class="rec-body">

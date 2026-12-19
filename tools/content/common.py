@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from site_data import (AFFILIATE_DISCLOSURE, COUNT, PRICE_CHECKED, PRICE_NOTE,  # noqa: E402
                        price_note_html, verification_badge)
+import alt_text  # noqa: E402
 PRODUCTS_PATH = ROOT / "data" / "products.json"
 CODES_PATH = ROOT / "data" / "codes.json"
 GA_ID = "G-YHLMG7GFSZ"
@@ -112,7 +113,9 @@ def head(*, title: str, desc: str, canonical: str, up: str, extra_jsonld: dict, 
 """
 
 
-def nav(up: str, active: str = "") -> str:
+def nav(up: str, active: str = "", topic: str = "") -> str:
+    """상단 내비게이션. topic 은 이 페이지의 핵심 주제로, 로고 alt 에 결합한다."""
+    logo_alt = alt_text.logo_alt(topic or alt_text.hub_topic(active) or alt_text.hub_topic("home"))
     links = []
     for slug, label in NAV:
         cls = "doc-link is-active" if slug == active else "doc-link"
@@ -122,7 +125,7 @@ def nav(up: str, active: str = "") -> str:
     return f"""
 <header class="doc-nav">
   <div class="wrap doc-nav-in">
-    <a class="doc-brand" href="{up}"><img src="{up}assets/logo.png" alt="">직구가이드</a>
+    <a class="doc-brand" href="{up}"><img src="{up}assets/logo.png" alt="{esc(logo_alt)}">직구가이드</a>
     <nav class="doc-links" aria-label="콘텐츠 바로가기">
 {chr(10).join(links)}
     </nav>
@@ -178,15 +181,16 @@ def foot(up: str) -> str:
 """
 
 
-def pick_card(p: dict, up: str, note: str = "", delay: int = 0) -> str:
+def pick_card(p: dict, up: str, note: str = "", delay: int = 0, brand_slug: str = "") -> str:
     """제품 카드 — 사진, 번호, 이름, 참고가, 상세(/p/n/) + 알리 구매(s.click) 두 링크."""
     img = f"{up}{p['img']}" if p.get("img") else f"{up}assets/logo.png"
     note_html = f'<p class="pick-note">{note}</p>' if note else ""
+    img_alt = alt_text.brand_card_alt(p, brand_slug) if brand_slug else alt_text.product_card_alt(p)
     return (
         f'<article class="pick-card reveal" style="--d:{delay}ms" data-item-id="{esc(p["id"])}" '
         f'data-item-name="{esc(p["name"])}" data-item-category="{esc(CATS.get(p["cat"], ""))}" '
         f'data-item-list-name="content_grid" data-placement="content_grid">\n'
-        f'  <a class="pick-img" href="{up}p/{p["n"]}/"><img src="{esc(img)}" alt="{esc(p["name"])}" loading="lazy" decoding="async"></a>\n'
+        f'  <a class="pick-img" href="{up}p/{p["n"]}/"><img src="{esc(img)}" alt="{esc(img_alt)}" loading="lazy" decoding="async"></a>\n'
         f'  <div class="pick-body">\n'
         f'    <span class="pick-no">#{esc(p["id"])} · {esc(CATS.get(p["cat"], ""))}</span>\n'
         f'    <a class="pick-name" href="{up}p/{p["n"]}/">{esc(p["name"])}</a>\n'
@@ -204,12 +208,12 @@ def pick_card(p: dict, up: str, note: str = "", delay: int = 0) -> str:
     )
 
 
-def pick_grid(nums: list[int], up: str, notes: dict[int, str] | None = None) -> str:
+def pick_grid(nums: list[int], up: str, notes: dict[int, str] | None = None, brand_slug: str = "") -> str:
     notes = notes or {}
     cards = []
     for i, n in enumerate(nums):
         p = BY_N[n]
-        cards.append(pick_card(p, up, notes.get(n, ""), delay=min(i, 8) * 45))
+        cards.append(pick_card(p, up, notes.get(n, ""), delay=min(i, 8) * 45, brand_slug=brand_slug))
     return '<div class="pick-grid">\n' + "\n".join(cards) + "\n</div>"
 
 

@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import alt_text
 from common import (BY_N, PRODUCTS, SITE, article_jsonld, collection_jsonld, crumb, esc, faq_block,
                     foot, head, nav, pick_grid, table, write)
 
@@ -372,7 +373,7 @@ def render_hub() -> None:
             faqs=faqs,
             breadcrumbs=[("직구가이드", "/"), ("브랜드관", "")],
         ),
-    )}{nav(up, "brands")}
+    )}{nav(up, "brands", alt_text.hub_topic("brands"))}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("브랜드관", "")])}
   <div class="doc-head reveal">
@@ -487,7 +488,7 @@ def render_brand(b: dict) -> None:
             faqs=faqs,
             breadcrumbs=[("직구가이드", "/"), ("브랜드관", "/brands/"), (b["ko"], "")],
         ),
-    )}{nav(up, "brands")}
+    )}{nav(up, "brands", alt_text.brand_logo_topic(b["slug"], b["ko"]))}
 <main class="wrap doc-wrap doc-wrap--wide" id="top">
 {crumb([("홈", up), ("브랜드관", up + "brands/"), (b["ko"], "")])}
   <div class="doc-head reveal">
@@ -508,7 +509,7 @@ def render_brand(b: dict) -> None:
       <p class="table-note">참고가는 직구가이드 제품 데이터 기준이며 환율·옵션·세일에 따라 달라집니다. 실제 결제 금액은 알리익스프레스 결제 화면에서 확인하세요.</p>
 
       <h2>지금 등록된 {esc(b['ko'])} 추천 제품</h2>
-      {pick_grid(picks, up, b.get("pick_notes"))}
+      {pick_grid(picks, up, b.get("pick_notes"), brand_slug=b["slug"])}
 
       <h2>정품·옵션 확인 체크리스트</h2>
       <ul>
