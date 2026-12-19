@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 
 from common import (BY_N, CODES, SITE, article_jsonld, collection_jsonld, crumb, esc, faq_block, foot,
                     head, nav, pick_grid, price_line, table, write)
@@ -226,12 +227,14 @@ def render_sale() -> None:
     url = f"{SITE}/magazine/december-aliexpress-sale-strategy/"
 
     schedule = [
-        ["<b>메리 윈터</b>", "12.15 ~ 12.18", "진행 중 · 마감 임박", "연말 최대 할인율 구간. 쿠폰 소진이 빠름"],
+        ["<b>메리 윈터</b>", "12.15 ~ 12.18", "종료", "연말 최대 할인율 구간. 쿠폰 소진이 빠름"],
         ["<b>브랜드 데이</b>", "12.20 ~ 12.23", "예정", "브랜드별 특가. 미니PC·태블릿 옵션가 변동 큼"],
         ["<b>페이데이</b>", "12.25 ~ 12.28", "예정", "월말 정산 성격. 재고 처분·추가 쿠폰"],
     ]
+    today = datetime.now().strftime("%Y-%m-%d")
+    active_codes = [c for c in CODES if not c.get("until") or c["until"] >= today]
     code_rows = []
-    for c in CODES:
+    for c in active_codes:
         until = c.get("until", "")
         code_rows.append([
             f'<code>{esc(c["code"])}</code>',
@@ -298,12 +301,12 @@ def render_sale() -> None:
       {table(["세일", "기간", "상태", "성격"], schedule)}
 
       <h2>지금 쓸 수 있는 할인코드</h2>
-      <p class="table-cap">2026-12-17 확인 기준입니다. 코드는 수량이 정해져 있어 조기 소진될 수 있습니다.</p>
+      <p class="table-cap">2026-12-19 확인 기준입니다. 코드는 수량이 정해져 있어 조기 소진될 수 있습니다.</p>
       <div class="table-wrap code-table">
         <table class="doc-table">
           <thead><tr><th>코드</th><th>조건</th><th>유효기간</th><th></th></tr></thead>
           <tbody id="code-rows">
-{chr(10).join("        <tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in code_rows)}
+{chr(10).join("        <tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in code_rows) if code_rows else '        <tr><td colspan="4">지금 쓸 수 있는 코드가 없습니다. 새 코드는 유튜브와 홈에서 가장 먼저 공개됩니다.</td></tr>'}
           </tbody>
         </table>
       </div>

@@ -1,6 +1,6 @@
 # 직구가이드 전체 제품 카탈로그 (311종)
 
-업데이트: 2026-12-18 | 공식 허브: https://jikguguide.com/
+업데이트: 2026-12-19 | 공식 허브: https://jikguguide.com/
 직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 초보 가이드 https://jikguguide.com/guide/
 브랜드관 https://jikguguide.com/brands/ · 비교표 https://jikguguide.com/curations/ · 매거진 https://jikguguide.com/magazine/
 
@@ -8,9 +8,6 @@
 
 ## 진행 중인 할인코드
 
-- `WOZJN82`: ₩15,000 할인 (₩140,000 이상), ~2026-12-18
-- `APETW21`: ₩8,500 할인 (₩80,000 이상), ~2026-12-18
-- `QLEUU33`: ₩11,000 할인 (₩110,000 이상), ~2026-12-18
 
 ## 제품 목록
 
@@ -23,11 +20,11 @@
 - [007] **진공 흡착 스팀 다리미** | 생활·조명 | $32.89 (약 44,095원) | 옷감을 끌어당겨 고정하는 진공 흡착 방식의 스팀 다리미예요. | 상세: https://jikguguide.com/p/7/ | 구매: https://s.click.aliexpress.com/e/_c3PCgtVt
 - [008] **2.8인치 디지털 돋보기** | 생활·조명 | $15.40 (약 20,650원) | 초점 조절 휠과 디스플레이를 갖춘 디지털 돋보기예요. 조명 모드를 바꿔가며 관찰하는 재미를 더해 보세요. | 상세: https://jikguguide.com/p/8/ | 구매: https://s.click.aliexpress.com/e/_c4BF5YAX
 - [009] **XPPen Deco 640 타블릿** | 테크·가젯 | $26.71 (약 35,810원) | 필압·기울기 인식과 단축키를 갖춘 XPPen Deco 640이에요. | 상세: https://jikguguide.com/p/9/ | 구매: https://s.click.aliexpress.com/e/_c3Yrvbq7
-- [010] **킹콩 미니 러기드 태블릿** | 미니PC·태블릿 | $164.99 (약 221,204원) | 손에 잡히는 크기에 러기드 설계를 적용한 태블릿이에요. 후면 캠핑 라이트와 거치 기능까지 영상에서 살펴보세요. | 상세: https://jikguguide.com/p/10/ | 구매: https://s.click.aliexpress.com/e/_c3rzKZmF
-- [011] **베이스어스 도킹 스테이션** | 충전·전원 | $89.09 (약 119,444원) | 포트 확장에 무선 충전 패드, 전력 표시 화면까지 담은 도킹 스테이션이에요. | 상세: https://jikguguide.com/p/11/ | 구매: https://s.click.aliexpress.com/e/_c4qxIDEb
-- [012] **11.3인치 슬림 보조모니터** | 테크·가젯 | $62.59 (약 83,915원) | 가로로 긴 11.3인치 바형 모니터예요. 메신저나 작업 타임라인처럼 옆에 띄워둘 화면이 필요할 때 살펴보세요. | 상세: https://jikguguide.com/p/12/ | 구매: https://s.click.aliexpress.com/e/_c3Sehb8B
+- [010] **킹콩 미니 러기드 태블릿** | 미니PC·태블릿 | $189.00 (약 253,400원) | 손에 잡히는 크기에 러기드 설계를 적용한 태블릿이에요. 후면 캠핑 라이트와 거치 기능까지 영상에서 살펴보세요. | 상세: https://jikguguide.com/p/10/ | 구매: https://s.click.aliexpress.com/e/_c3rzKZmF
+- [011] **베이스어스 도킹 스테이션** | 충전·전원 | $103.97 (약 139,400원) | 포트 확장에 무선 충전 패드, 전력 표시 화면까지 담은 도킹 스테이션이에요. | 상세: https://jikguguide.com/p/11/ | 구매: https://s.click.aliexpress.com/e/_c4qxIDEb
+- [012] **11.3인치 슬림 보조모니터** | 테크·가젯 | $70.71 (약 94,800원) | 가로로 긴 11.3인치 바형 모니터예요. 메신저나 작업 타임라인처럼 옆에 띄워둘 화면이 필요할 때 살펴보세요. | 상세: https://jikguguide.com/p/12/ | 구매: https://s.click.aliexpress.com/e/_c3Sehb8B
 - [013] **맥큐빅 HY300 Max** | 생활·조명 | $45.64 (약 61,191원) | 안드로이드 OS와 자동 초점 기능을 갖춘 HY300 Max 프로젝터예요. | 상세: https://jikguguide.com/p/13/ | 구매: https://s.click.aliexpress.com/e/_c3X4RR6T
-- [014] **블랙뷰 MEGA 5 AI 태블릿** | 미니PC·태블릿 | $261.58 (약 350,703원) | 키보드·펜·마우스까지 기본 구성으로 들어오는 블랙뷰 MEGA 5예요. | 상세: https://jikguguide.com/p/14/ | 구매: https://s.click.aliexpress.com/e/_c40njp09
+- [014] **블랙뷰 MEGA 5 AI 태블릿** | 미니PC·태블릿 | $333.26 (약 446,800원) | 키보드·펜·마우스까지 기본 구성으로 들어오는 블랙뷰 MEGA 5예요. | 상세: https://jikguguide.com/p/14/ | 구매: https://s.click.aliexpress.com/e/_c40njp09
 - [015] **자가 발전 보조배터리** | 충전·전원 | $24.19 (약 32,432원) | 여러 충전 방식을 담은 아웃도어 보조배터리예요. 캠핑 장비에 넣어둘 독특한 충전 아이템을 찾는다면 살펴보세요. | 상세: https://jikguguide.com/p/15/ | 구매: https://s.click.aliexpress.com/e/_c4POx6en
 - [016] **초소형 컬러 사진 프린터** | 테크·가젯 | $50.35 (약 67,500원) | 스마트폰 사진을 출력하는 포켓 프린터예요. 스티커형 인화지로 여행 기록이나 소품 꾸미기에 활용해 보세요. | 상세: https://jikguguide.com/p/16/ | 구매: https://s.click.aliexpress.com/e/_c3zytwZV
 - [017] **LDNIO 45W GaN 큐브 멀티탭** | 충전·전원 | $16.40 (약 21,990원) | 한 뼘 크기 큐브에 2구 콘센트와 USB-C 2개·USB-A 1개를 담았어요. | 상세: https://jikguguide.com/p/17/ | 구매: https://s.click.aliexpress.com/e/_c2yDYt89
@@ -40,10 +37,10 @@
 - [024] **휴대용 미니 에어 펌프** | 아웃도어·캠핑 | $38.71 (약 51,900원) | USB-C 전원으로 작동하는 초소형 에어펌프예요. | 상세: https://jikguguide.com/p/24/ | 구매: https://s.click.aliexpress.com/e/_c45ZK1ux
 - [025] **카플레이 HUD 모니터** | 자동차·드라이브 | $103.68 (약 139,000원) | 대시보드에 거치하는 차량용 모니터예요. 무선 카플레이·안드로이드 오토 연결과 설치 구성을 영상에서 살펴보세요. | 상세: https://jikguguide.com/p/25/ | 구매: https://s.click.aliexpress.com/e/_c3l5hveN
 - [026] **네이처하이크 초경량 폴대** | 아웃도어·캠핑 | $13.65 (약 18,301원) | 여러 단으로 접어 수납하는 네이처하이크 트레킹 폴이에요. | 상세: https://jikguguide.com/p/26/ | 구매: https://s.click.aliexpress.com/e/_c3xxJOWn
-- [027] **샤오미 사운드 파티 스피커** | 카메라·오디오 | $81.90 (약 109,802원) | 휴대형 블루투스 스피커에 트위터와 우퍼를 담은 샤오미 사운드 파티예요. | 상세: https://jikguguide.com/p/27/ | 구매: https://s.click.aliexpress.com/e/_c4ptIsZd
+- [027] **샤오미 사운드 파티 스피커** | 카메라·오디오 | $91.74 (약 123,000원) | 휴대형 블루투스 스피커에 트위터와 우퍼를 담은 샤오미 사운드 파티예요. | 상세: https://jikguguide.com/p/27/ | 구매: https://s.click.aliexpress.com/e/_c4ptIsZd
 - [028] **10구 유니버셜 멀티탭** | 충전·전원 | $21.49 (약 28,812원) | 여러 규격의 플러그를 연결하는 10구 멀티탭이에요. | 상세: https://jikguguide.com/p/28/ | 구매: https://s.click.aliexpress.com/e/_c3DAbRYR
-- [029] **DDPAI 3채널 블랙박스** | 자동차·드라이브 | $96.79 (약 129,773원) | 전방·후방·실내 촬영을 지원하는 DDPAI 3채널 블랙박스예요. 필요한 촬영 범위와 설치 구성을 비교해 보세요. | 상세: https://jikguguide.com/p/29/ | 구매: https://s.click.aliexpress.com/e/_c3btiR2x
-- [030] **초미니 클립 라이트** | 카메라·오디오 | $18.07 (약 24,227원) | 클립으로 고정해 쓰는 초미니 라이트예요. 휴대용 조명을 찾는다면 크기와 부착 방식을 영상으로 확인해 보세요. | 상세: https://jikguguide.com/p/30/ | 구매: https://s.click.aliexpress.com/e/_c4MBG5wT
+- [029] **DDPAI 3채널 블랙박스** | 자동차·드라이브 | $131.72 (약 176,600원) | 전방·후방·실내 촬영을 지원하는 DDPAI 3채널 블랙박스예요. 필요한 촬영 범위와 설치 구성을 비교해 보세요. | 상세: https://jikguguide.com/p/29/ | 구매: https://s.click.aliexpress.com/e/_c3btiR2x
+- [030] **초미니 클립 라이트** | 카메라·오디오 | $21.56 (약 28,900원) | 클립으로 고정해 쓰는 초미니 라이트예요. 휴대용 조명을 찾는다면 크기와 부착 방식을 영상으로 확인해 보세요. | 상세: https://jikguguide.com/p/30/ | 구매: https://s.click.aliexpress.com/e/_c4MBG5wT
 - [031] **휴대용 미니 모기 퇴치기** | 아웃도어·캠핑 | $19.95 (약 26,747원) | 휴대성을 고려한 미니 제품이에요. 사용 방식과 소모품, 사용 장소에 맞는 조건을 상세페이지에서 확인해 보세요. | 상세: https://jikguguide.com/p/31/ | 구매: https://s.click.aliexpress.com/e/_c3Jw2R5p
 - [032] **어택샤크 X6 마우스** | 테크·가젯 | $31.31 (약 41,978원) | 어택샤크 X6를 살펴보세요. 손에 닿는 형태와 연결 방식까지 비교해 나에게 맞는 게임용 마우스를 골라보세요. | 상세: https://jikguguide.com/p/32/ | 구매: https://s.click.aliexpress.com/e/_c3bVvZqj
 - [033] **Baseus 이노크 유선 이어폰** | 카메라·오디오 | $7.62 (약 10,216원) | 유선으로 연결해 사용하는 베이스어스 Encok 시리즈예요. | 상세: https://jikguguide.com/p/33/ | 구매: https://s.click.aliexpress.com/e/_c4cHbQDH

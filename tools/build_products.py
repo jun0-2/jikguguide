@@ -469,7 +469,10 @@ def main() -> int:
                 p[key] = value
         if patch:
             p["statsSource"] = p.get("statsSource") or "aliexpress-pdp"
-            if ov_checked:
+            # 제품별 확인일(priceCheckedAt)이 있으면 그 날짜를, 없으면 파일 전체 _checkedAt 을 쓴다.
+            if patch.get("priceCheckedAt"):
+                p["priceCheckedAt"] = patch["priceCheckedAt"]
+            elif ov_checked:
                 p["priceCheckedAt"] = ov_checked
 
     OUT_PRODUCTS.parent.mkdir(parents=True, exist_ok=True)
