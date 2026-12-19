@@ -32,6 +32,11 @@ GUIDES = [
     ("guide/dcc-block/", "해외원화결제(DCC) 차단하고 3~8% 아끼는 법", "guide"),
     ("guide/english-address-forwarder/", "해외직구 영문주소 쓰는 법 & 배대지 기본 7단계", "guide"),
     ("guide/aliexpress-coupon-stack/", "알리 할인코드·코인·결제할인 중복 적용 팁", "guide"),
+    ("guide/supplements-6-bottles/", "해외직구 영양제 6병 통관 기준 — 금지 성분·목록통관 예외", "guide"),
+    ("guide/customs-hold-solution/", "해외직구 통관 보류·지연 원인 5가지와 해결 방법", "guide"),
+    ("guide/amazon-taobao-guide/", "아마존·타오바오 직구 차이점과 배대지 활용 기준", "guide"),
+    ("guide/aliexpress-choice-vs-normal/", "알리익스프레스 Choice(초이스) vs 일반 셀러 차이", "guide"),
+    ("guide/mini-pc-windows-check/", "직구 미니PC 수령 후 필수 체크 5가지 — 윈도우 정품·초기화·발열·전원", "guide"),
 ]
 
 MAGAZINE = [
@@ -44,6 +49,8 @@ CURATIONS = [
     ("curations/budget-mini-pc/", "10만~20만원대 가성비 미니PC 비교표"),
     ("curations/desk-setup-gadgets/", "직장인 데스크셋업·충전 가젯 필수품 비교"),
     ("curations/camping-car-essentials/", "차박·캠핑·자동차 가성비 필수품 비교"),
+    ("curations/under-200k-mini-pc/", "20만원대 이하 가성비 미니PC 비교 TOP 5"),
+    ("curations/gan-100w-chargers/", "100W 이상 GaN 고속충전기·충전 스테이션 비교 TOP 5"),
 ]
 
 BRANDS = [

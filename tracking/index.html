@@ -30,7 +30,7 @@
 <meta name="twitter:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/logo-256.png">
-<link rel="stylesheet" href="../styles.css?v=15bd6d2cf0">
+<link rel="stylesheet" href="../styles.css?v=07b67284ca">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -143,6 +143,11 @@
     </div>
   </div>
 
+  <div class="tool-save" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.2-7 4.2v-16a1 1 0 0 1 1-1z"/></svg>
+    <span><b>직구할 때마다 쓰는 도구함</b> — 즐겨찾기(북마크)해 두세요. 송장 받자마자 바로 꺼내 씁니다. <kbd>Ctrl</kbd>+<kbd>D</kbd> (Mac <kbd>⌘</kbd>+<kbd>D</kbd>)</span>
+  </div>
+
   <section class="doc-card" id="lookup" aria-labelledby="lookup-title">
     <h2 class="doc-h2" id="lookup-title">송장번호로 바로 조회</h2>
 
@@ -173,6 +178,17 @@
       </a>
     </div>
     <p class="field-help" id="lookup-help" style="margin-top:10px;">유니패스 메인 화면의 <b>화물진행정보</b> 칸에 번호를 붙여 넣고 조회를 누르면 됩니다. 화물관리번호(B/L)가 가장 정확하고, 택배 송장번호는 국내 택배사 조회가 빠릅니다.</p>
+
+    <div class="res-actions">
+      <button type="button" class="share-btn share-btn--primary" id="btn-share-result">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        조회 정보 복사
+      </button>
+      <button type="button" class="share-btn" id="btn-copy-url">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        조회 링크 복사
+      </button>
+    </div>
   </section>
 
   <section class="doc-card">
@@ -383,7 +399,7 @@
 </main>
 
 <div class="toast doc-toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../share.js?v=15bd6d2cf0" defer></script>
+<script src="../share.js?v=07b67284ca" defer></script>
 <script>
 (function () {
   'use strict';
@@ -420,7 +436,7 @@
       ta.select();
       try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
-      resolve();
+      resolve(true);
     });
   }
 
@@ -431,6 +447,88 @@
     if (window.JGTrack) { JGTrack.send(name, payload); return; }
     if (typeof gtag === 'function') gtag('event', name, payload);
   }
+
+  /* ---------------- 조회 정보 공유·복사 ---------------- */
+  function shareCopy(text) {
+    if (window.JGShare && JGShare.copyText) return JGShare.copyText(text);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  function shareUrl() {
+    var origin = location.origin || 'https://jikguguide.com';
+    var v = billValue();
+    var year = $('year').value || '2026';
+    var p = new URLSearchParams();
+    if (v) p.set('bill', v);
+    p.set('year', year);
+    return origin + location.pathname + '?' + p.toString();
+  }
+
+  function syncUrl() {
+    if (!window.history || !history.replaceState) return;
+    try {
+      var v = billValue();
+      var p = new URLSearchParams();
+      if (v) p.set('bill', v);
+      p.set('year', $('year').value || '2026');
+      history.replaceState(null, '', location.pathname + '?' + p.toString());
+    } catch (e) {}
+  }
+
+  function buildLookupText() {
+    var v = billValue();
+    var year = $('year').value || '2026';
+    var lines = ['[직구가이드 통관·배송 조회]'];
+    if (v) {
+      lines.push('운송장 ' + v + ' · ' + year + '년 입항 기준');
+      lines.push('유니패스 메인 > 화물진행정보에 번호를 붙여넣고 조회하세요.');
+      lines.push('유니패스 https://unipass.customs.go.kr/csp/index.do');
+      lines.push('17TRACK https://www.17track.net/ko');
+    } else {
+      lines.push('운송장·B/L 번호 하나로 유니패스·CJ·한진·롯데·우체국·17TRACK 조회를 바로 엽니다.');
+    }
+    lines.push('👉 ' + shareUrl());
+    return lines.join('\n');
+  }
+
+  function trackShare(method, extra) {
+    var url = shareUrl();
+    var d = { type: 'tool', id: 'tracking', title: '화물 통관·배송 조회', url: url };
+    var ex = { placement: 'tracking_lookup', has_bill: billValue() ? 1 : 0 };
+    if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) ex[k] = extra[k]; } }
+    if (window.JGShare && JGShare.track) { JGShare.track(method, d, ex); return; }
+    if (typeof gtag === 'function') {
+      gtag('event', 'share_click', {
+        method: method, content_type: 'tool', item_id: 'tracking', item_name: d.title,
+        placement: 'tracking_lookup', link_url: url, has_bill: ex.has_bill,
+        traffic_source: (window.JGTrack ? JGTrack.traffic() : 'direct')
+      });
+    }
+  }
+
+  $('btn-share-result').addEventListener('click', function () {
+    shareCopy(buildLookupText()).then(function (ok) {
+      if (!ok) { toast('자동 복사가 막혔어요. 길게 눌러 복사해 주세요'); return; }
+      toast('조회 정보가 복사됐어요! 카톡·단톡방에 붙여넣기 하세요');
+      trackShare('copy_result');
+    });
+  });
+
+  $('btn-copy-url').addEventListener('click', function () {
+    syncUrl();
+    shareCopy(shareUrl()).then(function (ok) {
+      if (!ok) { toast('주소창의 링크를 직접 복사해 주세요'); return; }
+      toast('조회 링크가 복사됐어요! 즐겨찾기(북마크)에 저장해 두세요');
+      trackShare('copy_link');
+    });
+  });
+
+  $('bill').addEventListener('input', syncUrl);
+  $('bill').addEventListener('change', syncUrl);
+  $('year').addEventListener('change', syncUrl);
 
   $('btn-unipass').addEventListener('click', function () {
     var v = billValue();
@@ -469,6 +567,17 @@
       if (e.key === 'Enter') { e.preventDefault(); $('btn-unipass').click(); }
     });
   }
+
+  /* URL의 bill·year 로 조회 조건을 되살린다 (복사한 링크를 다시 열면 그대로 보이게) */
+  (function initFromUrl() {
+    try {
+      var p = new URLSearchParams(location.search);
+      var bill = (p.get('bill') || '').replace(/\s+/g, '');
+      if (bill) $('bill').value = bill;
+      var y = p.get('year');
+      if (y && $('year').querySelector('option[value="' + y + '"]')) $('year').value = y;
+    } catch (e) {}
+  })();
 })();
 </script>
 </body>

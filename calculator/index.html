@@ -30,7 +30,7 @@
 <meta name="twitter:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/logo-256.png">
-<link rel="stylesheet" href="../styles.css?v=15bd6d2cf0">
+<link rel="stylesheet" href="../styles.css?v=07b67284ca">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -153,6 +153,11 @@
     </div>
   </div>
 
+  <div class="tool-save" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.2-7 4.2v-16a1 1 0 0 1 1-1z"/></svg>
+    <span><b>직구할 때마다 쓰는 도구함</b> — 즐겨찾기(북마크)해 두세요. 결제 전에 바로 꺼내 씁니다. <kbd>Ctrl</kbd>+<kbd>D</kbd> (Mac <kbd>⌘</kbd>+<kbd>D</kbd>)</span>
+  </div>
+
   <section class="doc-card" id="calc" aria-labelledby="calc-title">
     <h2 class="doc-h2" id="calc-title">금액 입력</h2>
 
@@ -249,6 +254,16 @@
       <li class="res-row"><span>예상 부가세 (10%)</span><b id="r-vat">—</b></li>
     </ul>
     <div class="res-total"><span>총 예상 납부세액</span><b id="r-total">—</b></div>
+    <div class="res-actions">
+      <button type="button" class="share-btn share-btn--primary" id="btn-share-result">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        계산 결과 복사
+      </button>
+      <button type="button" class="share-btn" id="btn-copy-url">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        계산 링크 복사
+      </button>
+    </div>
     <p class="res-foot">※ 참고용 계산기입니다. 실제 세액은 관세청 고시환율, 품목분류(HS코드)별 세율, 간이세율 적용 여부에 따라 달라질 수 있습니다. 정확한 예상세액은 <a href="https://customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do" target="_blank" rel="noopener" style="color:var(--red);font-weight:700;">관세청 해외직구물품 예상세액 조회</a>에서 확인하세요.</p>
   </section>
 
@@ -367,7 +382,7 @@
 </main>
 
 <div class="toast doc-toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../share.js?v=15bd6d2cf0" defer></script>
+<script src="../share.js?v=07b67284ca" defer></script>
 <script>
 (function () {
   'use strict';
@@ -693,6 +708,105 @@
     if (state.currency !== 'USD' && state.currency !== 'KRW') state.rates[state.currency] = state.cross;
     if (state.currency === 'JPY' && state.cross > 0) this.value = nf2.format(state.cross * 100);
     calc();
+  });
+
+  /* ---------------- 계산 결과 공유·복사 ---------------- */
+  function showToast(msg) {
+    if (window.JGShare && JGShare.toast) { JGShare.toast(msg); return; }
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function shareCopy(text) {
+    if (window.JGShare && JGShare.copyText) return JGShare.copyText(text);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function calcShareUrl() {
+    var origin = location.origin || 'https://jikguguide.com';
+    return origin + location.pathname + (location.search || '');
+  }
+
+  function buildResultText() {
+    var hasAmount = state.amount > 0;
+    var originLabel = state.origin === 'us' ? '미국 특송' : '알리·중국·기타';
+    var limitUsd = state.origin === 'us' ? 200 : 150;
+    var lines = ['[직구가이드 관부가세 계산기]'];
+    lines.push($('res-cat').textContent + ' · ' + originLabel + ' (면세 한도 $' + limitUsd + ')');
+    if (hasAmount) {
+      lines.push('물품 가격: ' + $('r-goods').textContent + ' (' + $('r-usd').textContent.split(' / ')[0] + ')');
+      lines.push('결과: ' + $('res-badge').textContent);
+      lines.push('과세가격: ' + $('r-base').textContent);
+      lines.push('예상 관세: ' + $('r-duty').textContent + ' · 예상 부가세: ' + $('r-vat').textContent);
+      lines.push('총 예상 납부세액: ' + $('r-total').textContent);
+    } else {
+      lines.push('면세 한도($150 · 미국발 $200) 초과 여부와 예상 관세·부가세를 1초에 확인하세요.');
+    }
+    lines.push('👉 ' + calcShareUrl());
+    return lines.join('\n');
+  }
+
+  function trackResultShare(method, extra) {
+    var url = calcShareUrl();
+    var d = {
+      type: 'tool',
+      id: 'calculator',
+      title: '관부가세 계산기 — ' + $('res-badge').textContent,
+      url: url
+    };
+    var ex = { placement: 'calculator_result', result_type: 'customs_duty', free_limit: state.origin === 'us' ? 200 : 150 };
+    if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) ex[k] = extra[k]; } }
+    if (window.JGShare && JGShare.track) {
+      JGShare.track(method, d, ex);
+      return;
+    }
+    if (typeof gtag === 'function') {
+      gtag('event', 'share_click', {
+        method: method, content_type: 'tool', item_id: 'calculator', item_name: d.title,
+        placement: 'calculator_result', link_url: url, traffic_source: (window.JGTrack ? JGTrack.traffic() : 'direct')
+      });
+    }
+  }
+
+  $('btn-share-result').addEventListener('click', function () {
+    if (!(state.amount > 0)) {
+      showToast('물품 가격을 먼저 입력해 주세요.');
+      $('amount').focus();
+      return;
+    }
+    shareCopy(buildResultText()).then(function (ok) {
+      if (!ok) { showToast('자동 복사가 막혔어요. 화면의 금액을 직접 복사해 주세요.'); return; }
+      showToast('계산 결과가 복사됐어요! 카톡·단톡방에 붙여넣기 하세요');
+      trackResultShare('copy_result');
+    });
+  });
+
+  $('btn-copy-url').addEventListener('click', function () {
+    shareCopy(calcShareUrl()).then(function (ok) {
+      if (!ok) { showToast('주소창의 링크를 직접 복사해 주세요'); return; }
+      showToast('계산 링크가 복사됐어요! 즐겨찾기(북마크)에 저장해 두세요');
+      trackResultShare('copy_link');
+    });
   });
 
   /* ---------------- 초기화 ---------------- */

@@ -38,7 +38,7 @@
 <meta name="twitter:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/logo-256.png">
-<link rel="stylesheet" href="../styles.css?v=15bd6d2cf0">
+<link rel="stylesheet" href="../styles.css?v=07b67284ca">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -159,6 +159,11 @@
     </div>
   </div>
 
+  <div class="tool-save" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.2-7 4.2v-16a1 1 0 0 1 1-1z"/></svg>
+    <span><b>직구할 때마다 쓰는 도구함</b> — 즐겨찾기(북마크)해 두세요. 옷·신발 살 때마다 바로 꺼내 씁니다. <kbd>Ctrl</kbd>+<kbd>D</kbd> (Mac <kbd>⌘</kbd>+<kbd>D</kbd>)</span>
+  </div>
+
   <section class="doc-card" id="chart" aria-labelledby="chart-title">
     <h2 class="doc-h2" id="chart-title">내 사이즈로 찾기</h2>
     <div class="chart-tabs" id="chart-tabs" role="tablist" aria-label="카테고리 선택">
@@ -192,6 +197,10 @@
         </div>
       </div>
       <div class="chart-result" id="res-clothing" aria-live="polite"></div>
+      <div class="res-actions">
+        <button type="button" class="share-btn share-btn--primary" data-share-size="clothing">변환 결과 복사</button>
+        <button type="button" class="share-btn" data-copy-size-url="clothing">링크 복사</button>
+      </div>
     </div>
 
     <!-- 신발 -->
@@ -212,6 +221,10 @@
       </div>
       <p class="field-help" style="margin-top:8px;">발 길이는 뒤꿈치부터 가장 긴 발가락 끝까지 재고, <b>0.5~1cm 여유</b>를 더해 고릅니다. 발볼이 넓으면 와이드(2E) 모델을 보세요.</p>
       <div class="chart-result" id="res-shoes" aria-live="polite"></div>
+      <div class="res-actions">
+        <button type="button" class="share-btn share-btn--primary" data-share-size="shoes">변환 결과 복사</button>
+        <button type="button" class="share-btn" data-copy-size-url="shoes">링크 복사</button>
+      </div>
     </div>
 
     <!-- 속옷 -->
@@ -239,6 +252,10 @@
         </div>
       </div>
       <div class="chart-result" id="res-underwear" aria-live="polite"></div>
+      <div class="res-actions">
+        <button type="button" class="share-btn share-btn--primary" data-share-size="underwear">변환 결과 복사</button>
+        <button type="button" class="share-btn" data-copy-size-url="underwear">링크 복사</button>
+      </div>
     </div>
 
     <!-- 수영복 -->
@@ -268,6 +285,10 @@
         </div>
       </div>
       <div class="chart-result" id="res-swim" aria-live="polite"></div>
+      <div class="res-actions">
+        <button type="button" class="share-btn share-btn--primary" data-share-size="swim">변환 결과 복사</button>
+        <button type="button" class="share-btn" data-copy-size-url="swim">링크 복사</button>
+      </div>
     </div>
   </section>
 
@@ -526,6 +547,7 @@
   </footer>
 </main>
 
+<div class="toast doc-toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function () {
   'use strict';
@@ -602,10 +624,20 @@
     });
     if (tab === 'shoes') fillMm();
     render(tab);
-    if (scroll && window.history && history.replaceState) {
-      try { history.replaceState(null, '', '#' + tab); } catch (e) {}
-    }
+    syncUrl(tab);
     jgEvent('sizechart_tab', { tab: tab });
+  }
+
+  /* 지금 선택한 탭·사이즈를 URL에 저장해 링크를 복사하거나 즐겨찾기하면 그대로 돌아오게 한다 */
+  function syncUrl(tab) {
+    if (!window.history || !history.replaceState) return;
+    var p = new URLSearchParams();
+    p.set('tab', tab);
+    if (tab === 'clothing') { p.set('size', $('pick-clothing').value); p.set('fit', $('pick-fit').value); }
+    else if (tab === 'shoes') { p.set('gender', $('pick-gender').value); p.set('mm', $('pick-mm').value); }
+    else if (tab === 'underwear') { p.set('band', $('pick-band').value); p.set('cup', $('pick-cup').value); }
+    else if (tab === 'swim') { p.set('size', $('pick-swim').value); p.set('kind', $('pick-swim-kind').value); }
+    try { history.replaceState(null, '', location.pathname + '?' + p.toString() + '#' + tab); } catch (e) {}
   }
 
   tabBar.addEventListener('click', function (e) {
@@ -695,36 +727,152 @@
   ['pick-clothing', 'pick-fit'].forEach(function (id) {
     $(id).addEventListener('change', function () {
       render('clothing');
+      syncUrl('clothing');
       jgEvent('sizechart_convert', { tab: 'clothing', value: $('pick-clothing').value });
     });
   });
   $('pick-gender').addEventListener('change', function () {
     fillMm();
     render('shoes');
+    syncUrl('shoes');
   });
   $('pick-mm').addEventListener('change', function () {
     render('shoes');
+    syncUrl('shoes');
     jgEvent('sizechart_convert', { tab: 'shoes', value: this.value });
   });
   ['pick-band', 'pick-cup'].forEach(function (id) {
     $(id).addEventListener('change', function () {
       render('underwear');
+      syncUrl('underwear');
       jgEvent('sizechart_convert', { tab: 'underwear', value: $('pick-band').value + $('pick-cup').value });
     });
   });
   ['pick-swim', 'pick-swim-kind'].forEach(function (id) {
     $(id).addEventListener('change', function () {
       render('swim');
+      syncUrl('swim');
       jgEvent('sizechart_convert', { tab: 'swim', value: $('pick-swim').value });
     });
   });
 
+  /* ---------- 변환 결과 공유·복사 ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    if (window.JGShare && JGShare.toast) { JGShare.toast(msg); return; }
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function shareCopy(text) {
+    if (window.JGShare && JGShare.copyText) return JGShare.copyText(text);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function sizeShareUrl(tab) {
+    var origin = location.origin || 'https://jikguguide.com';
+    return origin + location.pathname + (location.search || '') + '#' + tab;
+  }
+
+  function resultText(tab) {
+    var box = $('res-' + tab);
+    var lines = ['[직구가이드 해외직구 사이즈 변환표]'];
+    if (box) {
+      var k = box.querySelector('.cr-k');
+      var v = box.querySelector('.cr-v');
+      var n = box.querySelector('.cr-note');
+      if (k && k.textContent) lines.push(k.textContent.trim());
+      if (v && v.textContent) lines.push(v.textContent.trim());
+      if (n && n.textContent) lines.push('※ ' + n.textContent.trim());
+    }
+    lines.push('👉 ' + sizeShareUrl(tab));
+    return lines.join('\n');
+  }
+
+  function trackSizeShare(method, tab) {
+    var d = { type: 'tool', id: 'sizechart', title: '해외직구 사이즈 변환표 — ' + tab, url: sizeShareUrl(tab) };
+    if (window.JGShare && JGShare.track) {
+      JGShare.track(method, d, { placement: 'sizechart_result', tab: tab });
+      return;
+    }
+    if (typeof gtag === 'function') {
+      gtag('event', 'share_click', {
+        method: method, content_type: 'tool', item_id: 'sizechart', item_name: d.title,
+        placement: 'sizechart_result', tab: tab, link_url: d.url,
+        traffic_source: (window.JGTrack ? JGTrack.traffic() : 'direct')
+      });
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var sb = t.closest('[data-share-size]');
+    if (sb) {
+      var tab = sb.getAttribute('data-share-size');
+      shareCopy(resultText(tab)).then(function (ok) {
+        if (!ok) { toast('자동 복사가 막혔어요. 길게 눌러 복사해 주세요'); return; }
+        toast('변환 결과가 복사됐어요! 카톡·단톡방에 붙여넣기 하세요');
+        trackSizeShare('copy_result', tab);
+      });
+      return;
+    }
+    var ub = t.closest('[data-copy-size-url]');
+    if (ub) {
+      var tab2 = ub.getAttribute('data-copy-size-url');
+      shareCopy(sizeShareUrl(tab2)).then(function (ok) {
+        if (!ok) { toast('주소창의 링크를 직접 복사해 주세요'); return; }
+        toast('사이즈 링크가 복사됐어요! 즐겨찾기(북마크)에 저장해 두세요');
+        trackSizeShare('copy_link', tab2);
+      });
+    }
+  });
+
   /* ---------- 초기화 ---------- */
-  var hash = (location.hash || '').replace('#', '');
+  function setSelect(id, v) {
+    var sel = $(id);
+    if (!sel || v == null) return;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === String(v)) { sel.value = String(v); return; }
+    }
+  }
+  var qs = new URLSearchParams(location.search || '');
+  setSelect('pick-gender', qs.get('gender'));
   fillMm();
-  activate(TABS.indexOf(hash) !== -1 ? hash : 'clothing', false);
+  setSelect('pick-mm', qs.get('mm'));
+  setSelect('pick-clothing', qs.get('size'));
+  setSelect('pick-fit', qs.get('fit'));
+  setSelect('pick-band', qs.get('band'));
+  setSelect('pick-cup', qs.get('cup'));
+  setSelect('pick-swim', qs.get('size'));
+  setSelect('pick-swim-kind', qs.get('kind'));
+  var hash = (location.hash || '').replace('#', '');
+  var qtab = qs.get('tab');
+  var initTab = TABS.indexOf(qtab) !== -1 ? qtab : (TABS.indexOf(hash) !== -1 ? hash : 'clothing');
+  activate(initTab, false);
 })();
 </script>
-<script src="../share.js?v=15bd6d2cf0" defer></script>
+<script src="../share.js?v=07b67284ca" defer></script>
 </body>
 </html>

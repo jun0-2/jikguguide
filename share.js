@@ -644,6 +644,7 @@
   window.JGShare = {
     toast: toast,
     site: SITE,
+    copyText: copyText,
     observeImpressions: watchImpressions,
     track: track,
     productClick: function (el, placement) { return JGTrack.productClick(el, placement); }
