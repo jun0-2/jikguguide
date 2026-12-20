@@ -51,6 +51,8 @@
      ==================================================================== */
   var JGTrack = (function () {
     var TRAFFIC_KEY = 'jg-traffic';
+    var UTM_KEY = 'jg-utm';
+    var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
     var trafficCache = null;
 
     function qs(name) {
@@ -61,10 +63,39 @@
       }
     }
 
+    /* 이 페이지 주소에 붙은 UTM 값 (utm_source · utm_medium · utm_campaign · utm_content) */
+    function utmFromUrl() {
+      var out = {};
+      for (var i = 0; i < UTM_KEYS.length; i++) {
+        var v = qs(UTM_KEYS[i]);
+        if (v) out[UTM_KEYS[i]] = v;
+      }
+      return out;
+    }
+
+    /* 세션 첫 진입의 UTM을 기억한다 — 랜딩 이후 다른 페이지에서 보내는 이벤트에도 캠페인·콘텐츠가 실린다 */
+    function utm() {
+      var stored = {};
+      try { stored = JSON.parse(sessionStorage.getItem(UTM_KEY) || '{}') || {}; } catch (e) { stored = {}; }
+      var now = utmFromUrl();
+      var hasNow = false;
+      for (var k in now) {
+        if (Object.prototype.hasOwnProperty.call(now, k)) { stored[k] = now[k]; hasNow = true; }
+      }
+      if (hasNow) {
+        try { sessionStorage.setItem(UTM_KEY, JSON.stringify(stored)); } catch (e) {}
+      }
+      return stored;
+    }
+
     function computeTraffic() {
       var src = qs('utm_source');
       var med = qs('utm_medium');
-      if (src) return 'utm:' + src + (med ? '/' + med : '');
+      var cmp = qs('utm_campaign');
+      var cnt = qs('utm_content');
+      if (src) {
+        return 'utm:' + src + (med ? '/' + med : '') + (cmp ? '/' + cmp : '') + (cnt ? '/' + cnt : '');
+      }
       var ref = document.referrer || '';
       if (!ref) return 'direct';
       var host = '';
@@ -143,6 +174,11 @@
         out[k] = v;
       }
       if (!out.traffic_source) out.traffic_source = traffic();
+      var u = utm();
+      for (var i = 0; i < UTM_KEYS.length; i++) {
+        var uk = UTM_KEYS[i];
+        if (!out[uk] && u[uk]) out[uk] = u[uk];
+      }
       if (!out.placement && out.item_list_name) out.placement = out.item_list_name;
       return out;
     }
@@ -170,6 +206,7 @@
 
     return {
       traffic: traffic,
+      utm: utm,
       itemAt: itemAt,
       pageItem: pageItem,
       normalize: normalize,

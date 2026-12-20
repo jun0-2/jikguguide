@@ -11,7 +11,9 @@ site/share.js 를 가짜 DOM(window·document·navigator·sessionStorage·gtag)�
     site_search · filter_use · share_click · calculator_use
 
 모든 이벤트 payload 에 item_id · item_name · item_category · placement(또는 item_list_name) ·
-traffic_source 가 함께 실리는지, traffic_source 가 referrer/UTM 으로 계산되는지 확인한다.
+traffic_source 가 함께 실리는지, traffic_source 가 referrer/UTM 으로 계산되는지,
+UTM(utm_source · utm_medium · utm_campaign · utm_content)이 이벤트 파라미터로 함께 실리고
+세션 안에서 다음 페이지까지 이어지는지 확인한다.
 app.js·calculator 처럼 share.js 밖에서 이벤트를 보내는 곳은 소스에 필수 키가 있는지 정적으로 검사한다.
 """
 from __future__ import annotations
@@ -137,6 +139,22 @@ SCENARIOS = {
     "traffic_utm": """
         JSON.stringify({ traffic: JGTrack.traffic() })
     """,
+    "traffic_utm_full": """
+        JSON.stringify({ traffic: JGTrack.traffic(), utm: JGTrack.utm() })
+    """,
+    "utm_carry": """
+        (function () {
+          var first = JGTrack.traffic();
+          var landingUtm = JGTrack.utm();
+          location.search = '';
+          document.referrer = '';
+          window.__events = [];
+          JGTrack.send('share_click', { method: 'copy_link', item_id: '047',
+            item_name: '테스트', item_category: '미니PC·태블릿', item_list_name: 'share_bar' });
+          return JSON.stringify({ traffic: first, landing_utm: landingUtm,
+            carried_utm: JGTrack.utm(), events: window.__events });
+        })()
+    """,
     "traffic_referrer": """
         JSON.stringify({ traffic: JGTrack.traffic() })
     """,
@@ -176,6 +194,15 @@ CFG = {
     "direct": {"href": "https://jikguguide.com/", "search": "", "referrer": ""},
     "utm": {"href": "https://jikguguide.com/?utm_source=instagram&utm_medium=social",
             "search": "?utm_source=instagram&utm_medium=social", "referrer": ""},
+    "utm_full": {"href": "https://jikguguide.com/p/47/?utm_source=youtube&utm_medium=shorts&utm_campaign=shorts-41&utm_content=desc",
+                 "search": "?utm_source=youtube&utm_medium=shorts&utm_campaign=shorts-41&utm_content=desc",
+                 "referrer": "",
+                 "body": {
+                     "data-jg-item-id": "047",
+                     "data-jg-item-name": "테스트 상품",
+                     "data-jg-item-category": "미니PC·태블릿",
+                     "data-jg-placement": "product_page",
+                 }},
     "referrer": {"href": "https://jikguguide.com/p/45/", "search": "",
                  "referrer": "https://www.google.com/search?q=jikguguide"},
     "product_page": {
@@ -226,6 +253,39 @@ r = run(SCENARIOS["traffic_utm"], CFG["utm"])
 check("UTM → utm:instagram/social", r["traffic"] == "utm:instagram/social", r)
 r = run(SCENARIOS["traffic_referrer"], CFG["referrer"])
 check("referrer google → referrer:google", r["traffic"] == "referrer:google", r)
+
+# 1-1) UTM campaign · content 까지 읽어 traffic_source 와 이벤트 파라미터에 싣는다
+r = run(SCENARIOS["traffic_utm_full"], CFG["utm_full"])
+check("UTM full → traffic_source 에 campaign · content 포함",
+      r["traffic"] == "utm:youtube/shorts/shorts-41/desc", r)
+check("UTM full → utm() 가 4개 값을 읽음",
+      r["utm"].get("utm_source") == "youtube" and r["utm"].get("utm_medium") == "shorts"
+      and r["utm"].get("utm_campaign") == "shorts-41" and r["utm"].get("utm_content") == "desc", r)
+
+r = run(SCENARIOS["product_click"], CFG["utm_full"])
+for name in ("select_item", "affiliate_click"):
+    evs = events(r, name)
+    check(f"{name} UTM 이벤트 파라미터", bool(evs) and evs[0].get("utm_source") == "youtube"
+          and evs[0].get("utm_medium") == "shorts" and evs[0].get("utm_campaign") == "shorts-41"
+          and evs[0].get("utm_content") == "desc"
+          and evs[0].get("traffic_source") == "utm:youtube/shorts/shorts-41/desc", evs)
+
+r = run(SCENARIOS["utm_carry"], CFG["utm_full"])
+check("랜딩 이후 다른 페이지에서도 traffic 유지", r["traffic"] == "utm:youtube/shorts/shorts-41/desc", r)
+check("랜딩 이후 다른 페이지에서도 utm_campaign · utm_content 유지",
+      r["carried_utm"].get("utm_campaign") == "shorts-41" and r["carried_utm"].get("utm_content") == "desc", r)
+if r["events"]:
+    p = r["events"][0]["params"]
+    check("2페이지 이벤트 payload 에 utm_campaign", p.get("utm_campaign") == "shorts-41", p)
+    check("2페이지 이벤트 payload 에 utm_content", p.get("utm_content") == "desc", p)
+else:
+    check("2페이지 이벤트 발생", False, r)
+
+# UTM 이 없는 referrer 유입에는 utm_* 키가 붙지 않는다
+r = run(SCENARIOS["product_click"], CFG["product_page"])
+if events(r, "select_item"):
+    p = events(r, "select_item")[0]
+    check("referrer 유입에는 utm_campaign 없음", "utm_campaign" not in p, p)
 
 # 2) view_item (상품 페이지 진입)
 r = run(SCENARIOS["page_view_item"], CFG["product_page"])
