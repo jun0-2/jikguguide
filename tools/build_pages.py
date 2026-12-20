@@ -29,6 +29,8 @@ PRODUCTS_PATH = ROOT / "data" / "products.json"
 CODES_PATH = ROOT / "data" / "codes.json"
 QNA_PATH = ROOT / "data" / "qna.json"
 FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSd4XE8Lvcp1Ds2sIzU2bOXLHFE2T3GQefHIA2XMUX6eyck4ig/formResponse"
+# Google AdSense 소유권 확인용 메타 태그 (자동광고 스크립트는 넣지 않는다)
+ADSENSE_ACCOUNT = "ca-pub-3271996001342132"
 
 # 생성 페이지 공통: 스크롤 등장(.reveal) + 모션 최소화 대응
 UI_JS = """<script>
@@ -382,7 +384,8 @@ def sale_usd(sale: str) -> str:
 
 
 def ga_snippet() -> str:
-    return f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+    return f"""<meta name="google-adsense-account" content="{ADSENSE_ACCOUNT}">
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
@@ -865,7 +868,7 @@ def main() -> None:
             )
         links_html = "".join(link_parts)
         qna_cards_html.append(
-            f'<article class="qna-card" data-cat="{esc(q_cat)}">'
+            f'<article class="qna-card" id="{esc(qi.get("id", ""))}" data-cat="{esc(q_cat)}">'
             f'<div class="qna-meta"><span class="qna-cat">{esc(q_cat)}</span><time datetime="{esc(q_date)}">{esc(q_date)}</time></div>'
             f'<h3 class="qna-q">Q. {esc(q_txt)}</h3>'
             f'<p class="qna-a">{esc(a_txt)}</p>'
@@ -883,6 +886,9 @@ def main() -> None:
     qna_cat_chips = '<button type="button" class="cat-chip active" data-filter="all">전체</button>' + "".join(
         f'<button type="button" class="cat-chip" data-filter="{esc(c)}">{esc(c)}</button>' for c in qna_cats
     )
+    qna_count = len(qna_items)
+    qna_cat_count = len(qna_cats)
+    qna_updated = qna_data.get("updated", today)
 
     qna_ld = json.dumps(
         {
@@ -941,6 +947,20 @@ def main() -> None:
   .qna-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
   .qna-link{display:inline-flex;align-items:center;padding:6px 11px;border-radius:8px;background:#f3f4f6;color:#111827;font-size:12.5px;font-weight:700;text-decoration:none;}
   .qna-link:hover{background:#fee2e2;color:#b91c1c;}
+  .qna-updated{margin:-6px 0 14px;font-size:12px;font-weight:600;color:#9ca3af;}
+  .qna-tools{margin-bottom:16px;}
+  .qna-tools .cat-chips{margin-bottom:10px;}
+  .qna-search{position:relative;margin-bottom:12px;}
+  .qna-search input{width:100%;box-sizing:border-box;padding:12px 70px 12px 40px;border:1px solid #d1d5db;border-radius:12px;font-size:14.5px;font-family:inherit;background:#fff;color:#111827;}
+  .qna-search input::-webkit-search-cancel-button{display:none;}
+  .qna-search input:focus{outline:none;border-color:#E52528;box-shadow:0 0 0 3px rgba(229,37,40,.12);}
+  .qna-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#9ca3af;pointer-events:none;}
+  .qna-search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#f3f4f6;color:#374151;font-size:12px;font-weight:700;border-radius:8px;padding:7px 10px;cursor:pointer;}
+  .qna-search-clear:hover{background:#fee2e2;color:#b91c1c;}
+  .qna-result{margin:0;font-size:12.5px;font-weight:600;color:#6b7280;}
+  .qna-empty{display:none;padding:22px 16px;text-align:center;font-size:14px;color:#6b7280;background:#f9fafb;border:1px dashed #d1d5db;border-radius:12px;}
+  .qna-empty.show{display:block;}
+  .qna-card:target{border-color:#E52528;box-shadow:0 0 0 3px rgba(229,37,40,.12);}
 """
 
     qna_html = f"""<!DOCTYPE html>
@@ -948,16 +968,16 @@ def main() -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>직구가이드 문의 · 제품 추천 요청 · 협업 제안 &amp; Q&amp;A</title>
-<meta name="description" content="알리익스프레스 가성비 제품 추천 요청, 할인코드·직구 문의, 브랜드 협업 제안을 남기고 자주 묻는 질문과 추천 답변을 확인하세요.">
+<title>알리 직구 Q&amp;A — 관세·통관·할인코드·배송 자주 묻는 질문 | 직구가이드</title>
+<meta name="description" content="알리익스프레스 직구 자주 묻는 질문 {qna_count}건 — 면세 한도·관세 계산기, 개인통관고유부호, 향수 면세, 전파인증, 천원마트·Choice 무료배송, DCC 차단, 무료반품·분쟁, 통관조회, 해외 사이즈와 제품 추천 요청·문의 폼을 한 페이지에 정리했습니다.">
 <meta name="theme-color" content="#E52528">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="canonical" href="https://jikguguide.com/qna/">
 <link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jikguguide.com/qna/">
-<meta property="og:title" content="직구가이드 문의 · 추천 요청 · 협업 제안 &amp; Q&amp;A">
-<meta property="og:description" content="원하는 제품 추천 요청이나 협업 제안을 바로 남기실 수 있습니다.">
+<meta property="og:title" content="알리 직구 Q&amp;A · 제품 추천·문의·협업 &amp; 자주 묻는 질문 | 직구가이드">
+<meta property="og:description" content="면세 한도·개인통관고유부호·전파인증·무료배송·DCC·무료반품·통관조회·사이즈까지, 알리 직구 자주 묻는 질문 {qna_count}건과 제품 추천 요청·협업 제안 폼.">
 <meta property="og:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
@@ -1030,9 +1050,19 @@ def main() -> None:
     </form>
   </section>
 
-  <h2 class="sec-title">자주 묻는 질문 &amp; 추천 Q&amp;A ({len(qna_items)}건)</h2>
-  <div class="cat-chips" id="qna-chips">{qna_cat_chips}</div>
-  <section class="qna-list reveal" id="qna-list">{''.join(qna_cards_html)}</section>
+  <h2 class="sec-title">자주 묻는 질문 &amp; 추천 Q&amp;A ({qna_count}건)</h2>
+  <p class="qna-updated">최종 업데이트 {esc(qna_updated)} · 카테고리 {qna_cat_count}개 · 가격은 항목에 적힌 가격 확인일 기준입니다.</p>
+  <div class="qna-tools">
+    <div class="qna-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.2-3.2"></path></svg>
+      <label class="sr-only" for="qna-search">Q&amp;A 검색</label>
+      <input id="qna-search" type="search" inputmode="search" placeholder="Q&amp;A 검색 — 예: 향수, 천원마트, 무료반품, 사이즈" autocomplete="off">
+      <button type="button" class="qna-search-clear" id="qna-search-clear" hidden>지우기</button>
+    </div>
+    <div class="cat-chips" id="qna-chips">{qna_cat_chips}</div>
+    <p class="qna-result" id="qna-result" aria-live="polite"></p>
+  </div>
+  <section class="qna-list reveal" id="qna-list">{''.join(qna_cards_html)}<div class="qna-empty" id="qna-empty">검색 조건에 맞는 Q&amp;A가 없습니다. 다른 검색어를 입력하거나 ‘전체’를 눌러 주세요.</div></section>
 
   <footer class="seo-foot">
     ※ 이 페이지의 추천 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
@@ -1085,21 +1115,64 @@ def main() -> None:
     }});
   }}
   var chips = document.getElementById('qna-chips');
+  var qSearch = document.getElementById('qna-search');
+  var qClear = document.getElementById('qna-search-clear');
+  var qResult = document.getElementById('qna-result');
+  var qEmpty = document.getElementById('qna-empty');
+  var qCards = Array.prototype.slice.call(document.querySelectorAll('#qna-list .qna-card'));
+  var qCat = 'all';
+  var qTimer = null;
+  function qApply(logSearch) {{
+    var q = qSearch ? qSearch.value.trim().toLowerCase() : '';
+    var shown = 0;
+    qCards.forEach(function (card) {{
+      var text = (card.textContent || '').toLowerCase();
+      var okCat = (qCat === 'all' || card.dataset.cat === qCat);
+      var okQ = (!q || text.indexOf(q) !== -1);
+      var on = okCat && okQ;
+      card.style.display = on ? '' : 'none';
+      if (on) shown++;
+    }});
+    if (qClear) qClear.hidden = !q;
+    if (qResult) qResult.textContent = (q || qCat !== 'all')
+      ? ('조건에 맞는 Q&A ' + shown + '건 / 전체 ' + qCards.length + '건')
+      : ('전체 ' + qCards.length + '건 · 궁금한 단어로 검색하거나 카테고리를 골라 보세요.');
+    if (qEmpty) qEmpty.classList.toggle('show', shown === 0);
+    if (logSearch && q && window.JGTrack) {{
+      JGTrack.send('filter_use', {{ filter_type: 'qna_search', filter_value: q.slice(0, 60), placement: 'qna_search' }});
+    }}
+  }}
   if (chips) {{
     chips.addEventListener('click', function (e) {{
       var b = e.target.closest('button[data-filter]');
       if (!b) return;
       chips.querySelectorAll('button').forEach(function (x) {{ x.classList.remove('active'); }});
       b.classList.add('active');
-      var f = b.dataset.filter;
-      document.querySelectorAll('#qna-list .qna-card').forEach(function (card) {{
-        card.style.display = (f === 'all' || card.dataset.cat === f) ? '' : 'none';
-      }});
+      qCat = b.dataset.filter;
+      qApply(false);
       if (window.JGTrack) {{
-        JGTrack.send('filter_use', {{ filter_type: 'qna_category', filter_value: f, placement: 'qna_chip' }});
+        JGTrack.send('filter_use', {{ filter_type: 'qna_category', filter_value: qCat, placement: 'qna_chip' }});
       }}
     }});
   }}
+  if (qSearch) {{
+    qSearch.addEventListener('input', function () {{
+      qApply(false);
+      clearTimeout(qTimer);
+      qTimer = setTimeout(function () {{ qApply(true); }}, 500);
+    }});
+    qSearch.addEventListener('keydown', function (e) {{
+      if (e.key === 'Enter') {{ e.preventDefault(); qApply(true); }}
+    }});
+  }}
+  if (qClear) {{
+    qClear.addEventListener('click', function () {{
+      qSearch.value = '';
+      qApply(false);
+      qSearch.focus();
+    }});
+  }}
+  qApply(false);
 }})();
 </script>
 <script src="../share.js" defer></script>

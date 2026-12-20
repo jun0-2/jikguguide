@@ -52,7 +52,8 @@ def price_line(p: dict) -> str:
 
 
 def ga_snippet() -> str:
-    return f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+    return f"""<meta name="google-adsense-account" content="ca-pub-3271996001342132">
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}

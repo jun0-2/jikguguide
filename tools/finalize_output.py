@@ -85,6 +85,17 @@ def normalize_wording(text: str) -> str:
     return text
 
 
+def ensure_adsense_meta(text: str) -> str:
+    """Google AdSense 소유권 확인 메타 태그가 없으면 <head> 에 넣는다 (자동광고 스크립트는 넣지 않음)."""
+    if "google-adsense-account" in text or "</head>" not in text:
+        return text
+    meta = '<meta name="google-adsense-account" content="ca-pub-3271996001342132">'
+    m = re.search(r'(<meta charset="utf-8">)', text)
+    if m:
+        return text[: m.end()] + "\n" + meta + text[m.end():]
+    return text.replace("</head>", meta + "\n</head>", 1)
+
+
 def ensure_head_links(text: str) -> str:
     if 'type="application/rss+xml"' in text or "</head>" not in text:
         return text
@@ -150,7 +161,7 @@ def ensure_doc_logo_alt(text: str, rel_dir: str = "") -> str:
 
 
 def run(verbose: bool = True) -> dict[str, int]:
-    stats = {"files": 0, "counts": 0, "wording": 0, "rss": 0, "share": 0, "privacy": 0, "logo_alt": 0}
+    stats = {"files": 0, "counts": 0, "wording": 0, "adsense": 0, "rss": 0, "share": 0, "privacy": 0, "logo_alt": 0}
     for path in _html_files() + _text_files():
         try:
             text = path.read_text(encoding="utf-8")
@@ -173,6 +184,10 @@ def run(verbose: bool = True) -> dict[str, int]:
             if text != before:
                 stats["logo_alt"] += 1
             before = text
+            text = ensure_adsense_meta(text)
+            if text != before:
+                stats["adsense"] += 1
+            before = text
             text = ensure_head_links(text)
             if text != before:
                 stats["rss"] += 1
@@ -193,7 +208,7 @@ def run(verbose: bool = True) -> dict[str, int]:
     if verbose:
         print(
             "finalize: {files} files updated · counts {counts} · wording {wording} · "
-            "rss {rss} · share.js {share} · privacy link {privacy} · logo alt {logo_alt}".format(**stats)
+            "adsense meta {adsense} · rss {rss} · share.js {share} · privacy link {privacy} · logo alt {logo_alt}".format(**stats)
         )
     return stats
 

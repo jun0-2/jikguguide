@@ -152,6 +152,7 @@ def build() -> Path:
 <meta property="og:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
+<meta name="google-adsense-account" content="ca-pub-3271996001342132">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
