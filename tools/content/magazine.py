@@ -302,7 +302,7 @@ def render_sale() -> None:
       {table(["세일", "기간", "상태", "성격"], schedule)}
 
       <h2>지금 쓸 수 있는 할인코드</h2>
-      <p class="table-cap">2026-12-20 확인 기준입니다. 코드는 수량이 정해져 있어 조기 소진될 수 있습니다.</p>
+      <p class="table-cap">2026-12-21 확인 기준입니다. 코드는 수량이 정해져 있어 조기 소진될 수 있습니다.</p>
       <div class="table-wrap code-table">
         <table class="doc-table">
           <thead><tr><th>코드</th><th>조건</th><th>유효기간</th><th></th></tr></thead>

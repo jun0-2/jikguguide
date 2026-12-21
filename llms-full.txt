@@ -8,6 +8,10 @@
 
 ## 진행 중인 할인코드
 
+- `DYRK40`: ₩40,000 할인 (₩370,000 이상), ~2026-12-23
+- `SJQM19`: ₩19,000 할인 (₩180,000 이상), ~2026-12-23
+- `HGCB11`: ₩11,000 할인 (₩100,000 이상), ~2026-12-23
+- `PWNT06`: ₩6,000 할인 (₩50,000 이상), ~2026-12-23
 
 ## 제품 목록
 
@@ -73,34 +77,34 @@
 - [060] **에디파이어 M90 스피커** | 카메라·오디오 | $157.53 (약 211,200원) | 에디파이어 M90이에요. 설치할 공간과 연결할 기기에 맞춰 단자와 구성을 비교해 보세요. | 상세: https://jikguguide.com/p/60/ | 구매: https://s.click.aliexpress.com/e/_c3fmo6SP
 - [061] **에디파이어 MR4 MK2 스피커** | 카메라·오디오 | $111.43 (약 149,400원) | 에디파이어 MR4 MK2예요. 기존 MR4와 연결 방식·출력 구성을 살펴보고 책상에 맞는 스피커를 골라보세요. | 상세: https://jikguguide.com/p/61/ | 구매: https://s.click.aliexpress.com/e/_c4UZj3Zt
 - [062] **빅미 B6 전자책 리더기** | 미니PC·태블릿 | $185.93 (약 249,282원) | 6인치 전자잉크 화면을 갖춘 빅미 B6예요. 사용하는 독서 앱과 파일 형식이 지원되는지 확인해 보세요. | 상세: https://jikguguide.com/p/62/ | 구매: https://s.click.aliexpress.com/e/_c3wCRZrd
-- [063] **샤오미 레드미 워치 6** | 테크·가젯 | $84.99 (약 113,953원) | 샤오미 레드미 워치 6 글로벌 버전이에요. 화면과 배터리 사용 조건, 스마트폰 호환성을 함께 비교해 보세요. | 상세: https://jikguguide.com/p/63/ | 구매: https://s.click.aliexpress.com/e/_c3kAzyv5
-- [064] **어썸테크 멀티포트 충전기** | 충전·전원 | $45.08 (약 60,438원) | 릴 케이블 네 개를 내장한 어썸테크 충전 스테이션이에요. 충전이 끝난 뒤 정리하는 모습까지 영상으로 확인해 보세요. | 상세: https://jikguguide.com/p/64/ | 구매: https://s.click.aliexpress.com/e/_c4l3K7gR
+- [063] **샤오미 레드미 워치 6** | 테크·가젯 | $95.62 (약 128,200원) | 샤오미 레드미 워치 6 글로벌 버전이에요. 화면과 배터리 사용 조건, 스마트폰 호환성을 함께 비교해 보세요. | 상세: https://jikguguide.com/p/63/ | 구매: https://s.click.aliexpress.com/e/_c3kAzyv5
+- [064] **어썸테크 멀티포트 충전기** | 충전·전원 | $52.29 (약 70,100원) | 릴 케이블 네 개를 내장한 어썸테크 충전 스테이션이에요. 충전이 끝난 뒤 정리하는 모습까지 영상으로 확인해 보세요. | 상세: https://jikguguide.com/p/64/ | 구매: https://s.click.aliexpress.com/e/_c4l3K7gR
 - [065] **버니플라이 알루미늄 캐리어** | 아웃도어·캠핑 | $58.40 (약 78,302원) | 상단을 여는 구조의 버니플라이 알루미늄 캐리어예요. 이동 중 물건을 꺼내는 방식과 내부 수납을 살펴보세요. | 상세: https://jikguguide.com/p/65/ | 구매: https://s.click.aliexpress.com/e/_c3ojWX65
 - [066] **베이스어스 100W 충전기** | 충전·전원 | $26.99 (약 36,186원) | 베이스어스 100W 충전기예요. 내 노트북의 충전 규격과 케이블 조건을 확인해 휴대용 충전기를 골라보세요. | 상세: https://jikguguide.com/p/66/ | 구매: https://s.click.aliexpress.com/e/_c39Jr3a3
 - [067] **오리코 미니 선풍기** | 생활·조명 | $18.12 (약 24,300원) | 오리코 미니 선풍기예요. 바람과 접촉식 냉각 기능을 함께 담은 휴대용 제품이 궁금하다면 살펴보세요. | 상세: https://jikguguide.com/p/67/ | 구매: https://s.click.aliexpress.com/e/_c4tm94RD
 - [068] **Zeblaze Btalk 3 스마트워치** | 테크·가젯 | $32.25 (약 43,236원) | Zeblaze Btalk 3예요. 원형 화면 디자인과 스마트폰 연동 기능을 확인해 일상용 워치를 비교해 보세요. | 상세: https://jikguguide.com/p/68/ | 구매: https://s.click.aliexpress.com/e/_c4Vhi0eP
 - [069] **GaN 6in1 105W 무선 충전 스탠드** | 충전·전원 | $37.44 (약 50,200원) | 105W GaN 충전과 15W 마그네틱 무선 충전을 한 데 모은 6in1 데스크톱 충전 스탠드예요. 아이폰과 에어팟을 거치해 두고 여러 기기를 한 번에 충전할 수 있어요. | 상세: https://jikguguide.com/p/69/ | 구매: https://s.click.aliexpress.com/e/_c36QOpBJ
-- [070] **태양광 충전식 캠핑 랜턴** | 아웃도어·캠핑 | $9.74 (약 13,059원) | 색온도를 바꿔 쓰는 태양광 충전식 랜턴이에요. 휴대 크기와 충전 방식을 확인해 캠핑 장비에 더해 보세요. | 상세: https://jikguguide.com/p/70/ | 구매: https://s.click.aliexpress.com/e/_c3kcgrix
-- [071] **에디파이어 오픈형 이어폰** | 카메라·오디오 | $34.20 (약 45,852원) | 회전식 이어훅을 갖춘 에디파이어 오픈형 이어폰이에요. 귀에 걸치는 구조와 착용 모습을 확인해 보세요. | 상세: https://jikguguide.com/p/71/ | 구매: https://s.click.aliexpress.com/e/_c2IGwKlH
+- [070] **태양광 충전식 캠핑 랜턴** | 아웃도어·캠핑 | $11.04 (약 14,800원) | 색온도를 바꿔 쓰는 태양광 충전식 랜턴이에요. 휴대 크기와 충전 방식을 확인해 캠핑 장비에 더해 보세요. | 상세: https://jikguguide.com/p/70/ | 구매: https://s.click.aliexpress.com/e/_c3kcgrix
+- [071] **에디파이어 오픈형 이어폰** | 카메라·오디오 | $39.90 (약 53,500원) | 회전식 이어훅을 갖춘 에디파이어 오픈형 이어폰이에요. 귀에 걸치는 구조와 착용 모습을 확인해 보세요. | 상세: https://jikguguide.com/p/71/ | 구매: https://s.click.aliexpress.com/e/_c2IGwKlH
 - [072] **브러시리스 무선 고압 세차건** | 자동차·드라이브 | $38.71 (약 51,900원) | 분사 패턴을 바꿔 쓰는 고압 세차건이에요. 배터리 포함 여부와 호환 모델, 급수 방식을 확인한 뒤 선택해 주세요. | 상세: https://jikguguide.com/p/72/ | 구매: https://s.click.aliexpress.com/e/_c3oB8fQT
-- [073] **진공 압축 백팩** | 아웃도어·캠핑 | $40.68 (약 54,540원) | 공기를 빼서 수납하는 진공 압축 백팩이에요. 압축 라이닝과 확장 지퍼로 짐을 정리하는 모습을 살펴보세요. | 상세: https://jikguguide.com/p/73/ | 구매: https://s.click.aliexpress.com/e/_c3aJOO5V
+- [073] **진공 압축 백팩** | 아웃도어·캠핑 | $48.11 (약 64,500원) | 공기를 빼서 수납하는 진공 압축 백팩이에요. 압축 라이닝과 확장 지퍼로 짐을 정리하는 모습을 살펴보세요. | 상세: https://jikguguide.com/p/73/ | 구매: https://s.click.aliexpress.com/e/_c3aJOO5V
 - [074] **파나소닉 방수 전기면도기** | 생활·조명 | $48.28 (약 64,729원) | T자형 바디가 특징인 파나소닉 면도기예요. 습식 사용과 세척 조건, 헤드 구성을 함께 확인해 보세요. | 상세: https://jikguguide.com/p/74/ | 구매: https://s.click.aliexpress.com/e/_c4FTTdr5
 - [075] **투키 25W 쿨링 차량 거치대** | 자동차·드라이브 | $28.64 (약 38,400원) | 투키의 쿨링 마그네틱 거치대예요. 내 스마트폰의 충전 규격과 차량 장착 방식을 확인해 보세요. | 상세: https://jikguguide.com/p/75/ | 구매: https://s.click.aliexpress.com/e/_c4UDO3j9
-- [076] **오리코 여행용 멀티탭** | 충전·전원 | $24.40 (약 32,718원) | 본체 둘레에 전선을 감아 정리하는 오리코 멀티탭이에요. 플러그와 전압 조건을 확인해 출장용 준비물을 골라보세요. | 상세: https://jikguguide.com/p/76/ | 구매: https://s.click.aliexpress.com/e/_c4ERUAnD
+- [076] **오리코 여행용 멀티탭** | 충전·전원 | $27.89 (약 37,391원) | 본체 둘레에 전선을 감아 정리하는 오리코 멀티탭이에요. 플러그와 전압 조건을 확인해 출장용 준비물을 골라보세요. | 상세: https://jikguguide.com/p/76/ | 구매: https://s.click.aliexpress.com/e/_c4ERUAnD
 - [077] **울란지 자동 폰 삼각대** | 테크·가젯 | $25.81 (약 34,600원) | 울란지 자동 폰 삼각대예요. 스마트폰을 자석으로 부착하는 구조와 촬영 준비 과정을 영상으로 살펴보세요. | 상세: https://jikguguide.com/p/77/ | 구매: https://s.click.aliexpress.com/e/_c3hlejur
 - [078] **FLEXTAIL 제로 랜턴** | 아웃도어·캠핑 | $19.43 (약 26,051원) | 56g 초경량 2in1 캠핑 랜턴이에요. 300루멘 LED와 IPX5 방수, 카라비너 거치형으로 백패킹·트레킹 조명으로 쓰기 좋아요. | 상세: https://jikguguide.com/p/78/ | 구매: https://s.click.aliexpress.com/e/_c3uQjGqh
 - [079] **벤션 45W 보조배터리** | 충전·전원 | $43.11 (약 57,800원) | 벤션 45W 모델이에요. 내장 USB-C 케이블과 휴대 크기를 살펴보고 기기별 충전 호환성을 확인해 보세요. | 상세: https://jikguguide.com/p/79/ | 구매: https://s.click.aliexpress.com/e/_c3gHz8M3
 - [080] **울프박스 DF200 블로어** | 아웃도어·캠핑 | $72.95 (약 97,800원) | 울프박스 DF200 무선 블로어예요. 세차 후 관리나 장비 청소에 활용하는 모습을 확인해 보세요. | 상세: https://jikguguide.com/p/80/ | 구매: https://s.click.aliexpress.com/e/_c4mjmHPN
 - [081] **유퍼펙트 4K 터치 모니터** | 테크·가젯 | $145.74 (약 195,400원) | 유퍼펙트 4K 터치 모니터예요. 연결할 기기의 영상 출력·터치 지원 조건을 확인하고 휴대용 작업 환경을 구성해 보세… | 상세: https://jikguguide.com/p/81/ | 구매: https://s.click.aliexpress.com/e/_c4rc9MTp
-- [082] **70mai A810 Lite 블랙박스** | 자동차·드라이브 | $74.75 (약 100,224원) | 70mai A810 Lite예요. 전방 촬영 사양과 필요한 추가 구성품, 설치 조건을 살펴보세요. | 상세: https://jikguguide.com/p/82/ | 구매: https://s.click.aliexpress.com/e/_c3VptZVh
+- [082] **70mai A810 Lite 블랙박스** | 자동차·드라이브 | $83.09 (약 111,400원) | 70mai A810 Lite예요. 전방 촬영 사양과 필요한 추가 구성품, 설치 조건을 살펴보세요. | 상세: https://jikguguide.com/p/82/ | 구매: https://s.click.aliexpress.com/e/_c3VptZVh
 - [083] **아코 에어 키보드** | 테크·가젯 | $90.71 (약 121,616원) | 알루미늄 바디를 적용한 아코 에어 키보드예요. 로우프로파일 키감과 배열을 확인해 내 책상에 맞춰보세요. | 상세: https://jikguguide.com/p/83/ | 구매: https://s.click.aliexpress.com/e/_c4qIWsOP
 - [084] **어썸텍 리트랙터블 충전기** | 충전·전원 | $21.22 (약 28,452원) | 어썸텍 리트랙터블 충전기예요. 내장 케이블과 플러그 옵션을 확인해 책상과 외출용 충전을 간단하게 준비해 보세요. | 상세: https://jikguguide.com/p/84/ | 구매: https://s.click.aliexpress.com/e/_c3gkEYKr
 - [085] **8BitDo Pro 3 게임패드** | 테크·가젯 | $53.19 (약 71,312원) | 자석식 ABXY 버튼이 특징인 8BitDo Pro 3예요. 조작부 구성과 사용하는 기기의 호환성을 살펴보세요. | 상세: https://jikguguide.com/p/85/ | 구매: https://s.click.aliexpress.com/e/_c3okMOkj
 - [086] **앤커 프라임 300W 보조배터리** | 충전·전원 | $164.97 (약 221,179원) | 앤커 프라임 300W 모델이에요. 총출력과 단일 포트 출력이 다르니 사용할 기기 조합에 맞춰 확인해 보세요. | 상세: https://jikguguide.com/p/86/ | 구매: https://s.click.aliexpress.com/e/_c3i9ewoF
-- [087] **AULA F108 PRO 키보드** | 테크·가젯 | $45.64 (약 61,190원) | AULA F108 PRO예요. 풀 배열 구성과 화면·노브 조작을 확인해 작업용 책상에 어울릴지 살펴보세요. | 상세: https://jikguguide.com/p/87/ | 구매: https://s.click.aliexpress.com/e/_c41hrr3d
+- [087] **AULA F108 PRO 키보드** | 테크·가젯 | $56.39 (약 75,600원) | AULA F108 PRO예요. 풀 배열 구성과 화면·노브 조작을 확인해 작업용 책상에 어울릴지 살펴보세요. | 상세: https://jikguguide.com/p/87/ | 구매: https://s.click.aliexpress.com/e/_c41hrr3d
 - [088] **어메이즈핏 헬리오 링** | 테크·가젯 | $102.36 (약 137,234원) | 어메이즈핏 헬리오 링이에요. 반지형 웨어러블을 찾는다면 지원 기능과 사이즈, 앱 연동 조건을 비교해 보세요. | 상세: https://jikguguide.com/p/88/ | 구매: https://s.click.aliexpress.com/e/_c3ongd5t
 - [089] **레트로이드 포켓 6 게임기** | 미니PC·태블릿 | $282.39 (약 378,600원) | AMOLED 화면을 갖춘 레트로이드 포켓 6예요. 조작부와 지원 환경을 살펴보고 즐길 콘텐츠에 맞춰 골라보세요. | 상세: https://jikguguide.com/p/89/ | 구매: https://s.click.aliexpress.com/e/_c3M8fX3H
-- [090] **샤오미 스마트밴드 10 Pro** | 테크·가젯 | $151.71 (약 203,400원) | 샤오미 스마트밴드 10 Pro예요. 디자인과 착용 형태, 스마트폰 연동 조건을 함께 확인해 보세요. | 상세: https://jikguguide.com/p/90/ | 구매: https://s.click.aliexpress.com/e/_c3xevXmx
+- [090] **샤오미 스마트밴드 10 Pro** | 테크·가젯 | $77.42 (약 103,800원) | 샤오미 스마트밴드 10 Pro예요. 디자인과 착용 형태, 스마트폰 연동 조건을 함께 확인해 보세요. | 상세: https://jikguguide.com/p/90/ | 구매: https://s.click.aliexpress.com/e/_c3xevXmx
 - [091] **EWA MagOne 3세대 거치대** | 테크·가젯 | $16.19 (약 21,700원) | EWA MagOne 3세대예요. 탄성 밴드와 접이식 구조를 살펴보고 휴대폰·케이스 호환성을 확인해 보세요. | 상세: https://jikguguide.com/p/91/ | 구매: https://s.click.aliexpress.com/e/_c3vS7cdd
 - [092] **QCY Crossky C50 오픈형 이어폰** | 카메라·오디오 | $27.46 (약 36,818원) | 귀를 막지 않고 클립처럼 거는 오픈형 이어폰이에요. 블루투스 6.0과 4마이크 AI 통화 노이즈 캔슬링, 충전 케이스 포함 최대 35시간 재생을 지원해요. | 상세: https://jikguguide.com/p/92/ | 구매: https://s.click.aliexpress.com/e/_c3n9og1f
 - [093] **Netac US5 USB 드라이브** | 테크·가젯 | $22.34 (약 29,950원) | Netac US5예요. USB 형태에 솔리드 스테이트 저장장치를 담았어요. 연결 규격과 용량 옵션을 확인해 보세요. | 상세: https://jikguguide.com/p/93/ | 구매: https://s.click.aliexpress.com/e/_c3hWfdBV
