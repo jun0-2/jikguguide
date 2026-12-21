@@ -1,5 +1,14 @@
 # 직구가이드 — 알리익스프레스 딜 허브
 
+**공식 사이트: [jikguguide.com](https://jikguguide.com)**
+
+알리익스프레스 가성비 테크·생활 제품 311종의 실측 가격·평점, 할인코드, 관부가세 계산기·화물 통관 조회·사이즈 변환표를 한곳에서 확인할 수 있는 **직구가이드** 공식 딜 허브입니다.
+
+- 유튜브: [직구가이드](https://www.youtube.com/@직구가이드)
+- 네이버 블로그: [blog.naver.com/rankingshortss](https://blog.naver.com/rankingshortss)
+- 링크트리: [linktr.ee/jikguguide](https://linktr.ee/jikguguide)
+- 바로가기: [관부가세 계산기](https://jikguguide.com/calculator/) · [통관 조회](https://jikguguide.com/tracking/) · [직구 초보 가이드](https://jikguguide.com/guide/)
+
 `koreann.shop` 스타일을 참고한 **직구가이드** 전용 정적 사이트입니다. 빌드 도구·프레임워크 없이
 HTML/CSS/JS + JSON 만으로 동작해서, 어떤 정적 호스팅에도 폴더째 올리면 바로 뜹니다.
 
