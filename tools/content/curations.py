@@ -137,7 +137,7 @@ def render_mini_pc() -> None:
     rows_upper = [
         ["1", model_cell(47, up, "Pentium Gold 7505 · 16GB LPDDR4"), "2코어 4스레드 / 48EU", "256GB~1TB (M.2 2슬롯)", "HDMI 2.0 ×2 · WiFi 6", price_cell(47), "문서·인강·사무용, 램 고정"],
         ["2", model_cell(49, up, "Ryzen 7 H255 · Radeon 780M"), "8코어 16스레드 / 780M", "512GB~", "USB4 계열 · 2.5G LAN", price_cell(49), "게임·편집 겸용, 발열 소음 확인"],
-        ["3", model_cell(50, up, "Ryzen 5 7640HS · Radeon 760M"), "6코어 12스레드 / 760M", "512GB (M.2 2슬롯)", "USB4 · HDMI 2.1 · 2.5G LAN", price_cell(50), "램 2슬롯 업그레이드, 게임·작업"],
+        ["3", model_cell(50, up, "Ryzen 7 H255 · LPDDR5 16GB"), "8코어 16스레드 / 780M", "512GB", "Wi-Fi 6 · BT 5.2", price_cell(50), "LPDDR5 16GB 고정, 게임·작업"],
     ]
     tablet_rows = [
         [model_cell(45, up, "안드로이드 · 10만원대"), "화면·배터리 일체", "영상·독서·키즈용", price_cell(45)],
@@ -202,7 +202,7 @@ def render_mini_pc() -> None:
 
       <h2>45만~70만원대 — 예산이 조금 더 있다면</h2>
       {table(["순위", "제품 · 칩", "CPU · GPU", "저장", "연결", "참고가", "이런 용도"], rows_upper, num_cols=(5,))}
-      <p>이 구간부터는 <b>코어 수</b>가 달라집니다. G3 Ultra는 펜티엄 골드 7505(2코어 4스레드)지만 내장 그래픽 48EU로 사무·영상 출력이 안정적이고, K12·FIREBAT F1은 라이젠 H 계열로 게임·편집까지 커버합니다. F1은 <b>DDR5 SO-DIMM 2슬롯</b>이라 램을 32GB 이상으로 늘릴 수 있는 몇 안 되는 모델입니다.</p>
+      <p>이 구간부터는 <b>코어 수</b>가 달라집니다. G3 Ultra는 펜티엄 골드 7505(2코어 4스레드)지만 내장 그래픽 48EU로 사무·영상 출력이 안정적이고, K12·FIREBAT F1은 라이젠 H 계열로 게임·편집까지 커버합니다. 단 F1은 <b>LPDDR5 16GB가 온보드</b>라 램을 따로 늘리기는 어렵습니다.</p>
       <div class="callout">
         <b>이 구간의 함정</b> — '라이젠 7'이라고만 적힌 목록은 세대에 따라 성능 차가 큽니다. H255·7640HS·6650H처럼 <b>모델 번호까지</b> 확인하고, 램이 온보드인지 SO-DIMM인지도 함께 보세요.
       </div>

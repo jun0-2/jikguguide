@@ -202,7 +202,7 @@ def render_chips() -> None:
         [link_cell(47, up) + '<span class="sub">LPDDR4 온보드 16GB</span>', "펜티엄 골드 7505 · 16GB", price_cell(47)],
         [link_cell(48, up) + '<span class="sub">LPDDR5 온보드 · USB4/OCuLink</span>', "Ryzen 5 PRO 6650H · 16GB", price_cell(48)],
         [link_cell(49, up) + '<span class="sub">Radeon 780M</span>', "Ryzen 7 H255", price_cell(49)],
-        [link_cell(50, up) + '<span class="sub">DDR5 SO-DIMM 2슬롯 · USB4</span>', "Ryzen 5 7640HS · 16GB", price_cell(50)],
+        [link_cell(50, up) + '<span class="sub">LPDDR5 온보드 · Wi-Fi 6</span>', "Ryzen 7 H255 · 16GB", price_cell(50)],
       ], num_cols=(2,))}
       {pick_grid([46, 48, 49, 50], up)}
     </div>

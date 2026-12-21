@@ -286,7 +286,8 @@
   }
 
   /* ---------------- 히어로 추천 패널 ---------------- */
-  const HERO_PICKS = [46, 47, 224];
+  const HERO_PICKS = [90, 82, 27];
+  const HERO_DEALS = { 90: '브랜드 데이 49% 할인', 82: '브랜드 데이 50% 할인', 27: '브랜드 데이 42% 할인' };
 
   function renderHeroPanel() {
     const box = $('#hp-list');
@@ -299,7 +300,7 @@
     }
     box.innerHTML = items
       .map((p) => {
-        const price = [p.sale, p.krw ? krwText(p.krw) : ''].filter(Boolean).join(' · ');
+        const price = [p.sale, p.krw ? krwText(p.krw) : '', HERO_DEALS[p.n] || ''].filter(Boolean).join(' · ');
         return `<a class="hp-item" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener" data-name="${esc(p.name)}">
           <span class="hp-thumb">${p.img ? `<img src="${esc(p.img)}" alt="${esc(cardAlt(p))}" loading="lazy" decoding="async">` : ''}</span>
           <span class="hp-body"><span class="hp-name">${esc(p.name)}</span><span class="hp-price">${esc(price)}</span></span>
@@ -770,14 +771,19 @@
   }
 
   /* ---------------- 오늘의 추천 특가 (우측 3카드 캐러셀) ---------------- */
-  const REC_PICKS = [17, 5, 9, 44, 47, 14, 13, 11, 4, 7, 6, 10];
+  /* 브랜드 데이(12.20~23) 할인 브랜드·제품을 앞 페이지에 배치 */
+  const REC_PICKS = [27, 61, 76, 50, 63, 55, 71, 64, 224, 95, 207, 189];
+  const REC_DEALS = {
+    27: '브랜드 데이 42%', 61: '브랜드 데이 6%', 76: '브랜드 데이 22%', 50: '브랜드 데이',
+    63: '브랜드 데이', 55: '핫딜 23%', 71: '기프트 시즌', 64: '54% 할인',
+  };
 
   function recCardHTML(p) {
     const krw = p.krw ? krwText(p.krw) : '';
     return `<a class="rec-card" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener" data-name="${esc(p.name)}" aria-label="${esc(p.name)} — 알리익스프레스 현재 판매가 확인 (새 창)">
       <span class="rec-thumb">
         ${p.img ? `<img src="${esc(p.img)}" alt="${esc(cardAlt(p))}" loading="lazy" decoding="async">` : ''}
-        <span class="rec-badge">인기 추천</span>
+        <span class="rec-badge">${esc(REC_DEALS[p.n] || '인기 추천')}</span>
       </span>
       <span class="rec-body">
         <span class="rec-name">${esc(p.name)}</span>
