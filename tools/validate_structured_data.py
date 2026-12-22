@@ -3,18 +3,17 @@
 
     python3 tools/validate_structured_data.py
 
-직구가이드는 직접 판매하지 않는 제휴(어필리에이트) 사이트이므로, Google 이 요구하는
-판매자(Merchant) 데이터 중 **실시간으로 확인되지 않는 항목은 넣지 않는다**:
-    - offers.availability          (재고는 알리 화면에서만 확인 가능)
-    - offers.shippingDetails       (무료배송·배송기간 보장 불가)
-    - offers.hasMerchantReturnPolicy (반품 조건 보장 불가)
+직구가이드는 직접 판매하지 않는 제휴(어필리에이트) 사이트이므로, Google 판매자 목록
+(Merchant listings) 대상이 아니다. 실시간으로 확인되지 않는 가격·재고·배송·반품 정보를
+구조화 데이터에 넣으면 판매자 목록 경고(availability · shippingDetails ·
+hasMerchantReturnPolicy)가 생기므로 Product JSON-LD 에서 **offers 를 넣지 않는다**.
 
 검사 항목
 1. JSON-LD 블록이 파싱되고 Product 노드가 있다
-2. name · image · description · sku · brand · category(Google Product Taxonomy) · offers 가 있다
-3. offers 에 price · priceCurrency · url 이 있고, 금지 필드는 없다
+2. Product 에 offers 가 **없다** (판매자 목록 비대상)
+3. name · image · description · sku · brand · category(Google Product Taxonomy) 가 있다
 4. aggregateRating 은 products.json 에 실측 평점이 있는 제품에만, 값이 일치
-5. 페이지에 가격 확인일 표기 · 검증 배지 · 모바일 하단 CTA 가 있다
+5. 페이지에 가격 확인일 표기 · 검증 배지 · 모바일 하단 CTA · 제휴 고지가 있다
 """
 from __future__ import annotations
 
@@ -38,7 +37,7 @@ VALID_GPC_PATHS = {
     "Sporting Goods > Outdoor Recreation",
     "Vehicles & Parts",
 }
-FORBIDDEN_OFFER_FIELDS = ("availability", "shippingDetails", "hasMerchantReturnPolicy")
+REQUIRED_PRODUCT_FIELDS = ("name", "image", "description", "sku", "brand", "category")
 
 
 def main() -> int:
@@ -68,9 +67,15 @@ def main() -> int:
             errors.append(f"#{n}: no Product node")
             continue
 
-        for field in ("name", "image", "description", "sku", "brand", "category", "offers"):
+        for field in REQUIRED_PRODUCT_FIELDS:
             if not product.get(field):
                 errors.append(f"#{n}: Product.{field} missing")
+
+        # 제휴 사이트: 판매자 목록 비대상이므로 offers(Offer) 금지
+        if "offers" in product:
+            errors.append(f"#{n}: Product.offers 는 제휴 사이트에서 넣으면 안 됩니다")
+        if any(g.get("@type") in ("Offer", "AggregateOffer") for g in graph):
+            errors.append(f"#{n}: Offer 노드가 그래프에 남아 있습니다")
 
         if (product.get("brand") or {}).get("name") in (None, "", "Unbranded"):
             # 브랜드 미상 제품은 'Unbranded' 로 명시하는 것을 허용하되, 키가 비면 실패
@@ -88,19 +93,6 @@ def main() -> int:
                 or cc.get("codeValue") not in VALID_GPC_PATHS
             ):
                 errors.append(f"#{n}: Product.category is not a valid Google Product Taxonomy CategoryCode: {cc!r}")
-
-        offer = product.get("offers") or {}
-        if offer.get("@type") != "Offer":
-            errors.append(f"#{n}: offers.@type != Offer")
-        if offer.get("priceCurrency") != "KRW" or not offer.get("price"):
-            errors.append(f"#{n}: Offer price/priceCurrency invalid: {offer.get('price')!r} {offer.get('priceCurrency')!r}")
-        if not str(offer.get("url", "")).startswith("http"):
-            errors.append(f"#{n}: Offer.url missing")
-        for bad in FORBIDDEN_OFFER_FIELDS:
-            if bad in offer:
-                errors.append(f"#{n}: Offer.{bad} 는 실시간 확인이 안 되는 항목이라 넣으면 안 됩니다")
-        if offer.get("price") and p.get("krw") and int(offer["price"]) != int(p["krw"]):
-            errors.append(f"#{n}: Offer.price {offer['price']} != products.json krw {p['krw']}")
 
         # aggregateRating: 실측 평점이 있는 제품에만, 값 일치
         has_rating = bool(p.get("rating")) and float(p["rating"]) > 0
@@ -132,7 +124,7 @@ def main() -> int:
         for e in errors[:60]:
             print(" -", e)
         return 1
-    print("OK: Product JSON-LD(제휴형) · 가격 확인일 · 검증 배지 · 하단 CTA 모두 정상.")
+    print("OK: Product JSON-LD(제휴형, offers 없음) · 가격 확인일 · 검증 배지 · 하단 CTA 모두 정상.")
     return 0
 
 

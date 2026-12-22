@@ -608,13 +608,6 @@ def main() -> None:
                                 "codeValue": gpc_path,
                             }
                         ],
-                        "offers": {
-                            "@type": "Offer",
-                            "url": p["url"],
-                            "priceCurrency": "KRW",
-                            "price": krw if krw else 0,
-                            "itemCondition": "https://schema.org/NewCondition",
-                        },
                         **(
                             {
                                 "aggregateRating": {
