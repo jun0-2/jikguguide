@@ -1,6 +1,6 @@
 # 직구가이드 전체 제품 카탈로그 (311종)
 
-업데이트: 2026-12-21 | 공식 허브: https://jikguguide.com/
+업데이트: 2026-12-22 | 공식 허브: https://jikguguide.com/
 직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 초보 가이드 https://jikguguide.com/guide/
 브랜드관 https://jikguguide.com/brands/ · 비교표 https://jikguguide.com/curations/ · 매거진 https://jikguguide.com/magazine/
 
@@ -11,6 +11,7 @@
 - `DYRK40`: ₩40,000 할인 (₩370,000 이상), ~2026-12-23
 - `SJQM19`: ₩19,000 할인 (₩180,000 이상), ~2026-12-23
 - `HGCB11`: ₩11,000 할인 (₩100,000 이상), ~2026-12-23
+- `BNEW82`: ₩8,200 할인 (₩70,000 이상), ~2026-12-23
 - `PWNT06`: ₩6,000 할인 (₩50,000 이상), ~2026-12-23
 
 ## 제품 목록
@@ -107,11 +108,11 @@
 - [090] **샤오미 스마트밴드 10 Pro** | 테크·가젯 | $77.42 (약 103,800원) | 샤오미 스마트밴드 10 Pro예요. 디자인과 착용 형태, 스마트폰 연동 조건을 함께 확인해 보세요. | 상세: https://jikguguide.com/p/90/ | 구매: https://s.click.aliexpress.com/e/_c3xevXmx
 - [091] **EWA MagOne 3세대 거치대** | 테크·가젯 | $16.19 (약 21,700원) | EWA MagOne 3세대예요. 탄성 밴드와 접이식 구조를 살펴보고 휴대폰·케이스 호환성을 확인해 보세요. | 상세: https://jikguguide.com/p/91/ | 구매: https://s.click.aliexpress.com/e/_c3vS7cdd
 - [092] **QCY Crossky C50 오픈형 이어폰** | 카메라·오디오 | $27.46 (약 36,818원) | 귀를 막지 않고 클립처럼 거는 오픈형 이어폰이에요. 블루투스 6.0과 4마이크 AI 통화 노이즈 캔슬링, 충전 케이스 포함 최대 35시간 재생을 지원해요. | 상세: https://jikguguide.com/p/92/ | 구매: https://s.click.aliexpress.com/e/_c3n9og1f
-- [093] **Netac US5 USB 드라이브** | 테크·가젯 | $22.34 (약 29,950원) | Netac US5예요. USB 형태에 솔리드 스테이트 저장장치를 담았어요. 연결 규격과 용량 옵션을 확인해 보세요. | 상세: https://jikguguide.com/p/93/ | 구매: https://s.click.aliexpress.com/e/_c3hWfdBV
+- [093] **Netac US5 USB 드라이브** | 테크·가젯 | $111.73 (약 149,800원) | Netac US5예요. USB 형태에 솔리드 스테이트 저장장치를 담았어요. 연결 규격과 용량 옵션을 확인해 보세요. | 상세: https://jikguguide.com/p/93/ | 구매: https://s.click.aliexpress.com/e/_c3hWfdBV
 - [094] **60000mAh 대용량 보조배터리** | 충전·전원 | $33.34 (약 44,700원) | 60,000mAh 표기의 대용량 보조배터리예요. | 상세: https://jikguguide.com/p/94/ | 구매: https://s.click.aliexpress.com/e/_c3LBlMRt
 - [095] **베이스어스 Qi2 보조배터리** | 충전·전원 | $62.95 (약 84,400원) | 베이스어스 Qi2 마그네틱 보조배터리예요. 스마트폰과 케이스의 호환성을 확인하고 무선 충전 구성을 살펴보세요. | 상세: https://jikguguide.com/p/95/ | 구매: https://s.click.aliexpress.com/e/_c3sfa459
 - [096] **LDNIO 데스크톱 멀티탭** | 충전·전원 | $12.01 (약 16,102원) | LDNIO 데스크톱 멀티탭이에요. 연결할 기기의 개수와 소비전력에 맞춰 포트 구성과 정격을 확인해 보세요. | 상세: https://jikguguide.com/p/96/ | 구매: https://s.click.aliexpress.com/e/_c3TZh3E3
-- [097] **MCHOSE A7 V2 마우스** | 테크·가젯 | $39.61 (약 53,100원) | MCHOSE A7 V2예요. 센서와 폴링레이트뿐 아니라 손에 맞는 크기·형태, 옵션별 구성도 함께 살펴보세요. | 상세: https://jikguguide.com/p/97/ | 구매: https://s.click.aliexpress.com/e/_c3Lsoj91
+- [097] **MCHOSE A7 V2 마우스** | 테크·가젯 | $43.63 (약 58,500원) | MCHOSE A7 V2예요. 센서와 폴링레이트뿐 아니라 손에 맞는 크기·형태, 옵션별 구성도 함께 살펴보세요. | 상세: https://jikguguide.com/p/97/ | 구매: https://s.click.aliexpress.com/e/_c3Lsoj91
 - [098] **에디파이어 G1500 사운드바** | 카메라·오디오 | $36.99 (약 49,593원) | 에디파이어 G1500 게이밍 사운드바예요. 책상 배치와 연결할 기기에 맞춰 활용 모습을 확인해 보세요. | 상세: https://jikguguide.com/p/98/ | 구매: https://s.click.aliexpress.com/e/_c4UYAjCX
 - [099] **DOCO 헤어드라이어** | 생활·조명 | $21.27 (약 28,517원) | 짧은 헤드의 T자형 디자인을 갖춘 DOCO 드라이어예요. 손잡이와 바람 조절 방식을 영상에서 살펴보세요. | 상세: https://jikguguide.com/p/99/ | 구매: https://s.click.aliexpress.com/e/_c3sOFSc7
 - [100] **ZEALOT S32PRO 블루투스 스피커** | 카메라·오디오 | $14.75 (약 19,770원) | LED 라이트·서브우퍼·방수 사양을 갖춘 휴대용 블루투스 스피커예요. 3600mAh 배터리와 AUX 입력을 지원하고, 두 대를 페어링해 스테레오로 들을 수 있어요. | 상세: https://jikguguide.com/p/100/ | 구매: https://s.click.aliexpress.com/e/_c3LArWOv
@@ -121,11 +122,11 @@
 - [104] **4인치 MP4 플레이어** | 미니PC·태블릿 | $33.68 (약 45,157원) | 4인치 MP4 플레이어예요. 필요한 앱의 설치·재생 지원 여부를 확인해 미디어용 기기로 활용해 보세요. | 상세: https://jikguguide.com/p/104/ | 구매: https://s.click.aliexpress.com/e/_c4q3hrgF
 - [105] **유그린 USB-C 허브** | 테크·가젯 | $16.45 (약 22,055원) | 유그린 USB-C 허브예요. 데이터 포트와 영상 출력 구성을 살펴보고 노트북의 지원 규격을 확인해 보세요. | 상세: https://jikguguide.com/p/105/ | 구매: https://s.click.aliexpress.com/e/_c3sHqKkR
 - [106] **AIYIMA P600 북셀프 스피커** | 카메라·오디오 | $149.23 (약 200,074원) | AIYIMA P600 북셀프 스피커예요. 설치 공간과 앰프 등 연결 구성을 확인하며 오디오 시스템을 비교해 보세요. | 상세: https://jikguguide.com/p/106/ | 구매: https://s.click.aliexpress.com/e/_c2zsS3VN
-- [107] **AIYIMA 800X 서브우퍼** | 카메라·오디오 | $108.43 (약 145,373원) | AIYIMA 800X 서브우퍼예요. 사용하는 오디오의 연결 단자와 설치 공간을 확인해 함께 구성해 보세요. | 상세: https://jikguguide.com/p/107/ | 구매: https://s.click.aliexpress.com/e/_c4EWvBrZ
-- [108] **무선 터보 송풍기** | 아웃도어·캠핑 | $26.65 (약 35,730원) | 무선 터보 송풍기예요. 충전 방식과 바람 조절, 사용 장면을 확인해 관리 도구를 골라보세요. | 상세: https://jikguguide.com/p/108/ | 구매: https://s.click.aliexpress.com/e/_c4dHvkqb
+- [107] **AIYIMA 800X 서브우퍼** | 카메라·오디오 | $136.05 (약 182,400원) | AIYIMA 800X 서브우퍼예요. 사용하는 오디오의 연결 단자와 설치 공간을 확인해 함께 구성해 보세요. | 상세: https://jikguguide.com/p/107/ | 구매: https://s.click.aliexpress.com/e/_c4EWvBrZ
+- [108] **무선 터보 송풍기** | 아웃도어·캠핑 | $37.82 (약 50,700원) | 무선 터보 송풍기예요. 충전 방식과 바람 조절, 사용 장면을 확인해 관리 도구를 골라보세요. | 상세: https://jikguguide.com/p/108/ | 구매: https://s.click.aliexpress.com/e/_c4dHvkqb
 - [109] **550W 멀티 충전 스테이션** | 충전·전원 | $42.10 (약 56,444원) | 내장 케이블을 갖춘 550W 표기 충전 스테이션이에요. 총출력과 포트별 출력 조건을 확인해 기기 조합에 맞춰보세요. | 상세: https://jikguguide.com/p/109/ | 구매: https://s.click.aliexpress.com/e/_c3dzzOyX
 - [110] **알루미늄 접이식 거치대** | 테크·가젯 | $6.88 (약 9,230원) | 모양을 바꿔 쓰는 알루미늄 접이식 거치대예요. 펼치는 방식과 지원 크기를 확인해 내 기기에 맞춰 활용해 보세요. | 상세: https://jikguguide.com/p/110/ | 구매: https://s.click.aliexpress.com/e/_c3LFTIYf
-- [111] **제우스랩 13.3인치 OLED 모니터** | 테크·가젯 | $167.22 (약 224,194원) | 제우스랩 13.3인치 모니터예요. 영상 감상이나 작업용으로 쓸 화면을 찾는다면 연결 방식과 전원 조건을 살펴보세요. | 상세: https://jikguguide.com/p/111/ | 구매: https://s.click.aliexpress.com/e/_c38J51AR
+- [111] **제우스랩 13.3인치 OLED 모니터** | 테크·가젯 | $184.38 (약 247,200원) | 제우스랩 13.3인치 모니터예요. 영상 감상이나 작업용으로 쓸 화면을 찾는다면 연결 방식과 전원 조건을 살펴보세요. | 상세: https://jikguguide.com/p/111/ | 구매: https://s.click.aliexpress.com/e/_c38J51AR
 - [112] **다기능 전동 바디 트리머** | 생활·조명 | $18.03 (약 24,177원) | 다기능 전동 바디 트리머예요. 구성품과 사용 가능한 부위를 확인해 관리 루틴에 맞춰보세요. | 상세: https://jikguguide.com/p/112/ | 구매: https://s.click.aliexpress.com/e/_c3skl3Xt
 - [113] **59키 접이식 무선 키보드** | 테크·가젯 | $23.40 (약 31,373원) | 터치패드를 더한 59키 접이식 키보드예요. 태블릿과 함께 휴대할 입력 도구를 찾는다면 살펴보세요. | 상세: https://jikguguide.com/p/113/ | 구매: https://s.click.aliexpress.com/e/_c3ffI4cB
 - [114] **다기능 시거잭 연장 어댑터** | 자동차·드라이브 | $16.22 (약 21,746원) | 시거잭 소켓과 USB 포트를 늘려주는 연장 어댑터예요. 차량 소켓과 연결 기기의 정격을 확인해 사용해 주세요. | 상세: https://jikguguide.com/p/114/ | 구매: https://s.click.aliexpress.com/e/_c4TUZ3Bt
@@ -134,7 +135,7 @@
 - [117] **어메이즈핏 밸런스 스마트워치** | 테크·가젯 | $153.28 (약 205,507원) | 어메이즈핏 밸런스예요. 원형 화면과 착용 디자인, 필요한 기록 기능을 살펴보고 비교해 보세요. | 상세: https://jikguguide.com/p/117/ | 구매: https://s.click.aliexpress.com/e/_c32iT1Kr
 - [118] **HTC 디스플레이 무선 이어폰** | 카메라·오디오 | $19.13 (약 25,648원) | 터치 디스플레이를 갖춘 HTC 무선 이어폰이에요. 스마트폰을 꺼내지 않고 조작하는 모습을 확인해 보세요. | 상세: https://jikguguide.com/p/118/ | 구매: https://s.click.aliexpress.com/e/_c39eCT2B
 - [119] **자동 차단 충전 어댑터** | 충전·전원 | $5.99 (약 8,031원) | 자동 차단 기능을 갖춘 충전 어댑터예요. 작동 조건과 지원 기기·충전 규격을 확인하고 선택해 주세요. | 상세: https://jikguguide.com/p/119/ | 구매: https://s.click.aliexpress.com/e/_c4L7LDzl
-- [120] **CW15 모니터 부착형 충전 스테이션** | 충전·전원 | $37.82 (약 50,700원) | 모니터 하단에 부착하는 CW15 충전 스테이션이에요. 장착할 프레임과 포트 구성을 확인해 책상을 정리해 보세요. | 상세: https://jikguguide.com/p/120/ | 구매: https://s.click.aliexpress.com/e/_c3BEWB3D
+- [120] **CW15 모니터 부착형 충전 스테이션** | 충전·전원 | $33.14 (약 44,429원) | 모니터 하단에 부착하는 CW15 충전 스테이션이에요. 장착할 프레임과 포트 구성을 확인해 책상을 정리해 보세요. | 상세: https://jikguguide.com/p/120/ | 구매: https://s.click.aliexpress.com/e/_c3BEWB3D
 - [121] **맥 미니 디스플레이 도킹 스테이션** | 테크·가젯 | $129.63 (약 173,800원) | 디스플레이가 달린 도킹 스테이션이에요. 사용하는 맥 미니 세대와 호환성을 확인하고 책상 꾸미기에 활용해 보세요. | 상세: https://jikguguide.com/p/121/ | 구매: https://s.click.aliexpress.com/e/_c3Cfc9oF
 - [122] **오리코 5베이 DAS** | 테크·가젯 | $133.36 (약 178,800원) | 오리코 5베이 DAS예요. 여러 드라이브를 담는 외장 스토리지를 찾는다면 디스크 규격과 연결 방식을 확인해 보세요. | 상세: https://jikguguide.com/p/122/ | 구매: https://s.click.aliexpress.com/e/_c34RTdnn
 - [123] **오토캐스트 캐빈케어 카플레이 카메라** | 자동차·드라이브 | $103.08 (약 138,200원) | 오토캐스트 캐빈케어예요. 무선 카플레이·안드로이드 오토와 카메라 기능의 호환 조건을 확인하고 활용 구성을 살펴보세요… | 상세: https://jikguguide.com/p/123/ | 구매: https://s.click.aliexpress.com/e/_c2x32D5H
