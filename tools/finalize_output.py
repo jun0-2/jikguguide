@@ -127,6 +127,8 @@ STATIC_LOGO_TOPICS = {
     "calculator": "해외직구 관부가세 계산기",
     "tracking": "해외직구 통관조회",
     "sizechart": "해외직구 사이즈표",
+    "salecalendar": "알리익스프레스 세일 달력",
+    "charger-match": "USB-C PD 충전기·케이블 조합기",
     "guide": "알리익스프레스 직구하는법·직구 초보 가이드",
 }
 

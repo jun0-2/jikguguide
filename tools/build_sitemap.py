@@ -34,7 +34,7 @@ def _rules(url: str) -> tuple[str, str]:
         return "weekly", "0.9"
     if path in ("/qna/",):
         return "daily", "0.9"
-    if path in ("/calculator/", "/tracking/", "/sizechart/", "/guide/"):
+    if path in ("/calculator/", "/tracking/", "/sizechart/", "/salecalendar/", "/charger-match/", "/guide/"):
         return "weekly", "0.9"
     if path in ("/llms.txt", "/llms-full.txt", "/rss.xml"):
         return "daily", "0.7"

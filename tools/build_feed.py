@@ -51,6 +51,8 @@ CURATIONS = [
     ("curations/camping-car-essentials/", "차박·캠핑·자동차 가성비 필수품 비교"),
     ("curations/under-200k-mini-pc/", "20만원대 이하 가성비 미니PC 비교 TOP 5"),
     ("curations/gan-100w-chargers/", "100W 이상 GaN 고속충전기·충전 스테이션 비교 TOP 5"),
+    ("curations/retro-handheld-compare/", "레트로 휴대용 게임기 비교 — 레트로이드 포켓 6 · 앤버닉 RG DS Plus · RG SP · 아야네오"),
+    ("curations/minipc-cpu-compare/", "미니PC CPU별 비교 — 인텔 N95·N150·펜티엄 vs 라이젠·i9"),
 ]
 
 BRANDS = [

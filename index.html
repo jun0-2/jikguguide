@@ -35,6 +35,18 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo-256.png">
 <link rel="stylesheet" href="styles.css?v=a4dba10a87">
+<style>
+/* 도구함 확장: 세일 달력 · 충전기 조합 카드 (2026-12-22) */
+.tool-grid--6 { grid-template-columns: 1fr; }
+@media (min-width: 560px) { .tool-grid--6 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .tool-grid--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tool-card--sale { --tc-accent: #7C3AED; --tc-glow: rgba(139, 92, 246, .36); --tc-border-hover: #C4B5FD; background: linear-gradient(150deg, #F5F3FF 0%, #EDE9FE 50%, #FDF2F8 100%); border-color: #DDD6FE; }
+.tool-card--charger { --tc-accent: #0369A1; --tc-glow: rgba(14, 165, 233, .36); --tc-border-hover: #7DD3FC; background: linear-gradient(150deg, #F0F9FF 0%, #E0F2FE 50%, #ECFEFF 100%); border-color: #BAE6FD; }
+.tool-grid > .tool-card-lg.tool-card--sale .tc-ico { background: #fff; color: #7C3AED; box-shadow: 0 8px 18px -10px rgba(124, 58, 237, .6); }
+.tool-grid > .tool-card-lg.tool-card--charger .tc-ico { background: #fff; color: #0369A1; box-shadow: 0 8px 18px -10px rgba(3, 105, 161, .55); }
+.tool-card--sale .tc-more { color: #7C3AED; }
+.tool-card--charger .tc-more { color: #0369A1; }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -388,9 +400,9 @@
         <span class="eyebrow"><i></i>TOOLS</span>
         <h2 id="tools-title">직구 도구 · 가이드</h2>
       </div>
-      <p class="section-desc">세금 계산부터 통관 조회, 사이즈 변환까지 — 사기 전에 확인하세요.</p>
+      <p class="section-desc">세금 계산부터 통관 조회, 사이즈 변환, 세일 일정, 충전기 조합까지 — 사기 전에 확인하세요.</p>
     </div>
-    <div class="tool-grid tool-grid--4" style="margin-top:14px;">
+    <div class="tool-grid tool-grid--6" style="margin-top:14px;">
       <a class="tool-card-lg tool-card--duty" href="calculator/">
         <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h3M13 12h3M8 16.5h3M13 16.5h3"/></svg></span>
         <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h3M13 12h3M8 16.5h3M13 16.5h3"/></svg></span>
@@ -419,6 +431,20 @@
         <p>알리 시작부터 관세·배대지·할인까지 11편</p>
         <span class="tc-more">읽어보기 →</span>
       </a>
+      <a class="tool-card-lg tool-card--sale" href="salecalendar/">
+        <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.8v4M16 2.8v4"/><path d="M7.5 13.5h3M13.5 13.5h3M7.5 17h3M13.5 17h3"/></svg></span>
+        <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.8v4M16 2.8v4"/><path d="M7.5 13.5h3M13.5 13.5h3M7.5 17h3M13.5 17h3"/></svg></span>
+        <b>알리 세일 달력</b>
+        <p>진행 중인 세일·할인코드와 다음 세일 D-day 한눈에</p>
+        <span class="tc-more">확인하기 →</span>
+      </a>
+      <a class="tool-card-lg tool-card--charger" href="charger-match/">
+        <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4"/><rect x="5" y="7" width="14" height="9" rx="2.5"/><path d="M12 16v5"/></svg></span>
+        <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4"/><rect x="5" y="7" width="14" height="9" rx="2.5"/><path d="M12 16v5"/></svg></span>
+        <b>충전기·케이블 조합기</b>
+        <p>노트북·스위치·폰에 필요한 충전기 W와 케이블 스펙</p>
+        <span class="tc-more">계산하기 →</span>
+      </a>
     </div>
   </section>
 
@@ -443,8 +469,8 @@
         <span class="hub-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9.5h18M9 9.5v10M15 9.5v10"/><path d="M5.5 7h1.5M11 7h1.5M16.5 7h2"/></svg></span>
         <span class="hub-tag">비교표</span>
         <h3>예산·용도별 TOP 비교표</h3>
-        <p>10만~20만원대 미니PC, 직장인 데스크셋업, 차박·캠핑 필수템을 스펙·가격으로.</p>
-        <span class="hub-meta">비교표 3편 열기 →</span>
+        <p>미니PC CPU별·레트로 게임기 비교부터 데스크셋업·차박 필수템, 100W GaN 충전기까지 7편.</p>
+        <span class="hub-meta">비교표 7편 열기 →</span>
       </a>
       <a class="hub-card hub-card--magazine" href="magazine/">
         <span class="hub-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Z"/><path d="M17 8h3v9a2 2 0 0 1-2 2h-1"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg></span>
@@ -468,6 +494,7 @@
           <div class="cd-badge" data-countdown aria-live="off" role="timer">
             <span class="cd-label">마감까지 남은 시간 계산 중…</span>
           </div>
+          <a class="btn btn-line" href="salecalendar/" style="margin-top:10px;">연간 세일 달력 · 진행 중인 할인코드 · 다음 세일 D-day 보기 →</a>
         </div>
         <ul class="promo-links">
           <li>
@@ -632,6 +659,8 @@
         <a href="calculator/">관부가세 계산기</a>
         <a href="tracking/">통관·배송 조회</a>
         <a href="sizechart/">사이즈 변환표</a>
+        <a href="salecalendar/">알리 세일 달력</a>
+        <a href="charger-match/">충전기·케이블 조합기</a>
         <a href="guide/">직구 초보 가이드</a>
       </nav>
       <nav class="foot-links" aria-label="브랜드·비교·매거진" style="margin-top:8px;font-size:12px;">

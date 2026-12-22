@@ -1,6 +1,46 @@
 {
- "_note": "제품번호 -> 이미 공개된 유튜브 쇼츠. build_pages.py 가 /p/{n}/ 의 '관련 영상'에 자동 연결한다. 출처: work/yt_shorts_plan.json (skip_mismatch 표시 제외).",
+ "_note": "제품번호 -> 이미 공개된 유튜브 쇼츠. build_pages.py 가 /p/{n}/ 의 '관련 영상'에 자동 연결한다. #001~#038: work/yt_shorts_plan.json(skip_mismatch 제외), #039~#043: 유튜브 공개 채널 RSS(UCXWGKwVqpng9PwaSxq4x6aQ)에서 2026-12-22 확인(12-18~12-22 19:00 공개분).",
  "videos": {
+  "043": [
+   {
+    "title": "직구가이드 쇼츠 #043 레노버 리전 Y700 4세대",
+    "url": "https://www.youtube.com/shorts/BjuaflatnHk",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "042": [
+   {
+    "title": "직구가이드 쇼츠 #042 레노버 샤오신 패드 프로 13 GT",
+    "url": "https://www.youtube.com/shorts/AqEF1l06HWs",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "041": [
+   {
+    "title": "직구가이드 쇼츠 #041 레노버 샤오신 패드 프로 13",
+    "url": "https://www.youtube.com/shorts/9n7z54kjH1Y",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "040": [
+   {
+    "title": "직구가이드 쇼츠 #040 샤오미 고압 스팀 다리미",
+    "url": "https://www.youtube.com/shorts/nTQiQtx66Uw",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
+  "039": [
+   {
+    "title": "직구가이드 쇼츠 #039 GT3 스크린 미니 드론",
+    "url": "https://www.youtube.com/shorts/n2Lf93jqoyo",
+    "platform": "youtube",
+    "kind": "shorts"
+   }
+  ],
   "038": [
    {
     "title": "직구가이드 쇼츠 #038 E잉크 스마트 트래커",

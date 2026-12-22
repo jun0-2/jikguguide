@@ -70,6 +70,8 @@ NAV = [
     ("calculator", "관부가세"),
     ("tracking", "통관조회"),
     ("sizechart", "사이즈표"),
+    ("salecalendar", "세일달력"),
+    ("charger-match", "충전기조합"),
     ("qna", "Q&amp;A"),
 ]
 
@@ -157,6 +159,8 @@ def foot(up: str) -> str:
     <a href="{up}guide/">직구 초보 가이드</a> ·
     <a href="{up}calculator/">관부가세 계산기</a> ·
     <a href="{up}tracking/">통관·배송 조회</a> ·
+    <a href="{up}salecalendar/">알리 세일 달력</a> ·
+    <a href="{up}charger-match/">충전기·케이블 조합기</a> ·
     <a href="{up}qna/">문의 · Q&amp;A</a> ·
     <a href="{up}privacy/">개인정보 처리방침</a>
     {price_note_html()}
