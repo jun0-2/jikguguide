@@ -10,8 +10,6 @@
 
 - `DYRK40`: ₩40,000 할인 (₩370,000 이상), ~2026-12-23
 - `SJQM19`: ₩19,000 할인 (₩180,000 이상), ~2026-12-23
-- `HGCB11`: ₩11,000 할인 (₩100,000 이상), ~2026-12-23
-- `BNEW82`: ₩8,200 할인 (₩70,000 이상), ~2026-12-23
 - `PWNT06`: ₩6,000 할인 (₩50,000 이상), ~2026-12-23
 
 ## 제품 목록
@@ -136,16 +134,16 @@
 - [118] **HTC 디스플레이 무선 이어폰** | 카메라·오디오 | $19.13 (약 25,648원) | 터치 디스플레이를 갖춘 HTC 무선 이어폰이에요. 스마트폰을 꺼내지 않고 조작하는 모습을 확인해 보세요. | 상세: https://jikguguide.com/p/118/ | 구매: https://s.click.aliexpress.com/e/_c39eCT2B
 - [119] **자동 차단 충전 어댑터** | 충전·전원 | $5.99 (약 8,031원) | 자동 차단 기능을 갖춘 충전 어댑터예요. 작동 조건과 지원 기기·충전 규격을 확인하고 선택해 주세요. | 상세: https://jikguguide.com/p/119/ | 구매: https://s.click.aliexpress.com/e/_c4L7LDzl
 - [120] **CW15 모니터 부착형 충전 스테이션** | 충전·전원 | $33.14 (약 44,429원) | 모니터 하단에 부착하는 CW15 충전 스테이션이에요. 장착할 프레임과 포트 구성을 확인해 책상을 정리해 보세요. | 상세: https://jikguguide.com/p/120/ | 구매: https://s.click.aliexpress.com/e/_c3BEWB3D
-- [121] **맥 미니 디스플레이 도킹 스테이션** | 테크·가젯 | $129.63 (약 173,800원) | 디스플레이가 달린 도킹 스테이션이에요. 사용하는 맥 미니 세대와 호환성을 확인하고 책상 꾸미기에 활용해 보세요. | 상세: https://jikguguide.com/p/121/ | 구매: https://s.click.aliexpress.com/e/_c3Cfc9oF
+- [121] **맥 미니 디스플레이 도킹 스테이션** | 테크·가젯 | $149.10 (약 199,900원) | 디스플레이가 달린 도킹 스테이션이에요. 사용하는 맥 미니 세대와 호환성을 확인하고 책상 꾸미기에 활용해 보세요. | 상세: https://jikguguide.com/p/121/ | 구매: https://s.click.aliexpress.com/e/_c3Cfc9oF
 - [122] **오리코 5베이 DAS** | 테크·가젯 | $133.36 (약 178,800원) | 오리코 5베이 DAS예요. 여러 드라이브를 담는 외장 스토리지를 찾는다면 디스크 규격과 연결 방식을 확인해 보세요. | 상세: https://jikguguide.com/p/122/ | 구매: https://s.click.aliexpress.com/e/_c34RTdnn
-- [123] **오토캐스트 캐빈케어 카플레이 카메라** | 자동차·드라이브 | $103.08 (약 138,200원) | 오토캐스트 캐빈케어예요. 무선 카플레이·안드로이드 오토와 카메라 기능의 호환 조건을 확인하고 활용 구성을 살펴보세요… | 상세: https://jikguguide.com/p/123/ | 구매: https://s.click.aliexpress.com/e/_c2x32D5H
+- [123] **오토캐스트 캐빈케어 카플레이 카메라** | 자동차·드라이브 | $90.00 (약 120,658원) | 오토캐스트 캐빈케어예요. 무선 카플레이·안드로이드 오토와 카메라 기능의 호환 조건을 확인하고 활용 구성을 살펴보세요… | 상세: https://jikguguide.com/p/123/ | 구매: https://s.click.aliexpress.com/e/_c2x32D5H
 - [124] **앤버닉 RG SP 게임기** | 미니PC·태블릿 | $65.43 (약 87,723원) | 앤버닉 RG SP예요. 폴더형 디자인과 조작부를 살펴보고 즐길 콘텐츠의 지원 환경을 확인해 보세요. | 상세: https://jikguguide.com/p/124/ | 구매: https://s.click.aliexpress.com/e/_c2ztmpbh
 - [125] **하이비 W4 헤드폰 앰프** | 카메라·오디오 | $98.10 (약 131,524원) | 하이비 W4 포터블 헤드폰 앰프예요. 사용하는 헤드폰의 단자와 연결 방식에 맞춰 비교해 보세요. | 상세: https://jikguguide.com/p/125/ | 구매: https://s.click.aliexpress.com/e/_c3Jie0TV
 - [126] **VILTROX DC-X2 6인치 FHD 모니터** | 테크·가젯 | $156.48 (약 209,800원) | 6인치 FHD(1920x1080) 터치 화면에 2000니트 밝기를 갖춘 카메라 필드 모니터예요. HDMI 입력과 3D LUT·파형을 지원해 카메라 옆에 달아 촬영 확인용으로 쓰기 좋아요. | 상세: https://jikguguide.com/p/126/ | 구매: https://s.click.aliexpress.com/e/_c3nr62cN
-- [127] **액체 냉각 Qi2 보조배터리** | 충전·전원 | $110.86 (약 148,631원) | 액체 냉각을 적용한 Qi2 모델이에요. 충전 호환성과 휴대 크기, 냉각 방식을 확인해 보세요. | 상세: https://jikguguide.com/p/127/ | 구매: https://s.click.aliexpress.com/e/_c37bUmHh
+- [127] **액체 냉각 Qi2 보조배터리** | 충전·전원 | $98.65 (약 132,255원) | 액체 냉각을 적용한 Qi2 모델이에요. 충전 호환성과 휴대 크기, 냉각 방식을 확인해 보세요. | 상세: https://jikguguide.com/p/127/ | 구매: https://s.click.aliexpress.com/e/_c37bUmHh
 - [128] **무드등 내장 4000W 멀티탭** | 충전·전원 | $12.33 (약 16,533원) | 나이트라이트와 개별 스위치를 단 EU 플러그 멀티탭이에요. 4000W까지 허용하고 USB-C 포트로 충전도 겸해요. | 상세: https://jikguguide.com/p/128/ | 구매: https://s.click.aliexpress.com/e/_c3VSgAEv
-- [129] **하기비스 충전기 겸용 도킹 스테이션** | 충전·전원 | $50.41 (약 67,585원) | 하기비스 충전기 겸용 도킹 스테이션이에요. 필요한 출력·단자와 기기 호환성을 확인해 가방 속 구성을 줄여보세요. | 상세: https://jikguguide.com/p/129/ | 구매: https://s.click.aliexpress.com/e/_c3hYRKmx
-- [130] **미니 컵 정밀 커피 저울** | 생활·조명 | $17.53 (약 23,503원) | 도징컵과 저울을 합친 미니 커피 저울이에요. 자석으로 분리·결합하는 구조를 살펴보고 홈카페에 더해 보세요. | 상세: https://jikguguide.com/p/130/ | 구매: https://s.click.aliexpress.com/e/_c3ttQ8h1
+- [129] **하기비스 충전기 겸용 도킹 스테이션** | 충전·전원 | $57.73 (약 77,400원) | 하기비스 충전기 겸용 도킹 스테이션이에요. 필요한 출력·단자와 기기 호환성을 확인해 가방 속 구성을 줄여보세요. | 상세: https://jikguguide.com/p/129/ | 구매: https://s.click.aliexpress.com/e/_c3hYRKmx
+- [130] **미니 컵 정밀 커피 저울** | 생활·조명 | $20.28 (약 27,187원) | 도징컵과 저울을 합친 미니 커피 저울이에요. 자석으로 분리·결합하는 구조를 살펴보고 홈카페에 더해 보세요. | 상세: https://jikguguide.com/p/130/ | 구매: https://s.click.aliexpress.com/e/_c3ttQ8h1
 - [131] **Rockmia EBS-906 넥밴드 스피커** | 카메라·오디오 | $12.75 (약 17,095원) | 목에 걸치고 쓰는 웨어러블 블루투스 5.0 넥밴드 스피커예요. 260g 경량 바디에 600mAh 배터리, TF카드 재생과 엑스트라 베이스 모드를 지원해요. | 상세: https://jikguguide.com/p/131/ | 구매: https://s.click.aliexpress.com/e/_c4lAflTX
 - [132] **대용량 LED 캠핑 랜턴** | 아웃도어·캠핑 | $36.02 (약 48,292원) | 대용량 LED 랜턴이에요. 휴대 크기와 밝기별 사용 조건을 확인해 캠핑 스타일에 맞춰 골라보세요. | 상세: https://jikguguide.com/p/132/ | 구매: https://s.click.aliexpress.com/e/_c4atHTSR
 - [133] **정품 인식 아이폰 교체용 배터리** | 테크·가젯 | $11.34 (약 15,200원) | 판매 옵션에 따라 지원 기종과 인식 기능이 달라질 수 있어요. | 상세: https://jikguguide.com/p/133/ | 구매: https://s.click.aliexpress.com/e/_c44DB1Hz
@@ -159,9 +157,9 @@
 - [141] **1.8인치 귀 내시경 카메라** | 테크·가젯 | $30.28 (약 40,600원) | 1.8인치 화면을 갖춘 귀 내시경 카메라예요. | 상세: https://jikguguide.com/p/141/ | 구매: https://s.click.aliexpress.com/e/_c2JmhniP
 - [142] **네이처하이크 수직 바베큐 스토브** | 아웃도어·캠핑 | $45 (약 60,332원) | 네이처하이크 수직 바베큐 스토브예요. 펼치는 구조와 조리 방식을 살펴보고 야외 조리 공간에 맞춰 선택해 보세요. | 상세: https://jikguguide.com/p/142/ | 구매: https://s.click.aliexpress.com/e/_c3j0iVPD
 - [143] **4.3인치 초소형 전자책 리더기** | 미니PC·태블릿 | $103.83 (약 139,200원) | 4.3인치 미니 전자책 리더기예요. 화면 크기와 지원 파일·앱을 확인해 출퇴근길 독서용으로 비교해 보세요. | 상세: https://jikguguide.com/p/143/ | 구매: https://s.click.aliexpress.com/e/_c3d0xIO7
-- [144] **게이밍 스트리밍 마이크** | 카메라·오디오 | $59.00 (약 79,100원) | 두 연결 방식을 지원하는 스트리밍 마이크예요. 방송·음성 녹음 환경과 필요한 구성품을 함께 확인해 보세요. | 상세: https://jikguguide.com/p/144/ | 구매: https://s.click.aliexpress.com/e/_c3PsbJrv
+- [144] **게이밍 스트리밍 마이크** | 카메라·오디오 | $50.83 (약 68,151원) | 두 연결 방식을 지원하는 스트리밍 마이크예요. 방송·음성 녹음 환경과 필요한 구성품을 함께 확인해 보세요. | 상세: https://jikguguide.com/p/144/ | 구매: https://s.click.aliexpress.com/e/_c3PsbJrv
 - [145] **ALIENTEK USB 테스터** | 테크·가젯 | $33.12 (약 44,400원) | ALIENTEK USB 테스터예요. 전압·전류 등을 확인할 측정 장비를 찾는다면 지원 단자와 범위를 살펴보세요. | 상세: https://jikguguide.com/p/145/ | 구매: https://s.click.aliexpress.com/e/_c3E3znIr
-- [146] **140W 디지털 디스플레이 충전기** | 충전·전원 | $31.69 (약 42,487원) | 140W 디지털 디스플레이 충전기예요. 여러 기기를 연결할 때의 출력 분배와 단일 포트 조건을 확인해 보세요. | 상세: https://jikguguide.com/p/146/ | 구매: https://s.click.aliexpress.com/e/_c4sf3zxt
+- [146] **140W 디지털 디스플레이 충전기** | 충전·전원 | $35.13 (약 47,100원) | 140W 디지털 디스플레이 충전기예요. 여러 기기를 연결할 때의 출력 분배와 단일 포트 조건을 확인해 보세요. | 상세: https://jikguguide.com/p/146/ | 구매: https://s.click.aliexpress.com/e/_c4sf3zxt
 - [147] **HTC 오픈형 무선 이어폰** | 카메라·오디오 | $9.44 (약 12,650원) | HTC 제품을 소개해요. 착용 형태와 연결 기능, 옵션별 구성을 살펴보고 내 사용 환경에 맞춰 골라보세요. | 상세: https://jikguguide.com/p/147/ | 구매: https://s.click.aliexpress.com/e/_c44QYPeP
 - [148] **LED 조명 내장 실링팬** | 생활·조명 | $25.48 (약 34,157원) | LED 조명을 내장한 실링팬이에요. | 상세: https://jikguguide.com/p/148/ | 구매: https://s.click.aliexpress.com/e/_c2upf3ZN
 - [149] **스컬앤코 점프게이트 독** | 충전·전원 | $18.22 (약 24,428원) | 스컬앤코 점프게이트 독이에요. 분리형 구조와 사용 기기의 영상 출력·충전 호환성을 확인해 보세요. | 상세: https://jikguguide.com/p/149/ | 구매: https://s.click.aliexpress.com/e/_c2vu9URV
