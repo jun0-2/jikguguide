@@ -46,6 +46,9 @@
 .tool-grid > .tool-card-lg.tool-card--charger .tc-ico { background: #fff; color: #0369A1; box-shadow: 0 8px 18px -10px rgba(3, 105, 161, .55); }
 .tool-card--sale .tc-more { color: #7C3AED; }
 .tool-card--charger .tc-more { color: #0369A1; }
+/* 홈 정적 상품 fallback (JS 있으면 숨김, 크롤러·no-JS 에서는 카드로 보임) */
+.home-fallback { display: contents; }
+html.js .home-fallback { display: none; }
 </style>
 <script type="application/ld+json">
 {
@@ -642,7 +645,516 @@
       </div>
     </div>
 
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid">
+<!-- home-fallback:start -->
+<div class="home-fallback">
+        <article class="card">
+          <a class="card-link" href="p/236/">
+            <div class="thumb has-img" style="--cr:240,114,47">
+              <img class="thumb-img" src="assets/products/t/236.webp" alt="샤오미 H501 SE 드라이어 (헤어드라이어 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">236</span>
+              <span class="cat">생활·조명</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">샤오미 H501 SE 드라이어</h3>
+              <p class="card-feat">샤오미의 H501 SE 초고속 헤어드라이어인데요.</p>
+              <div class="card-price">
+                <span class="sale usd">$22.49</span>
+              </div>
+              <div class="card-krw">약 3만원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/224/">
+            <div class="thumb has-img" style="--cr:233,161,27">
+              <img class="thumb-img" src="assets/products/t/224.webp" alt="베이스어스 100W 충전기 (100W 충전기 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">224</span>
+              <span class="cat">충전·전원</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">베이스어스 100W 충전기</h3>
+              <p class="card-feat">최신 기기도 빠르게 충전할 수 있죠.</p>
+              <div class="card-price">
+                <span class="sale">6만원대</span>
+              </div>
+              
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/44/">
+            <div class="thumb has-img" style="--cr:79,99,232">
+              <img class="thumb-img" src="assets/products/t/044.webp" alt="레노버 리전 Y700 5세대 (레노버 태블릿 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">044</span>
+              <span class="cat">미니PC·태블릿</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">레노버 리전 Y700 5세대</h3>
+              <p class="card-feat">레노버 리전 Y700 5세대를 소개해요.</p>
+              <div class="card-price">
+                <span class="sale usd">$679.64</span>
+              </div>
+              <div class="card-krw">약 91만 1천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/320/">
+            <div class="thumb has-img" style="--cr:233,161,27">
+              <img class="thumb-img" src="assets/products/t/320.webp" alt="유그린 140W 25000mAh 보조배터리 (보조배터리 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">320</span>
+              <span class="cat">충전·전원</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">유그린 140W 25000mAh 보조배터리</h3>
+              <p class="card-feat">PD 140W 고속 충전과 25000mAh 대용량으로 맥북도 중간에 채우는 파워뱅크예요.</p>
+              <div class="card-price">
+                <span class="sale usd">$46.72</span>
+              </div>
+              <div class="card-krw">약 6만 3천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/122/">
+            <div class="thumb has-img" style="--cr:123,91,245">
+              <img class="thumb-img" src="assets/products/t/122.webp" alt="오리코 5베이 DAS (테크 가젯 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">122</span>
+              <span class="cat">테크·가젯</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">오리코 5베이 DAS</h3>
+              <p class="card-feat">오리코 5베이 DAS예요. 여러 드라이브를 담는 외장 스토리지를 찾는다면 디스크 규격과 연결 방식을 확인해 보세요.</p>
+              <div class="card-price">
+                <span class="sale usd">$133.36</span>
+              </div>
+              <div class="card-krw">약 17만 9천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/59/">
+            <div class="thumb has-img" style="--cr:14,154,167">
+              <img class="thumb-img" src="assets/products/t/059.webp" alt="에디파이어 M60 스피커 (스피커 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">059</span>
+              <span class="cat">카메라·오디오</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">에디파이어 M60 스피커</h3>
+              <p class="card-feat">콤팩트한 에디파이어 M60 스피커예요. 모니터 옆에 둘 작은 데스크 스피커를 찾는다면 확인해 보세요.</p>
+              <div class="card-price">
+                <span class="sale usd">$95.47</span>
+              </div>
+              <div class="card-krw">약 12만 8천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/26/">
+            <div class="thumb has-img" style="--cr:46,158,91">
+              <img class="thumb-img" src="assets/products/t/026.webp" alt="네이처하이크 초경량 폴대 (차박 캠핑용품 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">026</span>
+              <span class="cat">아웃도어·캠핑</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">네이처하이크 초경량 폴대</h3>
+              <p class="card-feat">여러 단으로 접어 수납하는 네이처하이크 트레킹 폴이에요.</p>
+              <div class="card-price">
+                <span class="sale usd">$13.65</span>
+              </div>
+              <div class="card-krw">약 1만 8천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/46/">
+            <div class="thumb has-img" style="--cr:79,99,232">
+              <img class="thumb-img" src="assets/products/t/046.webp" alt="GMKtec G3S 미니PC (미니PC · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">046</span>
+              <span class="cat">미니PC·태블릿</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">GMKtec G3S 미니PC</h3>
+              <p class="card-feat">GMKtec G3S 미니PC예요. 웹서핑이나 영상 감상용 기기를 찾는다면 메모리·저장공간과 연결 단자를 확인해 보세…</p>
+              <div class="card-price">
+                <span class="sale usd">$180.05</span>
+              </div>
+              <div class="card-krw">약 24만 1천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/352/">
+            <div class="thumb has-img" style="--cr:79,99,232">
+              <img class="thumb-img" src="assets/products/t/352.webp" alt="GMKtec K8 Plus 미니PC (미니PC · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">352</span>
+              <span class="cat">미니PC·태블릿</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">GMKtec K8 Plus 미니PC</h3>
+              <p class="card-feat">8코어 16스레드에 DDR5 5600, PCIe 4.0까지 갖춘 고성능 미니PC예요.</p>
+              <div class="card-price">
+                <span class="sale usd">$460.35</span>
+              </div>
+              <div class="card-krw">약 61만 7천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/351/">
+            <div class="thumb has-img" style="--cr:79,99,232">
+              <img class="thumb-img" src="assets/products/t/351.webp" alt="GMKtec G3 Pro 미니PC (미니PC · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">351</span>
+              <span class="cat">미니PC·태블릿</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">GMKtec G3 Pro 미니PC</h3>
+              <p class="card-feat">인텔 i3-10110U와 윈도우 11 프로, WiFi 6을 담은 30만원대 사무용 미니PC예요.</p>
+              <div class="card-price">
+                <span class="sale usd">$244.94</span>
+              </div>
+              <div class="card-krw">약 32만 8천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/350/">
+            <div class="thumb has-img" style="--cr:79,99,232">
+              <img class="thumb-img" src="assets/products/t/350.webp" alt="GMKtec M6 울트라 미니PC (미니PC · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">350</span>
+              <span class="cat">미니PC·태블릿</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">GMKtec M6 울트라 미니PC</h3>
+              <p class="card-feat">6코어 12스레드에 DDR5, 2.5G 듀얼 LAN, USB4까지 갖춘 사무·게이밍용 미니PC예요.</p>
+              <div class="card-price">
+                <span class="sale usd">$355.18</span>
+              </div>
+              <div class="card-krw">약 47만 6천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/349/">
+            <div class="thumb has-img" style="--cr:46,158,91">
+              <img class="thumb-img" src="assets/products/t/349.webp" alt="네이처하이크 XL01 접이식 캠핑 스툴 (차박 캠핑용품 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">349</span>
+              <span class="cat">아웃도어·캠핑</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">네이처하이크 XL01 접이식 캠핑 스툴</h3>
+              <p class="card-feat">알루미늄 프레임에 고하중을 받치는 초경량 접이식 스툴로 캠핑·낚시에 좋아요.</p>
+              <div class="card-price">
+                <span class="sale usd">$10.70</span>
+              </div>
+              <div class="card-krw">약 1만 4천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/348/">
+            <div class="thumb has-img" style="--cr:46,158,91">
+              <img class="thumb-img" src="assets/products/t/348.webp" alt="네이처하이크 캠핑 에어 매트리스 R4.6 (차박 캠핑용품 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">348</span>
+              <span class="cat">아웃도어·캠핑</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">네이처하이크 캠핑 에어 매트리스 R4.6</h3>
+              <p class="card-feat">두툼한 접이식 에어 패드로 초경량·고단열을 함께 담은 캠핑 매트리스예요.</p>
+              <div class="card-price">
+                <span class="sale usd">$48.26</span>
+              </div>
+              <div class="card-krw">약 6만 5천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/347/">
+            <div class="thumb has-img" style="--cr:46,158,91">
+              <img class="thumb-img" src="assets/products/t/347.webp" alt="네이처하이크 퀵 드라이 목욕 타월 (차박 캠핑용품 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">347</span>
+              <span class="cat">아웃도어·캠핑</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">네이처하이크 퀵 드라이 목욕 타월</h3>
+              <p class="card-feat">초극세사 원단으로 흡수와 건조가 빠른 40x80cm 캠핑·여행용 타월이에요.</p>
+              <div class="card-price">
+                <span class="sale usd">$4.68</span>
+              </div>
+              <div class="card-krw">약 6,270원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/346/">
+            <div class="thumb has-img" style="--cr:46,158,91">
+              <img class="thumb-img" src="assets/products/t/346.webp" alt="네이처하이크 캠핑 풍선 베개 (차박 캠핑용품 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">346</span>
+              <span class="cat">아웃도어·캠핑</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">네이처하이크 캠핑 풍선 베개</h3>
+              <p class="card-feat">몇 초면 부풀려 쓰는 목 지지형 풍선 베개로 백패킹·여행에 좋아요.</p>
+              <div class="card-price">
+                <span class="sale usd">$2.73</span>
+              </div>
+              <div class="card-krw">약 3,660원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/345/">
+            <div class="thumb has-img" style="--cr:46,158,91">
+              <img class="thumb-img" src="assets/products/t/345.webp" alt="네이처하이크 침낭 압축 가방 (차박 캠핑용품 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">345</span>
+              <span class="cat">아웃도어·캠핑</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">네이처하이크 침낭 압축 가방</h3>
+              <p class="card-feat">300D 옥스포드 방수 원단으로 침낭을 콤팩트하게 담는 압축 수납 가방이에요.</p>
+              <div class="card-price">
+                <span class="sale usd">$3.28</span>
+              </div>
+              <div class="card-krw">약 4,400원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/344/">
+            <div class="thumb has-img" style="--cr:14,154,167">
+              <img class="thumb-img" src="assets/products/t/344.webp" alt="에디파이어 X2 Plus TWS 이어버드 (카메라 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">344</span>
+              <span class="cat">카메라·오디오</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">에디파이어 X2 Plus TWS 이어버드</h3>
+              <p class="card-feat">IP54 방수에 35시간 재생, 13.6mm 드라이버를 담은 가성비 TWS 이어버드예요.</p>
+              <div class="card-price">
+                <span class="sale usd">$14.76</span>
+              </div>
+              <div class="card-krw">약 1만 10천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/343/">
+            <div class="thumb has-img" style="--cr:14,154,167">
+              <img class="thumb-img" src="assets/products/t/343.webp" alt="에디파이어 ES850NB ANC 헤드폰 (헤드폰 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">343</span>
+              <span class="cat">카메라·오디오</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">에디파이어 ES850NB ANC 헤드폰</h3>
+              <p class="card-feat">LDAC 고해상도 음질과 ANC, 92시간 재생을 담고 캐리백까지 주는 헤드폰이에요.</p>
+              <div class="card-price">
+                <span class="sale usd">$80.83</span>
+              </div>
+              <div class="card-krw">약 10만 8천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/342/">
+            <div class="thumb has-img" style="--cr:14,154,167">
+              <img class="thumb-img" src="assets/products/t/342.webp" alt="에디파이어 W830NB ANC 헤드폰 (헤드폰 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">342</span>
+              <span class="cat">카메라·오디오</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">에디파이어 W830NB ANC 헤드폰</h3>
+              <p class="card-feat">블루투스 5.4와 -45dB ANC, LDAC 고음질을 담은 무선 헤드폰이에요.</p>
+              <div class="card-price">
+                <span class="sale usd">$46.51</span>
+              </div>
+              <div class="card-krw">약 6만 2천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/341/">
+            <div class="thumb has-img" style="--cr:14,154,167">
+              <img class="thumb-img" src="assets/products/t/341.webp" alt="에디파이어 W820NB Plus (2025) ANC 헤드폰 (헤드폰 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">341</span>
+              <span class="cat">카메라·오디오</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">에디파이어 W820NB Plus (2025) ANC 헤드폰</h3>
+              <p class="card-feat">블루투스 6.1과 LDAC, 88시간 재생을 담은 오버이어 ANC 헤드폰이에요.</p>
+              <div class="card-price">
+                <span class="sale usd">$45.10</span>
+              </div>
+              <div class="card-krw">약 6만원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/340/">
+            <div class="thumb has-img" style="--cr:14,154,167">
+              <img class="thumb-img" src="assets/products/t/340.webp" alt="에디파이어 MP85 휴대용 블루투스 스피커 (블루투스 스피커 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">340</span>
+              <span class="cat">카메라·오디오</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">에디파이어 MP85 휴대용 블루투스 스피커</h3>
+              <p class="card-feat">방수에 70g 경량, 스테레오 페어링까지 되는 휴대용 블루투스 스피커예요.</p>
+              <div class="card-price">
+                <span class="sale usd">$13.76</span>
+              </div>
+              <div class="card-krw">약 1만 8천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/339/">
+            <div class="thumb has-img" style="--cr:123,91,245">
+              <img class="thumb-img" src="assets/products/t/339.webp" alt="오리코 USB 3.0 7포트 알루미늄 허브 (USB-C 허브 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">339</span>
+              <span class="cat">테크·가젯</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">오리코 USB 3.0 7포트 알루미늄 허브</h3>
+              <p class="card-feat">12V 어댑터로 안정적으로 7개 포트를 쓰는 산업용 USB 3.0 분배기예요.</p>
+              <div class="card-price">
+                <span class="sale usd">$22.00</span>
+              </div>
+              <div class="card-krw">약 2만 10천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/338/">
+            <div class="thumb has-img" style="--cr:233,161,27">
+              <img class="thumb-img" src="assets/products/t/338.webp" alt="오리코 케이블랩 65W GaN 여행용 멀티탭 (멀티탭 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">338</span>
+              <span class="cat">충전·전원</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">오리코 케이블랩 65W GaN 여행용 멀티탭</h3>
+              <p class="card-feat">AC 2구와 USB 2구, Type-C 2구에 65W PD 고속 충전을 담은 케이블 일체형 멀티탭이에요.</p>
+              <div class="card-price">
+                <span class="sale usd">$23.84</span>
+              </div>
+              <div class="card-krw">약 3만 2천원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a class="card-link" href="p/337/">
+            <div class="thumb has-img" style="--cr:123,91,245">
+              <img class="thumb-img" src="assets/products/t/337.webp" alt="오리코 4포트 USB 3.2 허브 (USB-C 허브 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async">
+              <span class="num">337</span>
+              <span class="cat">테크·가젯</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">오리코 4포트 USB 3.2 허브</h3>
+              <p class="card-feat">USB-A와 USB-C로 쓰고 5Gbps·10Gbps 옵션을 고르는 멀티 USB 허브예요.</p>
+              <div class="card-price">
+                <span class="sale usd">$7.16</span>
+              </div>
+              <div class="card-krw">약 9,600원</div>
+              <span class="card-vb">사양·영상 확인</span>
+              <span class="card-cta">자세히 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+        </div>
+<!-- home-fallback:end -->
+    </div>
     <div class="empty" id="empty" hidden>
       <span class="empty-ico" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5 5"/></svg>
