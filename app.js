@@ -23,7 +23,7 @@
         en.target.classList.add('is-visible');
         revealIO.unobserve(en.target);
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
     els.forEach((el) => revealIO.observe(el));
   }
 

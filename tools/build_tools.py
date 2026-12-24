@@ -1545,6 +1545,12 @@ def build_charger_match() -> None:
 def main() -> None:
     build_salecalendar()
     build_charger_match()
+    # 대표 이미지·관련 링크 카드·썸네일 (2026-12-24 시안성 고도화)
+    import related
+    for slug in ("salecalendar", "charger-match"):
+        p = ROOT / slug / "index.html"
+        if p.exists():
+            related.apply_visuals_to_file(p)
     print("Generated /salecalendar/ and /charger-match/")
 
 

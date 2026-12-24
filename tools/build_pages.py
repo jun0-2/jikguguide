@@ -24,6 +24,7 @@ from site_data import (AFFILIATE_DISCLOSURE, BY_CAT, BY_N, CATS, CODES, CONSENT,
                        buyer_notes, compare_for, detail_for, esc, krw_text, price_note_html, price_points, sale_usd,
                        verification_badge, videos_for)
 import alt_text
+import related
 
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS_PATH = ROOT / "data" / "products.json"
@@ -48,7 +49,7 @@ UI_JS = """<script>
       en.target.classList.add('is-visible');
       io.unobserve(en.target);
     });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
   els.forEach(function (e) { io.observe(e); });
 })();
 </script>"""
@@ -711,6 +712,7 @@ def main() -> None:
         detail_html = detail_sections(p)
         videos_html = videos_section(p)
         compare_html = compare_section(p)
+        relate_html = related.related_hub_for_product(cat_id, product_brand(p), "../../")
         sticky_html = (
             '<div class="sticky-buy" role="complementary" aria-label="알리 현재가 확인">'
             f'<p class="sb-note">{esc(AFFILIATE_DISCLOSURE)}</p>'
@@ -839,6 +841,7 @@ def main() -> None:
   {detail_html}
   {videos_html}
   {compare_html}
+  {relate_html}
 
   <h2 class="sec-title reveal">같은 '{esc(cat_label)}' 추천 제품</h2>
   <section class="rel-grid reveal">{rel_cards}</section>
@@ -993,11 +996,31 @@ def main() -> None:
                 + f'>{esc(label)} →</a>'
             )
         links_html = "".join(link_parts)
+        # 답변 안 미니 상품 카드 — 연결된 /p/{n}/ 링크 중 앞의 2개는 실물 사진 카드로도 보여 준다
+        prod_cards = []
+        seen_pn: set[int] = set()
+        for lk in qi.get("links", []):
+            mm = re.match(r"^/p/(\d+)/$", str(lk.get("href", "")))
+            if not mm:
+                continue
+            pn = int(mm.group(1))
+            if pn in BY_N and pn not in seen_pn and len(prod_cards) < 2:
+                seen_pn.add(pn)
+                prod_cards.append(related.qna_product_card(pn, "../"))
+        prods_html = f'<div class="qna-prods">{"".join(prod_cards)}</div>' if prod_cards else ""
+        cat_img, cat_alt = related.QNA_CATEGORY_IMG.get(q_cat, ("", ""))
+        cat_img = qi.get("image") or cat_img
+        cat_alt = qi.get("imageAlt") or cat_alt
+        cat_img_html = (
+            f'<img class="qna-cat-img" src="../{esc(cat_img)}" alt="{esc(cat_alt)}" loading="lazy" decoding="async">'
+            if cat_img else ""
+        )
         qna_cards_html.append(
             f'<article class="qna-card" id="{esc(qi.get("id", ""))}" data-cat="{esc(q_cat)}">'
-            f'<div class="qna-meta"><span class="qna-cat">{esc(q_cat)}</span><time datetime="{esc(q_date)}">{esc(q_date)}</time></div>'
+            f'<div class="qna-meta"><span class="qna-meta-left">{cat_img_html}<span class="qna-cat">{esc(q_cat)}</span></span><time datetime="{esc(q_date)}">{esc(q_date)}</time></div>'
             f'<h3 class="qna-q">Q. {esc(q_txt)}</h3>'
             f'<p class="qna-a">{esc(a_txt)}</p>'
+            + prods_html
             + (f'<div class="qna-links">{links_html}</div>' if links_html else "")
             + "</article>"
         )
@@ -1012,6 +1035,7 @@ def main() -> None:
     qna_cat_chips = '<button type="button" class="cat-chip active" data-filter="all">전체</button>' + "".join(
         f'<button type="button" class="cat-chip" data-filter="{esc(c)}">{esc(c)}</button>' for c in qna_cats
     )
+    related_qna_html = related.related_hub("/qna/", "../", heading="함께 보면 좋은 도구·가이드")
     qna_count = len(qna_items)
     qna_cat_count = len(qna_cats)
     qna_updated = qna_data.get("updated", today)
@@ -1189,6 +1213,8 @@ def main() -> None:
     <p class="qna-result" id="qna-result" aria-live="polite"></p>
   </div>
   <section class="qna-list reveal" id="qna-list">{''.join(qna_cards_html)}<div class="qna-empty" id="qna-empty">검색 조건에 맞는 Q&amp;A가 없습니다. 다른 검색어를 입력하거나 ‘전체’를 눌러 주세요.</div></section>
+
+  {related_qna_html}
 
   <footer class="seo-foot">
     ※ 이 페이지의 추천 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>

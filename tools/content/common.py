@@ -179,7 +179,7 @@ def foot(up: str) -> str:
         en.target.classList.add('is-visible');
         io.unobserve(en.target);
       }});
-    }}, {{ rootMargin: '0px 0px -6% 0px', threshold: 0.06 }});
+    }}, {{ rootMargin: '0px 0px -6% 0px', threshold: 0 }});
     els.forEach(function (e) {{ io.observe(e); }});
   }})();
   </script>

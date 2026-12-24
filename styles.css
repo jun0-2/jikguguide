@@ -2015,3 +2015,79 @@ button { cursor: pointer; }
   .deal-table td small { margin-top: 2px; }
 }
 .deal-codes .coupon-note{margin:0;font-size:12.5px;line-height:1.6;color:#6b7280;}
+
+/* ==========================================================================
+   2026-12-24 시안성 고도화 — 대표 이미지 · 인라인 도해 · 관련 링크 카드 · 썸네일
+   ========================================================================== */
+.doc-hero{margin:0 0 18px;border-radius:18px;overflow:hidden;background:#f3f4f6;border:1px solid var(--line,#e5e7eb);box-shadow:0 20px 46px -34px rgba(20,22,27,.55);}
+.doc-hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;}
+@media (min-width:560px){ .doc-hero{border-radius:22px;} }
+
+.doc-figure{margin:4px 0 18px;}
+.doc-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line,#e5e7eb);background:#f3f4f6;}
+.doc-figure figcaption{margin-top:7px;font-size:11.5px;line-height:1.55;color:var(--muted,#6b7280);}
+
+/* 인라인 관련 제품 스트립 */
+.inline-prods{margin:2px 0 18px;padding:13px 13px 14px;border:1px solid var(--line,#e5e7eb);border-radius:14px;background:#fafbfc;}
+.inline-prods-h{margin:0 0 10px !important;font-size:12.5px;font-weight:800;color:var(--ink,#111827);letter-spacing:-.02em;}
+.inline-prods-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+@media (min-width:620px){ .inline-prods-grid{grid-template-columns:repeat(4,minmax(0,1fr));} }
+.inline-prod{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line,#e5e7eb);border-radius:11px;overflow:hidden;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.inline-prod:hover{transform:translateY(-2px);border-color:#d5d8de;box-shadow:0 14px 28px -22px rgba(20,22,27,.5);}
+.inline-prod img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#f3f4f6;}
+.inline-prod-txt{display:block;padding:7px 8px 8px;}
+.inline-prod-txt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.35;font-weight:800;color:var(--ink,#111827) !important;letter-spacing:-.02em;text-decoration:none;}
+.inline-prod-txt small{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:var(--red,#E52528);}
+.article-body a.inline-prod{text-decoration:none;font-weight:inherit;color:inherit;}
+
+/* 관련 허브 카드 (함께 보면 좋은) */
+.related-hub{margin-top:22px;}
+.related-hub .doc-h2{margin-bottom:10px;}
+.related-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+@media (min-width:560px){ .related-grid{grid-template-columns:1fr 1fr;} }
+.related-card{display:flex;align-items:center;gap:11px;padding:9px 11px 9px 9px;background:#fff;border:1px solid var(--line,#e5e7eb);border-radius:14px;box-shadow:var(--shadow-sm);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.related-card:hover{transform:translateY(-2px);border-color:#d5d8de;box-shadow:var(--shadow);}
+.related-thumb{flex:none;width:92px;max-width:34%;aspect-ratio:16/10;border-radius:9px;overflow:hidden;background:#f3f4f6;}
+.related-thumb img{display:block;width:100%;height:100%;object-fit:cover;}
+.related-body{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.related-kicker{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--red,#E52528);}
+.related-body b{font-size:13px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:var(--ink,#111827);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.related-body small{font-size:11px;line-height:1.45;color:var(--muted,#6b7280);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.article-body .related-card{text-decoration:none;}
+
+/* 허브·가이드 목록 카드 썸네일 */
+.guide-card,.hub-card{padding:0;overflow:hidden;gap:0;}
+.guide-thumb,.hub-thumb,.brand-thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#f3f4f6;}
+.guide-body,.hub-body,.brand-body{display:flex;flex-direction:column;gap:7px;padding:13px 15px 15px;flex:1 1 auto;min-width:0;}
+.hub-card .hub-meta{margin-top:auto;}
+.brand-card .brand-body{gap:8px;}
+.guide-card > .guide-body .guide-tag{align-self:flex-start;}
+
+/* link-card 안의 작은 썸네일 */
+.link-thumb{flex:none;width:76px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--bg-soft,#f3f4f6);}
+.link-thumb img{display:block;width:100%;height:100%;object-fit:cover;}
+.link-card:has(.link-thumb){align-items:center;}
+
+/* Q&A 카드 — 카테고리 그림 + 관련 상품 미니 카드 */
+.qna-cat-img{flex:none;width:38px;height:38px;border-radius:10px;object-fit:cover;background:#f3f4f6;margin-right:9px;}
+.qna-meta-left{display:flex;align-items:center;min-width:0;}
+.qna-prods{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.qna-prod{display:flex;align-items:center;gap:9px;padding:6px 11px 6px 6px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;text-decoration:none;min-width:0;max-width:100%;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;}
+.qna-prod:hover{border-color:#fca5a5;transform:translateY(-1px);box-shadow:0 12px 24px -20px rgba(20,22,27,.5);}
+.qna-prod img{flex:none;width:46px;height:46px;border-radius:9px;object-fit:cover;background:#f3f4f6;}
+.qna-prod span{display:flex;flex-direction:column;min-width:0;}
+.qna-prod b{font-size:12.5px;font-weight:800;color:#111827;line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:210px;}
+.qna-prod small{font-size:11px;font-weight:700;color:#E52528;}
+.qna-prod .qna-prod-go{font-size:10.5px;font-weight:700;color:#9ca3af;margin-left:4px;}
+
+@media (prefers-reduced-motion: reduce){
+  .related-card,.inline-prod,.qna-prod{transition:none !important;}
+  .related-card:hover,.inline-prod:hover,.qna-prod:hover{transform:none !important;}
+}
+
+/* 링크 카드 썸네일이 들어가도 모바일에서 가로 넘침이 없도록 그리드 아이템 최소 폭 허용 */
+.tool-grid > *{min-width:0;}
+.link-card{min-width:0;max-width:100%;}
+.link-card .link-txt{overflow:hidden;}
+.link-card .link-txt b{overflow-wrap:anywhere;}
+@media (max-width:420px){ .link-thumb{width:64px;} }

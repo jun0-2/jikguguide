@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE / "content"))
 import brands  # noqa: E402
 import curations  # noqa: E402
 import magazine  # noqa: E402
+import related  # noqa: E402
 
 
 def css_version() -> str:
@@ -53,6 +54,11 @@ def rebuild(verbose: bool = True) -> list[str]:
     urls += brands.build()
     urls += curations.build()
     urls += magazine.build()
+    # 2026-12-24 시안성 고도화 — 대표 이미지 · 목록 썸네일 · 관련 링크 카드
+    for u in urls:
+        f = ROOT / u / "index.html"
+        if f.exists():
+            related.apply_visuals_to_file(f)
     apply_css_version()
     if verbose:
         print(f"Generated {len(urls)} content pages (css v{css_version()}):")
