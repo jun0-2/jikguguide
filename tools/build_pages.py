@@ -225,6 +225,96 @@ CAT_TO_GPC = {
 }
 GPC_CODESET = "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt"
 
+# 생활·조명(living)은 이름·특징 키워드로 Google Product Taxonomy 를 세분한다.
+# 경로는 모두 Google Product Taxonomy(en-US)에 실제로 있는 노드다.
+LIVING_GPC_DEFAULT = "Home & Garden > Household Supplies"
+LIVING_GPC_RULES = [
+    (r"프로젝터|빔 ?프로젝터", "Electronics > Video > Projectors"),
+    (r"물총|장난감|돋보기", "Home & Garden > Household Supplies"),
+    (r"칫솔|구강세정기|면도기|클리퍼|트리머|드라이어|마사지|제모|코털", "Health & Beauty > Personal Care"),
+    (r"에어프라이어|전기포트|커피|저울|그라인더|텀블러|보온병|정수기|디스펜서|주방|믹서|블렌더", "Home & Garden > Kitchen & Dining"),
+    # 가전 규칙을 조명보다 먼저 본다 — "LED 디스플레이 선풍기"처럼 LED 표기가 있어도 가전이 우선
+    (r"다리미|청소기|가습기|제습기|선풍기|공기청정기|스팀|건조기|침구", "Home & Garden > Household Appliances"),
+    (r"무드등|조명|램프|랜턴|스탠드|LED|캔들|야간등|(?<!그린)라이트", "Home & Garden > Lighting"),
+]
+
+
+def gpc_category(p: dict) -> str:
+    """제품 하나의 Google Product Taxonomy 경로. living 은 키워드로 세분한다."""
+    if p.get("cat") != "living":
+        return CAT_TO_GPC.get(p.get("cat"), "Electronics")
+    text = f"{p.get('name', '')} {p.get('nameEn', '')} {p.get('feature', '')}"
+    for pattern, path in LIVING_GPC_RULES:
+        if re.search(pattern, text):
+            return path
+    return LIVING_GPC_DEFAULT
+
+
+DESC_MAX = 158
+
+
+def _sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.!?])\s+", (text or "").strip()) if s]
+
+
+def product_desc(p: dict, krw_str: str) -> str:
+    """메타 description — 158자 이내로 핵심 문구와 가격 요약이 자연스럽게 들어가게 조정한다.
+
+    앞에서부터 가장 정보가 많은 조합(영문명 포함·전체 특징·할인코드 안내)을 고르고,
+    넘치면 영문명 → 둘째 문장 → 할인코드 안내 순으로 덜어 낸다.
+    """
+    name = p["name"]
+    en = (p.get("nameEn") or "").strip()
+    feat = (p.get("feature") or "").strip()
+    if not feat:
+        feat = f"{CATS.get(p.get('cat'), '테크·가젯')} 직구 추천 제품"
+    heads = [f"{name} ({en})" if en else name, name]
+    sents = _sentences(feat) or [feat]
+    feats = [feat] + ([sents[0]] if len(sents) > 1 else [])
+    price = f"참고가 {krw_str} (가격 확인일 {PRICE_CHECKED})."
+    cta = " 알리 할인코드와 현재 판매가 확인."
+    tails = [price + cta, price]
+    for head in heads:
+        for f in feats:
+            for tail in tails:
+                s = f"{head} — {f} {tail}"
+                # 검증은 HTML 속성에 들어간 뒤(&amp; 등 엔티티 포함) 길이로 한다
+                if len(esc(s)) <= DESC_MAX:
+                    return s
+    # 마지막 수단: 첫 문장을 낱말 경계에서 줄여 …로 마무리
+    f, head = sents[0], name
+    for tail in tails:
+        budget = DESC_MAX - len(esc(f"{head} — ")) - 1 - len(esc(tail)) - 1
+        if budget < 12:
+            continue
+        ft = f[:budget].rstrip()
+        if len(ft) < len(f):
+            cut = max(ft.rfind(" "), ft.rfind(","), ft.rfind("·"))
+            if cut > budget * 0.5:
+                ft = ft[:cut].rstrip()
+            ft = ft.rstrip(",·、") + "…"
+        s = f"{head} — {ft} {tail}"
+        if len(esc(s)) <= DESC_MAX:
+            return s
+    return f"{name} — {price}"[:DESC_MAX]
+
+
+def product_title(p: dict) -> str:
+    """제품 페이지 <title> — 60자 이내. 긴 제품명은 꼬리말을 짧게 바꾸거나 낱말 경계에서 줄인다."""
+    name = p["name"]
+    pid = p["id"]
+    for suffix in (" 알리 직구 현재가·핵심 요약 | 직구가이드 #", " 알리 현재가·핵심 요약 | 직구가이드 #", " 알리 현재가 요약 | 직구가이드 #"):
+        t = f"{name}{suffix}{pid}"
+        if len(t) <= 60:
+            return t
+    tail = f" | 직구가이드 #{pid}"
+    budget = 60 - len(tail)
+    nm = name[:budget].rstrip()
+    cut = nm.rfind(" ")
+    if cut > budget * 0.5:
+        nm = nm[:cut].rstrip()
+    return nm + tail
+
 # 제품명(국문·영문)에서 브랜드를 판별하는 규칙. 앞에 있는 규칙이 우선한다.
 BRAND_PATTERNS = [
     # 국문 표기 브랜드
@@ -701,7 +791,8 @@ def main() -> None:
             if pr_parts
             else ""
         )
-        desc = f"{name} ({name_en}) — {feat} 참고가 {krw_str} (가격 확인일 {PRICE_CHECKED}). 알리익스프레스 할인코드와 현재 판매가 확인 링크를 한눈에 확인하세요."
+        desc = product_desc(p, krw_str)
+        page_title = product_title(p)
         # 단톡방·커뮤니티 공유용 문구
         share_line = f"[직구가이드] {name} — {krw_str} 특가 & 할인코드 모아보기 👉 {canonical}"
         share_text = f"{krw_str} · {feat}"
@@ -734,7 +825,7 @@ def main() -> None:
             f'알리 현재가 확인 <span class="sb-price">{esc(krw_str)}</span></a></div>'
         )
 
-        gpc_path = CAT_TO_GPC.get(cat_id, "Electronics")
+        gpc_path = gpc_category(p)
         ld_json = json.dumps(
             {
                 "@context": "https://schema.org",
@@ -789,9 +880,10 @@ def main() -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{esc(name)} 알리 직구 현재가·핵심 요약 | 직구가이드 #{esc(pid)}</title>
+<title>{esc(page_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#E52528">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
@@ -800,10 +892,26 @@ def main() -> None:
 <meta property="og:title" content="{esc(name)} | 직구가이드 #{esc(pid)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{esc(img_abs)}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="{img_w}">
+<meta property="og:image:height" content="{img_h}">
+<meta property="og:image:alt" content="{esc(name)} | 직구가이드 #{esc(pid)}">
 <meta property="og:site_name" content="직구가이드">
+<meta property="og:locale" content="ko_KR">
 <meta property="product:price:amount" content="{esc(sale_usd(sale))}">
 <meta property="product:price:currency" content="USD">
-<link rel="icon" href="../../assets/favicon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(name)} | 직구가이드 #{esc(pid)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{esc(img_abs)}">
+<meta name="twitter:image:alt" content="{esc(name)} | 직구가이드 #{esc(pid)}">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="../../styles.css">
 {ga_snippet()}
 <script type="application/ld+json">{ld_json}</script>
@@ -925,6 +1033,7 @@ def main() -> None:
 <title>알리익스프레스 {esc(cat_label)} 추천 모음 ({len(items)}종) | 직구가이드</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#E52528">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
@@ -932,8 +1041,25 @@ def main() -> None:
 <meta property="og:url" content="{canonical}">
 <meta property="og:title" content="알리 {esc(cat_label)} 추천 {len(items)}종 | 직구가이드">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="https://jikguguide.com/assets/logo.png">
-<link rel="icon" href="../../assets/favicon.png">
+<meta property="og:image" content="https://jikguguide.com/assets/og-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="직구가이드 — 알리익스프레스 검증 추천제품 {COUNT}개·할인코드·관부가세 계산기">
+<meta property="og:site_name" content="직구가이드">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="알리 {esc(cat_label)} 추천 {len(items)}종 | 직구가이드">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="https://jikguguide.com/assets/og-home.jpg">
+<meta name="twitter:image:alt" content="직구가이드 — 알리익스프레스 검증 추천제품 {COUNT}개·할인코드·관부가세 계산기">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="../../styles.css">
 {ga_snippet()}
 <script type="application/ld+json">{ld_json}</script>
@@ -1138,6 +1264,7 @@ def main() -> None:
 <title>알리 직구 Q&amp;A — 관세·통관·할인코드·배송 자주 묻는 질문 | 직구가이드</title>
 <meta name="description" content="알리익스프레스 직구 자주 묻는 질문 {qna_count}건 — 면세 한도·관세 계산기, 개인통관고유부호, 향수 면세, 전파인증, 천원마트·Choice 무료배송, DCC 차단, 무료반품·분쟁, 통관조회, 해외 사이즈와 제품 추천 요청·문의 폼을 한 페이지에 정리했습니다.">
 <meta name="theme-color" content="#E52528">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="canonical" href="https://jikguguide.com/qna/">
 <link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
@@ -1145,8 +1272,25 @@ def main() -> None:
 <meta property="og:url" content="https://jikguguide.com/qna/">
 <meta property="og:title" content="알리 직구 Q&amp;A · 제품 추천·문의·협업 &amp; 자주 묻는 질문 | 직구가이드">
 <meta property="og:description" content="면세 한도·개인통관고유부호·전파인증·무료배송·DCC·무료반품·통관조회·사이즈까지, 알리 직구 자주 묻는 질문 {qna_count}건과 제품 추천 요청·협업 제안 폼.">
-<meta property="og:image" content="https://jikguguide.com/assets/logo.png">
-<link rel="icon" href="../assets/favicon.png">
+<meta property="og:image" content="https://jikguguide.com/assets/og-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="직구가이드 — 알리익스프레스 검증 추천제품 {COUNT}개·할인코드·관부가세 계산기">
+<meta property="og:site_name" content="직구가이드">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="알리 직구 Q&amp;A · 제품 추천·문의·협업 &amp; 자주 묻는 질문 | 직구가이드">
+<meta name="twitter:description" content="면세 한도·개인통관고유부호·전파인증·무료배송·DCC·무료반품·통관조회·사이즈까지, 알리 직구 자주 묻는 질문 {qna_count}건과 제품 추천 요청·협업 제안 폼.">
+<meta name="twitter:image" content="https://jikguguide.com/assets/og-home.jpg">
+<meta name="twitter:image:alt" content="직구가이드 — 알리익스프레스 검증 추천제품 {COUNT}개·할인코드·관부가세 계산기">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="../styles.css">
 {ga_snippet()}
 <script type="application/ld+json">{qna_ld}</script>
@@ -1353,6 +1497,15 @@ def main() -> None:
     qna_dir = ROOT / "qna"
     qna_dir.mkdir(parents=True, exist_ok=True)
     (qna_dir / "index.html").write_text(qna_html, encoding="utf-8")
+
+    try:
+        import seo_extras
+
+        seo_extras.write_404(products, cats)
+        seo_extras.sync_home_fallback(products, cats)
+        print("Generated /404.html · home static fallback synced")
+    except Exception as exc:
+        print(f"seo extras skipped: {exc}")
 
     print(f"제품 페이지 {len(products)}개, 카테고리 페이지 {len(cats)}개 생성")
 

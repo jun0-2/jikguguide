@@ -122,6 +122,7 @@ def head_block(*, title: str, desc: str, canonical: str, keywords: str, jsonld: 
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#E52528">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="keywords" content="{esc(keywords)}">
 {ga_snippet()}
 <link rel="canonical" href="{canonical}">
@@ -130,15 +131,25 @@ def head_block(*, title: str, desc: str, canonical: str, keywords: str, jsonld: 
 <meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{SITE}/assets/logo.png">
+<meta property="og:image" content="{SITE}/assets/og-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="직구가이드 — 알리익스프레스 검증 추천제품 {COUNT}개·할인코드·관부가세 계산기">
 <meta property="og:site_name" content="직구가이드">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/assets/logo.png">
-<link rel="icon" href="../assets/favicon.png">
-<link rel="apple-touch-icon" href="../assets/logo-256.png">
+<meta name="twitter:image" content="{SITE}/assets/og-home.jpg">
+<meta name="twitter:image:alt" content="직구가이드 — 알리익스프레스 검증 추천제품 {COUNT}개·할인코드·관부가세 계산기">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
 {ld}
@@ -1009,7 +1020,7 @@ def build_charger_match() -> None:
     ]
 
     title = "USB-C PD 충전기·케이블 W수 조합기 — 노트북·스위치·스마트폰 동시 충전 계산 | 직구가이드"
-    desc = "기기(스마트폰·태블릿·닌텐도 스위치·노트북 65W·고성능 노트북 100W+·140W)를 1~3개 고르면 필요한 총 출력(W), 권장 단일 포트 출력, 필요한 케이블(60W 3A / 100W 5A E-Marker / 240W 5A EPR)을 바로 계산하고 등록된 GaN 충전기·케이블을 추천합니다."
+    desc = "기기(스마트폰·태블릿·닌텐도 스위치·노트북 65W·고성능 노트북 100W+·140W)를 1~3개 고르면 필요한 총출력(W)과 케이블(60W 3A·100W 5A·240W EPR)을 바로 계산하고 등록된 GaN 충전기·케이블을 추천합니다."
     keywords = "USB-C PD 충전기 계산기, 충전기 와트 계산, 노트북 충전기 W, 100W 충전기, 140W 충전기, 240W 케이블, E-Marker 케이블, 닌텐도 스위치 충전기, GaN 충전기 추천"
     head = head_block(title=title, desc=desc, canonical=CHARGER_URL, keywords=keywords,
                       jsonld=_charger_jsonld(faqs))

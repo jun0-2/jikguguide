@@ -8,6 +8,11 @@
 3) <head> 에 RSS 피드 링크가 없으면 삽입
 4) share.js 가 없으면 삽입 (GA4 이벤트 공통 수집)
 5) 푸터에 개인정보 처리방침 링크가 없으면 삽입
+6) 전 페이지 파비콘·애플터치아이콘·매니페스트 링크를 루트 절대경로 블록으로 통일
+7) 전 페이지 robots 메타(max-image-preview:large 등) 보강
+8) og:image / twitter:image 를 1200x630 대표 OG 이미지로 승격하고 width·height·alt 보강
+   (제품 상세는 제품 사진과 900x900 크기·제품명 alt)
+9) 제품 수(COUNT)가 바뀌었으면 브랜드 아이콘·OG 이미지를 다시 만든다
 """
 from __future__ import annotations
 
@@ -112,6 +117,192 @@ def ensure_share_js(text: str, prefix: str) -> str:
     if "share.js" in text or "</body>" not in text:
         return text
     return text.replace("</body>", f'<script src="{prefix}share.js" defer></script>\n</body>', 1)
+
+
+def _meta_value(text: str, key: str) -> str:
+    m = re.search(
+        rf'<meta\s+(?:name|property)="{re.escape(key)}"\s+content="([^"]*)"', text
+    )
+    if m:
+        return m.group(1)
+    m = re.search(rf'<meta\s+content="([^"]*)"\s+(?:name|property)="{re.escape(key)}"', text)
+    return m.group(1) if m else ""
+
+
+def ensure_social_meta(text: str) -> str:
+    """twitter:card · og:site_name · og:description 이 빠진 페이지를 기존 메타에서 파생해 채운다(멱등).
+
+    새 정적 페이지가 소셜 메타를 빼먹어도 전 페이지 누락 0을 유지하기 위한 안전망이다.
+    """
+    if "</head>" not in text:
+        return text
+    title_m = re.search(r"<title[^>]*>(.*?)</title>", text, re.S)
+    title = title_m.group(1).strip() if title_m else ""
+    desc = _meta_value(text, "description")
+    og_title = _meta_value(text, "og:title") or title
+    og_desc = _meta_value(text, "og:description") or desc
+    og_image = _meta_value(text, "og:image") or f"{SITE}/assets/og-home.jpg"
+    add: list[str] = []
+    if "og:description" not in text and og_desc:
+        add.append(f'<meta property="og:description" content="{og_desc}">')
+    if "og:site_name" not in text:
+        add.append('<meta property="og:site_name" content="직구가이드">')
+    if "twitter:card" not in text:
+        add += [
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:title" content="{og_title}">',
+            f'<meta name="twitter:description" content="{og_desc}">',
+            f'<meta name="twitter:image" content="{og_image}">',
+        ]
+    if not add:
+        return text
+    block = "\n".join(add)
+    for anchor in (r'(<meta property="og:image"[^>]*>)', r'(<meta property="og:title"[^>]*>)'):
+        m = re.search(anchor, text)
+        if m:
+            return text[: m.end()] + "\n" + block + text[m.end():]
+    return text.replace("</head>", block + "\n</head>", 1)
+
+
+# ---------------------------------------------------------------- 브랜드/SEO 메타 (2026-12-25)
+# 파비콘·매니페스트는 루트 절대경로 한 벌로 통일한다. 구글이 홈이 아닌 하위 페이지를
+# 크롤할 때도 같은 아이콘을 읽고, 네이버·다음·카카오톡 미리보기도 같은 파일을 쓴다.
+ICON_LINKS = [
+    '<link rel="shortcut icon" href="/favicon.ico">',
+    '<link rel="icon" href="/favicon.ico" sizes="any">',
+    '<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">',
+    '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">',
+    '<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">',
+    '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">',
+    '<link rel="manifest" href="/site.webmanifest">',
+]
+ICON_BLOCK = "\n".join(ICON_LINKS)
+ICON_TAG_RE = re.compile(
+    r'[ \t]*<link\b[^>]*\brel="(?:shortcut icon|icon|apple-touch-icon(?:-precomposed)?|manifest)"[^>]*>[ \t]*\n?',
+    re.I,
+)
+ROBOTS_META = '<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">'
+OG_BRAND_PATH = "/assets/og-home.jpg"
+OG_BRAND_URL = f"{SITE}{OG_BRAND_PATH}"
+OG_BRAND_ALT = f"직구가이드 — 알리익스프레스 검증 추천제품 {COUNT}개·할인코드·관부가세 계산기"
+
+
+def ensure_icons(text: str) -> str:
+    """전 페이지 <head> 의 아이콘·매니페스트 링크를 루트 절대경로 ICON_BLOCK 하나로 통일한다(멱등)."""
+    if "</head>" not in text or ICON_BLOCK in text:
+        return text
+    text = ICON_TAG_RE.sub("", text)
+    if '<link rel="stylesheet"' in text:
+        return text.replace('<link rel="stylesheet"', ICON_BLOCK + '\n<link rel="stylesheet"', 1)
+    return text.replace("</head>", ICON_BLOCK + "\n</head>", 1)
+
+
+def ensure_robots_meta(text: str) -> str:
+    """검색 결과 큰 이미지 미리보기·긴 스니펫을 허용하는 robots 메타를 넣는다.
+
+    404.html 처럼 이미 noindex robots 메타가 있는 페이지는 건드리지 않는다.
+    """
+    if "</head>" not in text or '<meta name="robots"' in text:
+        return text
+    m = re.search(r'(<meta name="description"[^>]*>)', text)
+    if m:
+        return text[: m.end()] + "\n" + ROBOTS_META + text[m.end():]
+    m = re.search(r'(<meta charset="utf-8">)', text)
+    if m:
+        return text[: m.end()] + "\n" + ROBOTS_META + text[m.end():]
+    return text.replace("</head>", ROBOTS_META + "\n</head>", 1)
+
+
+def _strip_meta(text: str, attr: str, key: str) -> str:
+    return re.sub(rf'[ \t]*<meta\s+{attr}="{re.escape(key)}"[^>]*>[ \t]*\n?', "", text)
+
+
+_IMG_DIM_CACHE: dict[str, tuple[int, int] | None] = {}
+
+
+def _local_image_size(url: str) -> tuple[int, int] | None:
+    """사이트 안의 이미지 URL → 실제 픽셀 크기(제품 사진은 900·800 등이 섞여 있다)."""
+    path = url[len(SITE):] if url.startswith(SITE) else url
+    path = path.split("?")[0]
+    if path in _IMG_DIM_CACHE:
+        return _IMG_DIM_CACHE[path]
+    size: tuple[int, int] | None = None
+    try:
+        from PIL import Image
+        with Image.open(ROOT / path.lstrip("/")) as im:
+            size = im.size
+    except Exception:
+        size = None
+    _IMG_DIM_CACHE[path] = size
+    return size
+
+
+def _title_of(text: str) -> str:
+    m = re.search(r"<title[^>]*>(.*?)</title>", text, re.S)
+    return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+
+
+def ensure_brand_og(text: str) -> str:
+    """og:image·twitter:image 에 크기·종류·alt 를 붙이고, 로고(96px)를 쓰던 허브 페이지는
+    1200x630 대표 OG 이미지로 승격한다. 제품 상세는 제품 사진(900x900)을 유지한다(멱등)."""
+    if "</head>" not in text:
+        return text
+    og_img = _meta_value(text, "og:image")
+    if not og_img:
+        return text
+
+    if og_img.startswith("/"):
+        abs_img = SITE + og_img
+        text = re.sub(
+            r'(<meta\s+property="og:image"\s+content=")' + re.escape(og_img) + '(")',
+            lambda m: m.group(1) + abs_img + m.group(2), text, count=1,
+        )
+        og_img = abs_img
+
+    base = og_img.split("?")[0].lower()
+    if base.endswith("/assets/logo.png") or base.endswith("/assets/og-home.jpg"):
+        for attr, key in (("property", "og:image"), ("name", "twitter:image")):
+            text = re.sub(
+                rf'(<meta\s+{attr}="{key}"\s+content=")[^"]*(")',
+                lambda m: m.group(1) + OG_BRAND_URL + m.group(2), text, count=1,
+            )
+        og_img = OG_BRAND_URL
+        mtype, width, height, alt = "image/jpeg", "1200", "630", OG_BRAND_ALT
+    elif "/assets/products/" in og_img:
+        mtype = "image/jpeg"
+        size = _local_image_size(og_img)
+        width, height = (str(size[0]), str(size[1])) if size else ("900", "900")
+        alt = _meta_value(text, "og:title") or _title_of(text)
+    else:
+        mtype = (
+            "image/webp" if base.endswith(".webp") else
+            "image/png" if base.endswith(".png") else
+            "image/jpeg" if base.endswith((".jpg", ".jpeg")) else ""
+        )
+        width = height = ""
+        alt = _meta_value(text, "og:title") or _title_of(text)
+    alt = html.escape(alt, quote=True)
+
+    for key in ("og:image:type", "og:image:width", "og:image:height", "og:image:alt"):
+        text = _strip_meta(text, "property", key)
+    text = _strip_meta(text, "name", "twitter:image:alt")
+
+    extra = []
+    if mtype:
+        extra.append(f'<meta property="og:image:type" content="{mtype}">')
+    if width:
+        extra.append(f'<meta property="og:image:width" content="{width}">')
+    if height:
+        extra.append(f'<meta property="og:image:height" content="{height}">')
+    if alt:
+        extra.append(f'<meta property="og:image:alt" content="{alt}">')
+    m = re.search(r'<meta\s+property="og:image"\s+content="[^"]*"\s*/?>', text)
+    if m and extra:
+        text = text[: m.end()] + "\n" + "\n".join(extra) + text[m.end():]
+    tm = re.search(r'<meta\s+name="twitter:image"\s+content="[^"]*"\s*/?>', text)
+    if tm and alt:
+        text = text[: tm.end()] + f'\n<meta name="twitter:image:alt" content="{alt}">' + text[tm.end():]
+    return text
 
 
 def ensure_privacy_link(text: str, prefix: str) -> str:
@@ -220,6 +411,12 @@ def ensure_doc_logo_alt(text: str, rel_dir: str = "") -> str:
 
 def run(verbose: bool = True) -> dict[str, int]:
     stats = {"files": 0, "counts": 0, "wording": 0, "adsense": 0, "rss": 0, "share": 0, "privacy": 0, "logo_alt": 0}
+    # 제품 수가 바뀌었으면 파비콘·OG 이미지의 "N개" 문구와 매니페스트를 다시 만든다
+    try:
+        import build_brand_assets
+        build_brand_assets.ensure_current()
+    except Exception as e:  # 이미지 도구가 없어도 HTML 정리는 계속한다
+        print(f"finalize: brand asset check skipped ({e})")
     for path in _html_files() + _text_files():
         try:
             text = path.read_text(encoding="utf-8")
@@ -250,6 +447,22 @@ def run(verbose: bool = True) -> dict[str, int]:
             if text != before:
                 stats["adsense"] += 1
             before = text
+            text = ensure_social_meta(text)
+            if text != before:
+                stats["social"] = stats.get("social", 0) + 1
+            before = text
+            text = ensure_icons(text)
+            if text != before:
+                stats["icons"] = stats.get("icons", 0) + 1
+            before = text
+            text = ensure_robots_meta(text)
+            if text != before:
+                stats["robots"] = stats.get("robots", 0) + 1
+            before = text
+            text = ensure_brand_og(text)
+            if text != before:
+                stats["og"] = stats.get("og", 0) + 1
+            before = text
             text = ensure_head_links(text)
             if text != before:
                 stats["rss"] += 1
@@ -268,9 +481,13 @@ def run(verbose: bool = True) -> dict[str, int]:
             path.write_text(text, encoding="utf-8")
             stats["files"] += 1
     if verbose:
+        show = {k: 0 for k in ("files", "counts", "wording", "adsense", "rss", "share", "privacy",
+                               "logo_alt", "social", "icons", "robots", "og")}
+        show.update(stats)
         print(
             "finalize: {files} files updated · counts {counts} · wording {wording} · "
-            "adsense meta {adsense} · rss {rss} · share.js {share} · privacy link {privacy} · logo alt {logo_alt}".format(**stats)
+            "adsense meta {adsense} · rss {rss} · share.js {share} · privacy link {privacy} · "
+            "logo alt {logo_alt} · icons {icons} · robots {robots} · og {og}".format(**show)
         )
     return stats
 

@@ -89,6 +89,7 @@ def head(*, title: str, desc: str, canonical: str, up: str, extra_jsonld: dict, 
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#E52528">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <script>document.documentElement.classList.add('js');</script>
 {kw}<!-- Google tag (gtag.js) -->
 {ga_snippet()}
@@ -98,7 +99,11 @@ def head(*, title: str, desc: str, canonical: str, up: str, extra_jsonld: dict, 
 <meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{SITE}/assets/logo.png">
+<meta property="og:image" content="{SITE}/assets/og-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="직구가이드 — 알리익스프레스 검증 추천제품 {COUNT}개·할인코드·관부가세 계산기">
 <meta property="og:site_name" content="직구가이드">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="{published}T09:00:00+09:00">
@@ -106,9 +111,15 @@ def head(*, title: str, desc: str, canonical: str, up: str, extra_jsonld: dict, 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/assets/logo.png">
-<link rel="icon" href="{up}assets/favicon.png">
-<link rel="apple-touch-icon" href="{up}assets/logo-256.png">
+<meta name="twitter:image" content="{SITE}/assets/og-home.jpg">
+<meta name="twitter:image:alt" content="직구가이드 — 알리익스프레스 검증 추천제품 {COUNT}개·할인코드·관부가세 계산기">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="{up}styles.css?v=20261217">
 <script type="application/ld+json">{ld}</script>
 </head>

@@ -1,0 +1,26 @@
+{
+  "name": "직구가이드",
+  "short_name": "직구가이드",
+  "description": "알리익스프레스 검증 추천제품 352개와 이달의 할인코드, 관부가세 계산기·통관조회·사이즈표를 한곳에 모은 직구 허브",
+  "lang": "ko-KR",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#E52528",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/brand-logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

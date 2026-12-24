@@ -608,7 +608,7 @@ def render_gan_chargers() -> None:
     ]
 
     body = f"""{head(
-        title="100W 이상 GaN 고속충전기·충전 스테이션 비교 TOP 5 — 포트·PD 3.1·한국형 플러그 | 직구가이드",
+        title="100W 이상 GaN 고속충전기 비교 TOP 5 — 포트·PD 3.1·한국형 플러그 | 직구가이드",
         desc="100W 이상 GaN 고속충전기 5종을 포트 구성·PD 3.1·한국형 플러그·실측가·평점으로 비교했습니다. 유그린 100W 6포트, 베이스어스 100W, 140W 디스플레이 충전기, 550W·380W 충전 스테이션.",
         canonical=url,
         up=up,
@@ -724,7 +724,7 @@ def render_retro_handheld() -> None:
     ]
 
     body = f"""{head(
-        title="레트로 휴대용 게임기 비교 — 레트로이드 포켓 6 · 앤버닉 RG DS Plus · RG SP · 아야네오 | 직구가이드",
+        title="레트로 휴대용 게임기 비교 — 레트로이드 포켓 6 · 앤버닉 · 아야네오 | 직구가이드",
         desc="직구가이드에 등록된 휴대용 게임기 4종을 화면 크기·성격·실측가·알리 평점으로 비교했습니다. 레트로이드 포켓 6(5.5인치 AMOLED), 앤버닉 RG DS Plus(4.3인치 듀얼 스크린), 앤버닉 RG SP(3.4인치 폴더형), 아야네오 포켓 어드밴스(3.5인치 GBA 스타일).",
         canonical=url,
         up=up,
@@ -848,7 +848,7 @@ def render_minipc_cpu() -> None:
     ]
 
     body = f"""{head(
-        title="미니PC CPU별 비교 — 인텔 N95·N150·펜티엄 7505 vs 라이젠 7430U·6600H·H255·i9-10980HK | 직구가이드",
+        title="미니PC CPU별 비교 — 인텔 N95·N150·펜티엄 vs 라이젠·i9 | 직구가이드",
         desc="직구가이드에 등록된 미니PC 11종을 CPU 계열별로 비교했습니다. N95·N150·펜티엄 7505, 라이젠 7430U·6600H·H255, i9-10980HK, i3-4030U의 코어·용도·실측가·구매 체크포인트를 정리.",
         canonical=url,
         up=up,

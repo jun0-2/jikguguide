@@ -1,0 +1,18 @@
+{
+  "count": 352,
+  "ogImage": "/assets/og-home.jpg",
+  "ogImageUrl": "https://jikguguide.com/assets/og-home.jpg",
+  "ogWidth": 1200,
+  "ogHeight": 630,
+  "ogAlt": "직구가이드 — 알리익스프레스 검증 추천제품 352개·할인코드·관부가세 계산기",
+  "files": [
+    "favicon-48x48.png",
+    "favicon-96x96.png",
+    "favicon-192x192.png",
+    "favicon.ico",
+    "apple-touch-icon.png",
+    "assets/brand-logo-512.png",
+    "assets/og-home.jpg",
+    "site.webmanifest"
+  ]
+}

@@ -143,14 +143,33 @@ def build() -> Path:
 <title>개인정보 처리방침 | 직구가이드</title>
 <meta name="description" content="직구가이드(jikguguide.com)의 개인정보 수집 항목·목적·보유기간·동의 거부 권리, 쿠키와 접속 통계, 제휴 고지 및 문의처를 안내합니다.">
 <meta name="theme-color" content="#E52528">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="canonical" href="https://jikguguide.com/privacy/">
 <link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jikguguide.com/privacy/">
 <meta property="og:title" content="개인정보 처리방침 | 직구가이드">
-<meta property="og:image" content="https://jikguguide.com/assets/logo.png">
-<link rel="icon" href="../assets/favicon.png">
+<meta property="og:description" content="직구가이드(jikguguide.com)의 개인정보 수집 항목·목적·보유기간·동의 거부 권리, 쿠키와 접속 통계, 제휴 고지 및 문의처를 안내합니다.">
+<meta property="og:image" content="https://jikguguide.com/assets/og-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="직구가이드 — 알리익스프레스 검증 추천제품 {COUNT}개·할인코드·관부가세 계산기">
+<meta property="og:site_name" content="직구가이드">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="개인정보 처리방침 | 직구가이드">
+<meta name="twitter:description" content="직구가이드(jikguguide.com)의 개인정보 수집 항목·목적·보유기간·동의 거부 권리, 쿠키와 접속 통계, 제휴 고지 및 문의처를 안내합니다.">
+<meta name="twitter:image" content="https://jikguguide.com/assets/og-home.jpg">
+<meta name="twitter:image:alt" content="직구가이드 — 알리익스프레스 검증 추천제품 {COUNT}개·할인코드·관부가세 계산기">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="../styles.css">
 <meta name="google-adsense-account" content="ca-pub-3271996001342132">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
