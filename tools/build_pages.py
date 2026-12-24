@@ -25,6 +25,7 @@ from site_data import (AFFILIATE_DISCLOSURE, BY_CAT, BY_N, CATS, CODES, CONSENT,
                        verification_badge, videos_for)
 import alt_text
 import related
+import thumbs
 
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS_PATH = ROOT / "data" / "products.json"
@@ -59,7 +60,7 @@ PAGE_CSS = """
   .seo-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line,#e5e7eb);background:var(--surface,#fff);}
   .seo-brand{font-weight:800;font-size:17px;color:var(--ink,#111827);text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
   .seo-brand img{width:24px;height:24px;border-radius:6px;}
-  .seo-back{font-size:13px;font-weight:600;color:#E52528;text-decoration:none;}
+  .seo-back{font-size:13px;font-weight:600;color:#B81C1F;text-decoration:none;}
   .crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:#6b7280;margin-bottom:16px;}
   .crumb a{color:#6b7280;text-decoration:none;}
   .crumb a:hover{text-decoration:underline;}
@@ -67,7 +68,7 @@ PAGE_CSS = """
   @media(min-width:680px){.prod-hero{grid-template-columns:320px 1fr;padding:24px;}}
   .prod-img{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#f3f4f6;display:flex;align-items:center;justify-content:center;}
   .prod-img img{width:100%;height:100%;object-fit:cover;display:block;}
-  .prod-badge{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#fef2f2;color:#E52528;margin-bottom:10px;}
+  .prod-badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#fef2f2;color:#B81C1F;margin-bottom:10px;}
   .prod-title{margin:0 0 6px;font-size:22px;line-height:1.3;font-weight:800;color:#111827;}
   .prod-en{margin:0 0 12px;font-size:13px;color:#6b7280;}
   .prod-feat{margin:0 0 16px;font-size:15px;line-height:1.55;color:#374151;}
@@ -75,18 +76,18 @@ PAGE_CSS = """
   .prod-price-krw{font-size:22px;font-weight:800;color:#E52528;}
   .prod-price-usd{font-size:14px;font-weight:600;color:#6b7280;}
   .prod-rate{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:-8px 0 16px;font-size:13px;font-weight:700;color:#6b7280;}
-  .prod-rate .pr-star{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;background:#fff7e6;color:#996a00;font-weight:800;font-variant-numeric:tabular-nums;}
+  .prod-rate .pr-star{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;background:#fff7e6;color:#7A5200;font-weight:800;font-variant-numeric:tabular-nums;}
   .prod-rate .pr-sold{color:#374151;font-variant-numeric:tabular-nums;}
-  .prod-rate .pr-note{font-weight:600;font-size:11.5px;color:#9ca3af;}
+  .prod-rate .pr-note{font-weight:600;font-size:12px;color:#5C6776;}
   .cta-buy{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:12px;background:#E52528;color:#fff;font-size:16px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(229,37,40,.25);}
   .cta-buy:hover{background:#c81e21;}
   .coupon-box{margin-top:16px;border:1px dashed #fca5a5;background:#fff5f5;border-radius:12px;padding:12px 14px;}
   .coupon-head{font-size:12.5px;font-weight:700;color:#b91c1c;margin-bottom:8px;}
   .coupon-box .cd-badge{width:100%;margin-bottom:10px;}
-  .coupon-note{margin:0;font-size:11.5px;line-height:1.55;color:#9f1719;}
+  .coupon-note{margin:0;font-size:12px;line-height:1.55;color:#9f1719;}
   .coupon-grid{display:flex;flex-wrap:wrap;gap:8px;}
   .coupon-chip{border:1px solid #fecaca;background:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:#111827;}
-  .coupon-chip code{font-weight:800;color:#E52528;}
+  .coupon-chip code{font-weight:800;color:#B81C1F;}
   .sec-title{margin:28px 0 12px;font-size:17px;font-weight:800;color:#111827;}
   .rel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
   @media(min-width:680px){.rel-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
@@ -94,7 +95,7 @@ PAGE_CSS = """
   .rel-card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f3f4f6;}
   .rel-body{padding:10px;}
   .rel-name{font-size:13px;font-weight:700;line-height:1.35;margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-  .rel-price{font-size:12.5px;font-weight:700;color:#E52528;}
+  .rel-price{font-size:12.5px;font-weight:700;color:#B81C1F;}
   .seo-foot{margin-top:36px;padding-top:18px;border-top:1px solid #e5e7eb;font-size:12px;color:#6b7280;line-height:1.6;}
   .cat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
   .cat-chip{padding:7px 12px;border-radius:999px;border:1px solid #e5e7eb;background:#fff;font-size:12.5px;font-weight:600;color:#374151;text-decoration:none;}
@@ -103,7 +104,7 @@ PAGE_CSS = """
   .cta-duty:hover{border-color:#E52528;color:#E52528;}
   .tool-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;}
   .tool-links a{color:#374151;text-decoration:underline;text-underline-offset:3px;}
-  .tool-links a:hover{color:#E52528;}
+  .tool-links a:hover{color:#B81C1F;}
   .prod-hero{transition:box-shadow .35s cubic-bezier(0.22,1,0.36,1);}
   .prod-hero:hover{box-shadow:0 22px 48px -34px rgba(20,22,27,.45);}
   .rel-card{transition:transform .35s cubic-bezier(0.22,1,0.36,1),box-shadow .35s cubic-bezier(0.22,1,0.36,1),border-color .25s ease;}
@@ -120,13 +121,13 @@ PAGE_CSS = """
   .coupon-chip{transition:background-color .2s ease,border-color .2s ease,transform .2s ease;}
   .coupon-chip:hover{transform:translateY(-1px);border-color:#E52528;}
   /* 검증 배지 */
-  .vbadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;vertical-align:middle;}
+  .vbadge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;vertical-align:middle;}
   .vbadge svg{width:11px;height:11px;flex:0 0 auto;}
   .vbadge--spec{background:#f3f4f6;color:#4b5563;border:1px solid #e5e7eb;}
   .vbadge--used{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;}
   .hero-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px;}
   /* 가격 확인일 */
-  .price-checked{margin:6px 0 0;font-size:11.5px;font-weight:600;color:#9ca3af;}
+  .price-checked{margin:6px 0 0;font-size:12px;font-weight:600;color:#5C6776;}
   .price-checked time{font-variant-numeric:tabular-nums;}
   /* 상세 영역 */
   .detail-sec{margin-top:8px;}
@@ -139,7 +140,7 @@ PAGE_CSS = """
   .dblock li+li{margin-top:4px;}
   .dblock--pros{border-left:3px solid #10b981;}
   .dblock--cons{border-left:3px solid #f59e0b;}
-  .dempty{margin:0;font-size:13px;color:#9ca3af;}
+  .dempty{margin:0;font-size:13px;color:#5C6776;}
   .dtable{width:100%;border-collapse:collapse;font-size:13px;}
   .dtable th,.dtable td{text-align:left;padding:7px 8px;border-bottom:1px solid #f1f2f4;}
   .dtable th{color:#6b7280;font-weight:700;white-space:nowrap;}
@@ -153,21 +154,21 @@ PAGE_CSS = """
   .vid-play{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#E52528;color:#fff;flex:0 0 auto;}
   .vid-play svg{width:14px;height:14px;}
   .vid-title{font-size:13px;font-weight:700;line-height:1.4;}
-  .vid-sub{display:block;font-size:11.5px;color:#9ca3af;font-weight:600;margin-top:2px;}
+  .vid-sub{display:block;font-size:12px;color:#5C6776;font-weight:600;margin-top:2px;}
   .cmp-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;}
-  .cmp-table th{background:#f9fafb;font-size:11.5px;color:#6b7280;text-align:left;padding:9px 10px;white-space:nowrap;}
+  .cmp-table th{background:#f9fafb;font-size:12px;color:#6b7280;text-align:left;padding:9px 10px;white-space:nowrap;}
   .cmp-table td{padding:10px;border-top:1px solid #f1f2f4;vertical-align:middle;}
   .cmp-table .cmp-cur{background:#fff5f5;font-weight:800;color:#b91c1c;}
   .cmp-name{font-weight:700;color:#111827;text-decoration:none;}
-  .cmp-name:hover{color:#E52528;}
-  .cmp-price{font-weight:800;color:#E52528;white-space:nowrap;}
+  .cmp-name:hover{color:#B81C1F;}
+  .cmp-price{font-weight:800;color:#B81C1F;white-space:nowrap;}
   /* 모바일 하단 고정 CTA */
   .sticky-buy{display:none;}
   @media(max-width:768px){
     .sticky-buy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;flex-direction:column;gap:6px;
       padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);
       border-top:1px solid #e5e7eb;box-shadow:0 -6px 20px -14px rgba(20,22,27,.5);backdrop-filter:blur(8px);}
-    .sticky-buy .sb-note{margin:0;font-size:10.5px;line-height:1.3;color:#6b7280;text-align:center;}
+    .sticky-buy .sb-note{margin:0;font-size:12px;line-height:1.3;color:#6b7280;text-align:center;}
     .sticky-buy .sb-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 16px;border-radius:12px;
       background:#E52528;color:#fff;font-size:15px;font-weight:800;text-decoration:none;}
     .sticky-buy .sb-price{font-weight:700;font-size:12.5px;color:#fff;opacity:.92;}
@@ -181,11 +182,11 @@ PAGE_CSS = """
   .privacy-box dd{margin:0;}
   .consent-row{display:flex;align-items:flex-start;gap:9px;margin-top:12px;font-size:13px;font-weight:700;color:#111827;}
   .consent-row input{width:18px;height:18px;margin:1px 0 0;flex:0 0 auto;accent-color:#E52528;}
-  .consent-row a{color:#E52528;text-decoration:underline;text-underline-offset:2px;}
+  .consent-row a{color:#B81C1F;text-decoration:underline;text-underline-offset:2px;}
   .consent-warn{display:none;margin:6px 0 0;font-size:12.5px;font-weight:700;color:#b91c1c;}
   .consent-warn.show{display:block;}
   /* 구매 전 주의 배지 */
-  .wbadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;line-height:1.25;padding:3px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap;}
+  .wbadge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;line-height:1.25;padding:3px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap;}
   .wbadge--stock{background:#fee2e2;color:#b91c1c;border-color:#fecaca;}
   .wbadge--shipfee{background:#fff7ed;color:#c2410c;border-color:#fed7aa;}
   .wbadge--plug{background:#eef2ff;color:#4338ca;border-color:#c7d2fe;}
@@ -193,7 +194,7 @@ PAGE_CSS = """
   .wbadge--delay{background:#fef3c7;color:#92400e;border-color:#fde68a;}
   .wbadge--agg{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
   .rel-notes{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px;}
-  .rel-notes .wbadge{font-size:10px;padding:2px 6px;}
+  .rel-notes .wbadge{font-size:12px;padding:2px 6px;}
   /* 실측 가격 히스토리 */
   .ph-card{margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;}
   .ph-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}
@@ -207,9 +208,9 @@ PAGE_CSS = """
   .ph-line{fill:none;stroke:#E52528;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;}
   .ph-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #E52528;box-sizing:border-box;transform:translate(-50%,-50%);}
   .ph-dot--last{width:13px;height:13px;background:#E52528;}
-  .ph-dates{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:11px;font-weight:600;color:#9ca3af;line-height:1.2;font-variant-numeric:tabular-nums;}
+  .ph-dates{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:12px;font-weight:600;color:#5C6776;line-height:1.2;font-variant-numeric:tabular-nums;}
   .ph-single{margin:10px 0 0;font-size:13px;font-weight:700;color:#374151;line-height:1.55;}
-  .ph-foot{margin:8px 0 0;font-size:11.5px;font-weight:600;color:#9ca3af;line-height:1.5;}
+  .ph-foot{margin:8px 0 0;font-size:12px;font-weight:600;color:#5C6776;line-height:1.5;}
 """
 
 # 사이트 카테고리 → Google Product Taxonomy(영문 표준 경로)
@@ -535,7 +536,7 @@ def rel_card_html(x: dict, up: str = "../") -> str:
     return (
         f'<a class="rel-card" href="{up}{x["n"]}/" data-item-id="{esc(x["id"])}" '
         f'data-item-name="{esc(x["name"])}" data-item-category="{esc(CATS.get(x["cat"], ""))}" data-jg-select>'
-        f'<img src="../../{esc(x.get("img") or "assets/logo.png")}" alt="{esc(alt_text.product_card_alt(x))}" loading="lazy">'
+        f'<img src="{esc(thumbs.thumb_path(x.get("img") or "assets/logo.png", "../../"))}" alt="{esc(alt_text.product_card_alt(x))}" width="400" height="400" loading="lazy" decoding="async">'
         f'<div class="rel-body"><div class="rel-name">#{esc(x["id"])} {esc(x["name"])}</div>'
         f'{notes_html}'
         f'<div class="rel-price">{esc(price)}</div>'
@@ -665,6 +666,14 @@ def main() -> None:
         krw_str = f"약 {krw:,}원" if krw else (sale or "현재 판매가 확인")
         img_rel = f"../../{p['img']}" if p.get("img") else "../../assets/logo.png"
         img_abs = f"https://jikguguide.com/{p['img']}" if p.get("img") else "https://jikguguide.com/assets/logo.png"
+        img_w, img_h = 900, 900
+        if p.get("img"):
+            try:
+                from PIL import Image as _PILImage
+                with _PILImage.open(ROOT / p["img"]) as _im:
+                    img_w, img_h = _im.size
+            except Exception:
+                pass
         canonical = f"https://jikguguide.com/p/{n}/"
         page_logo_alt = alt_text.logo_alt(f"{name} 알리익스프레스 직구 페이지")
         # 알리 상품 페이지에서 실제 확인한 평점·판매량만 표기 (확인 안 된 제품은 비워 둠)
@@ -797,11 +806,12 @@ def main() -> None:
 <style>{PAGE_CSS}</style>
 </head>
 <body data-jg-item-id="{esc(pid)}" data-jg-item-name="{esc(name)}" data-jg-item-category="{esc(cat_label)}" data-jg-placement="product_page">
+<a class="skip" href="#main">본문으로 바로가기</a>
 <header class="seo-nav">
-  <a class="seo-brand" href="../../"><img src="../../assets/logo.png" alt="{esc(page_logo_alt)}">직구가이드</a>
+  <a class="seo-brand" href="../../"><img src="../../assets/logo.png" alt="{esc(page_logo_alt)}" width="24" height="24">직구가이드</a>
   <a class="seo-back" href="../../">전체 {total}개 보기 →</a>
 </header>
-<main class="seo-wrap">
+<main id="main" class="seo-wrap">
   <nav class="crumb" aria-label="경로">
     <a href="../../">홈</a> ›
     <a href="../../c/{esc(cat_id)}/">{esc(cat_label)}</a> ›
@@ -810,7 +820,7 @@ def main() -> None:
 
   <section class="prod-hero reveal">
     <div class="prod-img">
-      <img src="{esc(img_rel)}" alt="{esc(alt_text.product_main_alt(p))}">
+      <img src="{esc(img_rel)}" alt="{esc(alt_text.product_main_alt(p))}" width="{img_w}" height="{img_h}" decoding="async" fetchpriority="high">
     </div>
     <div>
       <div class="hero-badges">
@@ -924,11 +934,12 @@ def main() -> None:
 <style>{PAGE_CSS}</style>
 </head>
 <body>
+<a class="skip" href="#main">본문으로 바로가기</a>
 <header class="seo-nav">
-  <a class="seo-brand" href="../../"><img src="../../assets/logo.png" alt="{esc(cat_logo_alt)}">직구가이드</a>
+  <a class="seo-brand" href="../../"><img src="../../assets/logo.png" alt="{esc(cat_logo_alt)}" width="24" height="24">직구가이드</a>
   <a class="seo-back" href="../../">전체 검색으로 →</a>
 </header>
-<main class="seo-wrap">
+<main id="main" class="seo-wrap">
   <nav class="crumb" aria-label="경로">
     <a href="../../">홈</a> › <span>{esc(cat_label)}</span>
   </nav>
@@ -1012,7 +1023,7 @@ def main() -> None:
         cat_img = qi.get("image") or cat_img
         cat_alt = qi.get("imageAlt") or cat_alt
         cat_img_html = (
-            f'<img class="qna-cat-img" src="../{esc(cat_img)}" alt="{esc(cat_alt)}" loading="lazy" decoding="async">'
+            f'<img class="qna-cat-img" src="../{esc(cat_img)}" alt="{esc(cat_alt)}" width="38" height="38" loading="lazy" decoding="async">'
             if cat_img else ""
         )
         qna_cards_html.append(
@@ -1087,24 +1098,24 @@ def main() -> None:
   .qna-done{display:none;margin-top:14px;padding:14px 16px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:14px;line-height:1.5;}
   .qna-done.show{display:block;}
   .qna-alt{font-size:12px;color:#6b7280;margin-top:4px;}
-  .qna-alt a{color:#E52528;font-weight:600;}
+  .qna-alt a{color:#B81C1F;font-weight:600;}
   .qna-list{display:grid;gap:14px;}
   .qna-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px;box-shadow:0 1px 6px rgba(0,0,0,.03);}
   .qna-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#6b7280;margin-bottom:8px;}
-  .qna-cat{display:inline-block;padding:3px 9px;border-radius:999px;background:#fef2f2;color:#E52528;font-weight:700;}
+  .qna-cat{display:inline-block;padding:3px 9px;border-radius:999px;background:#fef2f2;color:#B81C1F;font-weight:700;}
   .qna-q{margin:0 0 8px;font-size:16px;line-height:1.4;font-weight:800;color:#111827;}
   .qna-a{margin:0;font-size:14.5px;line-height:1.65;color:#374151;}
   .qna-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
   .qna-link{display:inline-flex;align-items:center;padding:6px 11px;border-radius:8px;background:#f3f4f6;color:#111827;font-size:12.5px;font-weight:700;text-decoration:none;}
   .qna-link:hover{background:#fee2e2;color:#b91c1c;}
-  .qna-updated{margin:-6px 0 14px;font-size:12px;font-weight:600;color:#9ca3af;}
+  .qna-updated{margin:-6px 0 14px;font-size:12px;font-weight:600;color:#5C6776;}
   .qna-tools{margin-bottom:16px;}
   .qna-tools .cat-chips{margin-bottom:10px;}
   .qna-search{position:relative;margin-bottom:12px;}
   .qna-search input{width:100%;box-sizing:border-box;padding:12px 70px 12px 40px;border:1px solid #d1d5db;border-radius:12px;font-size:14.5px;font-family:inherit;background:#fff;color:#111827;}
   .qna-search input::-webkit-search-cancel-button{display:none;}
   .qna-search input:focus{outline:none;border-color:#E52528;box-shadow:0 0 0 3px rgba(229,37,40,.12);}
-  .qna-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#9ca3af;pointer-events:none;}
+  .qna-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#5C6776;pointer-events:none;}
   .qna-search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#f3f4f6;color:#374151;font-size:12px;font-weight:700;border-radius:8px;padding:7px 10px;cursor:pointer;}
   .qna-search-clear:hover{background:#fee2e2;color:#b91c1c;}
   .qna-result{margin:0;font-size:12.5px;font-weight:600;color:#6b7280;}
@@ -1136,11 +1147,12 @@ def main() -> None:
 <style>{qna_css}</style>
 </head>
 <body>
+<a class="skip" href="#main">본문으로 바로가기</a>
 <header class="seo-nav">
-  <a class="seo-brand" href="../"><img src="../assets/logo.png" alt="{esc(alt_text.logo_alt(alt_text.hub_topic('qna')))}">직구가이드</a>
+  <a class="seo-brand" href="../"><img src="../assets/logo.png" alt="{esc(alt_text.logo_alt(alt_text.hub_topic('qna')))}" width="24" height="24">직구가이드</a>
   <a class="seo-back" href="../">전체 {total}개 보기 →</a>
 </header>
-<main class="seo-wrap">
+<main id="main" class="seo-wrap">
   <nav class="crumb" aria-label="경로">
     <a href="../">홈</a> › <span>문의 · Q&amp;A</span>
   </nav>

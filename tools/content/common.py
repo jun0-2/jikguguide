@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from site_data import (AFFILIATE_DISCLOSURE, COUNT, PRICE_CHECKED, PRICE_NOTE,  # noqa: E402
                        price_note_html, verification_badge)
 import alt_text  # noqa: E402
+import thumbs  # noqa: E402
 PRODUCTS_PATH = ROOT / "data" / "products.json"
 CODES_PATH = ROOT / "data" / "codes.json"
 GA_ID = "G-YHLMG7GFSZ"
@@ -128,7 +129,7 @@ def nav(up: str, active: str = "", topic: str = "") -> str:
     return f"""
 <header class="doc-nav">
   <div class="wrap doc-nav-in">
-    <a class="doc-brand" href="{up}"><img src="{up}assets/logo.png" alt="{esc(logo_alt)}">직구가이드</a>
+    <a class="doc-brand" href="{up}"><img src="{up}assets/logo.png" alt="{esc(logo_alt)}" width="28" height="28">직구가이드</a>
     <nav class="doc-links" aria-label="콘텐츠 바로가기">
 {chr(10).join(links)}
     </nav>
@@ -188,14 +189,14 @@ def foot(up: str) -> str:
 
 def pick_card(p: dict, up: str, note: str = "", delay: int = 0, brand_slug: str = "") -> str:
     """제품 카드 — 사진, 번호, 이름, 참고가, 상세(/p/n/) + 알리 구매(s.click) 두 링크."""
-    img = f"{up}{p['img']}" if p.get("img") else f"{up}assets/logo.png"
+    img = thumbs.thumb_path(p['img'], up) if p.get("img") else f"{up}assets/logo.png"
     note_html = f'<p class="pick-note">{note}</p>' if note else ""
     img_alt = alt_text.brand_card_alt(p, brand_slug) if brand_slug else alt_text.product_card_alt(p)
     return (
         f'<article class="pick-card reveal" style="--d:{delay}ms" data-item-id="{esc(p["id"])}" '
         f'data-item-name="{esc(p["name"])}" data-item-category="{esc(CATS.get(p["cat"], ""))}" '
         f'data-item-list-name="content_grid" data-placement="content_grid">\n'
-        f'  <a class="pick-img" href="{up}p/{p["n"]}/"><img src="{esc(img)}" alt="{esc(img_alt)}" loading="lazy" decoding="async"></a>\n'
+        f'  <a class="pick-img" href="{up}p/{p["n"]}/"><img src="{esc(img)}" alt="{esc(img_alt)}" width="400" height="400" loading="lazy" decoding="async"></a>\n'
         f'  <div class="pick-body">\n'
         f'    <span class="pick-no">#{esc(p["id"])} · {esc(CATS.get(p["cat"], ""))}</span>\n'
         f'    <a class="pick-name" href="{up}p/{p["n"]}/">{esc(p["name"])}</a>\n'

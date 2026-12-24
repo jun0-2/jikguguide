@@ -16,6 +16,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+import thumbs  # noqa: E402  (카드용 경량 썸네일 경로 헬퍼)
+
 _DATA = json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))
 PRODUCTS = _DATA["products"]
 BY_N = {p["n"]: p for p in PRODUCTS}
@@ -455,14 +457,14 @@ def product_mini_card(n: int, prefix: str, cls: str = "inline-prod") -> str:
     p = BY_N.get(n)
     if not p:
         return ""
-    img = f"{prefix}{p.get('img') or 'assets/logo.png'}"
+    img = thumbs.thumb_path(p.get("img") or "assets/logo.png", prefix)
     price = f"약 {p['krw']:,}원" if p.get("krw") else (p.get("sale") or "가격 확인")
     import alt_text  # noqa: E402
 
     alt = alt_text.product_card_alt(p)
     return (
         f'<a class="{cls}" href="{prefix}p/{n}/">'
-        f'<img src="{esc(img)}" alt="{esc(alt)}" loading="lazy" decoding="async">'
+        f'<img src="{esc(img)}" alt="{esc(alt)}" width="400" height="400" loading="lazy" decoding="async">'
         f'<span class="inline-prod-txt"><b>#{esc(p["id"])} {esc(p["name"])}</b><small>{esc(price)}</small></span></a>'
     )
 
@@ -472,14 +474,14 @@ def qna_product_card(n: int, prefix: str) -> str:
     p = BY_N.get(n)
     if not p:
         return ""
-    img = f"{prefix}{p.get('img') or 'assets/logo.png'}"
+    img = thumbs.thumb_path(p.get("img") or "assets/logo.png", prefix)
     price = f"약 {p['krw']:,}원" if p.get("krw") else (p.get("sale") or "가격 확인")
     import alt_text  # noqa: E402
 
     alt = alt_text.product_card_alt(p)
     return (
         f'<a class="qna-prod" href="{prefix}p/{n}/" data-item-id="{esc(p["id"])}" data-item-name="{esc(p["name"])}">'
-        f'<img src="{esc(img)}" alt="{esc(alt)}" loading="lazy" decoding="async">'
+        f'<img src="{esc(img)}" alt="{esc(alt)}" width="46" height="46" loading="lazy" decoding="async">'
         f'<span><b>#{esc(p["id"])} {esc(p["name"])}</b><small>{esc(price)}</small></span>'
         f'<span class="qna-prod-go">상세 →</span></a>'
     )
@@ -640,7 +642,7 @@ def _thumb_for(target_path: str, prefix: str) -> tuple[str, str] | None:
         p = BY_N.get(int(m.group(1)))
         if p and p.get("img"):
             import alt_text  # noqa: E402
-            return f"{prefix}{p['img']}", alt_text.product_card_alt(p)
+            return thumbs.thumb_path(p['img'], prefix), alt_text.product_card_alt(p)
     return None
 
 

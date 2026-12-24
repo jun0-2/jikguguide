@@ -27,6 +27,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import alt_text
+import thumbs
 from site_data import (AFFILIATE_DISCLOSURE, BY_N, CATS, COUNT, CODES, GA_ID, PRICE_CHECKED, PRODUCTS, SITE,
                        verification_badge)
 
@@ -75,7 +76,7 @@ def doc_nav(active: str) -> str:
     links.append(f'      <a class="doc-link" href="../">제품 {COUNT}개</a>')
     return (
         '<header class="doc-nav">\n  <div class="wrap doc-nav-in">\n'
-        '    <a class="doc-brand" href="../"><img src="../assets/logo.png" alt="%LOGO_ALT%">직구가이드</a>\n'
+        '    <a class="doc-brand" href="../"><img src="../assets/logo.png" alt="%LOGO_ALT%" width="28" height="28">직구가이드</a>\n'
         '    <nav class="doc-links" aria-label="직구 도구">\n'
         + "\n".join(links)
         + "\n    </nav>\n  </div>\n</header>"
@@ -384,7 +385,7 @@ def build_salecalendar() -> None:
     )
 
     page_css = """<style>
-  .sd-flag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:#fee2e2;color:#b91c1c;}
+  .sd-flag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#fee2e2;color:#b91c1c;}
   .sd-flag--ok{background:#ecfdf5;color:#047857;}
   .sd-flag--off{background:#f3f4f6;color:#4b5563;}
   .sd-now-head{padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#fff5f5,#fff);border:1px solid #fecaca;margin:10px 0 16px;}
@@ -392,7 +393,7 @@ def build_salecalendar() -> None:
   .sd-now-period{margin:4px 0 0;font-size:13px;font-weight:700;color:#b91c1c;}
   .sd-left{margin-top:10px;font-size:13px;font-weight:800;color:#111827;}
   .sd-left b{font-variant-numeric:tabular-nums;color:#E52528;}
-  .sd-updated{margin:-4px 0 10px;font-size:12px;font-weight:600;color:#9ca3af;}
+  .sd-updated{margin:-4px 0 10px;font-size:12px;font-weight:600;color:#5C6776;}
   .sd-codes-empty{margin:0;font-size:13px;color:#6b7280;}
   .coupon-grid{display:flex;flex-wrap:wrap;gap:8px;}
   .coupon-chip{border:1px solid #fecaca;background:#fff;border-radius:8px;padding:7px 11px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:#111827;font-family:inherit;transition:transform .2s ease,border-color .2s ease;}
@@ -410,9 +411,9 @@ def build_salecalendar() -> None:
   .sd-month b{display:block;font-size:13px;font-weight:800;color:#111827;margin-bottom:6px;}
   .sd-month.is-now{border-color:#E52528;background:#fff5f5;box-shadow:0 0 0 2px rgba(229,37,40,.08);}
   .sd-tags{display:flex;flex-wrap:wrap;gap:4px;}
-  .sd-tags span{display:inline-block;padding:3px 7px;border-radius:999px;background:#f3f4f6;font-size:10.5px;font-weight:700;color:#4b5563;}
+  .sd-tags span{display:inline-block;padding:3px 7px;border-radius:999px;background:#f3f4f6;font-size:12px;font-weight:700;color:#4b5563;}
   .sd-month.is-now .sd-tags span{background:#fee2e2;color:#b91c1c;}
-  .sd-kind{display:inline-block;padding:3px 8px;border-radius:999px;background:#f3f4f6;font-size:11px;font-weight:700;color:#4b5563;white-space:nowrap;}
+  .sd-kind{display:inline-block;padding:3px 8px;border-radius:999px;background:#f3f4f6;font-size:12px;font-weight:700;color:#4b5563;white-space:nowrap;}
   .sd-kind--ok{background:#ecfdf5;color:#047857;}
   #calendar .doc-table td:first-child, #calendar .doc-table th:first-child{white-space:nowrap;}
   @media(max-width:480px){.doc-links{max-width:100%;}}
@@ -866,7 +867,7 @@ def cable_class(watt: int) -> dict:
 
 
 def _card_html(p: dict, note: str, up: str = "../") -> str:
-    img = f"{up}{p['img']}" if p.get("img") else f"{up}assets/logo.png"
+    img = thumbs.thumb_path(p['img'], up) if p.get("img") else f"{up}assets/logo.png"
     if p.get("krw"):
         price = f"약 {int(p['krw']):,}원"
     else:
@@ -875,7 +876,7 @@ def _card_html(p: dict, note: str, up: str = "../") -> str:
     return (
         f'<article class="pick-card reveal is-visible" data-item-id="{esc(p["id"])}" data-item-name="{esc(p["name"])}" '
         f'data-item-category="{esc(p["catLabel"])}" data-item-list-name="charger_match" data-placement="charger_match">\n'
-        f'  <a class="pick-img" href="{up}p/{p["n"]}/"><img src="{esc(img)}" alt="{esc(p["alt"])}" loading="lazy" decoding="async"></a>\n'
+        f'  <a class="pick-img" href="{up}p/{p["n"]}/"><img src="{esc(img)}" alt="{esc(p["alt"])}" width="400" height="400" loading="lazy" decoding="async"></a>\n'
         f'  <div class="pick-body">\n'
         f'    <span class="pick-no">#{esc(p["id"])} · {esc(p["catLabel"])}</span>\n'
         f'    <a class="pick-name" href="{up}p/{p["n"]}/">{esc(p["name"])}</a>\n'
@@ -1038,10 +1039,10 @@ def build_charger_match() -> None:
   .cm-ports{display:grid;grid-template-columns:1fr;gap:10px;}
   @media(min-width:680px){.cm-ports{grid-template-columns:repeat(3,minmax(0,1fr));}}
   .cm-port{border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;background:#f9fafb;}
-  .cm-port label{display:block;font-size:11.5px;font-weight:800;color:#6b7280;margin-bottom:6px;}
+  .cm-port label{display:block;font-size:12px;font-weight:800;color:#6b7280;margin-bottom:6px;}
   .cm-port select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d1d5db;border-radius:9px;font-size:13.5px;font-family:inherit;background:#fff;color:#111827;}
   .cm-port select:focus{outline:none;border-color:#E52528;box-shadow:0 0 0 3px rgba(229,37,40,.12);}
-  .cm-port .cm-pw{margin:6px 0 0;font-size:11.5px;font-weight:700;color:#b91c1c;}
+  .cm-port .cm-pw{margin:6px 0 0;font-size:12px;font-weight:700;color:#b91c1c;}
   .cm-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
   .cm-preset{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:#374151;cursor:pointer;font-family:inherit;}
   .cm-preset:hover{border-color:#E52528;color:#E52528;}
@@ -1052,7 +1053,7 @@ def build_charger_match() -> None:
   .cm-spec .on{border-color:#E52528;background:#fff5f5;}
   .cm-spec .on b{color:#b91c1c;}
   .cm-result-note{margin:4px 0 8px;font-size:13px;line-height:1.6;color:#374151;}
-  .cm-warn{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;}
+  .cm-warn{margin:8px 0 0;font-size:12px;line-height:1.55;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;}
   @media(max-width:480px){.doc-links{max-width:100%;}}
 </style>"""
 
@@ -1296,7 +1297,7 @@ def build_charger_match() -> None:
   }}
 
   function cardHtml(p, note) {{
-    var img = p.img ? ('../' + p.img) : '../assets/logo.png';
+    var img = p.img ? ('../' + p.img.replace('assets/products/', 'assets/products/t/').replace(/\\.jpg$/, '.webp')) : '../assets/logo.png';
     var price = p.krw ? ('약 ' + Number(p.krw).toLocaleString('ko-KR') + '원') : esc(p.sale || '가격 확인');
     var usd = (p.sale && String(p.sale).charAt(0) === '$') ? '<span class="pick-usd">' + esc(p.sale) + '</span>' : '';
     return '<article class="pick-card reveal is-visible" data-item-id="' + esc(p.id) + '" data-item-name="' + esc(p.name) +

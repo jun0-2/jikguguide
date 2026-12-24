@@ -117,6 +117,23 @@
     };
   }
 
+  /* 입력이 멈춘 뒤 한 번만 실행 (마지막 글자까지 반영) */
+  function debounce(fn, ms) {
+    let timer = 0;
+    const run = (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn(...args), ms);
+    };
+    run.cancel = () => clearTimeout(timer);
+    return run;
+  }
+
+  /* 카드용 경량 썸네일 (assets/products/t/{번호}.webp, tools/build_thumbs.py 생성) */
+  function thumbSrc(img) {
+    if (!img) return img;
+    return String(img).replace('assets/products/', 'assets/products/t/').replace(/\.jpg$/i, '.webp');
+  }
+
   /* ---------------- 데이터 ---------------- */
   async function loadData() {
     const res = await fetch('data/products.json', { cache: 'no-cache' });
@@ -132,15 +149,18 @@
     if (fine && state.priceChecked && fine.textContent.indexOf('가격 확인일') === -1) {
       fine.textContent += ` 가격 확인일: ${state.priceChecked}.`;
     }
+    // 보조 데이터는 서로 기다리지 않고 병렬로 읽는다
+    const [kwRes, ntRes] = await Promise.all([
+      fetch('data/naver_keywords.json', { cache: 'no-cache' }).catch(() => null),
+      fetch('data/product_notes.json', { cache: 'no-cache' }).catch(() => null),
+    ]);
     try {
-      const kw = await fetch('data/naver_keywords.json', { cache: 'no-cache' });
-      state.altKeywords = kw.ok ? await kw.json() : null;
+      state.altKeywords = kwRes && kwRes.ok ? await kwRes.json() : null;
     } catch (e) {
       state.altKeywords = null;
     }
     try {
-      const nt = await fetch('data/product_notes.json', { cache: 'no-cache' });
-      const nd = nt.ok ? await nt.json() : null;
+      const nd = ntRes && ntRes.ok ? await ntRes.json() : null;
       state.notes = (nd && nd.items) || {};
     } catch (e) {
       state.notes = {};
@@ -253,7 +273,7 @@
          aria-label="${esc(p.name)} — 알리익스프레스에서 현재 판매가 확인 (새 창)">
         <div class="thumb${p.img ? ' has-img' : ''}" data-n="${esc(p.id)}" style="--cr:${rgb}">
           ${p.img
-            ? `<img class="thumb-img" src="${esc(p.img)}" alt="${esc(cardAlt(p))}" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-img');this.remove()">`
+            ? `<img class="thumb-img" src="${esc(thumbSrc(p.img))}" alt="${esc(cardAlt(p))}" width="400" height="400" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-img');this.remove()">`
             : ''}
           <span class="num">${esc(p.id)}</span>
           <span class="thumb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>
@@ -318,7 +338,7 @@
       .map((p) => {
         const price = [p.sale, p.krw ? krwText(p.krw) : '', HERO_DEALS[p.n] || ''].filter(Boolean).join(' · ');
         return `<a class="hp-item" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener" data-name="${esc(p.name)}">
-          <span class="hp-thumb">${p.img ? `<img src="${esc(p.img)}" alt="${esc(cardAlt(p))}" loading="lazy" decoding="async">` : ''}</span>
+          <span class="hp-thumb">${p.img ? `<img src="${esc(thumbSrc(p.img))}" alt="${esc(cardAlt(p))}" width="46" height="46" loading="lazy" decoding="async">` : ''}</span>
           <span class="hp-body"><span class="hp-name">${esc(p.name)}</span><span class="hp-price">${esc(price)}</span></span>
           <svg class="hp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>`;
@@ -433,20 +453,24 @@
     const search = $('#search');
     const clear = $('#search-clear');
 
-    const onSearch = throttle(() => {
-      state.q = search.value.trim();
+    const applySearch = () => {
+      const next = search.value.trim();
+      if (next === state.q) return;
+      state.q = next;
       clear.hidden = !state.q;
       apply();
       trackSearch('input');
-    }, 130);
+    };
+    const onSearch = debounce(applySearch, 140);
     search.addEventListener('input', onSearch);
     search.addEventListener('search', onSearch);
     search.addEventListener('change', () => trackSearch('submit'));
     search.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') trackSearch('submit');
+      if (e.key === 'Enter') { onSearch.cancel(); applySearch(); trackSearch('submit'); }
     });
 
     clear.addEventListener('click', () => {
+      onSearch.cancel();
       search.value = '';
       state.q = '';
       clear.hidden = true;
@@ -500,6 +524,7 @@
     });
 
     $('#empty-reset').addEventListener('click', () => {
+      onSearch.cancel();
       search.value = '';
       state.q = '';
       state.cat = 'all';
@@ -697,6 +722,7 @@
         const on = k === idx;
         s.classList.toggle('is-active', on);
         s.setAttribute('aria-hidden', String(!on));
+        if ('inert' in s) s.inert = !on;
         s.querySelectorAll('a, button').forEach((el) => { el.tabIndex = on ? 0 : -1; });
       });
       dots.forEach((d, k) => {
@@ -798,7 +824,7 @@
     const krw = p.krw ? krwText(p.krw) : '';
     return `<a class="rec-card" href="${esc(p.url)}" target="_blank" rel="nofollow sponsored noopener" data-name="${esc(p.name)}" aria-label="${esc(p.name)} — 알리익스프레스 현재 판매가 확인 (새 창)">
       <span class="rec-thumb">
-        ${p.img ? `<img src="${esc(p.img)}" alt="${esc(cardAlt(p))}" loading="lazy" decoding="async">` : ''}
+        ${p.img ? `<img src="${esc(thumbSrc(p.img))}" alt="${esc(cardAlt(p))}" width="400" height="400" loading="lazy" decoding="async">` : ''}
         <span class="rec-badge">${esc(REC_DEALS[p.n] || '인기 추천')}</span>
       </span>
       <span class="rec-body">
@@ -836,6 +862,7 @@
       pageEls.forEach((pg, i) => {
         const on = i === page;
         pg.setAttribute('aria-hidden', String(!on));
+        if ('inert' in pg) pg.inert = !on;
         pg.querySelectorAll('a, button').forEach((el) => { el.tabIndex = on ? 0 : -1; });
       });
       if (curEl) curEl.textContent = String(page + 1);
@@ -873,6 +900,7 @@
       pages.forEach((pg, k) => {
         const on = k === i;
         pg.setAttribute('aria-hidden', String(!on));
+        if ('inert' in pg) pg.inert = !on;
         pg.querySelectorAll('button').forEach((b) => { b.tabIndex = on ? 0 : -1; });
       });
     }
@@ -913,7 +941,9 @@
     initShowcase();
     initTicker();
     try {
-      await loadData();
+      // 제품 데이터와 할인코드는 서로 기다리지 않고 동시에 읽는다
+      const [, codes] = await Promise.all([loadData(), loadCodes()]);
+      state.codes = codes;
     } catch (err) {
       const fileHint = location.protocol === 'file:'
         ? '지금은 파일로 열려 있어 제품 목록(JSON)을 읽을 수 없어요. <code>python3 -m http.server</code>로 열거나 배포된 주소로 접속해 주세요.'
@@ -922,7 +952,6 @@
       console.error(err);
       return;
     }
-    state.codes = await loadCodes();
     renderHeroPanel();
     renderRec();
     renderCodes();

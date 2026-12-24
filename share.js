@@ -638,6 +638,45 @@
     JGTrack.send('view_item', page);
   }
 
+  /* ---------------- UI 보조 (2026-12-24) ----------------
+     · 문서형 페이지 내비: 스크롤 시 그림자, 모바일에서 현재 페이지 링크가 가운데로 오도록
+     · .reveal 안전망: 화면 안에 들어왔는데 IntersectionObserver 가 놓친 섹션이 영영 숨지 않게 */
+  function initUiPolish() {
+    try {
+      var docNav = document.querySelector('.doc-nav');
+      if (docNav) {
+        var onScroll = function () { docNav.classList.toggle('scrolled', (window.pageYOffset || 0) > 4); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        var active = docNav.querySelector('.doc-link.is-active');
+        var links = docNav.querySelector('.doc-links');
+        if (active && links && links.scrollWidth > links.clientWidth + 4 && links.getBoundingClientRect) {
+          var lr = links.getBoundingClientRect();
+          var ar = active.getBoundingClientRect();
+          // 현재 페이지 링크가 화면 밖일 때만 가운데로 (첫 링크가 잘리지 않게)
+          if (ar.left < lr.left + 8 || ar.right > lr.right - 8) {
+            var rel = ar.left - lr.left + links.scrollLeft;
+            var max = links.scrollWidth - links.clientWidth;
+            links.scrollLeft = Math.max(0, Math.min(max, rel - (links.clientWidth - ar.width) / 2));
+          }
+        }
+      }
+      var revealFallback = function () {
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        var els = document.querySelectorAll('.reveal:not(.is-visible)');
+        for (var i = 0; i < els.length; i++) {
+          var r = els[i].getBoundingClientRect();
+          if (r.height && r.top < vh && r.bottom > 0) els[i].classList.add('is-visible');
+        }
+      };
+      window.setTimeout(revealFallback, 900);
+      window.addEventListener('scroll', function () {
+        window.clearTimeout(revealFallback._t);
+        revealFallback._t = window.setTimeout(revealFallback, 140);
+      }, { passive: true });
+    } catch (e) {}
+  }
+
   /* ---------------- 시작 ---------------- */
   function boot() {
     badgeEls = Array.prototype.slice.call(document.querySelectorAll('[data-countdown]'));
@@ -648,6 +687,7 @@
     trackDelegatedClicks();
     watchImpressions();
     trackPageViewItem();
+    initUiPolish();
 
     document.addEventListener('click', function (e) {
       var t = e.target;

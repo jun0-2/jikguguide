@@ -133,6 +133,62 @@ STATIC_LOGO_TOPICS = {
 }
 
 
+def _logo_tag(chunk: str, size: str) -> str:
+    if re.search(r"\bwidth\s*=", chunk):
+        return chunk
+    return re.sub(r'(<img [^>]*?)\s*(/?>)', rf'\1 width="{size}" height="{size}" \2', chunk, count=1)
+
+
+def ensure_logo_dims(text: str) -> str:
+    """doc-brand(28px) · seo-brand(24px) 로고 <img> 에 width/height 를 넣어 레이아웃 이동(CLS)을 막는다."""
+    if "assets/logo.png" not in text:
+        return text
+    text = re.sub(r'(<a class="doc-brand"[^>]*>\s*<img [^>]*assets/logo\.png[^>]*>)',
+                  lambda m: _logo_tag(m.group(1), "28"), text)
+    text = re.sub(r'(<a class="seo-brand"[^>]*>\s*<img [^>]*assets/logo\.png[^>]*>)',
+                  lambda m: _logo_tag(m.group(1), "24"), text)
+    return text
+
+
+_PROD_IMG_RE = re.compile(r"assets/products/(\d{3})\.jpg")
+
+
+def ensure_card_thumb(text: str) -> tuple[str, int]:
+    """카드 안 제품 사진(정적 HTML 에 남아 있는 것)을 경량 썸네일(assets/products/t/NNN.webp)로 바꾸고
+    width/height 를 채운다. 제품 상세 대표 이미지(<div class="prod-img"> 안)는 원본을 유지한다."""
+    if "assets/products/" not in text:
+        return text, 0
+    count = 0
+
+    def swap_img(m: re.Match) -> str:
+        nonlocal count
+        tag = m.group(0)
+        if 'assets/products/t/' in tag or 'width="900"' in tag:
+            return tag
+
+        def repl(mm: re.Match) -> str:
+            nonlocal count
+            stem = mm.group(1)
+            rel = f"assets/products/t/{stem}.webp"
+            if not (ROOT / rel).exists():
+                return mm.group(0)
+            count += 1
+            return f"assets/products/t/{stem}.webp"
+
+        new = _PROD_IMG_RE.sub(repl, tag)
+        if new != tag and not re.search(r"\bwidth\s*=", new):
+            new = re.sub(r"(<img [^>]*?)\s*(/?>)", r'\1 width="400" height="400" \2', new, count=1)
+        return new
+
+    # 제품 상세 대표 이미지는 CSS 클래스로 구분: prod-img 안 img 는 원본 유지
+    parts = re.split(r'(<div class="prod-img">.*?</div>)', text, flags=re.S)
+    for i, part in enumerate(parts):
+        if i % 2 == 1:
+            continue  # prod-img 블록은 그대로
+        parts[i] = re.sub(r"<img [^>]*assets/products/[^>]*>", swap_img, part)
+    return "".join(parts), count
+
+
 def ensure_doc_logo_alt(text: str, rel_dir: str = "") -> str:
     """정적 페이지(doc-brand)의 빈 alt 로고를 페이지 핵심 검색어와 결합한 alt 로 채운다.
 
@@ -182,6 +238,10 @@ def run(verbose: bool = True) -> dict[str, int]:
         if path.suffix == ".html":
             prefix = _rel_prefix(path)
             before = text
+            text, _ct = ensure_card_thumb(text)
+            if _ct:
+                stats["card_thumb"] = stats.get("card_thumb", 0) + 1
+            text = ensure_logo_dims(text)
             text = ensure_doc_logo_alt(text, str(path.relative_to(ROOT).parent).replace("\\", "/"))
             if text != before:
                 stats["logo_alt"] += 1
