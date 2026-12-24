@@ -528,6 +528,7 @@ NOTE_CLASS = {
     "barebone": "wbadge--barebone",
     "delay": "wbadge--delay",
     "review-agg": "wbadge--agg",
+    "cert": "wbadge--delay",
 }
 
 
@@ -816,7 +817,7 @@ def main() -> None:
         detail_html = detail_sections(p)
         videos_html = videos_section(p)
         compare_html = compare_section(p)
-        relate_html = related.related_hub_for_product(cat_id, product_brand(p), "../../")
+        relate_html = related.related_hub_for_product(cat_id, product_brand(p), "../../", p)
         sticky_html = (
             '<div class="sticky-buy" role="complementary" aria-label="알리 현재가 확인">'
             f'<p class="sb-note">{esc(AFFILIATE_DISCLOSURE)}</p>'

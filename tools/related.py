@@ -39,7 +39,7 @@ def esc(s: object) -> str:
 #   alt  : 이미지 대체 텍스트(의미 있는 문장)
 # ---------------------------------------------------------------------------
 PAGES: dict[str, dict] = {
-    # ---- 가이드 16편 ----
+    # ---- 가이드 20편 ----
     "/guide/first-aliexpress/": {
         "tag": "가이드 · 입문", "title": "알리익스프레스 처음 하는 법",
         "desc": "가입·개인통관고유부호·결제·배송 추적까지 7단계",
@@ -135,6 +135,30 @@ PAGES: dict[str, dict] = {
         "desc": "윈도우 정품·초기화·발열·전원 플러그",
         "stem": "cover-guide-mini-pc-windows-check",
         "alt": "GMKtec G3 Ultra 미니PC 실물 제품 사진 — 미니PC 수령 후 확인 대표 이미지",
+    },
+    "/guide/car-accessories-by-model/": {
+        "tag": "가이드 · 자동차", "title": "차종별 자동차 용품 가이드",
+        "desc": "2026 국내 판매 TOP 10 차종별 알리 차량용품 총정리",
+        "stem": "cover-guide-car-accessories-by-model",
+        "alt": "칼린킷 무선 카플레이 어댑터 실물 제품 사진 — 2026 국내 판매 TOP 10 차종별 차량용품 가이드",
+    },
+    "/guide/car-tesla/": {
+        "tag": "가이드 · 테슬라", "title": "테슬라 모델 Y·3 차량용품",
+        "desc": "주니퍼·하이랜드·기존형 구분과 12종 호환 정리",
+        "stem": "cover-guide-car-tesla",
+        "alt": "테슬라 모델 Y 주니퍼 TPE 바닥 매트 실물 제품 사진 — 테슬라 차량용품 가이드",
+    },
+    "/guide/car-hyundai/": {
+        "tag": "가이드 · 현대", "title": "현대차 차종별 차량용품",
+        "desc": "그랜저 GN7·아반떼 CN7·쏘나타 DN8·싼타페 MX5·투싼 NX4",
+        "stem": "cover-guide-car-hyundai",
+        "alt": "현대 그랜저 GN7 가죽 스마트키 케이스 실물 제품 사진 — 현대차 차량용품 가이드",
+    },
+    "/guide/car-kia/": {
+        "tag": "가이드 · 기아", "title": "기아차 차종별 차량용품",
+        "desc": "쏘렌토 MQ4·스포티지 NQ5·카니발 KA4·셀토스 SP2·레이",
+        "stem": "cover-guide-car-kia",
+        "alt": "기아 셀토스 맞춤형 트렁크 매트 실물 제품 사진 — 기아차 차량용품 가이드",
     },
     # ---- 매거진 3편 ----
     "/magazine/mini-pc-n100-n150-ryzen/": {
@@ -280,8 +304,8 @@ PAGES: dict[str, dict] = {
     },
     # ---- 허브 ----
     "/guide/": {
-        "tag": "허브 · 가이드", "title": "직구 초보 가이드 16편",
-        "desc": "가입부터 통관·결제·수령까지 순서대로",
+        "tag": "허브 · 가이드", "title": "직구 초보 가이드 20편",
+        "desc": "가입부터 통관·결제·차량용품까지 순서대로",
         "stem": "cover-guide-first-aliexpress",
         "alt": "스마트폰과 택배 상자 일러스트 — 직구 초보 가이드 모음",
     },
@@ -338,6 +362,10 @@ RELATED: dict[str, list[str]] = {
     "/guide/amazon-taobao-guide/": ["/guide/english-address-forwarder/", "/guide/customs-duty/", "/calculator/", "/tracking/"],
     "/guide/aliexpress-choice-vs-normal/": ["/guide/coupon-refund-tips/", "/guide/aliexpress-coupon-stack/", "/guide/first-aliexpress/", "/magazine/december-aliexpress-sale-strategy/"],
     "/guide/mini-pc-windows-check/": ["/guide/mini-pc-tech-checklist/", "/guide/electronics-import/", "/magazine/mini-pc-n100-n150-ryzen/", "/curations/budget-mini-pc/"],
+    "/guide/car-accessories-by-model/": ["/guide/car-tesla/", "/guide/car-hyundai/", "/guide/car-kia/", "/curations/camping-car-essentials/"],
+    "/guide/car-tesla/": ["/guide/car-accessories-by-model/", "/guide/car-hyundai/", "/guide/car-kia/", "/guide/electronics-import/"],
+    "/guide/car-hyundai/": ["/guide/car-accessories-by-model/", "/guide/car-tesla/", "/guide/car-kia/", "/guide/customs-duty/"],
+    "/guide/car-kia/": ["/guide/car-accessories-by-model/", "/guide/car-tesla/", "/guide/car-hyundai/", "/guide/coupon-refund-tips/"],
     # magazine
     "/magazine/mini-pc-n100-n150-ryzen/": ["/curations/minipc-cpu-compare/", "/curations/budget-mini-pc/", "/guide/mini-pc-tech-checklist/", "/guide/mini-pc-windows-check/"],
     "/magazine/december-aliexpress-sale-strategy/": ["/salecalendar/", "/guide/aliexpress-coupon-stack/", "/guide/coupon-refund-tips/", "/calculator/"],
@@ -345,7 +373,7 @@ RELATED: dict[str, list[str]] = {
     # curations
     "/curations/budget-mini-pc/": ["/magazine/mini-pc-n100-n150-ryzen/", "/guide/mini-pc-tech-checklist/", "/curations/under-200k-mini-pc/", "/calculator/"],
     "/curations/desk-setup-gadgets/": ["/magazine/gan-charger-pd31-guide/", "/curations/gan-100w-chargers/", "/charger-match/", "/guide/electronics-import/"],
-    "/curations/camping-car-essentials/": ["/guide/electronics-import/", "/guide/customs-duty/", "/calculator/", "/tracking/"],
+    "/curations/camping-car-essentials/": ["/guide/car-accessories-by-model/", "/guide/electronics-import/", "/guide/customs-duty/", "/calculator/", "/tracking/"],
     "/curations/under-200k-mini-pc/": ["/curations/budget-mini-pc/", "/magazine/mini-pc-n100-n150-ryzen/", "/guide/mini-pc-tech-checklist/", "/calculator/"],
     "/curations/gan-100w-chargers/": ["/magazine/gan-charger-pd31-guide/", "/charger-match/", "/guide/electronics-import/", "/curations/desk-setup-gadgets/"],
     "/curations/retro-handheld-compare/": ["/guide/electronics-import/", "/guide/mini-pc-tech-checklist/", "/calculator/", "/curations/under-200k-mini-pc/"],
@@ -447,24 +475,35 @@ CAT_RELATED: dict[str, list[str]] = {
     "av": ["/guide/electronics-import/", "/guide/coupon-refund-tips/", "/calculator/", "/curations/desk-setup-gadgets/"],
     "living": ["/guide/customs-duty/", "/guide/electronics-import/", "/guide/coupon-refund-tips/", "/calculator/"],
     "outdoor": ["/curations/camping-car-essentials/", "/guide/electronics-import/", "/calculator/", "/tracking/"],
-    "car": ["/curations/camping-car-essentials/", "/guide/electronics-import/", "/calculator/", "/guide/coupon-refund-tips/"],
+    "car": ["/guide/car-accessories-by-model/", "/curations/camping-car-essentials/", "/guide/electronics-import/", "/calculator/"],
 }
 BRAND_SLUG = {"Xiaomi": "xiaomi", "Baseus": "baseus", "Lenovo": "lenovo", "UGREEN": "ugreen", "ORICO": "orico",
               "Edifier": "edifier", "Naturehike": "naturehike", "GMKtec": "gmktec"}
+# 차종별 차량용품 30종(#353~#382) — products.json 의 carBrand 값으로 브랜드 가이드에 연결
+CAR_BRAND_GUIDE = {
+    "tesla": "/guide/car-tesla/",
+    "hyundai": "/guide/car-hyundai/",
+    "kia": "/guide/car-kia/",
+    "universal": "/guide/car-accessories-by-model/",
+}
 
 
-def related_for_product(cat: str, brand_name: str = "") -> list[str]:
+def related_for_product(cat: str, brand_name: str = "", product: dict | None = None) -> list[str]:
     base = list(CAT_RELATED.get(cat, ["/guide/customs-duty/", "/calculator/", "/guide/coupon-refund-tips/", "/tracking/"]))
     slug = BRAND_SLUG.get(brand_name)
     if slug:
         target = f"/brands/{slug}/"
         if target not in base:
             base[-1] = target
+    car_brand = str((product or {}).get("carBrand") or "").strip().lower()
+    guide = CAR_BRAND_GUIDE.get(car_brand)
+    if guide and guide in PAGES:
+        base = [guide] + [x for x in base if x != guide]
     return base[:4]
 
 
-def related_hub_for_product(cat: str, brand_name: str, prefix: str = "../../") -> str:
-    targets = related_for_product(cat, brand_name)
+def related_hub_for_product(cat: str, brand_name: str, prefix: str = "../../", product: dict | None = None) -> str:
+    targets = related_for_product(cat, brand_name, product)
     cards = "\n    ".join(related_card(t, prefix) for t in targets if t in PAGES)
     return (
         '<section class="related-hub reveal" id="related-guides" aria-labelledby="related-guides-title">\n'
@@ -620,6 +659,47 @@ GUIDE_INLINE: dict[str, list[dict]] = {
         {"before": "3. 발열·소음", "stem": "inline-guide-mini-pc-windows-check-2",
          "alt": "미니PC와 모니터·체크리스트 일러스트 — 미니PC 수령 후 윈도우·발열 확인",
          "caption": "받은 날 개봉 영상과 옵션 대조부터, 윈도우 인증·초기화·발열 테스트를 순서대로."},
+    ],
+    # ---- 자동차·차종별 가이드 4편 (2026-12-25) ----
+    "car-accessories-by-model": [
+        {"before": "4. 안전·녹화·내비", "products": [379, 322, 186, 158],
+         "heading": "전원·충전·커넥티비티 — 무선 카플레이 · Qi2 충전 거치대 · 차량 충전기 · 점프스타터"},
+        {"before": "5. 세차·청소·관리", "products": [82, 29, 229, 25],
+         "heading": "안전·녹화·내비 — 블랙박스 · 룸미러 · 카플레이 HUD"},
+        {"before": "6. 공기·계절·편의", "products": [380, 381, 193, 72],
+         "heading": "세차·청소·관리 — 차량 청소기 · 스노폼 랜스 · 고압 세차건"},
+        {"before": "7. 구매 전 체크리스트", "products": [316, 328, 313, 382],
+         "heading": "공기·계절·편의 — 에어펌프 · 터보 제트팬 · 앞유리 선쉐이드"},
+    ],
+    "car-tesla": [
+        {"before": "3. 모델 Y 기존형", "products": [353, 354, 355, 357, 363, 364],
+         "heading": "모델 Y 주니퍼(2025+) 전용 — 매트 · 선쉐이드 · 보호필름 · 수납 · 머드플랩"},
+        {"before": "4. 모델 3 하이랜드·기존형", "products": [356, 358, 359, 360, 361, 362],
+         "heading": "모델 Y 기존형(2020~2024)과 모델 3 하이랜드 공용 — 수납 · 거치 · 허브"},
+    ],
+    "car-hyundai": [
+        {"before": "3. 아반떼 CN7", "products": [365, 186, 163, 382],
+         "heading": "그랜저 GN7 추천 — 스마트키 케이스 · 차량 충전기 · 블루투스 수신기 · 선쉐이드"},
+        {"before": "4. 쏘나타 DN8", "products": [366, 379, 322, 173],
+         "heading": "아반떼 CN7 추천 — 패들 시프트 커버 · 무선 카플레이 · Qi2 거치대 · 차량 선풍기"},
+        {"before": "5. 싼타페 MX5", "products": [367, 186, 300, 379],
+         "heading": "쏘나타 DN8 추천 — 콘솔 스크린 필름 · 차량 충전기 · 카플레이 모니터 · 무선 카플레이"},
+        {"before": "6. 투싼 NX4", "products": [368, 369, 380, 382],
+         "heading": "싼타페 MX5 추천 — 무선충전 패드 · 컵홀더 인서트 · 차량 청소기 · 선쉐이드"},
+        {"before": "7. 구매 전 체크리스트", "products": [370, 316, 322, 158],
+         "heading": "투싼 NX4 추천 — 콘솔 트레이 · 에어펌프 · Qi2 거치대 · 점프스타터"},
+    ],
+    "car-kia": [
+        {"before": "3. 스포티지 NQ5", "products": [371, 372, 322, 380],
+         "heading": "쏘렌토 MQ4 추천 — 센터 콘솔 수납함 · 무선충전 패드 · Qi2 거치대 · 차량 청소기"},
+        {"before": "4. 카니발 KA4", "products": [373, 374, 379, 382],
+         "heading": "스포티지 NQ5 추천 — 콘솔 트레이 · 히든 암레스트 박스 · 무선 카플레이 · 선쉐이드"},
+        {"before": "5. 셀토스 SP2", "products": [375, 376, 316, 173],
+         "heading": "카니발 KA4 추천 — 센터 콘솔 정리함 · 팔걸이 트레이 · 에어펌프 · 차량 선풍기"},
+        {"before": "6. 레이", "products": [377, 379, 380, 186],
+         "heading": "셀토스 SP2 추천 — 트렁크 매트 · 무선 카플레이 · 차량 청소기 · 차량 충전기"},
+        {"before": "7. 구매 전 체크리스트", "products": [378, 382, 163, 186],
+         "heading": "기아 레이 추천 — LED 실내등 키트 · 선쉐이드 · 블루투스 수신기 · 차량 충전기"},
     ],
 }
 

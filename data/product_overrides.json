@@ -1,6 +1,6 @@
 {
  "_note": "알리 판매 페이지에서 직접 확인한 실측값. build_products.py 가 시트 값을 읽은 뒤 이 파일의 값을 덮어쓴다(시트에 없는 값이라 시트 동기화로 지워지면 안 됨). 여기서 항목을 지우면 다시 시트 값이 쓰인다.",
- "_checkedAt": "2026-12-24",
+ "_checkedAt": "2026-12-25",
  "items": {
   "046": {
    "sale": "$180.05",
@@ -2133,6 +2133,502 @@
    "krw": 617200,
    "note": "2026-12-25 실측: 정상·한국배송 가능(GMKtec 공식 스토어, 긍정 95.5%, 3개, 무료 12/30-01/05). 옵션 No Ram No Storage / UK plug (US/EU 옵션 있음). 원가 ₩771,500. R7 8845HS 8C16T, DDR5 5600, PCIe4.0, WiFi6, BT5.2, Win11 Pro. ★4.7 리뷰 19·82 sold. 수수료 7.0%.",
    "priceCheckedAt": "2026-12-25"
+  },
+  "353": {
+   "name": "YZ 테슬라 모델 Y 주니퍼 TPE 바닥·트렁크 매트 세트",
+   "nameEn": "YZ Tesla Model Y Juniper TPE Floor & Trunk Mat Set",
+   "cat": "car",
+   "sale": "$41.84",
+   "regular": "",
+   "krw": 56100,
+   "url": "https://s.click.aliexpress.com/e/_c4Wc1O7Y",
+   "rating": 4.8,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "tesla",
+   "carModels": [
+    "model-y-juniper",
+    "model-y"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 Floor mat 3PCS. 원가 ₩56,144. ★4.8 리뷰 1,308·10,000+ sold. 배송 무료 12/30-1/5. 테슬라 모델 Y 주니퍼 2025-2027. 기본 옵션 Floor mat 3PCS(₩56,100), 9PCS 풀세트 등 옵션별 가격 상이. 수수료 9.0%."
+  },
+  "354": {
+   "name": "YZ 테슬라 모델 Y·3 그래핀 루프 선쉐이드",
+   "nameEn": "YZ Tesla Model Y/3 Graphene Honeycomb Roof Sunshade",
+   "cat": "car",
+   "sale": "$30.34",
+   "regular": "",
+   "krw": 40683,
+   "url": "https://s.click.aliexpress.com/e/_c4bGmCCa",
+   "rating": 4.8,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "tesla",
+   "carModels": [
+    "model-y-juniper",
+    "model-y",
+    "model-3-highland"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 MY 25-26 2PCS. 원가 ₩46,738. ★4.8 리뷰 1,649·10,000+ sold. 배송 무료 12/30-1/5. 테슬라 모델 Y 주니퍼 2025-2026 / 모델 3 하이랜드 2024-2027. 기본 옵션 MY 25-26 2PCS. 수수료 7.0%."
+  },
+  "355": {
+   "name": "Futhope 테슬라 모델 Y 주니퍼·YL 모니터 강화유리 보호필름 2PCS",
+   "nameEn": "Futhope Tesla Model Y Juniper/YL Tempered Glass Screen Protector 2PCS",
+   "cat": "car",
+   "sale": "$13.05",
+   "regular": "",
+   "krw": 17500,
+   "url": "https://s.click.aliexpress.com/e/_c3p261Z0",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "tesla",
+   "carModels": [
+    "model-y-juniper",
+    "model-y-l"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 2PCS HD. 원가 ₩36,458. ★4.9 리뷰 829·10,000+ sold. 배송 무료 12/29-31. 테슬라 모델 Y 2026 주니퍼 / Model YL 16인치 센터 디스플레이. 기본 옵션 2PCS HD. 수수료 9.0%."
+  },
+  "356": {
+   "name": "YZ 테슬라 모델 3·Y 센터 콘솔 암레스트 숨김 수납함",
+   "nameEn": "YZ Tesla Model 3/Y Center Console Hidden Armrest Organizer",
+   "cat": "car",
+   "sale": "$12.53",
+   "regular": "",
+   "krw": 16800,
+   "url": "https://s.click.aliexpress.com/e/_c3xO5Qo2",
+   "rating": 4.8,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "tesla",
+   "carModels": [
+    "model-3-highland",
+    "model-y",
+    "model-y-l"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 M3Y-YL 2025-2026 3PC. 원가 미표시. ★4.8 리뷰 1,420·10,000+ sold. 배송 무료 12/29-31. 테슬라 모델 3 하이랜드 2024-2027 / 모델 Y·YL 주니퍼 2021-2026. 기본 옵션 M3Y-YL 2025-2026 3PC. 수수료 9.0%."
+  },
+  "357": {
+   "name": "TEKSY 테슬라 뉴 모델 Y 주니퍼 시트 하단 서랍형 수납함",
+   "nameEn": "TEKSY Tesla New Model Y Juniper Under-Seat Drawer Storage Box",
+   "cat": "car",
+   "sale": "$6.16",
+   "regular": "",
+   "krw": 8260,
+   "url": "https://s.click.aliexpress.com/e/_c3v7q95s",
+   "rating": 4.7,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "tesla",
+   "carModels": [
+    "model-y-juniper"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 1 PCS. 원가 ₩8,939. ★4.7 리뷰 476·4,000+ sold. 배송 10K+ 무료 12/29-31. 테슬라 뉴 모델 Y 2025-2026 주니퍼 앞좌석 시트 하단 전용. 1PCS, ₩10,000 이상 주문 시 무료배송. 수수료 9.0%."
+  },
+  "358": {
+   "name": "YZ 테슬라 모델 3·Y 뒷좌석 에어벤트 보호 커버",
+   "nameEn": "YZ Tesla Model 3/Y Rear Air Vent Cover",
+   "cat": "car",
+   "sale": "$5.47",
+   "regular": "",
+   "krw": 7340,
+   "url": "https://s.click.aliexpress.com/e/_c3jqu814",
+   "rating": 4.8,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "tesla",
+   "carModels": [
+    "model-y",
+    "model-y-juniper",
+    "model-3-highland"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 simple style. 원가 ₩7,343. ★4.8 리뷰 245·2,000+ sold. 배송 무료 12/30-1/5. 테슬라 모델 3/Y/YL 하이랜드·주니퍼. 기본 옵션 simple style. 수수료 9.0%."
+  },
+  "359": {
+   "name": "테슬라 뉴 모델 Y·3 하이랜드 언더 스크린 히든 수납함",
+   "nameEn": "Tesla New Model Y/3 Highland Under-Screen Hidden Storage Box",
+   "cat": "car",
+   "sale": "$14.40",
+   "regular": "",
+   "krw": 19300,
+   "url": "https://s.click.aliexpress.com/e/_c4CtezcI",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "tesla",
+   "carModels": [
+    "model-y-juniper",
+    "model-y-l",
+    "model-3-highland"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 MY Juniper. 원가 ₩38,603. ★4.9 리뷰 786·5,000+ (유사집계) sold. 배송 무료 12/29-31. 모델 Y/YL 주니퍼 2025-2026, 모델 3 하이랜드. 기본 옵션 MY Juniper. 상품평·판매량은 유사상품 집계 포함. 수수료 9.0%."
+  },
+  "360": {
+   "name": "YZ 테슬라 마그네틱 에어벤트 휴대폰 거치대",
+   "nameEn": "YZ Tesla Magnetic Air Vent Phone Holder",
+   "cat": "car",
+   "sale": "$14.06",
+   "regular": "",
+   "krw": 18850,
+   "url": "https://s.click.aliexpress.com/e/_c3yBZiua",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "tesla",
+   "carModels": [
+    "model-y",
+    "model-y-l",
+    "model-3-highland"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 Basic model. 원가 ₩39,271. ★4.9 리뷰 3,685·10,000+ (유사집계) sold. 배송 무료 12/29-31. 테슬라 모델 3/Y/YL 하이랜드·주니퍼 에어벤트 전용. 기본 옵션 Basic model. 판매량은 유사상품 집계 포함. 수수료 9.0%."
+  },
+  "361": {
+   "name": "YZ 테슬라 모델 3·Y 사이드 도어 쓰레기통 2PCS",
+   "nameEn": "YZ Tesla Model 3/Y Side Door Trash Can 2PCS",
+   "cat": "car",
+   "sale": "$18.45",
+   "regular": "",
+   "krw": 24741,
+   "url": "https://s.click.aliexpress.com/e/_c3lGD1Ho",
+   "rating": 4.7,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "tesla",
+   "carModels": [
+    "model-y",
+    "model-y-juniper",
+    "model-3-highland"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 MY Juniper 2pcs. 원가 ₩29,252. ★4.7 리뷰 88·1,000+ sold. 배송 무료 12/29-31. 테슬라 모델 3/Y 주니퍼·하이랜드 도어 포켓용. 기본 옵션 MY Juniper 2pcs. 수수료 9.0%."
+  },
+  "362": {
+   "name": "테슬라 모델 3·Y·YL 4-in-1 글로브박스 USB 허브",
+   "nameEn": "Tesla Model 3/Y/YL 4-in-1 Glove Box USB Hub",
+   "cat": "car",
+   "sale": "$10.59",
+   "regular": "",
+   "krw": 14200,
+   "url": "https://s.click.aliexpress.com/e/_c338zXmE",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "tesla",
+   "carModels": [
+    "model-y",
+    "model-y-l",
+    "model-3-highland"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 TYPE-1 ABS. 원가 ₩29,583. ★4.9 리뷰 851·5,000+ (유사집계) sold. 배송 무료 12/30-1/5. 테슬라 모델 3/Y/주니퍼 스탠다드·YL 2025-2027 글로브박스(Type-C) 전용. 기본 옵션 TYPE-1 ABS. 판매량은 유사상품 집계 포함. 수수료 7.0%."
+  },
+  "363": {
+   "name": "Tesla Model Y 주니퍼 트렁크 사이드 수납함 TPE",
+   "nameEn": "Tesla Model Y Juniper Trunk Side Storage Box TPE",
+   "cat": "car",
+   "sale": "$16.45",
+   "regular": "",
+   "krw": 22050,
+   "url": "https://s.click.aliexpress.com/e/_c3iaxOBo",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "tesla",
+   "carModels": [
+    "model-y-juniper"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 TYPE 2. 원가 ₩45,937. ★4.9 리뷰 850·5,000+ (유사집계) sold. 배송 무료 12/30-1/5. 테슬라 모델 Y 주니퍼 2025 런치/리프레시 전용. 기본 옵션 TYPE 2. 판매량은 유사상품 집계 포함. 수수료 9.0%."
+  },
+  "364": {
+   "name": "TESY 테슬라 신형 모델 Y 주니퍼 머드플랩 4PCS",
+   "nameEn": "TESY Tesla New Model Y Juniper Mud Flaps 4PCS",
+   "cat": "car",
+   "sale": "$3.34",
+   "regular": "",
+   "krw": 4480,
+   "url": "https://s.click.aliexpress.com/e/_c4p0I6yS",
+   "rating": 4.8,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "tesla",
+   "carModels": [
+    "model-y-juniper"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 Front 2Pcs. 원가 미표시. ★4.8 리뷰 870·5,000+ sold. 배송 10K+ 무료 12/29-31. 테슬라 신형 모델 Y 2025 주니퍼 전용. 기본 옵션 Front 2Pcs(4Pcs 세트는 옵션 선택). ₩10,000 이상 주문 시 무료배송. 수수료 7.0%."
+  },
+  "365": {
+   "name": "현대 그랜저 GN7 가죽 스마트키 케이스",
+   "nameEn": "Hyundai Grandeur GN7 Leather Smart Key Case",
+   "cat": "car",
+   "sale": "$5.05",
+   "regular": "",
+   "krw": 6770,
+   "url": "https://s.click.aliexpress.com/e/_c3sAu0ZG",
+   "rating": 4.8,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "hyundai",
+   "carModels": [
+    "grandeur-gn7"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 5 button. 원가 ₩13,525. ★4.8 리뷰 58·407 sold. 배송 10K+ 무료 12/29-31. 현대 그랜저 GN7 / 아이오닉 6 / 코나 5·7버튼 스마트키. 옵션 5 button, ₩10,000 이상 주문 시 무료배송. 수수료 9.0%."
+  },
+  "366": {
+   "name": "현대 아반떼 CN7 패들 시프트 연장 커버",
+   "nameEn": "Hyundai Elantra CN7 Paddle Shift Extension",
+   "cat": "car",
+   "sale": "$13.99",
+   "regular": "",
+   "krw": 18750,
+   "url": "https://s.click.aliexpress.com/e/_c3FRADI6",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "hyundai",
+   "carModels": [
+    "elantra-cn7"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 Red. 원가 ₩39,894. ★4.9 리뷰 26·219 sold. 배송 무료 12/30-1/5. 현대 아반떼/엘란트라 CN7 N-라인. 옵션 Red, 5컬러 선택. 니치 상품(판매 219·평점 4.9). 수수료 9.0%."
+  },
+  "367": {
+   "name": "현대 쏘나타 DN8 센터 콘솔 스크린 보호필름",
+   "nameEn": "Hyundai Sonata DN8 Center Console Screen Protector TPU",
+   "cat": "car",
+   "sale": "$10.82",
+   "regular": "",
+   "krw": 14500,
+   "url": "https://s.click.aliexpress.com/e/_c3ZSPUH4",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "hyundai",
+   "carModels": [
+    "sonata-dn8"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 left steering wheel / for Sonata 2024. 원가 ₩31,522. ★4.9 리뷰 10·117 sold. 배송 무료 12/30-1/5. 현대 쏘나타 2024-2026 (디 엣지·DN8). 옵션 left steering wheel / for Sonata 2024. 리뷰 10건의 니치 상품. 수수료 9.0%."
+  },
+  "368": {
+   "name": "LUCKEASY 현대 싼타페 MX5 무선 충전 패드",
+   "nameEn": "LUCKEASY Hyundai Santa Fe MX5 Wireless Charging Pad",
+   "cat": "car",
+   "sale": "$4.85",
+   "regular": "",
+   "krw": 6500,
+   "url": "https://s.click.aliexpress.com/e/_c3TZZPOK",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "hyundai",
+   "carModels": [
+    "santa-fe-mx5"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 black pad 1pc. 원가 ₩13,542. ★4.9 리뷰 125·1,000+ (유사집계) sold. 배송 10K+ 무료 12/30-1/5. 현대 싼타페 2024-2025 (MX5). 기본 옵션 black pad 1pc. ₩10,000 이상 주문 시 무료배송. 판매량은 유사상품 집계 포함. 수수료 9.0%."
+  },
+  "369": {
+   "name": "현대 싼타페 MX5 실리콘 컵홀더 인서트",
+   "nameEn": "Hyundai Santa Fe MX5 Silicone Cup Holder Insert",
+   "cat": "car",
+   "sale": "$9.70",
+   "regular": "",
+   "krw": 13000,
+   "url": "https://s.click.aliexpress.com/e/_c3taPMSm",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "hyundai",
+   "carModels": [
+    "santa-fe-mx5"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 black-1PC. 원가 ₩25,968. ★4.9 리뷰 129·1,000+ (유사집계) sold. 배송 무료 12/30-1/5. 현대 싼타페 2024-2026 (MX5). 기본 옵션 black-1PC. 판매량은 유사상품 집계 포함. 수수료 9.0%."
+  },
+  "370": {
+   "name": "현대 투싼 NX4 센터 콘솔 수납 트레이",
+   "nameEn": "Hyundai Tucson NX4 Center Console Armrest Tray",
+   "cat": "car",
+   "sale": "$2.92",
+   "regular": "",
+   "krw": 3920,
+   "url": "https://s.click.aliexpress.com/e/_c2v8hj6i",
+   "rating": 4.6,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "hyundai",
+   "carModels": [
+    "tucson-nx4"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 검정색. 원가 미표시. ★4.6 리뷰 14·72 sold. 배송 10K+ 무료 12/30-1/5. 현대 투싼 NX4 2021-2024 AT(자동변속기) 전용. 기본 옵션 검정색. ₩10,000 이상 주문 시 무료배송. 수수료 9.0%."
+  },
+  "371": {
+   "name": "기아 쏘렌토 MQ4 센터 콘솔 수납함",
+   "nameEn": "Kia Sorento MQ4 Center Console Organizer",
+   "cat": "car",
+   "sale": "$4.80",
+   "regular": "",
+   "krw": 6440,
+   "url": "https://s.click.aliexpress.com/e/_c4UfQr5o",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "kia",
+   "carModels": [
+    "sorento-mq4"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 C-box black. 원가 ₩12,871. ★4.9 리뷰 297·1,000+ (유사집계) sold. 배송 10K+ 무료 12/30-1/5. 기아 쏘렌토 2021-2025 (MQ4). 기본 옵션 C-box black. ₩10,000 이상 주문 시 무료배송. 판매량은 유사상품 집계 포함. 수수료 9.0%."
+  },
+  "372": {
+   "name": "기아 쏘렌토 MQ4 무선 충전 실리콘 패드",
+   "nameEn": "Kia Sorento MQ4 Wireless Charging Silicone Pad",
+   "cat": "car",
+   "sale": "$3.30",
+   "regular": "",
+   "krw": 4420,
+   "url": "https://s.click.aliexpress.com/e/_c40RwXhY",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "kia",
+   "carModels": [
+    "sorento-mq4"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 Black. 원가 ₩8,834. ★4.9 리뷰 84·500+ (유사집계) sold. 배송 10K+ 무료 12/29-31. 기아 쏘렌토 MQ4 2021-2025. 기본 옵션 Black. ₩10,000 이상 주문 시 무료배송. 판매량은 유사상품 집계 포함. 수수료 9.0%."
+  },
+  "373": {
+   "name": "기아 스포티지 NQ5 콘솔 암레스트 트레이",
+   "nameEn": "Kia Sportage NQ5 Center Console Armrest Tray",
+   "cat": "car",
+   "sale": "$3.40",
+   "regular": "",
+   "krw": 4560,
+   "url": "https://s.click.aliexpress.com/e/_c3GNoTZu",
+   "rating": 4.8,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "kia",
+   "carModels": [
+    "sportage-nq5"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 검정색. 원가 ₩4,662. ★4.8 리뷰 145·700+ sold. 배송 10K+ 무료 12/29-31. 기아 스포티지 NQ5 2022-2024. 기본 옵션 검정색. ₩10,000 이상 주문 시 무료배송. 수수료 9.0%."
+  },
+  "374": {
+   "name": "기아 스포티지 NQ5 히든 암레스트 박스",
+   "nameEn": "Kia Sportage NQ5 Hidden Armrest Box Tray",
+   "cat": "car",
+   "sale": "$14.17",
+   "regular": "",
+   "krw": 19000,
+   "url": "https://s.click.aliexpress.com/e/_c3eXSiPs",
+   "rating": 4.8,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "kia",
+   "carModels": [
+    "sportage-nq5"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 Hidden box. 원가 ₩23,534. ★4.8 리뷰 54·278 sold. 배송 무료 12/30-1/5. 기아 스포티지 NQ5 2023-2026. 기본 옵션 Hidden box(₩19,000). 무료배송. 수수료 8.0%."
+  },
+  "375": {
+   "name": "기아 카니발 KA4 센터 콘솔 정리함",
+   "nameEn": "Kia Carnival KA4 Center Console Organizer",
+   "cat": "car",
+   "sale": "$5.72",
+   "regular": "",
+   "krw": 7670,
+   "url": "https://s.click.aliexpress.com/e/_c2xIh8C6",
+   "rating": 4.7,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "kia",
+   "carModels": [
+    "carnival-ka4"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 Black. 원가 ₩7,675. ★4.7 리뷰 194·1,000+ sold. 배송 10K+ 무료 12/29-31. 기아 카니발 KA4·세도나 2020-2023. 기본 옵션 Black. ₩10,000 이상 주문 시 무료배송. 수수료 9.0%."
+  },
+  "376": {
+   "name": "기아 카니발 KA4 팔걸이 수납 트레이",
+   "nameEn": "Kia Carnival KA4 Armrest Console Tray",
+   "cat": "car",
+   "sale": "$5.83",
+   "regular": "",
+   "krw": 7820,
+   "url": "https://s.click.aliexpress.com/e/_c3pS3h3y",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "kia",
+   "carModels": [
+    "carnival-ka4"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 검정색. 원가 ₩7,992. ★4.9 리뷰 43·295 sold. 배송 10K+ 무료 12/29-31. 기아 카니발 KA4 2020-2025. 기본 옵션 검정색. ₩10,000 이상 주문 시 무료배송. 수수료 9.0%."
+  },
+  "377": {
+   "name": "기아 셀토스 맞춤형 풀세트 트렁크 매트",
+   "nameEn": "Kia Seltos Custom Full-Set Trunk Mat",
+   "cat": "car",
+   "sale": "$22.12",
+   "regular": "",
+   "krw": 29650,
+   "url": "https://s.click.aliexpress.com/e/_c2vdNRbc",
+   "rating": 5.0,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "kia",
+   "carModels": [
+    "seltos-sp2"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 all black / 2023-2026. 원가 미표시. ★5.0 리뷰 32·77 sold. 배송 무료 1/11-19. 기아 셀토스 2023-2026. 옵션 all black / Size 2023-2026. 무료배송(7일 내 발송, 배송 1/11-19). 수수료 9.0%."
+  },
+  "378": {
+   "name": "Kia Ray LED 실내등 키트 10PCS",
+   "nameEn": "Kia Ray LED Interior Light Kit 10PCS",
+   "cat": "car",
+   "sale": "$5.74",
+   "regular": "",
+   "krw": 7700,
+   "url": "https://s.click.aliexpress.com/e/_c4MnMtT4",
+   "rating": 4.8,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "kia",
+   "carModels": [
+    "kia-ray"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 White / (2018-2023) 10PCS. 원가 미표시. ★4.8 리뷰 51·320 sold. 배송 10K+ 무료 12/30-1/5. 기아 레이 2011-2023. 기본 옵션 White / (2018-2023) 10PCS. ₩10,000 이상 주문 시 무료배송. 수수료 7.0%."
+  },
+  "379": {
+   "name": "칼린킷 5.0 Mini Ultra 3 무선 카플레이 어댑터",
+   "nameEn": "Carlinkit 5.0 Mini Ultra 3 Wireless CarPlay Adapter",
+   "cat": "car",
+   "sale": "$15.89",
+   "regular": "",
+   "krw": 21300,
+   "url": "https://s.click.aliexpress.com/e/_c3SrCsCa",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "universal",
+   "carModels": [
+    "universal"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 Mini Ultra 3 / Brands Genuine. 원가 ₩42,558. ★4.9 리뷰 1,310·5,000+ (유사집계) sold. 배송 무료 12/29-31. 유선 카플레이·안드로이드 오토 지원 차량. 옵션 Mini Ultra 3 / Brands Genuine. 판매량은 유사상품 집계 포함. 수수료 7.0%."
+  },
+  "380": {
+   "name": "베이스어스 차량용 무선 진공청소기",
+   "nameEn": "Baseus Cordless Car Vacuum Cleaner",
+   "cat": "car",
+   "sale": "$20.14",
+   "regular": "",
+   "krw": 27000,
+   "url": "https://s.click.aliexpress.com/e/_c39pJqwW",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "universal",
+   "carModels": [
+    "universal"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 Black. 원가 ₩56,250. ★4.9 리뷰 800·5,000+ (유사집계) sold. 배송 무료 12/29-31. 전 차종. KC 인증정보 판매자 미제공, 배터리 내장. 판매량은 유사상품 집계 포함. 수수료 7.0%."
+  },
+  "381": {
+   "name": "MJJC 스노우 폼 랜스 PRO 2.0",
+   "nameEn": "MJJC Snow Foam Lance PRO 2.0",
+   "cat": "car",
+   "sale": "$49.75",
+   "regular": "",
+   "krw": 66700,
+   "url": "https://s.click.aliexpress.com/e/_c3OXcYUK",
+   "rating": 4.7,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "universal",
+   "carModels": [
+    "universal"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 MJJC016. 원가 ₩141,045. ★4.7 리뷰 20·104 sold. 배송 무료 12/30-1/5. 고압 세차기용 폼 랜스(세차기 별매). 옵션 MJJC016 어댑터. 무료배송. 수수료 7.0%."
+  },
+  "382": {
+   "name": "차량용 접이식 앞유리 선쉐이드 파라솔",
+   "nameEn": "Foldable Car Windshield Sunshade Parasol",
+   "cat": "car",
+   "sale": "$2.89",
+   "regular": "",
+   "krw": 3880,
+   "url": "https://s.click.aliexpress.com/e/_c403JexY",
+   "rating": 4.9,
+   "priceCheckedAt": "2026-12-25",
+   "carBrand": "universal",
+   "carModels": [
+    "universal"
+   ],
+   "note": "2026-12-25 실측: 정상·한국배송 가능. 옵션 small. 원가 ₩7,760. ★4.9 리뷰 2,203·10,000+ (유사집계) sold. 배송 10K+ 무료 12/29-31. 전 차종. 옵션 small(경차·준중형) / large(SUV). ₩10,000 이상 주문 시 무료배송. 판매량은 유사상품 집계 포함. 수수료 7.0%."
   }
  }
 }

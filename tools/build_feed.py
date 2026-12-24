@@ -37,6 +37,10 @@ GUIDES = [
     ("guide/amazon-taobao-guide/", "아마존·타오바오 직구 차이점과 배대지 활용 기준", "guide"),
     ("guide/aliexpress-choice-vs-normal/", "알리익스프레스 Choice(초이스) vs 일반 셀러 차이", "guide"),
     ("guide/mini-pc-windows-check/", "직구 미니PC 수령 후 필수 체크 5가지 — 윈도우 정품·초기화·발열·전원", "guide"),
+    ("guide/car-accessories-by-model/", "차종별 자동차 용품 가이드 — 2026 국내 판매 TOP 10 차종별 알리 차량용품", "guide"),
+    ("guide/car-tesla/", "테슬라 모델 Y·3 차량용품 — 주니퍼·하이랜드·기존형 구분", "guide"),
+    ("guide/car-hyundai/", "현대차 차종별 차량용품 — 그랜저 GN7·아반떼 CN7·쏘나타 DN8·싼타페 MX5·투싼 NX4", "guide"),
+    ("guide/car-kia/", "기아차 차종별 차량용품 — 쏘렌토 MQ4·스포티지 NQ5·카니발 KA4·셀토스 SP2·레이", "guide"),
 ]
 
 MAGAZINE = [

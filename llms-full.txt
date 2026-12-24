@@ -1,4 +1,4 @@
-# 직구가이드 전체 제품 카탈로그 (352종)
+# 직구가이드 전체 제품 카탈로그 (382종)
 
 업데이트: 2026-12-25 | 공식 허브: https://jikguguide.com/
 직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 충전기 조합기 https://jikguguide.com/charger-match/ · 초보 가이드 https://jikguguide.com/guide/
@@ -363,3 +363,33 @@
 - [350] **GMKtec M6 울트라 미니PC** | 미니PC·태블릿 | $355.18 (약 476,200원) | 6코어 12스레드에 DDR5, 2.5G 듀얼 LAN, USB4까지 갖춘 사무·게이밍용 미니PC예요. | 상세: https://jikguguide.com/p/350/ | 구매: https://s.click.aliexpress.com/e/_c2RIOY9M
 - [351] **GMKtec G3 Pro 미니PC** | 미니PC·태블릿 | $244.94 (약 328,400원) | 인텔 i3-10110U와 윈도우 11 프로, WiFi 6을 담은 30만원대 사무용 미니PC예요. | 상세: https://jikguguide.com/p/351/ | 구매: https://s.click.aliexpress.com/e/_c30jG0t4
 - [352] **GMKtec K8 Plus 미니PC** | 미니PC·태블릿 | $460.35 (약 617,200원) | 8코어 16스레드에 DDR5 5600, PCIe 4.0까지 갖춘 고성능 미니PC예요. | 상세: https://jikguguide.com/p/352/ | 구매: https://s.click.aliexpress.com/e/_c39KcRym
+- [353] **YZ 테슬라 모델 Y 주니퍼 TPE 바닥·트렁크 매트 세트** | 자동차·드라이브 | $41.84 (약 56,100원) | 3PCS 풋매트부터 트렁크·금속 페달까지, 사계절 방수 TPE로 실내를 깔끔하게 지켜요. | 상세: https://jikguguide.com/p/353/ | 구매: https://s.click.aliexpress.com/e/_c4Wc1O7Y
+- [354] **YZ 테슬라 모델 Y·3 그래핀 루프 선쉐이드** | 자동차·드라이브 | $30.34 (약 40,683원) | 전면·후면 2PCS 구성으로 자외선과 열기를 차단해 실내 온도를 낮춰 줘요. | 상세: https://jikguguide.com/p/354/ | 구매: https://s.click.aliexpress.com/e/_c4bGmCCa
+- [355] **Futhope 테슬라 모델 Y 주니퍼·YL 모니터 강화유리 보호필름 2PCS** | 자동차·드라이브 | $13.05 (약 17,500원) | 설치 도구까지 동봉돼 기포 없이 깔끔하게 붙이고, 지문·기스 걱정을 덜 수 있어요. | 상세: https://jikguguide.com/p/355/ | 구매: https://s.click.aliexpress.com/e/_c3p261Z0
+- [356] **YZ 테슬라 모델 3·Y 센터 콘솔 암레스트 숨김 수납함** | 자동차·드라이브 | $12.53 (약 16,800원) | 컵홀더와 정리 트레이를 한 번에 담아 잡동사니를 깔끔하게 숨겨 주는 콘솔 액세서리예요. | 상세: https://jikguguide.com/p/356/ | 구매: https://s.click.aliexpress.com/e/_c3xO5Qo2
+- [357] **TEKSY 테슬라 뉴 모델 Y 주니퍼 시트 하단 서랍형 수납함** | 자동차·드라이브 | $6.16 (약 8,260원) | 숨겨진 공간을 수납으로 바꿔 우산·소지품을 슬라이드처럼 꺼내 쓰게 해 줘요. | 상세: https://jikguguide.com/p/357/ | 구매: https://s.click.aliexpress.com/e/_c3v7q95s
+- [358] **YZ 테슬라 모델 3·Y 뒷좌석 에어벤트 보호 커버** | 자동차·드라이브 | $5.47 (약 7,340원) | 먼지와 이물질을 걸러 내 통풍구를 깨끗하게 유지해 주는 필터 그릴 액세서리예요. | 상세: https://jikguguide.com/p/358/ | 구매: https://s.click.aliexpress.com/e/_c3jqu814
+- [359] **테슬라 뉴 모델 Y·3 하이랜드 언더 스크린 히든 수납함** | 자동차·드라이브 | $14.40 (약 19,300원) | 스크린 뒤 히든 스토리지에 선글라스·소품을 정리해 주는 콘솔 트레이예요. | 상세: https://jikguguide.com/p/359/ | 구매: https://s.click.aliexpress.com/e/_c4CtezcI
+- [360] **YZ 테슬라 마그네틱 에어벤트 휴대폰 거치대** | 자동차·드라이브 | $14.06 (약 18,850원) | 강한 자석과 360도 회전으로 주행 중에도 한 손으로 쓱 붙여 쓰기 좋아요. | 상세: https://jikguguide.com/p/360/ | 구매: https://s.click.aliexpress.com/e/_c3yBZiua
+- [361] **YZ 테슬라 모델 3·Y 사이드 도어 쓰레기통 2PCS** | 자동차·드라이브 | $18.45 (약 24,741원) | 덮개까지 포함된 2PCS 구성으로 휴지·영수증을 차 안에서 깔끔하게 처리해요. | 상세: https://jikguguide.com/p/361/ | 구매: https://s.click.aliexpress.com/e/_c3lGD1Ho
+- [362] **테슬라 모델 3·Y·YL 4-in-1 글로브박스 USB 허브** | 자동차·드라이브 | $10.59 (약 14,200원) | 주행 영상 저장은 물론 충전·데이터 전송·게임까지 한 포트로 나눠 쓰는 도킹 스테이션이에요. | 상세: https://jikguguide.com/p/362/ | 구매: https://s.click.aliexpress.com/e/_c338zXmE
+- [363] **Tesla Model Y 주니퍼 트렁크 사이드 수납함 TPE** | 자동차·드라이브 | $16.45 (약 22,050원) | TPE 안감에 플록 커버로 미끄럼을 잡고, 세차용품·충전 케이블을 정리하기 좋아요. | 상세: https://jikguguide.com/p/363/ | 구매: https://s.click.aliexpress.com/e/_c3iaxOBo
+- [364] **TESY 테슬라 신형 모델 Y 주니퍼 머드플랩 4PCS** | 자동차·드라이브 | $3.34 (약 4,480원) | 4PCS 세트로 주행 중 튀는 흙과 돌을 막아 차체와 도장을 지켜 줘요. | 상세: https://jikguguide.com/p/364/ | 구매: https://s.click.aliexpress.com/e/_c4p0I6yS
+- [365] **현대 그랜저 GN7 가죽 스마트키 케이스** | 자동차·드라이브 | $5.05 (약 6,770원) | 5·7버튼 리모컨을 감싸는 가죽 커버로 스크래치와 마모를 막아 주고 키링까지 챙겨요. | 상세: https://jikguguide.com/p/365/ | 구매: https://s.click.aliexpress.com/e/_c3sAu0ZG
+- [366] **현대 아반떼 CN7 패들 시프트 연장 커버** | 자동차·드라이브 | $13.99 (약 18,750원) | 순정보다 길어진 알루미늄 패들로 손끝으로 변속을 더 쉽고 빠르게 조작해요. | 상세: https://jikguguide.com/p/366/ | 구매: https://s.click.aliexpress.com/e/_c3FRADI6
+- [367] **현대 쏘나타 DN8 센터 콘솔 스크린 보호필름** | 자동차·드라이브 | $10.82 (약 14,500원) | 투명 필름으로 기스와 지문을 막고, 좌핸들 차량 기준으로 깔끔하게 커버해요. | 상세: https://jikguguide.com/p/367/ | 구매: https://s.click.aliexpress.com/e/_c3ZSPUH4
+- [368] **LUCKEASY 현대 싼타페 MX5 무선 충전 패드** | 자동차·드라이브 | $4.85 (약 6,500원) | 미끄럼 방지와 충격 흡수를 잡아 주면서 오염·스크래치로부터 보호해 줘요. | 상세: https://jikguguide.com/p/368/ | 구매: https://s.click.aliexpress.com/e/_c3TZZPOK
+- [369] **현대 싼타페 MX5 실리콘 컵홀더 인서트** | 자동차·드라이브 | $9.70 (약 13,000원) | 미끄럼과 충격을 잡아 주고 컵 소음·흔들림을 줄여 주는 보호 패드예요. | 상세: https://jikguguide.com/p/369/ | 구매: https://s.click.aliexpress.com/e/_c3taPMSm
+- [370] **현대 투싼 NX4 센터 콘솔 수납 트레이** | 자동차·드라이브 | $2.92 (약 3,920원) | 콘솔 안을 두 단으로 나눠 작은 물건을 빼기 쉽게 정리해 주는 트레이예요. | 상세: https://jikguguide.com/p/370/ | 구매: https://s.click.aliexpress.com/e/_c2v8hj6i
+- [371] **기아 쏘렌토 MQ4 센터 콘솔 수납함** | 자동차·드라이브 | $4.80 (약 6,440원) | 암레스트 박스 앞 빈 공간을 3칸 수납으로 바꿔 동전·립밤·카드를 정리해요. | 상세: https://jikguguide.com/p/371/ | 구매: https://s.click.aliexpress.com/e/_c4UfQr5o
+- [372] **기아 쏘렌토 MQ4 무선 충전 실리콘 패드** | 자동차·드라이브 | $3.30 (약 4,420원) | 충전기 표면을 미끄럼과 오염·기스로부터 지켜 주는 보호 매트예요. | 상세: https://jikguguide.com/p/372/ | 구매: https://s.click.aliexpress.com/e/_c40RwXhY
+- [373] **기아 스포티지 NQ5 콘솔 암레스트 트레이** | 자동차·드라이브 | $3.40 (약 4,560원) | 팔걸이 상자를 칸막이로 나눠 휴대폰·충전 케이블을 한눈에 정리해 줘요. | 상세: https://jikguguide.com/p/373/ | 구매: https://s.click.aliexpress.com/e/_c3GNoTZu
+- [374] **기아 스포티지 NQ5 히든 암레스트 박스** | 자동차·드라이브 | $14.17 (약 19,000원) | 암레스트 아래 비밀 공간을 트레이처럼 쓰게 해 지갑·열쇠를 깔끔하게 숨겨요. | 상세: https://jikguguide.com/p/374/ | 구매: https://s.click.aliexpress.com/e/_c3eXSiPs
+- [375] **기아 카니발 KA4 센터 콘솔 정리함** | 자동차·드라이브 | $5.72 (약 7,670원) | 깊은 콘솔을 칸칸이 나눠 휴대폰·차량용품을 꺼내기 쉽게 정리해 줘요. | 상세: https://jikguguide.com/p/375/ | 구매: https://s.click.aliexpress.com/e/_c2xIh8C6
+- [376] **기아 카니발 KA4 팔걸이 수납 트레이** | 자동차·드라이브 | $5.83 (약 7,820원) | 원래 콘솔을 살리면서 위 공간을 한 겹 더 써 소지품을 분리해 담을 수 있어요. | 상세: https://jikguguide.com/p/376/ | 구매: https://s.click.aliexpress.com/e/_c3pS3h3y
+- [377] **기아 셀토스 맞춤형 풀세트 트렁크 매트** | 자동차·드라이브 | $22.12 (약 29,650원) | 인조가죽 방수 소재로 오염과 스크래치를 막고, 6가지 컬러로 실내와 맞춰 써요. | 상세: https://jikguguide.com/p/377/ | 구매: https://s.click.aliexpress.com/e/_c2vdNRbc
+- [378] **Kia Ray LED 실내등 키트 10PCS** | 자동차·드라이브 | $5.74 (약 7,700원) | 화이트·아이스 블루 중 고르고, 트렁크·독서등·번호판등까지 한 번에 교체해요. | 상세: https://jikguguide.com/p/378/ | 구매: https://s.click.aliexpress.com/e/_c4MnMtT4
+- [379] **칼린킷 5.0 Mini Ultra 3 무선 카플레이 어댑터** | 자동차·드라이브 | $15.89 (약 21,300원) | 초소형 어댑터로 시동을 걸면 알아서 연결되고, 끊김 없는 무선 미러링을 지원해요. | 상세: https://jikguguide.com/p/379/ | 구매: https://s.click.aliexpress.com/e/_c3SrCsCa
+- [380] **베이스어스 차량용 무선 진공청소기** | 자동차·드라이브 | $20.14 (약 27,000원) | 흡입·송풍·에어펌프·공기주입 4-in-1으로 시트 틈과 트렁크까지 한 대로 정리해요. | 상세: https://jikguguide.com/p/380/ | 구매: https://s.click.aliexpress.com/e/_c39pJqwW
+- [381] **MJJC 스노우 폼 랜스 PRO 2.0** | 자동차·드라이브 | $49.75 (약 66,700원) | 1.2L 대용량 병과 누출 방지 설계로 차체에 두꺼운 폼을 풍성하게 뿜어 줘요. | 상세: https://jikguguide.com/p/381/ | 구매: https://s.click.aliexpress.com/e/_c3OXcYUK
+- [382] **차량용 접이식 앞유리 선쉐이드 파라솔** | 자동차·드라이브 | $2.89 (약 3,880원) | 자외선과 열을 막아 여름철 차 안 온도를 낮춰 주고, 접으면 작아 보관도 간편해요. | 상세: https://jikguguide.com/p/382/ | 구매: https://s.click.aliexpress.com/e/_c403JexY

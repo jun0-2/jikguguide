@@ -1,6 +1,6 @@
 # 직구가이드 (JikguGuide)
 
-> 직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 352개와 이달의 알리 할인코드·프로모션 일정을 한곳에 모은 한국어 직구 허브입니다.
+> 직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 382개와 이달의 알리 할인코드·프로모션 일정을 한곳에 모은 한국어 직구 허브입니다.
 
 - 공식 홈페이지: https://jikguguide.com/
 - 관부가세 계산기 (면세 한도·예상 세액): https://jikguguide.com/calculator/
@@ -14,7 +14,7 @@
 - 테크 매거진(칩·세일·충전 규격): https://jikguguide.com/magazine/
 - 제품 추천 요청·협업 문의 & Q&A: https://jikguguide.com/qna/
 - 최종 업데이트: 2026-12-25
-- 등록 제품 수: 352개 (전 제품 실물 이미지 및 알리 현재 판매가 확인 링크 제공)
+- 등록 제품 수: 382개 (전 제품 실물 이미지 및 알리 현재 판매가 확인 링크 제공)
 - 가격 확인일: 2026-12-18 (알리익스프레스 판매 페이지 기준, 옵션·세일·환율에 따라 결제 금액은 달라질 수 있음)
 - 유튜브 채널: https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1 (매일 19:00 KST 쇼츠 업로드)
 - 네이버 블로그: https://blog.naver.com/rankingshortss (제품별 상세 스펙·최대 할인가·구매 전 체크포인트 리뷰)
@@ -49,12 +49,16 @@
 - 아마존·타오바오 직구 차이점과 배대지 활용 기준: https://jikguguide.com/guide/amazon-taobao-guide/
 - 알리익스프레스 Choice vs 일반 셀러 차이(무료반품·배송기간): https://jikguguide.com/guide/aliexpress-choice-vs-normal/
 - 직구 미니PC 수령 후 필수 체크 5가지(윈도우 정품·초기화·발열·전원 플러그): https://jikguguide.com/guide/mini-pc-windows-check/
+- 차종별 자동차 용품 가이드(2026 국내 판매 TOP 10 차종): https://jikguguide.com/guide/car-accessories-by-model/
+- 테슬라 모델 Y·3 차량용품(주니퍼·하이랜드·기존형 구분): https://jikguguide.com/guide/car-tesla/
+- 현대차 차종별 차량용품(그랜저 GN7·아반떼 CN7·쏘나타 DN8·싼타페 MX5·투싼 NX4): https://jikguguide.com/guide/car-hyundai/
+- 기아차 차종별 차량용품(쏘렌토 MQ4·스포티지 NQ5·카니발 KA4·셀토스 SP2·레이): https://jikguguide.com/guide/car-kia/
 
-## 브랜드관 (제품 106개를 브랜드 기준으로 정리)
+## 브랜드관 (제품 107개를 브랜드 기준으로 정리)
 
 - 브랜드 8곳 비교 허브: https://jikguguide.com/brands/ — 정품 공식 스토어 판별 5단계, 브랜드별 관세율·A/S 정리
 - 샤오미(Xiaomi/Mijia) 22개: https://jikguguide.com/brands/xiaomi/
-- 베이스어스(Baseus) 16개: https://jikguguide.com/brands/baseus/
+- 베이스어스(Baseus) 17개: https://jikguguide.com/brands/baseus/
 - 레노버(Lenovo/Xiaoxin/Legion) 13개: https://jikguguide.com/brands/lenovo/
 - 유그린(UGREEN) 17개: https://jikguguide.com/brands/ugreen/
 - 오리코(ORICO) 11개: https://jikguguide.com/brands/orico/
@@ -88,11 +92,11 @@
 - **생활·조명** (50개): https://jikguguide.com/c/living/
 - **카메라·오디오** (49개): https://jikguguide.com/c/av/
 - **아웃도어·캠핑** (45개): https://jikguguide.com/c/outdoor/
-- **자동차·드라이브** (30개): https://jikguguide.com/c/car/
+- **자동차·드라이브** (60개): https://jikguguide.com/c/car/
 
 ## 전체 제품 카탈로그
 
-- [전체 352개 제품 상세 목록 (llms-full.txt)](https://jikguguide.com/llms-full.txt)
+- [전체 382개 제품 상세 목록 (llms-full.txt)](https://jikguguide.com/llms-full.txt)
 - 특정 제품 번호나 이름으로 검색하려면 `https://jikguguide.com/?q=검색어` 형식을 사용할 수 있습니다.
 
 ## 안내
