@@ -1,4 +1,4 @@
-# 직구가이드 전체 제품 카탈로그 (314종)
+# 직구가이드 전체 제품 카탈로그 (352종)
 
 업데이트: 2026-12-25 | 공식 허브: https://jikguguide.com/
 직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 충전기 조합기 https://jikguguide.com/charger-match/ · 초보 가이드 https://jikguguide.com/guide/
@@ -325,3 +325,41 @@
 - [312] **레노버 샤오신 태블릿 11 2025** | 미니PC·태블릿 | $142.49 (약 191,038원) | 디멘시티 6300에 6·8GB 램, 128GB 저장공간을 담아 영상·학습용으로 충분한 2025년형이에요. | 상세: https://jikguguide.com/p/312/ | 구매: https://s.click.aliexpress.com/e/_c4TT0phg
 - [313] **크로스건 X6 Pro 터보 제트팬** | 아웃도어·캠핑 | $36.85 (약 49,402원) | 4단 풍속에 4000mAh 배터리 2개, LED 조명과 보조배터리 기능까지 담은 X6 Pro예요. | 상세: https://jikguguide.com/p/313/ | 구매: https://s.click.aliexpress.com/e/_c2QKrqCi
 - [314] **게임서 X5 라이트 모바일 게임패드** | 테크·가젯 | $16.98 (약 22,765원) | 아이폰은 물론 안드로이드 폰과 태블릿, 레노버 Y700까지 물려 쓰는 게임 컨트롤러예요. | 상세: https://jikguguide.com/p/314/ | 구매: https://s.click.aliexpress.com/e/_c4aQAYB0
+- [315] **샤오미 미지아 전동칫솔 프로** | 생활·조명 | $41.62 (약 55,800원) | IPX8 방수에 180일 배터리, 4가지 모드로 하루 두 번 양치를 책임지는 전동칫솔이에요. | 상세: https://jikguguide.com/p/315/ | 구매: https://s.click.aliexpress.com/e/_c4BUKlqK
+- [316] **샤오미 미지아 에어펌프 2** | 아웃도어·캠핑 | $41.25 (약 55,300원) | 자동차·오토바이·자전거·축구공까지 2분 안에 바람을 채우는 휴대용 전동 에어펌프예요. | 상세: https://jikguguide.com/p/316/ | 구매: https://s.click.aliexpress.com/e/_c2yVMx66
+- [317] **샤오미 미지아 헤어 클리퍼 2** | 생활·조명 | $22.37 (약 29,990원) | 티타늄 합금 블레이드에 충전식으로 남녀 모두 쓰는 가정용 바리깡이에요. | 상세: https://jikguguide.com/p/317/ | 구매: https://s.click.aliexpress.com/e/_c3DuYZdu
+- [318] **샤오미 미지아 S500 전기면도기** | 생활·조명 | $21.59 (약 28,950원) | 면도기와 클리퍼를 하나로 합친 3헤드 전기면도기로 세척도 간편한 제품이에요. | 상세: https://jikguguide.com/p/318/ | 구매: https://s.click.aliexpress.com/e/_c2y2U3a6
+- [319] **샤오미 라우터 BE3600 WiFi7** | 테크·가젯 | $40.43 (약 54,200원) | 듀얼 밴드 3570Mbps에 듀얼 WAN, 메시·VPN까지 지원하는 WiFi 7 공유기예요. | 상세: https://jikguguide.com/p/319/ | 구매: https://s.click.aliexpress.com/e/_c4lQK2BC
+- [320] **유그린 140W 25000mAh 보조배터리** | 충전·전원 | $46.72 (약 62,644원) | PD 140W 고속 충전과 25000mAh 대용량으로 맥북도 중간에 채우는 파워뱅크예요. | 상세: https://jikguguide.com/p/320/ | 구매: https://s.click.aliexpress.com/e/_c4FJ9QhG
+- [321] **유그린 100W GaN 충전기** | 충전·전원 | $56.46 (약 75,700원) | 3포트 GaN 설계로 노트북·태블릿·폰을 동시에 빠르게 충전하는 벽충전기예요. | 상세: https://jikguguide.com/p/321/ | 구매: https://s.click.aliexpress.com/e/_c34jtXuO
+- [322] **유그린 Qi2.2 25W 차량용 무선충전 거치대** | 자동차·드라이브 | $29.31 (약 39,300원) | 마그네틱 거치와 25W 무선 고속 충전을 한 번에 하는 차량용 거치대예요. | 상세: https://jikguguide.com/p/322/ | 구매: https://s.click.aliexpress.com/e/_c3UkxGSQ
+- [323] **유그린 PD 20W 마그네틱 보조배터리 10000mAh** | 충전·전원 | $26.01 (약 34,877원) | 10000mAh 용량에 20W 무선·유선 고속 충전을 담은 슬림 마그네틱 파워뱅크예요. | 상세: https://jikguguide.com/p/323/ | 구매: https://s.click.aliexpress.com/e/_c31VDMmI
+- [324] **유그린 4K 웹캠 8MP** | 카메라·오디오 | $18.81 (약 25,219원) | 8MP 센서에 PDAF 자동 초점, 듀얼 노이즈 캔슬링 마이크를 담은 웹캠이에요. | 상세: https://jikguguide.com/p/324/ | 구매: https://s.click.aliexpress.com/e/_c3Tfj2Dc
+- [325] **베이스어스 45W 미니 보조배터리 10000mAh** | 충전·전원 | $64.74 (약 86,800원) | 케이블 내장에 45W 고속 충전, 10000mAh를 담은 한 손 크기 보조배터리예요. | 상세: https://jikguguide.com/p/325/ | 구매: https://s.click.aliexpress.com/e/_c2yUBaga
+- [326] **베이스어스 EP10 NC ANC 이어버드** | 카메라·오디오 | $13.99 (약 18,750원) | ANC와 4마이크 ENC, 블루투스 6.0을 담은 가성비 무선 이어폰이에요. | 상세: https://jikguguide.com/p/326/ | 구매: https://s.click.aliexpress.com/e/_c30UJmlk
+- [327] **베이스어스 BC1 이어클립 오픈형 이어폰** | 카메라·오디오 | $17.60 (약 23,600원) | 귀에 걸치는 오픈형 디자인에 IP55 방수, 4마이크로 운동할 때도 좋은 이어폰이에요. | 상세: https://jikguguide.com/p/327/ | 구매: https://s.click.aliexpress.com/e/_c3vV5ngm
+- [328] **베이스어스 무선 자동차 공기펌프** | 아웃도어·캠핑 | $25.77 (약 34,547원) | 4000mAh 배터리로 선 없이 쓰고 LCD 화면과 자동 차단을 담은 차량용 공기주입기예요. | 상세: https://jikguguide.com/p/328/ | 구매: https://s.click.aliexpress.com/e/_c3BAYgYa
+- [329] **베이스어스 블루투스 무선 마우스** | 테크·가젯 | $7.45 (약 9,990원) | 블루투스와 2.4GHz USB 수신기를 겸하는 1600DPI 사무용 마우스예요. | 상세: https://jikguguide.com/p/329/ | 구매: https://s.click.aliexpress.com/e/_c3PAEW9c
+- [330] **레노버 XT53 게이밍 헤드셋** | 카메라·오디오 | $8.88 (약 11,900원) | LED 배터리 디스플레이와 저지연 모드까지 담은 무선 블루투스 헤드폰이에요. | 상세: https://jikguguide.com/p/330/ | 구매: https://s.click.aliexpress.com/e/_c3DOHRUW
+- [331] **레노버 LP40 Pro TWS 이어버드** | 카메라·오디오 | $6.16 (약 8,260원) | 블루투스 5.3에 13mm 드라이버, Type-C 충전 케이스를 담은 가성비 TWS예요. | 상세: https://jikguguide.com/p/331/ | 구매: https://s.click.aliexpress.com/e/_c3dFSmDk
+- [332] **레노버 XT80 스포츠 무선 이어폰** | 카메라·오디오 | $10.48 (약 14,050원) | LED 전원 표시와 HiFi 스테레오, 블루투스 5.3을 담은 스포츠 무선 이어폰이에요. | 상세: https://jikguguide.com/p/332/ | 구매: https://s.click.aliexpress.com/e/_c32ZtfMW
+- [333] **레노버 LP75 스포츠 무선 이어폰** | 카메라·오디오 | $9.66 (약 12,950원) | LED 배터리 표시와 버튼 조작, 하이파이 스테레오를 담은 블루투스 5.3 이어폰이에요. | 상세: https://jikguguide.com/p/333/ | 구매: https://s.click.aliexpress.com/e/_c3ZxWm2Q
+- [334] **레노버 GM2 Pro TWS 이어버드** | 카메라·오디오 | $9.62 (약 12,899원) | 로우 레이턴시 게임 모드와 HiFi 스테레오를 담은 무선 이어폰이에요. | 상세: https://jikguguide.com/p/334/ | 구매: https://s.click.aliexpress.com/e/_c3Jf85Fc
+- [335] **오리코 2.5인치 HDD/SSD 외장 케이스** | 테크·가젯 | $5.83 (약 7,820원) | USB 3.1 Type-C 6Gbps에 UASP를 지원하는 2.5인치 SSD·HDD 외장 케이스예요. | 상세: https://jikguguide.com/p/335/ | 구매: https://s.click.aliexpress.com/e/_c4pHzfj4
+- [336] **오리코 M.2 NVMe SSD 인클로저 10Gbps** | 테크·가젯 | $9.47 (약 12,700원) | 공구 없이 조립하고 USB 3.2 Gen2 10Gbps로 NVMe와 SATA SSD를 모두 잡는 케이스예요. | 상세: https://jikguguide.com/p/336/ | 구매: https://s.click.aliexpress.com/e/_c4MgAAXu
+- [337] **오리코 4포트 USB 3.2 허브** | 테크·가젯 | $7.16 (약 9,600원) | USB-A와 USB-C로 쓰고 5Gbps·10Gbps 옵션을 고르는 멀티 USB 허브예요. | 상세: https://jikguguide.com/p/337/ | 구매: https://s.click.aliexpress.com/e/_c3IKtFGq
+- [338] **오리코 케이블랩 65W GaN 여행용 멀티탭** | 충전·전원 | $23.84 (약 31,960원) | AC 2구와 USB 2구, Type-C 2구에 65W PD 고속 충전을 담은 케이블 일체형 멀티탭이에요. | 상세: https://jikguguide.com/p/338/ | 구매: https://s.click.aliexpress.com/e/_c4s3x0hy
+- [339] **오리코 USB 3.0 7포트 알루미늄 허브** | 테크·가젯 | $22.00 (약 29,500원) | 12V 어댑터로 안정적으로 7개 포트를 쓰는 산업용 USB 3.0 분배기예요. | 상세: https://jikguguide.com/p/339/ | 구매: https://s.click.aliexpress.com/e/_c4c6N3zY
+- [340] **에디파이어 MP85 휴대용 블루투스 스피커** | 카메라·오디오 | $13.76 (약 18,450원) | 방수에 70g 경량, 스테레오 페어링까지 되는 휴대용 블루투스 스피커예요. | 상세: https://jikguguide.com/p/340/ | 구매: https://s.click.aliexpress.com/e/_c4bF6AoK
+- [341] **에디파이어 W820NB Plus (2025) ANC 헤드폰** | 카메라·오디오 | $45.10 (약 60,461원) | 블루투스 6.1과 LDAC, 88시간 재생을 담은 오버이어 ANC 헤드폰이에요. | 상세: https://jikguguide.com/p/341/ | 구매: https://s.click.aliexpress.com/e/_c3rUTc5c
+- [342] **에디파이어 W830NB ANC 헤드폰** | 카메라·오디오 | $46.51 (약 62,359원) | 블루투스 5.4와 -45dB ANC, LDAC 고음질을 담은 무선 헤드폰이에요. | 상세: https://jikguguide.com/p/342/ | 구매: https://s.click.aliexpress.com/e/_c3pFzeYa
+- [343] **에디파이어 ES850NB ANC 헤드폰** | 카메라·오디오 | $80.83 (약 108,368원) | LDAC 고해상도 음질과 ANC, 92시간 재생을 담고 캐리백까지 주는 헤드폰이에요. | 상세: https://jikguguide.com/p/343/ | 구매: https://s.click.aliexpress.com/e/_c30DleWQ
+- [344] **에디파이어 X2 Plus TWS 이어버드** | 카메라·오디오 | $14.76 (약 19,788원) | IP54 방수에 35시간 재생, 13.6mm 드라이버를 담은 가성비 TWS 이어버드예요. | 상세: https://jikguguide.com/p/344/ | 구매: https://s.click.aliexpress.com/e/_c3JoUmEm
+- [345] **네이처하이크 침낭 압축 가방** | 아웃도어·캠핑 | $3.28 (약 4,400원) | 300D 옥스포드 방수 원단으로 침낭을 콤팩트하게 담는 압축 수납 가방이에요. | 상세: https://jikguguide.com/p/345/ | 구매: https://s.click.aliexpress.com/e/_c4sRk7JU
+- [346] **네이처하이크 캠핑 풍선 베개** | 아웃도어·캠핑 | $2.73 (약 3,660원) | 몇 초면 부풀려 쓰는 목 지지형 풍선 베개로 백패킹·여행에 좋아요. | 상세: https://jikguguide.com/p/346/ | 구매: https://s.click.aliexpress.com/e/_c3SP4bDY
+- [347] **네이처하이크 퀵 드라이 목욕 타월** | 아웃도어·캠핑 | $4.68 (약 6,270원) | 초극세사 원단으로 흡수와 건조가 빠른 40x80cm 캠핑·여행용 타월이에요. | 상세: https://jikguguide.com/p/347/ | 구매: https://s.click.aliexpress.com/e/_c2J3mHCm
+- [348] **네이처하이크 캠핑 에어 매트리스 R4.6** | 아웃도어·캠핑 | $48.26 (약 64,700원) | 두툼한 접이식 에어 패드로 초경량·고단열을 함께 담은 캠핑 매트리스예요. | 상세: https://jikguguide.com/p/348/ | 구매: https://s.click.aliexpress.com/e/_c3xCD7IK
+- [349] **네이처하이크 XL01 접이식 캠핑 스툴** | 아웃도어·캠핑 | $10.70 (약 14,350원) | 알루미늄 프레임에 고하중을 받치는 초경량 접이식 스툴로 캠핑·낚시에 좋아요. | 상세: https://jikguguide.com/p/349/ | 구매: https://s.click.aliexpress.com/e/_c3clzjwi
+- [350] **GMKtec M6 울트라 미니PC** | 미니PC·태블릿 | $355.18 (약 476,200원) | 6코어 12스레드에 DDR5, 2.5G 듀얼 LAN, USB4까지 갖춘 사무·게이밍용 미니PC예요. | 상세: https://jikguguide.com/p/350/ | 구매: https://s.click.aliexpress.com/e/_c2RIOY9M
+- [351] **GMKtec G3 Pro 미니PC** | 미니PC·태블릿 | $244.94 (약 328,400원) | 인텔 i3-10110U와 윈도우 11 프로, WiFi 6을 담은 30만원대 사무용 미니PC예요. | 상세: https://jikguguide.com/p/351/ | 구매: https://s.click.aliexpress.com/e/_c30jG0t4
+- [352] **GMKtec K8 Plus 미니PC** | 미니PC·태블릿 | $460.35 (약 617,200원) | 8코어 16스레드에 DDR5 5600, PCIe 4.0까지 갖춘 고성능 미니PC예요. | 상세: https://jikguguide.com/p/352/ | 구매: https://s.click.aliexpress.com/e/_c39KcRym
