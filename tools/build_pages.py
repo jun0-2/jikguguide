@@ -201,7 +201,12 @@ PAGE_CSS = """
   .ph-delta--down{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
   .ph-delta--up{background:#fef2f2;color:#b91c1c;border-color:#fecaca;}
   .ph-delta--flat{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
-  .ph-svg{display:block;width:100%;height:96px;margin-top:10px;overflow:visible;}
+  .ph-chart{position:relative;margin-top:10px;height:84px;}
+  .ph-svg{display:block;width:100%;height:84px;overflow:visible;}
+  .ph-line{fill:none;stroke:#E52528;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+  .ph-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #E52528;box-sizing:border-box;transform:translate(-50%,-50%);}
+  .ph-dot--last{width:13px;height:13px;background:#E52528;}
+  .ph-dates{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:11px;font-weight:600;color:#9ca3af;line-height:1.2;font-variant-numeric:tabular-nums;}
   .ph-single{margin:10px 0 0;font-size:13px;font-weight:700;color:#374151;line-height:1.55;}
   .ph-foot{margin:8px 0 0;font-size:11.5px;font-weight:600;color:#9ca3af;line-height:1.5;}
 """
@@ -474,9 +479,10 @@ def price_history_html(p: dict) -> str:
     else:
         dcls, dtxt = "ph-delta--flat", f"직전 기록과 동일 (0원, 0.0%)"
 
-    # SVG 좌표
-    W, H = 340.0, 96.0
-    PADX, PADT, PADB = 10.0, 14.0, 20.0
+    # SVG 좌표 — 가로로 늘어나는 선·면적은 preserveAspectRatio="none" SVG로 그리고,
+    # 점은 HTML 원(찌그러짐 없음)·날짜 라벨은 SVG 밖 HTML flexbox로 표시한다.
+    W, H = 340.0, 84.0
+    PADX, PADT, PADB = 10.0, 12.0, 14.0
     from datetime import date as _date
     ords = [_date.fromisoformat(x["date"]).toordinal() for x in pts]
     span = max(ords) - min(ords)
@@ -496,9 +502,9 @@ def price_history_html(p: dict) -> str:
     line_pts = " ".join(f"{x},{y}" for x, y, _, _ in coords)
     area = (f"{coords[0][0]},{H - PADB + 2} " + line_pts + f" {coords[-1][0]},{H - PADB + 2}")
     dots = "".join(
-        f'<circle cx="{x}" cy="{y}" r="{3.6 if i == len(coords) - 1 else 2.4}" '
-        f'fill="{"#E52528" if i == len(coords) - 1 else "#ffffff"}" stroke="#E52528" stroke-width="1.6">'
-        f'<title>{esc(d)} · {v:,}원</title></circle>'
+        f'<span class="ph-dot{" ph-dot--last" if i == len(coords) - 1 else ""}" '
+        f'style="left:{x / W * 100:.2f}%;top:{y / H * 100:.2f}%" '
+        f'title="{esc(d)} · {v:,}원"></span>'
         for i, (x, y, v, d) in enumerate(coords)
     )
     first_d, last_d = pts[0]["date"], pts[-1]["date"]
@@ -508,13 +514,14 @@ def price_history_html(p: dict) -> str:
     <h2 class="sec-title" id="ph-title-{pid}">실측 가격 히스토리</h2>
     <span class="ph-delta {dcls}">{esc(dtxt)}</span>
   </div>
-  <svg class="ph-svg" viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="{esc(aria)}" preserveAspectRatio="none">
-    <polygon points="{area}" fill="#fee2e2" opacity="0.55"></polygon>
-    <polyline points="{line_pts}" fill="none" stroke="#E52528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></polyline>
+  <div class="ph-chart" role="img" aria-label="{esc(aria)}">
+    <svg class="ph-svg" viewBox="0 0 {W:.0f} {H:.0f}" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+      <polygon points="{area}" fill="#fee2e2" opacity="0.55"></polygon>
+      <polyline class="ph-line" points="{line_pts}"></polyline>
+    </svg>
     {dots}
-    <text x="{PADX}" y="{H - 5}" font-size="9.5" fill="#9ca3af">{esc(first_d)}</text>
-    <text x="{W - PADX}" y="{H - 5}" font-size="9.5" fill="#9ca3af" text-anchor="end">{esc(last_d)}</text>
-  </svg>
+  </div>
+  <div class="ph-dates" aria-hidden="true"><span>{esc(first_d)}</span><span>{esc(last_d)}</span></div>
   <p class="ph-foot">실측 기록 {len(pts)}회 · 최근 {esc(last_d)} 기준 {last:,}원 · 알리 판매 페이지에서 직접 확인한 판매가입니다(옵션·세일·환율에 따라 달라질 수 있음).</p>
 </section>'''
 

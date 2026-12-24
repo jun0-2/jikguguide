@@ -1999,4 +1999,19 @@ button { cursor: pointer; }
 .deal-code em.no{color:#b45309;}
 .deal-code small{color:#9ca3af;font-weight:600;}
 .deal-table td small{display:block;font-size:10.5px;color:#9ca3af;font-weight:600;margin-top:2px;}
+/* 모바일: 결제 비교표를 가로 넘침 없이 카드형 2단으로 쌓는다 */
+@media (max-width: 640px) {
+  .deal-table { display: block; width: 100%; }
+  .deal-table thead { display: none; }
+  .deal-table tbody { display: block; }
+  .deal-table tr { display: block; padding: 11px 14px; border-top: 1px solid var(--line, #e5e7eb); }
+  .deal-table tr:first-child { border-top: 0; }
+  .deal-table td { display: block; width: auto; padding: 3px 0; border: 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .deal-table td.num { text-align: left; white-space: normal; }
+  .deal-table td[data-label]::before { content: attr(data-label); display: block; font-size: 10.5px; font-weight: 700; color: var(--muted, #6b7280); margin: 4px 0 1px; }
+  .deal-table td:first-child { padding: 0 0 6px; }
+  .deal-table td:first-child b { font-size: 14px; }
+  .deal-table td:first-child small { display: inline; margin-left: 4px; font-size: 11px; }
+  .deal-table td small { margin-top: 2px; }
+}
 .deal-codes .coupon-note{margin:0;font-size:12.5px;line-height:1.6;color:#6b7280;}
