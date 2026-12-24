@@ -112,9 +112,12 @@ def add_raw(history: dict, raw_path: Path, date: str, products: dict[str, dict])
 
 
 def add_from_products(history: dict, date: str, products: dict[str, dict]) -> int:
+    """products.json 기준 보충 — 그 날짜에 이미 실측 원본에서 들어온 포인트가 있으면 덮어쓰지 않는다."""
     added = 0
     for pid, p in products.items():
         if str(p.get("priceCheckedAt") or "") != date:
+            continue
+        if any(pt.get("date") == date for pt in history["history"].get(pid, [])):
             continue
         krw = _krw(p.get("krw"))
         if not krw:
