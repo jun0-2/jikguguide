@@ -1,6 +1,6 @@
 # 직구가이드 전체 제품 카탈로그 (311종)
 
-업데이트: 2026-12-23 | 공식 허브: https://jikguguide.com/
+업데이트: 2026-12-24 | 공식 허브: https://jikguguide.com/
 직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 충전기 조합기 https://jikguguide.com/charger-match/ · 초보 가이드 https://jikguguide.com/guide/
 브랜드관 https://jikguguide.com/brands/ · 비교표 https://jikguguide.com/curations/ · 매거진 https://jikguguide.com/magazine/
 
@@ -8,9 +8,6 @@
 
 ## 진행 중인 할인코드
 
-- `DYRK40`: ₩40,000 할인 (₩370,000 이상), ~2026-12-23
-- `SJQM19`: ₩19,000 할인 (₩180,000 이상), ~2026-12-23
-- `PWNT06`: ₩6,000 할인 (₩50,000 이상), ~2026-12-23
 
 ## 제품 목록
 
@@ -164,36 +161,36 @@
 - [148] **LED 조명 내장 실링팬** | 생활·조명 | $25.48 (약 34,157원) | LED 조명을 내장한 실링팬이에요. | 상세: https://jikguguide.com/p/148/ | 구매: https://s.click.aliexpress.com/e/_c2upf3ZN
 - [149] **스컬앤코 점프게이트 독** | 충전·전원 | $18.22 (약 24,428원) | 스컬앤코 점프게이트 독이에요. 분리형 구조와 사용 기기의 영상 출력·충전 호환성을 확인해 보세요. | 상세: https://jikguguide.com/p/149/ | 구매: https://s.click.aliexpress.com/e/_c2vu9URV
 - [150] **마그네틱 스마트폰 플로어 스탠드** | 테크·가젯 | $22.93 (약 30,742원) | 마그네틱 플로어 스탠드예요. 부착 방식과 각도 조절, 스마트폰·케이스 호환성을 살펴보고 촬영 공간을 꾸며보세요. | 상세: https://jikguguide.com/p/150/ | 구매: https://s.click.aliexpress.com/e/_c4lUsk4B
-- [151] **에디파이어 ES20 스피커** | 카메라·오디오 | $33.87 (약 45,410원) | 에디파이어 ES20이에요. 들고 다닐 크기와 사용 환경, 방수 조건을 함께 살펴보세요. | 상세: https://jikguguide.com/p/151/ | 구매: https://s.click.aliexpress.com/e/_c4BdaYbH
+- [151] **에디파이어 ES20 스피커** | 카메라·오디오 | $39.46 (약 52,904원) | 에디파이어 ES20이에요. 들고 다닐 크기와 사용 환경, 방수 조건을 함께 살펴보세요. | 상세: https://jikguguide.com/p/151/ | 구매: https://s.click.aliexpress.com/e/_c4BdaYbH
 - [152] **CMF Watch 3 Pro 스마트워치** | 테크·가젯 | $236.59 (약 317,200원) | CMF Watch 3 Pro예요. 원형 AMOLED 화면과 바디 디자인, 스마트폰 연동 기능을 비교해 보세요. | 상세: https://jikguguide.com/p/152/ | 구매: https://s.click.aliexpress.com/e/_c3bTih8b
-- [153] **CMF Buds 2 Plus 무선 이어폰** | 카메라·오디오 | $54.88 (약 73,583원) | CMF Buds 2 Plus예요. 케이스 디자인과 배터리 사용 조건, 필요한 기능을 함께 확인해 보세요. | 상세: https://jikguguide.com/p/153/ | 구매: https://s.click.aliexpress.com/e/_c40r7qiT
+- [153] **CMF Buds 2 Plus 무선 이어폰** | 카메라·오디오 | $77.72 (약 104,200원) | CMF Buds 2 Plus예요. 케이스 디자인과 배터리 사용 조건, 필요한 기능을 함께 확인해 보세요. | 상세: https://jikguguide.com/p/153/ | 구매: https://s.click.aliexpress.com/e/_c40r7qiT
 - [154] **원통형 접이식 휴대용 선풍기** | 생활·조명 | $11.49 (약 15,400원) | 원통형 접이식 휴대용 선풍기예요. 바람 조절과 접히는 구조를 살펴보고 휴대용 제품을 비교해 보세요. | 상세: https://jikguguide.com/p/154/ | 구매: https://s.click.aliexpress.com/e/_c3a0g18b
 - [155] **ETENWOLF S1 에어펌프** | 아웃도어·캠핑 | $21.78 (약 29,201원) | ETENWOLF S1 에어펌프예요. 지원 압력과 노즐, 차량 권장 공기압을 확인해 사용해 주세요. | 상세: https://jikguguide.com/p/155/ | 구매: https://s.click.aliexpress.com/e/_c3IR3p15
-- [156] **델리 무선 전동 드라이버 세트** | 테크·가젯 | $15.22 (약 20,406원) | 델리 무선 전동 드라이버예요. 펜슬형 바디와 토크 조절, 비트 구성을 확인해 집에서 쓸 공구를 골라보세요. | 상세: https://jikguguide.com/p/156/ | 구매: https://s.click.aliexpress.com/e/_c2wgoSoB
+- [156] **델리 무선 전동 드라이버 세트** | 테크·가젯 | $19.13 (약 25,650원) | 델리 무선 전동 드라이버예요. 펜슬형 바디와 토크 조절, 비트 구성을 확인해 집에서 쓸 공구를 골라보세요. | 상세: https://jikguguide.com/p/156/ | 구매: https://s.click.aliexpress.com/e/_c2wgoSoB
 - [157] **샤오미 미지아 핸디 스팀 다리미 2** | 생활·조명 | $21.58 (약 28,926원) | 접이식 핸디 스팀 다리미예요. 220V EU 플러그와 30초 안팎의 빠른 예열, 고른 고온 스팀으로 옷 주름과 침구 집먼지 제거에 쓸 수 있어요. | 상세: https://jikguguide.com/p/157/ | 구매: https://s.click.aliexpress.com/e/_c2wz5t4v
 - [158] **올인원 점프 스타터** | 자동차·드라이브 | $59.85 (약 80,241원) | 점프 스타트와 공기 주입 기능을 담은 올인원 제품이에요. 차량 전압·엔진과 옵션별 지원 범위를 확인해 주세요. | 상세: https://jikguguide.com/p/158/ | 구매: https://s.click.aliexpress.com/e/_c3obJNQR
 - [159] **썬딜 TD80 Pro 프로젝터** | 테크·가젯 | $91.46 (약 122,617원) | 회전 스탠드를 갖춘 썬딜 TD80 Pro예요. 설치 공간과 초점·화면 보정 방식을 살펴보고 홈시네마를 꾸며보세요. | 상세: https://jikguguide.com/p/159/ | 구매: https://s.click.aliexpress.com/e/_c4lwwNhL
 - [160] **베이스어스 카메라 탐지기** | 테크·가젯 | $10.52 (약 14,104원) | 렌즈의 반사광을 살펴보는 베이스어스 탐지기예요. | 상세: https://jikguguide.com/p/160/ | 구매: https://s.click.aliexpress.com/e/_c3CDzrKP
 - [161] **접이식 실리콘 휴대폰 거치대** | 테크·가젯 | $2.15 (약 2,883원) | 접이식 실리콘 휴대폰 거치대예요. 책상에 세우거나 걸치는 구조를 확인해 내 사용 공간에 맞춰보세요. | 상세: https://jikguguide.com/p/161/ | 구매: https://s.click.aliexpress.com/e/_c3FL6RvV
-- [162] **샤오미 미지아 코털 트리머** | 생활·조명 | $12.15 (약 16,290원) | 샤오미 미지아 코털 트리머예요. 펜 형태의 바디와 보호 캡, 세척 방법을 확인해 보세요. | 상세: https://jikguguide.com/p/162/ | 구매: https://s.click.aliexpress.com/e/_c3fiUDJt
+- [162] **샤오미 미지아 코털 트리머** | 생활·조명 | $13.72 (약 18,400원) | 샤오미 미지아 코털 트리머예요. 펜 형태의 바디와 보호 캡, 세척 방법을 확인해 보세요. | 상세: https://jikguguide.com/p/162/ | 구매: https://s.click.aliexpress.com/e/_c3fiUDJt
 - [163] **조이룸 차량용 블루투스 수신기** | 자동차·드라이브 | $9.73 (약 13,045원) | 조이룸 차량용 수신기예요. 차량의 AUX 단자와 USB 전원 사용 여부를 확인해 연결해 보세요. | 상세: https://jikguguide.com/p/163/ | 구매: https://s.click.aliexpress.com/e/_c2ya7VeP
-- [164] **5in1 차량용 멀티 충전기** | 자동차·드라이브 | $10.48 (약 14,050원) | 릴 케이블을 내장한 5in1 차량용 충전기예요. 단자 종류와 동시 충전 조건을 확인해 탑승자 기기에 맞춰보세요. | 상세: https://jikguguide.com/p/164/ | 구매: https://s.click.aliexpress.com/e/_c45OUCM5
+- [164] **5in1 차량용 멀티 충전기** | 자동차·드라이브 | $11.64 (약 15,600원) | 릴 케이블을 내장한 5in1 차량용 충전기예요. 단자 종류와 동시 충전 조건을 확인해 탑승자 기기에 맞춰보세요. | 상세: https://jikguguide.com/p/164/ | 구매: https://s.click.aliexpress.com/e/_c45OUCM5
 - [165] **유그린 55W 보조배터리** | 충전·전원 | $40.75 (약 54,632원) | 유그린 55W 모델이에요. 충전 정보를 보여주는 화면과 포트 구성을 확인하고 기기별 지원 출력을 비교해 보세요. | 상세: https://jikguguide.com/p/165/ | 구매: https://s.click.aliexpress.com/e/_c4O8dLgF
 - [166] **충전기 내장형 보조배터리** | 충전·전원 | $42.03 (약 56,350원) | 자동 감김 케이블까지 담은 충전기 내장형 제품이에요. 외출과 실내 사용을 오가는 충전 구성을 살펴보세요. | 상세: https://jikguguide.com/p/166/ | 구매: https://s.click.aliexpress.com/e/_c3PIYLmP
 - [167] **충전식 전동 원두 그라인더** | 생활·조명 | $68.41 (약 91,718원) | 충전식 전동 그라인더예요. 분쇄 조절과 자석식 컨테이너 구조를 살펴보고 즐기는 커피에 맞춰 선택해 보세요. | 상세: https://jikguguide.com/p/167/ | 구매: https://s.click.aliexpress.com/e/_c4pj8LEX
-- [168] **디붐 10인치 스마트 시계** | 테크·가젯 | $147.59 (약 197,875원) | 디붐 스마트 시계예요. 날씨 등 위젯과 화면 꾸미기 기능을 살펴보고 데스크테리어에 더해 보세요. | 상세: https://jikguguide.com/p/168/ | 구매: https://s.click.aliexpress.com/e/_c3oCXklp
+- [168] **디붐 10인치 스마트 시계** | 테크·가젯 | $127.00 (약 170,276원) | 디붐 스마트 시계예요. 날씨 등 위젯과 화면 꾸미기 기능을 살펴보고 데스크테리어에 더해 보세요. | 상세: https://jikguguide.com/p/168/ | 구매: https://s.click.aliexpress.com/e/_c3oCXklp
 - [169] **고독스 투명 뷰파인더 카메라** | 카메라·오디오 | $44.90 (약 60,198원) | 투명 뷰파인더가 특징인 고독스 카메라예요. 레트로 디자인과 촬영 방식을 영상에서 확인해 보세요. | 상세: https://jikguguide.com/p/169/ | 구매: https://s.click.aliexpress.com/e/_c44FDKmx
 - [170] **VGN 드래곤플라이 F2 마우스** | 테크·가젯 | $40.95 (약 54,902원) | VGN 드래곤플라이 F2 시리즈예요. 모델마다 센서·구성이 다를 수 있으니 원하는 옵션을 확인해 보세요. | 상세: https://jikguguide.com/p/170/ | 구매: https://s.click.aliexpress.com/e/_c3U3tg7N
-- [171] **충전식 초미니 계란형 무드등** | 생활·조명 | $6.90 (약 9,251원) | 충전식 계란형 무드등이에요. 부드럽게 퍼지는 빛과 누르는 조작 방식을 살펴보세요. | 상세: https://jikguguide.com/p/171/ | 구매: https://s.click.aliexpress.com/e/_c4SIVgpt
-- [172] **마그네틱 미니 플래시** | 아웃도어·캠핑 | $13.32 (약 17,861원) | 자석으로 부착하는 미니 플래시예요. 사진용·영상용 모드와 기기 호환성을 확인해 촬영에 활용해 보세요. | 상세: https://jikguguide.com/p/172/ | 구매: https://s.click.aliexpress.com/e/_c3LbsERH
+- [171] **충전식 초미니 계란형 무드등** | 생활·조명 | $8.17 (약 10,950원) | 충전식 계란형 무드등이에요. 부드럽게 퍼지는 빛과 누르는 조작 방식을 살펴보세요. | 상세: https://jikguguide.com/p/171/ | 구매: https://s.click.aliexpress.com/e/_c4SIVgpt
+- [172] **마그네틱 미니 플래시** | 아웃도어·캠핑 | $15.10 (약 20,250원) | 자석으로 부착하는 미니 플래시예요. 사진용·영상용 모드와 기기 호환성을 확인해 촬영에 활용해 보세요. | 상세: https://jikguguide.com/p/172/ | 구매: https://s.click.aliexpress.com/e/_c3LbsERH
 - [173] **듀얼 헤드 차량용 선풍기** | 자동차·드라이브 | $9.69 (약 12,991원) | 팬 두 개를 따로 조절하는 차량용 선풍기예요. 설치 위치와 전원, 각도 조절 방식을 확인해 보세요. | 상세: https://jikguguide.com/p/173/ | 구매: https://s.click.aliexpress.com/e/_c4knWWDZ
 - [174] **컵홀더 거치형 차량용 선풍기** | 자동차·드라이브 | $6.87 (약 9,211원) | 구즈넥으로 방향을 바꾸는 컵홀더 거치형 제품이에요. 컵홀더 크기와 전원 연결을 확인해 보세요. | 상세: https://jikguguide.com/p/174/ | 구매: https://s.click.aliexpress.com/e/_c4NNWdD9
-- [175] **텔레신 다이빙 방수 폰 케이스** | 아웃도어·캠핑 | $34.13 (약 45,758원) | 텔레신 다이빙 케이스예요. 지원 기종과 허용 수심, 밀폐 점검 절차를 확인하고 사용해 주세요. | 상세: https://jikguguide.com/p/175/ | 구매: https://s.click.aliexpress.com/e/_c2xoU30T
+- [175] **텔레신 다이빙 방수 폰 케이스** | 아웃도어·캠핑 | $39.38 (약 52,800원) | 텔레신 다이빙 케이스예요. 지원 기종과 허용 수심, 밀폐 점검 절차를 확인하고 사용해 주세요. | 상세: https://jikguguide.com/p/175/ | 구매: https://s.click.aliexpress.com/e/_c2xoU30T
 - [176] **무선 버티컬 마우스** | 테크·가젯 | $6.74 (약 9,030원) | 손을 세워 잡는 무선 버티컬 마우스예요. 손 크기에 맞는 형태와 버튼 구성을 살펴보고 작업용 제품을 비교해 보세요. | 상세: https://jikguguide.com/p/176/ | 구매: https://s.click.aliexpress.com/e/_c3yHzenl
-- [177] **슬라이딩 커버 미니 디지털 카메라** | 카메라·오디오 | $31.59 (약 42,353원) | 슬라이딩 커버 미니 디지털 카메라예요. | 상세: https://jikguguide.com/p/177/ | 구매: https://s.click.aliexpress.com/e/_c4pyL7xh
+- [177] **슬라이딩 커버 미니 디지털 카메라** | 카메라·오디오 | $36.70 (약 49,200원) | 슬라이딩 커버 미니 디지털 카메라예요. | 상세: https://jikguguide.com/p/177/ | 구매: https://s.click.aliexpress.com/e/_c4pyL7xh
 - [178] **스마트 공기질 측정기 2세대** | 생활·조명 | $123.37 (약 165,400원) | 스마트 공기질 측정기 2세대예요. 미세먼지·이산화탄소·온습도 등 측정 항목과 센서 구성을 살펴보세요. | 상세: https://jikguguide.com/p/178/ | 구매: https://s.click.aliexpress.com/e/_c4XmXtSB
-- [179] **240W 원프레스 수납형 케이블** | 충전·전원 | $14.99 (약 20,100원) | 원프레스 수납형 케이블이에요. 당겨 쓰는 길이와 단자, 기기의 충전 규격을 확인해 책상과 가방을 정리해 보세요. | 상세: https://jikguguide.com/p/179/ | 구매: https://s.click.aliexpress.com/e/_c4bf3BFh
-- [180] **오리코 마그네틱 허브** | 테크·가젯 | $46.62 (약 62,500원) | SSD 인클로저 기능까지 겸한 제품이에요. | 상세: https://jikguguide.com/p/180/ | 구매: https://s.click.aliexpress.com/e/_c3cKFfgV
+- [179] **240W 원프레스 수납형 케이블** | 충전·전원 | $13.18 (약 17,676원) | 원프레스 수납형 케이블이에요. 당겨 쓰는 길이와 단자, 기기의 충전 규격을 확인해 책상과 가방을 정리해 보세요. | 상세: https://jikguguide.com/p/179/ | 구매: https://s.click.aliexpress.com/e/_c4bf3BFh
+- [180] **오리코 마그네틱 허브** | 테크·가젯 | $53.40 (약 71,600원) | SSD 인클로저 기능까지 겸한 제품이에요. | 상세: https://jikguguide.com/p/180/ | 구매: https://s.click.aliexpress.com/e/_c3cKFfgV
 - [181] **무브스피드 LCD SSD 스틱** | 테크·가젯 | $45.48 (약 60,975원) | 속도는 최대 10Gbps로 SSD급이에요. | 상세: https://jikguguide.com/p/181/ | 구매: https://s.click.aliexpress.com/e/_c2xqwc1F
 - [182] **하기비스 380W 충전 스테이션** | 충전·전원 | $64.11 (약 85,953원) | 총 출력이 380W에 PD 3.1 규격을 지원해요. | 상세: https://jikguguide.com/p/182/ | 구매: https://s.click.aliexpress.com/e/_c3MjRi1F
 - [183] **유원트 M50 침구 청소기** | 생활·조명 | $40.18 (약 53,870원) | 일반 청소기로는 이불 속 먼지가 잘 안 털리죠. | 상세: https://jikguguide.com/p/183/ | 구매: https://s.click.aliexpress.com/e/_c430bHBx
