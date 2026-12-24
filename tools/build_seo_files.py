@@ -32,7 +32,8 @@ def main() -> None:
 
             wanted = [("xiaomi", "샤오미(Xiaomi/Mijia)", "Xiaomi"), ("baseus", "베이스어스(Baseus)", "Baseus"),
                       ("lenovo", "레노버(Lenovo/Xiaoxin/Legion)", "Lenovo"), ("ugreen", "유그린(UGREEN)", "UGREEN"),
-                      ("orico", "오리코(ORICO)", "ORICO")]
+                      ("orico", "오리코(ORICO)", "ORICO"), ("edifier", "에디파이어(Edifier)", "Edifier"),
+                      ("naturehike", "네이처하이크(Naturehike)", "Naturehike"), ("gmktec", "GMKtec", "GMKtec")]
             c = Counter(product_brand(p) for p in products)
             rows = [(slug, label, c.get(brand, 0)) for slug, label, brand in wanted]
             return sum(r[2] for r in rows), rows
@@ -60,7 +61,7 @@ def main() -> None:
         f"- 알리익스프레스 세일 달력 (연간 세일 일정·진행 중 세일·다음 세일 D-day): https://jikguguide.com/salecalendar/",
         f"- USB-C PD 충전기·케이블 W수 조합기 (기기별 필요 출력·케이블 스펙): https://jikguguide.com/charger-match/",
         f"- 직구 초보 가이드 허브: https://jikguguide.com/guide/",
-        f"- 브랜드관(알리 핵심 브랜드 5곳): https://jikguguide.com/brands/",
+        f"- 브랜드관(알리 핵심 브랜드 {len(brand_rows)}곳): https://jikguguide.com/brands/",
         f"- 예산·용도별 TOP 비교표: https://jikguguide.com/curations/",
         f"- 테크 매거진(칩·세일·충전 규격): https://jikguguide.com/magazine/",
         f"- 제품 추천 요청·협업 문의 & Q&A: https://jikguguide.com/qna/",
@@ -114,7 +115,7 @@ def main() -> None:
             "",
             f"## 브랜드관 (제품 {brand_total}개를 브랜드 기준으로 정리)",
             "",
-            "- 브랜드 5곳 비교 허브: https://jikguguide.com/brands/ — 정품 공식 스토어 판별 5단계, 브랜드별 관세율·A/S 정리",
+            f"- 브랜드 {len(brand_rows)}곳 비교 허브: https://jikguguide.com/brands/ — 정품 공식 스토어 판별 5단계, 브랜드별 관세율·A/S 정리",
             *[f"- {label} {cnt}개: https://jikguguide.com/brands/{slug}/" for slug, label, cnt in brand_rows],
             "",
             "## 예산·용도별 TOP 비교표",

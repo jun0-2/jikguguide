@@ -1,6 +1,6 @@
-# 직구가이드 전체 제품 카탈로그 (311종)
+# 직구가이드 전체 제품 카탈로그 (314종)
 
-업데이트: 2026-12-24 | 공식 허브: https://jikguguide.com/
+업데이트: 2026-12-25 | 공식 허브: https://jikguguide.com/
 직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 충전기 조합기 https://jikguguide.com/charger-match/ · 초보 가이드 https://jikguguide.com/guide/
 브랜드관 https://jikguguide.com/brands/ · 비교표 https://jikguguide.com/curations/ · 매거진 https://jikguguide.com/magazine/
 
@@ -322,3 +322,6 @@
 - [309] **TARKA 5800W 3구 캠핑버너** | 아웃도어·캠핑 | $9.44 (약 12,656원) | 5800W 화력의 3구 가스버너로 여러 요리를 동시에 올려 캠핑 요리 시간을 줄여 줘요. | 상세: https://jikguguide.com/p/309/ | 구매: https://s.click.aliexpress.com/e/_c2J7qTfx
 - [310] **닷와이즈 미니 히터 스토브** | 아웃도어·캠핑 | $24.26 (약 32,520원) | 가스로 켜는 미니 히터 스토브로 커피 데우기와 손 난방을 동시에 해결해요. | 상세: https://jikguguide.com/p/310/ | 구매: https://s.click.aliexpress.com/e/_c3rqhds9
 - [311] **위드시아 대화력 캠핑버너** | 아웃도어·캠핑 | $9.56 (약 12,812원) | 강한 화력과 안정적인 냄비 받침을 갖춘 휴대용 가스버너로 백패킹에도 들어요. | 상세: https://jikguguide.com/p/311/ | 구매: https://s.click.aliexpress.com/e/_c36pVQbf
+- [312] **레노버 샤오신 태블릿 11 2025** | 미니PC·태블릿 | $142.49 (약 191,038원) | 디멘시티 6300에 6·8GB 램, 128GB 저장공간을 담아 영상·학습용으로 충분한 2025년형이에요. | 상세: https://jikguguide.com/p/312/ | 구매: https://s.click.aliexpress.com/e/_c4TT0phg
+- [313] **크로스건 X6 Pro 터보 제트팬** | 아웃도어·캠핑 | $36.85 (약 49,402원) | 4단 풍속에 4000mAh 배터리 2개, LED 조명과 보조배터리 기능까지 담은 X6 Pro예요. | 상세: https://jikguguide.com/p/313/ | 구매: https://s.click.aliexpress.com/e/_c2QKrqCi
+- [314] **게임서 X5 라이트 모바일 게임패드** | 테크·가젯 | $16.98 (약 22,765원) | 아이폰은 물론 안드로이드 폰과 태블릿, 레노버 Y700까지 물려 쓰는 게임 컨트롤러예요. | 상세: https://jikguguide.com/p/314/ | 구매: https://s.click.aliexpress.com/e/_c4aQAYB0

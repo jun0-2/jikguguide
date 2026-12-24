@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-25",
  "note": "상품 대표 이미지 — 알리익스프레스 상품 페이지(PDP) 이미지 우선, 그 외는 상품명 기반 이미지 검색 결과",
  "images": {
   "001": {
@@ -1244,6 +1244,18 @@
   },
   "311": {
    "file": "assets/products/311.jpg",
+   "src": "aliexpress"
+  },
+  "312": {
+   "file": "assets/products/312.jpg",
+   "src": "aliexpress"
+  },
+  "313": {
+   "file": "assets/products/313.jpg",
+   "src": "aliexpress"
+  },
+  "314": {
+   "file": "assets/products/314.jpg",
    "src": "aliexpress"
   }
  }

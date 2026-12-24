@@ -268,6 +268,8 @@ BRAND_PATTERNS = [
     (r"이놀", "Innol"),
     (r"삼성", "Samsung"),
     (r"무브스피드", "Movespeed"),
+    (r"크로스건", "CROSSGUN"),
+    (r"게임서", "GameSir"),
     # 영문 표기 브랜드
     (r"\bLenovo\b", "Lenovo"),
     (r"\bXiaomi\b|\bRedmi\b|\bMijia\b", "Xiaomi"),
@@ -356,6 +358,8 @@ BRAND_PATTERNS = [
     (r"\bDDPAI\b", "DDPAI"),
     (r"\bOttocast\b", "Ottocast"),
     (r"\bAnbernic\b", "Anbernic"),
+    (r"\bCROSSGUN\b", "CROSSGUN"),
+    (r"\bGameSir\b", "GameSir"),
 ]
 
 # 브랜드 표기가 없는 무브랜드/공용 제품에서 영문명 첫 단어를 브랜드로 오인하지 않기 위한 목록

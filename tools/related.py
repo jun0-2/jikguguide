@@ -229,6 +229,24 @@ PAGES: dict[str, dict] = {
         "stem": "cover-brand-orico",
         "alt": "오리코 5베이 DAS 실물 제품 사진 — 오리코 직구 가이드 대표 이미지",
     },
+    "/brands/edifier/": {
+        "tag": "브랜드관 · 에디파이어", "title": "에디파이어(Edifier) 직구 가이드",
+        "desc": "데스크 스피커와 포터블 사운드의 가성비 브랜드",
+        "stem": "cover-brand-edifier",
+        "alt": "에디파이어 M60 스피커 실물 제품 사진 — 에디파이어 직구 가이드 대표 이미지",
+    },
+    "/brands/naturehike/": {
+        "tag": "브랜드관 · 네이처하이크", "title": "네이처하이크(Naturehike) 직구 가이드",
+        "desc": "캠핑 장비를 가볍고 저렴하게 맞추는 브랜드",
+        "stem": "cover-brand-naturehike",
+        "alt": "네이처하이크 수직 바베큐 스토브 실물 제품 사진 — 네이처하이크 직구 가이드 대표 이미지",
+    },
+    "/brands/gmktec/": {
+        "tag": "브랜드관 · GMKtec", "title": "GMKtec 미니PC 직구 가이드",
+        "desc": "N95부터 라이젠까지, 가성비 미니PC 전문 브랜드",
+        "stem": "cover-brand-gmktec",
+        "alt": "GMKtec NucBox M10 미니PC 실물 제품 사진 — GMKtec 직구 가이드 대표 이미지",
+    },
     # ---- 도구 5종 ----
     "/calculator/": {
         "tag": "도구 · 관부가세", "title": "관부가세 계산기",
@@ -280,8 +298,8 @@ PAGES: dict[str, dict] = {
         "alt": "GMKtec G3S 미니PC 실물 제품 사진 — 예산·용도별 비교표 모음",
     },
     "/brands/": {
-        "tag": "허브 · 브랜드관", "title": "알리 핵심 브랜드 5곳",
-        "desc": "샤오미·베이스어스·레노버·유그린·오리코",
+        "tag": "허브 · 브랜드관", "title": "알리 핵심 브랜드 8곳",
+        "desc": "샤오미·베이스어스·레노버·유그린·오리코·에디파이어·네이처하이크·GMKtec",
         "stem": "cover-brand-baseus",
         "alt": "베이스어스 100W 충전기 실물 제품 사진 — 알리 핵심 브랜드 비교",
     },
@@ -338,6 +356,9 @@ RELATED: dict[str, list[str]] = {
     "/brands/lenovo/": ["/curations/budget-mini-pc/", "/guide/mini-pc-tech-checklist/", "/guide/mini-pc-windows-check/", "/magazine/mini-pc-n100-n150-ryzen/"],
     "/brands/ugreen/": ["/curations/desk-setup-gadgets/", "/guide/electronics-import/", "/charger-match/", "/magazine/gan-charger-pd31-guide/"],
     "/brands/orico/": ["/guide/electronics-import/", "/curations/desk-setup-gadgets/", "/guide/coupon-refund-tips/", "/calculator/"],
+    "/brands/edifier/": ["/guide/electronics-import/", "/curations/desk-setup-gadgets/", "/guide/coupon-refund-tips/", "/calculator/"],
+    "/brands/naturehike/": ["/curations/camping-car-essentials/", "/guide/electronics-import/", "/guide/customs-duty/", "/calculator/"],
+    "/brands/gmktec/": ["/guide/mini-pc-tech-checklist/", "/guide/mini-pc-windows-check/", "/curations/budget-mini-pc/", "/magazine/mini-pc-n100-n150-ryzen/"],
     # tools
     "/calculator/": ["/guide/hapsan-tax/", "/guide/customs-hold-solution/", "/guide/electronics-import/", "/guide/customs-refund/"],
     "/tracking/": ["/guide/customs-hold-solution/", "/guide/english-address-forwarder/", "/guide/hapsan-tax/", "/guide/customs-refund/"],
@@ -428,7 +449,8 @@ CAT_RELATED: dict[str, list[str]] = {
     "outdoor": ["/curations/camping-car-essentials/", "/guide/electronics-import/", "/calculator/", "/tracking/"],
     "car": ["/curations/camping-car-essentials/", "/guide/electronics-import/", "/calculator/", "/guide/coupon-refund-tips/"],
 }
-BRAND_SLUG = {"Xiaomi": "xiaomi", "Baseus": "baseus", "Lenovo": "lenovo", "UGREEN": "ugreen", "ORICO": "orico"}
+BRAND_SLUG = {"Xiaomi": "xiaomi", "Baseus": "baseus", "Lenovo": "lenovo", "UGREEN": "ugreen", "ORICO": "orico",
+              "Edifier": "edifier", "Naturehike": "naturehike", "GMKtec": "gmktec"}
 
 
 def related_for_product(cat: str, brand_name: str = "") -> list[str]:
