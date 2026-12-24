@@ -50,10 +50,10 @@
 - 알리익스프레스 Choice vs 일반 셀러 차이(무료반품·배송기간): https://jikguguide.com/guide/aliexpress-choice-vs-normal/
 - 직구 미니PC 수령 후 필수 체크 5가지(윈도우 정품·초기화·발열·전원 플러그): https://jikguguide.com/guide/mini-pc-windows-check/
 
-## 브랜드관 (제품 52개를 브랜드 기준으로 정리)
+## 브랜드관 (제품 53개를 브랜드 기준으로 정리)
 
 - 브랜드 5곳 비교 허브: https://jikguguide.com/brands/ — 정품 공식 스토어 판별 5단계, 브랜드별 관세율·A/S 정리
-- 샤오미(Xiaomi/Mijia) 16개: https://jikguguide.com/brands/xiaomi/
+- 샤오미(Xiaomi/Mijia) 17개: https://jikguguide.com/brands/xiaomi/
 - 베이스어스(Baseus) 11개: https://jikguguide.com/brands/baseus/
 - 레노버(Lenovo/Xiaoxin/Legion) 7개: https://jikguguide.com/brands/lenovo/
 - 유그린(UGREEN) 12개: https://jikguguide.com/brands/ugreen/

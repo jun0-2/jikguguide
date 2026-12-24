@@ -1960,3 +1960,43 @@ button { cursor: pointer; }
   border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px;
   background: var(--bg-soft); font: inherit; font-size: 11px; font-weight: 700; color: var(--ink-2);
 }
+
+/* 구매 전 주의 배지 (실측 확인 — data/product_notes.json) */
+.wbadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;line-height:1.25;padding:3px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.wbadge--stock{background:#fee2e2;color:#b91c1c;border-color:#fecaca;}
+.wbadge--shipfee{background:#fff7ed;color:#c2410c;border-color:#fed7aa;}
+.wbadge--plug{background:#eef2ff;color:#4338ca;border-color:#c7d2fe;}
+.wbadge--barebone{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe;}
+.wbadge--delay{background:#fef3c7;color:#92400e;border-color:#fde68a;}
+.wbadge--agg{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
+.card-notes{display:flex;flex-wrap:wrap;gap:4px;margin:-2px 0 8px;}
+.card-notes .wbadge{font-size:10px;padding:2px 6px;}
+.rec-body .card-notes{margin:2px 0 4px;}
+
+/* 할인코드 공백기 방어 — 카드·간편결제 혜택 + .ics (2026-12-24) */
+.coupon-pay{margin:10px 0 12px;padding:12px 13px;border:1px solid #e5e7eb;border-radius:12px;background:#f9fafb;}
+.coupon-pay h4{margin:0 0 8px;font-size:12.5px;font-weight:800;color:#111827;}
+.pay-list{margin:0;padding-left:17px;font-size:12px;line-height:1.65;color:#374151;}
+.pay-list li+li{margin-top:5px;}
+.pay-list small{display:block;color:#6b7280;font-weight:600;}
+.pay-src{margin:8px 0 0;font-size:10.5px;line-height:1.5;color:#9ca3af;font-weight:600;}
+.pay-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.pay-links .btn{font-size:11.5px;padding:6px 9px;}
+.sd-ics{margin-top:12px;}
+
+/* 계산기 탭 · 할인 최종가 계산기 (2026-12-24) */
+.calc-tabs{display:flex;gap:8px;margin:0 0 14px;}
+.calc-tab{flex:1 1 0;padding:12px 10px;border-radius:12px;border:1px solid var(--line,#e5e7eb);background:#fff;font:inherit;font-size:13.5px;font-weight:800;color:#4b5563;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,color .2s ease;}
+.calc-tab:hover{border-color:#d5d8de;}
+.calc-tab.is-on{border-color:var(--red);background:var(--red-soft,#fff5f5);color:var(--red-dark,#b91c1c);}
+.calc-panel[hidden]{display:none;}
+.deal-h3{margin:18px 0 0;font-size:14px;font-weight:800;color:#111827;}
+.deal-codes{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+.deal-code{border:1px solid #e5e7eb;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5;background:#fff;color:#374151;}
+.deal-code.is-ok{border-color:#fecaca;background:#fff5f5;}
+.deal-code code{font-weight:800;color:var(--red);}
+.deal-code em{font-style:normal;font-weight:800;color:#047857;font-size:11.5px;margin-left:4px;}
+.deal-code em.no{color:#b45309;}
+.deal-code small{color:#9ca3af;font-weight:600;}
+.deal-table td small{display:block;font-size:10.5px;color:#9ca3af;font-weight:600;margin-top:2px;}
+.deal-codes .coupon-note{margin:0;font-size:12.5px;line-height:1.6;color:#6b7280;}

@@ -41,6 +41,12 @@ QNA_ITEMS: list[dict] = QNA_DATA.get("items", [])
 META: dict = load_json("site_meta.json", {})
 DETAILS: dict = load_json("product_details.json", {"items": {}, "verifiedInUse": []})
 VIDEOS: dict = load_json("videos.json", {"videos": {}}).get("videos", {})
+PRODUCT_NOTES_RAW: dict = load_json("product_notes.json", {"updated": "", "items": {}})
+PRODUCT_NOTES: dict = PRODUCT_NOTES_RAW.get("items", {}) or {}
+PRODUCT_NOTES_UPDATED: str = PRODUCT_NOTES_RAW.get("updated", "")
+PRICE_HISTORY_RAW: dict = load_json("price_history.json", {"updated": "", "history": {}})
+PRICE_HISTORY: dict = PRICE_HISTORY_RAW.get("history", {}) or {}
+PRICE_HISTORY_UPDATED: str = PRICE_HISTORY_RAW.get("updated", "")
 
 COUNT = len(PRODUCTS)
 BY_N: dict[int, dict] = {p["n"]: p for p in PRODUCTS}
@@ -193,6 +199,19 @@ def verification_badge(p: dict) -> str:
         'stroke-width="2"/><path d="M12 8v.01M11 11h1v5h1" fill="none" stroke="currentColor" stroke-width="2" '
         'stroke-linecap="round"/></svg>사양·영상 확인</span>'
     )
+
+
+def buyer_notes(p: dict, limit: int | None = None) -> list[dict]:
+    """구매 전 주의 배지 — data/product_notes.json 의 실측 확인 항목."""
+    items = PRODUCT_NOTES.get(str(p.get("id")), []) or []
+    items = sorted(items, key=lambda n: n.get("priority", 9))
+    return items[:limit] if limit else items
+
+
+def price_points(p: dict) -> list[dict]:
+    """실측 가격 히스토리 — data/price_history.json 의 날짜별 실측가(오래된 순)."""
+    pts = PRICE_HISTORY.get(str(p.get("id")), []) or []
+    return sorted([x for x in pts if x.get("date") and x.get("krw")], key=lambda x: x["date"])
 
 
 def videos_for(p: dict) -> list[dict]:

@@ -15,7 +15,7 @@
 <meta property="og:description" content="면세 한도·개인통관고유부호·전파인증·무료배송·DCC·무료반품·통관조회·사이즈까지, 알리 직구 자주 묻는 질문 25건과 제품 추천 요청·협업 제안 폼.">
 <meta property="og:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../styles.css?v=a935fa14e6">
+<link rel="stylesheet" href="../styles.css?v=5155a90e5e">
 <meta name="google-adsense-account" content="ca-pub-3271996001342132">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YHLMG7GFSZ"></script>
 <script>
@@ -155,6 +155,27 @@
   .consent-row a{color:#E52528;text-decoration:underline;text-underline-offset:2px;}
   .consent-warn{display:none;margin:6px 0 0;font-size:12.5px;font-weight:700;color:#b91c1c;}
   .consent-warn.show{display:block;}
+  /* 구매 전 주의 배지 */
+  .wbadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;line-height:1.25;padding:3px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap;}
+  .wbadge--stock{background:#fee2e2;color:#b91c1c;border-color:#fecaca;}
+  .wbadge--shipfee{background:#fff7ed;color:#c2410c;border-color:#fed7aa;}
+  .wbadge--plug{background:#eef2ff;color:#4338ca;border-color:#c7d2fe;}
+  .wbadge--barebone{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe;}
+  .wbadge--delay{background:#fef3c7;color:#92400e;border-color:#fde68a;}
+  .wbadge--agg{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
+  .rel-notes{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px;}
+  .rel-notes .wbadge{font-size:10px;padding:2px 6px;}
+  /* 실측 가격 히스토리 */
+  .ph-card{margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;}
+  .ph-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}
+  .ph-card .sec-title{margin:0;}
+  .ph-delta{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid transparent;font-variant-numeric:tabular-nums;}
+  .ph-delta--down{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
+  .ph-delta--up{background:#fef2f2;color:#b91c1c;border-color:#fecaca;}
+  .ph-delta--flat{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
+  .ph-svg{display:block;width:100%;height:96px;margin-top:10px;overflow:visible;}
+  .ph-single{margin:10px 0 0;font-size:13px;font-weight:700;color:#374151;line-height:1.55;}
+  .ph-foot{margin:8px 0 0;font-size:11.5px;font-weight:600;color:#9ca3af;line-height:1.5;}
 
   .qna-hero{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin-bottom:22px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
   @media(min-width:680px){.qna-hero{padding:26px;}}
@@ -389,7 +410,7 @@
   qApply(false);
 })();
 </script>
-<script src="../share.js?v=a935fa14e6" defer></script>
+<script src="../share.js?v=5155a90e5e" defer></script>
 <script>
 (function () {
   document.documentElement.classList.add('js');

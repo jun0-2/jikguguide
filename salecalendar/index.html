@@ -114,6 +114,22 @@
       "@type": "Answer",
       "text": "새 할인코드와 세일 일정은 유튜브 @직구가이드와 이 사이트 홈의 할인코드 영역에서 가장 먼저 공개됩니다. 이 페이지도 codes.json이 바뀌면 진행 중인 코드가 자동으로 갱신됩니다. 페이지를 즐겨찾기해 두고 결제 전에 확인하세요."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "할인코드가 없을 때 카드·간편결제 할인은 어떻게 확인하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "알리 코리아 공식 행사 페이지의 '결제혜택' 배너에서 확인되는 혜택만 이 페이지에 확인일과 함께 적습니다. 2026-12-24 확인 기준으로는 토스페이 Brand+ 특정 상품 한정(6만원 이상 결제 시 4,500원·16만원 이상 결제 시 13,000원, 12월 21일~31일 23:59 선착순 한정수량) 혜택이 안내되어 있습니다. 카드사 할인과 네이버페이·카카오페이 혜택은 행사마다 달라지므로 결제창에서 최종 할인 줄을 확인하세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "원화로 결제할까요, 달러로 결제할까요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "일반 카드 결제는 달러(USD)로 결제하는 편이 보통 유리합니다. 달러 결제에는 카드사 해외결제 수수료(통상 약 1~2.5%)만 붙지만, 원화(KRW) 결제로 두면 이중환전(DCC) 수수료가 약 3~8% 더 붙을 수 있습니다. 카드사 앱에서 해외 결제 DCC 차단을 켜 두면 실수로 원화 결제되는 일을 막을 수 있습니다. 간편결제(토스페이·네이버페이·카카오페이)는 원화 결제로 진행됩니다. 계산기(/calculator/)의 할인 최종가 계산기에서 두 방식을 비교해 볼 수 있습니다."
+     }
     }
    ]
   }
@@ -249,6 +265,45 @@
       <p class="sd-dday-sub" data-sd-next-sub>12월 말 · 통상 일정(변동 가능)</p>
     </div>
     <p class="table-note">D-day는 통상 일정을 기준으로 계산한 참고값입니다(브랜드 데이처럼 공식 확인된 일정은 그 날짜 기준). 실제 세일 시작일·종료 시각은 알리익스프레스 공지에서 확인하세요.</p>
+    <div class="sd-ics">
+      <a class="btn btn-line" href="../data/ali_sales.ics" download="ali_sales.ics">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:5px;"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        세일 일정 캘린더(.ics) 다운로드
+      </a>
+      <p class="table-note" style="margin:8px 0 0;">2026년 12월 말 행사(<b>확인</b>)와 2027년 주요 세일(<b>[예상]</b>)이 들어 있습니다. 아이폰·구글 캘린더에 바로 추가할 수 있어요. <b>[예상]</b>은 통상 일정이라 해마다 날짜가 달라질 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="doc-card" id="payment" aria-labelledby="pay-title">
+    <h2 class="doc-h2" id="pay-title">할인코드가 없을 때 — 카드·간편결제 혜택과 유의사항</h2>
+    <p class="doc-sub">알리익스프레스 코리아 공식 페이지에서 <b>실제로 확인한 혜택만</b> 적었습니다. 확인일: <time datetime="2026-12-24">2026-12-24</time>. 행사마다 조건이 달라지고 선착순으로 조기 종료될 수 있으니 결제창의 최종 할인 줄을 꼭 확인하세요.</p>
+    <div class="table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>결제 수단</th><th>혜택</th><th>조건 · 기간</th><th>확인</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>토스페이</b></td>
+            <td>6만원 이상 결제 시 <b>4,500원</b> 할인<br>16만원 이상 결제 시 <b>13,000원</b> 할인</td>
+            <td>Brand+ 특정 상품 한정 · 2026.12.21 00:00 ~ 12.31 23:59 · 선착순 한정수량</td>
+            <td><span class="sd-kind sd-kind--ok">공식 배너 확인</span></td>
+          </tr>
+          <tr>
+            <td><b>네이버페이 · 카카오페이 등</b></td>
+            <td>이번 확인 시점 공식 페이지 배너에 별도 할인 미표시</td>
+            <td>결제창에서 즉시할인 여부를 확인하세요</td>
+            <td><span class="sd-kind">공식 배너 미확인</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">출처: 알리익스프레스 공식 12월 월말결산 행사 페이지(aliexpress.com/ssr/300003521/kr--rq60vt)의 결제혜택 배너 — 링크된 상세 페이지 타이틀 Tosspay(2026-12-24 확인). 직구가이드는 알리익스프레스 공식 사이트가 아니며, 확인되지 않은 혜택은 적지 않습니다.</p>
+    <h3 style="margin:18px 0 6px;font-size:14.5px;font-weight:800;color:#111827;">결제 전 체크 — 원화(DCC) vs 달러 결제</h3>
+    <ul style="margin:8px 0 0;padding-left:20px;font-size:13px;line-height:1.8;color:var(--ink-2);">
+      <li><b>일반 카드 결제는 USD(달러)로</b> — 달러 결제에는 카드사·국제브랜드 해외결제 수수료(통상 약 1~2.5%)만 붙습니다. 원화(KRW) 결제(DCC)로 두면 알리 환율과 이중환전 수수료 약 3~8%가 더 붙을 수 있습니다.</li>
+      <li><b>DCC 차단 설정</b> — 카드사 앱에서 해외 결제 DCC 차단을 켜 두면 실수로 원화 결제되는 일을 막을 수 있습니다.</li>
+      <li><b>간편결제는 원화 결제</b> — 토스페이·네이버페이·카카오페이는 원화(KRW)로 진행됩니다. 결제수단별 즉시할인·적립은 결제창에서 확인하세요.</li>
+      <li><b>직접 계산해 보기</b> — <a href="../calculator/?tab=deal" style="color:var(--red);font-weight:700;">할인 최종가 계산기</a>에서 상품 금액·코드·원/달러 결제 예상 차이를 한 번에 비교할 수 있습니다.</li>
+    </ul>
   </section>
 
   <section class="doc-card" id="calendar" aria-labelledby="cal-title">
@@ -348,6 +403,14 @@
       <details>
         <summary>다음 세일 일정은 어디서 가장 먼저 알 수 있나요?</summary>
         <p class="faq-a">새 할인코드와 세일 일정은 유튜브 @직구가이드와 이 사이트 홈의 할인코드 영역에서 가장 먼저 공개됩니다. 이 페이지도 codes.json이 바뀌면 진행 중인 코드가 자동으로 갱신됩니다. 페이지를 즐겨찾기해 두고 결제 전에 확인하세요.</p>
+      </details>
+      <details>
+        <summary>할인코드가 없을 때 카드·간편결제 할인은 어떻게 확인하나요?</summary>
+        <p class="faq-a">알리 코리아 공식 행사 페이지의 &#x27;결제혜택&#x27; 배너에서 확인되는 혜택만 이 페이지에 확인일과 함께 적습니다. 2026-12-24 확인 기준으로는 토스페이 Brand+ 특정 상품 한정(6만원 이상 결제 시 4,500원·16만원 이상 결제 시 13,000원, 12월 21일~31일 23:59 선착순 한정수량) 혜택이 안내되어 있습니다. 카드사 할인과 네이버페이·카카오페이 혜택은 행사마다 달라지므로 결제창에서 최종 할인 줄을 확인하세요.</p>
+      </details>
+      <details>
+        <summary>원화로 결제할까요, 달러로 결제할까요?</summary>
+        <p class="faq-a">일반 카드 결제는 달러(USD)로 결제하는 편이 보통 유리합니다. 달러 결제에는 카드사 해외결제 수수료(통상 약 1~2.5%)만 붙지만, 원화(KRW) 결제로 두면 이중환전(DCC) 수수료가 약 3~8% 더 붙을 수 있습니다. 카드사 앱에서 해외 결제 DCC 차단을 켜 두면 실수로 원화 결제되는 일을 막을 수 있습니다. 간편결제(토스페이·네이버페이·카카오페이)는 원화 결제로 진행됩니다. 계산기(/calculator/)의 할인 최종가 계산기에서 두 방식을 비교해 볼 수 있습니다.</p>
       </details>
     </div>
   </section>

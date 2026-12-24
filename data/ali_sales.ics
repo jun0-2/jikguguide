@@ -1,0 +1,295 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//jikguguide.com//AliExpress Sale Calendar KR//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:직구가이드 알리익스프레스 세일 일정
+X-WR-CALDESC:알리익스프레스 연간 세일 일정 — [확인]은 공식 페이지에서 확인한 날짜, [예상]은 통상 일정(변동 가능)
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:ali-sale-confirmed-0-20261224@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261229
+SUMMARY:알리 12월 월말결산 · 알급날(페이데이) — 진행 
+ 중 [확인]
+DESCRIPTION:알리익스프레스 해외직구 Korea 공식 행사 페이
+ 지(12월 월말결산)가 2026-12-24 0시에 열렸습니다(확인일 
+ 2026-12-24). 알리 공식 프로모션 캘린더의 페이데이 표기
+ 는 12.25~28. 이번 행사는 입력형 할인코드 대신 행사 페
+ 이지·앱 쿠폰과 결제혜택(공식 배너: Brand+ 특정 상품 
+ 한정 6만원 이상 4\,500원·16만원 이상 13\,000원\, 12.21~31 2
+ 3:59 선착순)이 안내되고 있습니다. 자세한 조건은 https:
+ //jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:알리 세일 시작
+TRIGGER:-PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-0-20270101@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270108
+SUMMARY:[예상] 1월 새해 · 초이스 데이
+DESCRIPTION:매년 1월 1~7일에 열려 온 통상 일정입니다(2027
+ 년 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발
+ 표는 아직 없습니다. 정확한 일정은 알리익스프레스 
+ 공지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-1-20270201@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270208
+SUMMARY:[예상] 2월 초이스 데이
+DESCRIPTION:매월 1~7일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-2-20270301@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270308
+SUMMARY:[예상] 3월 초이스 데이
+DESCRIPTION:매월 1~7일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-3-20270401@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270408
+SUMMARY:[예상] 4월 초이스 데이
+DESCRIPTION:매월 1~7일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-4-20270501@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270508
+SUMMARY:[예상] 5월 초이스 데이
+DESCRIPTION:매월 1~7일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-5-20270601@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270608
+SUMMARY:[예상] 6월 초이스 데이
+DESCRIPTION:매월 1~7일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-6-20270701@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270708
+SUMMARY:[예상] 7월 초이스 데이
+DESCRIPTION:매월 1~7일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-7-20270801@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270808
+SUMMARY:[예상] 8월 초이스 데이
+DESCRIPTION:매월 1~7일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-8-20270901@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270908
+SUMMARY:[예상] 9월 초이스 데이
+DESCRIPTION:매월 1~7일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-9-20271001@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271008
+SUMMARY:[예상] 10월 초이스 데이
+DESCRIPTION:매월 1~7일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-10-20271101@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271108
+SUMMARY:[예상] 11월 초이스 데이
+DESCRIPTION:매월 1~7일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-11-20271201@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271208
+SUMMARY:[예상] 12월 초이스 데이
+DESCRIPTION:매월 1~7일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-12-20270315@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270321
+SUMMARY:[예상] 애니버서리 세일
+DESCRIPTION:3월 중순에 열려 온 통상 일정입니다(2027년 기
+ 준 예상). 해마다 날짜가 달라질 수 있고 공식 발표는 
+ 아직 없습니다. 정확한 일정은 알리익스프레스 공지와
+  https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-13-20270615@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270621
+SUMMARY:[예상] 썸머 세일
+DESCRIPTION:6월 중순에 열려 온 통상 일정입니다(2027년 기
+ 준 예상). 해마다 날짜가 달라질 수 있고 공식 발표는 
+ 아직 없습니다. 정확한 일정은 알리익스프레스 공지와
+  https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-14-20270815@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270826
+SUMMARY:[예상] 백투스쿨 세일
+DESCRIPTION:8월 중순~말에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-15-20271111@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:[예상] 광군제 (11.11)
+DESCRIPTION:11월 11일 전후에 열려 온 통상 일정입니다(2027
+ 년 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발
+ 표는 아직 없습니다. 정확한 일정은 알리익스프레스 
+ 공지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-16-20271126@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271126
+DTEND;VALUE=DATE:20271127
+SUMMARY:[예상] 블랙프라이데이
+DESCRIPTION:11월 넷째 주 금요일 전후에 열려 온 통상 일정
+ 입니다(2027년 기준 예상). 해마다 날짜가 달라질 수 있
+ 고 공식 발표는 아직 없습니다. 정확한 일정은 알리익
+ 스프레스 공지와 https://jikguguide.com/salecalendar/ 에서 확
+ 인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-17-20271215@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271219
+SUMMARY:[예상] 메리 윈터
+DESCRIPTION:12월 중순에 열려 온 통상 일정입니다(2027년 기
+ 준 예상). 해마다 날짜가 달라질 수 있고 공식 발표는 
+ 아직 없습니다. 정확한 일정은 알리익스프레스 공지와
+  https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-18-20271220@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271224
+SUMMARY:[예상] 브랜드 데이
+DESCRIPTION:12월 20~23일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ali-sale-typical-19-20271225@jikguguide.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271229
+SUMMARY:[예상] 페이데이
+DESCRIPTION:12월 25~28일에 열려 온 통상 일정입니다(2027년 
+ 기준 예상). 해마다 날짜가 달라질 수 있고 공식 발표
+ 는 아직 없습니다. 정확한 일정은 알리익스프레스 공
+ 지와 https://jikguguide.com/salecalendar/ 에서 확인하세요.
+URL:https://jikguguide.com/salecalendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

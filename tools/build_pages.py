@@ -20,8 +20,9 @@ from datetime import datetime
 from pathlib import Path
 
 from site_data import (AFFILIATE_DISCLOSURE, BY_CAT, BY_N, CATS, CODES, CONSENT, COUNT, DETAILS, GA_ID, PRICE_CHECKED,
-                       PRICE_NOTE, PRODUCTS, QNA_DATA, QNA_ITEMS, SITE, compare_for, detail_for, esc, krw_text,
-                       price_note_html, sale_usd, verification_badge, videos_for)
+                       PRICE_HISTORY_UPDATED, PRICE_NOTE, PRODUCT_NOTES_UPDATED, PRODUCTS, QNA_DATA, QNA_ITEMS, SITE,
+                       buyer_notes, compare_for, detail_for, esc, krw_text, price_note_html, price_points, sale_usd,
+                       verification_badge, videos_for)
 import alt_text
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -182,6 +183,27 @@ PAGE_CSS = """
   .consent-row a{color:#E52528;text-decoration:underline;text-underline-offset:2px;}
   .consent-warn{display:none;margin:6px 0 0;font-size:12.5px;font-weight:700;color:#b91c1c;}
   .consent-warn.show{display:block;}
+  /* 구매 전 주의 배지 */
+  .wbadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;line-height:1.25;padding:3px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap;}
+  .wbadge--stock{background:#fee2e2;color:#b91c1c;border-color:#fecaca;}
+  .wbadge--shipfee{background:#fff7ed;color:#c2410c;border-color:#fed7aa;}
+  .wbadge--plug{background:#eef2ff;color:#4338ca;border-color:#c7d2fe;}
+  .wbadge--barebone{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe;}
+  .wbadge--delay{background:#fef3c7;color:#92400e;border-color:#fde68a;}
+  .wbadge--agg{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
+  .rel-notes{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px;}
+  .rel-notes .wbadge{font-size:10px;padding:2px 6px;}
+  /* 실측 가격 히스토리 */
+  .ph-card{margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;}
+  .ph-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}
+  .ph-card .sec-title{margin:0;}
+  .ph-delta{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid transparent;font-variant-numeric:tabular-nums;}
+  .ph-delta--down{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
+  .ph-delta--up{background:#fef2f2;color:#b91c1c;border-color:#fecaca;}
+  .ph-delta--flat{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
+  .ph-svg{display:block;width:100%;height:96px;margin-top:10px;overflow:visible;}
+  .ph-single{margin:10px 0 0;font-size:13px;font-weight:700;color:#374151;line-height:1.55;}
+  .ph-foot{margin:8px 0 0;font-size:11.5px;font-weight:600;color:#9ca3af;line-height:1.5;}
 """
 
 # 사이트 카테고리 → Google Product Taxonomy(영문 표준 경로)
@@ -398,14 +420,116 @@ def esc(s: object) -> str:
     return html.escape(str(s or ""), quote=True)
 
 
+NOTE_CLASS = {
+    "stock": "wbadge--stock",
+    "shipfee": "wbadge--shipfee",
+    "plug": "wbadge--plug",
+    "barebone": "wbadge--barebone",
+    "delay": "wbadge--delay",
+    "review-agg": "wbadge--agg",
+}
+
+
+def note_badge_html(n: dict) -> str:
+    cls = NOTE_CLASS.get(n.get("type", ""), "wbadge--plug")
+    tip = n.get("detail") or n.get("label") or ""
+    if n.get("checkedAt"):
+        tip = f"{tip} ({n['checkedAt']} 확인)".strip()
+    return (
+        f'<span class="wbadge {cls}" title="{esc(tip)}">'
+        f'{esc(n.get("label") or "")}</span>'
+    )
+
+
+def notes_row_html(p: dict, limit: int | None = None) -> str:
+    notes = buyer_notes(p, limit)
+    if not notes:
+        return ""
+    return "".join(note_badge_html(n) for n in notes)
+
+
+def price_history_html(p: dict) -> str:
+    """실측 가격 히스토리 — 순수 SVG 미니 그래프(2회 이상) 또는 기록 시작 안내(1회)."""
+    pts = price_points(p)
+    if not pts:
+        return ""
+    pid = esc(p["id"])
+    if len(pts) < 2:
+        pt = pts[0]
+        return f'''<section class="ph-card reveal" id="price-history" aria-labelledby="ph-title-{pid}">
+  <h2 class="sec-title" id="ph-title-{pid}">실측 가격 히스토리</h2>
+  <p class="ph-single">실측 기준가 기록 시작({esc(pt["date"])}) · 순환 점검으로 추이 누적 중</p>
+  <p class="ph-foot">기준가 약 {int(pt["krw"]):,}원 · 매일 30개씩 순환 점검하며 실측 기록을 쌓습니다.</p>
+</section>'''
+
+    # 날짜 순(오래된 → 최신)
+    vals = [int(x["krw"]) for x in pts]
+    last, prev = vals[-1], vals[-2]
+    diff = last - prev
+    pct = (diff / prev * 100) if prev else 0.0
+    if diff < 0:
+        dcls, dtxt = "ph-delta--down", f"직전 기록 대비 ▼ {abs(diff):,}원 ({pct:.1f}%)"
+    elif diff > 0:
+        dcls, dtxt = "ph-delta--up", f"직전 기록 대비 ▲ {diff:,}원 (+{pct:.1f}%)"
+    else:
+        dcls, dtxt = "ph-delta--flat", f"직전 기록과 동일 (0원, 0.0%)"
+
+    # SVG 좌표
+    W, H = 340.0, 96.0
+    PADX, PADT, PADB = 10.0, 14.0, 20.0
+    from datetime import date as _date
+    ords = [_date.fromisoformat(x["date"]).toordinal() for x in pts]
+    span = max(ords) - min(ords)
+    lo, hi = min(vals), max(vals)
+    vspan = max(hi - lo, 1)
+    inner_w = W - PADX * 2
+    inner_h = H - PADT - PADB
+    coords = []
+    for i, (o, v) in enumerate(zip(ords, vals)):
+        x = PADX + (inner_w * ((o - min(ords)) / span) if span else (inner_w * (i / (len(pts) - 1))))
+        # 값이 모두 같으면 가운데 수평선
+        if hi == lo:
+            y = PADT + inner_h / 2
+        else:
+            y = PADT + inner_h * (1 - (v - lo) / vspan)
+        coords.append((round(x, 1), round(y, 1), v, pts[i]["date"]))
+    line_pts = " ".join(f"{x},{y}" for x, y, _, _ in coords)
+    area = (f"{coords[0][0]},{H - PADB + 2} " + line_pts + f" {coords[-1][0]},{H - PADB + 2}")
+    dots = "".join(
+        f'<circle cx="{x}" cy="{y}" r="{3.6 if i == len(coords) - 1 else 2.4}" '
+        f'fill="{"#E52528" if i == len(coords) - 1 else "#ffffff"}" stroke="#E52528" stroke-width="1.6">'
+        f'<title>{esc(d)} · {v:,}원</title></circle>'
+        for i, (x, y, v, d) in enumerate(coords)
+    )
+    first_d, last_d = pts[0]["date"], pts[-1]["date"]
+    aria = f"실측 가격 추이 그래프: {first_d} {vals[0]:,}원 → {last_d} {vals[-1]:,}원({len(pts)}회 기록, 직전 기록 대비 {diff:+,}원)"
+    return f'''<section class="ph-card reveal" id="price-history" aria-labelledby="ph-title-{pid}">
+  <div class="ph-head">
+    <h2 class="sec-title" id="ph-title-{pid}">실측 가격 히스토리</h2>
+    <span class="ph-delta {dcls}">{esc(dtxt)}</span>
+  </div>
+  <svg class="ph-svg" viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="{esc(aria)}" preserveAspectRatio="none">
+    <polygon points="{area}" fill="#fee2e2" opacity="0.55"></polygon>
+    <polyline points="{line_pts}" fill="none" stroke="#E52528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></polyline>
+    {dots}
+    <text x="{PADX}" y="{H - 5}" font-size="9.5" fill="#9ca3af">{esc(first_d)}</text>
+    <text x="{W - PADX}" y="{H - 5}" font-size="9.5" fill="#9ca3af" text-anchor="end">{esc(last_d)}</text>
+  </svg>
+  <p class="ph-foot">실측 기록 {len(pts)}회 · 최근 {esc(last_d)} 기준 {last:,}원 · 알리 판매 페이지에서 직접 확인한 판매가입니다(옵션·세일·환율에 따라 달라질 수 있음).</p>
+</section>'''
+
+
 def rel_card_html(x: dict, up: str = "../") -> str:
     """제품 카드(관련 상품·카테고리 목록 공용) — 검증 배지·가격 확인일을 포함한다."""
     price = krw_text(x)
+    notes = notes_row_html(x, 2)
+    notes_html = f'<div class="rel-notes">{notes}</div>' if notes else ""
     return (
         f'<a class="rel-card" href="{up}{x["n"]}/" data-item-id="{esc(x["id"])}" '
         f'data-item-name="{esc(x["name"])}" data-item-category="{esc(CATS.get(x["cat"], ""))}" data-jg-select>'
         f'<img src="../../{esc(x.get("img") or "assets/logo.png")}" alt="{esc(alt_text.product_card_alt(x))}" loading="lazy">'
         f'<div class="rel-body"><div class="rel-name">#{esc(x["id"])} {esc(x["name"])}</div>'
+        f'{notes_html}'
         f'<div class="rel-price">{esc(price)}</div>'
         f'<div class="rel-vb">{verification_badge(x)}</div></div></a>'
     )
@@ -683,6 +807,7 @@ def main() -> None:
       <div class="hero-badges">
         <span class="prod-badge">#{esc(pid)} · {esc(cat_label)}</span>
         {verification_badge(p)}
+        {notes_row_html(p)}
       </div>
       <h1 class="prod-title">{esc(name)}</h1>
       <p class="prod-en">{esc(name_en)}</p>
@@ -703,6 +828,7 @@ def main() -> None:
     </div>
   </section>
 
+  {price_history_html(p)}
   {detail_html}
   {videos_html}
   {compare_html}

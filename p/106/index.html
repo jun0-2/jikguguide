@@ -18,7 +18,7 @@
 <meta property="product:price:amount" content="149.23">
 <meta property="product:price:currency" content="USD">
 <link rel="icon" href="../../assets/favicon.png">
-<link rel="stylesheet" href="../../styles.css?v=a935fa14e6">
+<link rel="stylesheet" href="../../styles.css?v=5155a90e5e">
 <meta name="google-adsense-account" content="ca-pub-3271996001342132">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YHLMG7GFSZ"></script>
 <script>
@@ -158,6 +158,27 @@
   .consent-row a{color:#E52528;text-decoration:underline;text-underline-offset:2px;}
   .consent-warn{display:none;margin:6px 0 0;font-size:12.5px;font-weight:700;color:#b91c1c;}
   .consent-warn.show{display:block;}
+  /* 구매 전 주의 배지 */
+  .wbadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;line-height:1.25;padding:3px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap;}
+  .wbadge--stock{background:#fee2e2;color:#b91c1c;border-color:#fecaca;}
+  .wbadge--shipfee{background:#fff7ed;color:#c2410c;border-color:#fed7aa;}
+  .wbadge--plug{background:#eef2ff;color:#4338ca;border-color:#c7d2fe;}
+  .wbadge--barebone{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe;}
+  .wbadge--delay{background:#fef3c7;color:#92400e;border-color:#fde68a;}
+  .wbadge--agg{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
+  .rel-notes{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px;}
+  .rel-notes .wbadge{font-size:10px;padding:2px 6px;}
+  /* 실측 가격 히스토리 */
+  .ph-card{margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;}
+  .ph-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}
+  .ph-card .sec-title{margin:0;}
+  .ph-delta{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid transparent;font-variant-numeric:tabular-nums;}
+  .ph-delta--down{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
+  .ph-delta--up{background:#fef2f2;color:#b91c1c;border-color:#fecaca;}
+  .ph-delta--flat{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
+  .ph-svg{display:block;width:100%;height:96px;margin-top:10px;overflow:visible;}
+  .ph-single{margin:10px 0 0;font-size:13px;font-weight:700;color:#374151;line-height:1.55;}
+  .ph-foot{margin:8px 0 0;font-size:11.5px;font-weight:600;color:#9ca3af;line-height:1.5;}
 </style>
 </head>
 <body data-jg-item-id="106" data-jg-item-name="AIYIMA P600 북셀프 스피커" data-jg-item-category="카메라·오디오" data-jg-placement="product_page">
@@ -180,6 +201,7 @@
       <div class="hero-badges">
         <span class="prod-badge">#106 · 카메라·오디오</span>
         <span class="vbadge vbadge--spec" title="제품 사양과 공개된 영상으로 확인한 정보입니다"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v.01M11 11h1v5h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>사양·영상 확인</span>
+        <span class="wbadge wbadge--stock" title="2026-12-22 실측 기준 재고 3개 남음 (2026-12-22 확인)">재고 임박 · 3개</span>
       </div>
       <h1 class="prod-title">AIYIMA P600 북셀프 스피커</h1>
       <p class="prod-en">AIYIMA P600 Bookshelf Speakers</p>
@@ -200,6 +222,20 @@
     </div>
   </section>
 
+  <section class="ph-card reveal" id="price-history" aria-labelledby="ph-title-106">
+  <div class="ph-head">
+    <h2 class="sec-title" id="ph-title-106">실측 가격 히스토리</h2>
+    <span class="ph-delta ph-delta--up">직전 기록 대비 ▲ 74원 (+0.0%)</span>
+  </div>
+  <svg class="ph-svg" viewBox="0 0 340 96" role="img" aria-label="실측 가격 추이 그래프: 2026-12-18 186,708원 → 2026-12-22 186,782원(2회 기록, 직전 기록 대비 +74원)" preserveAspectRatio="none">
+    <polygon points="10.0,78.0 10.0,76.0 330.0,14.0 330.0,78.0" fill="#fee2e2" opacity="0.55"></polygon>
+    <polyline points="10.0,76.0 330.0,14.0" fill="none" stroke="#E52528" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></polyline>
+    <circle cx="10.0" cy="76.0" r="2.4" fill="#ffffff" stroke="#E52528" stroke-width="1.6"><title>2026-12-18 · 186,708원</title></circle><circle cx="330.0" cy="14.0" r="3.6" fill="#E52528" stroke="#E52528" stroke-width="1.6"><title>2026-12-22 · 186,782원</title></circle>
+    <text x="10.0" y="91.0" font-size="9.5" fill="#9ca3af">2026-12-18</text>
+    <text x="330.0" y="91.0" font-size="9.5" fill="#9ca3af" text-anchor="end">2026-12-22</text>
+  </svg>
+  <p class="ph-foot">실측 기록 2회 · 최근 2026-12-22 기준 186,782원 · 알리 판매 페이지에서 직접 확인한 판매가입니다(옵션·세일·환율에 따라 달라질 수 있음).</p>
+</section>
   
   <section class="detail-sec reveal" id="detail">
     <h2 class="sec-title">이 제품, 어떤 분께 맞을까</h2>
@@ -241,7 +277,7 @@
       콘텐츠: <a href="../../brands/">브랜드관</a> <a href="../../curations/">예산·용도별 비교표</a> <a href="../../magazine/">테크 매거진</a>
     </div>
   </footer>
-<script src="../../share.js?v=a935fa14e6" defer></script>
+<script src="../../share.js?v=5155a90e5e" defer></script>
 <script>
 (function () {
   document.documentElement.classList.add('js');

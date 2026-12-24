@@ -46,6 +46,7 @@
     cats: [],
     codes: [],
     altKeywords: null,
+    notes: {},
   };
 
   /* ---------------- 카테고리 아이콘 (인라인 SVG) ---------------- */
@@ -137,6 +138,13 @@
     } catch (e) {
       state.altKeywords = null;
     }
+    try {
+      const nt = await fetch('data/product_notes.json', { cache: 'no-cache' });
+      const nd = nt.ok ? await nt.json() : null;
+      state.notes = (nd && nd.items) || {};
+    } catch (e) {
+      state.notes = {};
+    }
   }
 
   async function loadCodes() {
@@ -224,6 +232,13 @@
     return `<div class="${cls}" title="알리익스프레스 상품 페이지에서 확인한 실제 평점·판매량입니다">${parts.join('<span class="cr-dot" aria-hidden="true">·</span>')}</div>`;
   }
 
+  function noteBadges(p, limit) {
+    const list = (state.notes && state.notes[p.id]) || [];
+    if (!list.length) return '';
+    const sorted = list.slice().sort((a, b) => (a.priority || 9) - (b.priority || 9)).slice(0, limit || 2);
+    return `<div class="card-notes">${sorted.map((n) => `<span class="wbadge wbadge--${esc(n.type || 'plug')}" title="${esc(n.detail || n.label || '')}">${esc(n.label || '')}</span>`).join('')}</div>`;
+  }
+
   function cardHTML(p) {
     const cat = state.cats.find((c) => c.id === p.cat) || { label: '', color: '#6B7280' };
     const rgb = hexToRgb(cat.color);
@@ -246,6 +261,7 @@
         </div>
         <div class="card-body">
           <h3 class="card-name">${esc(p.name)}</h3>
+          ${noteBadges(p, 2)}
           <p class="card-feat">${esc(p.feature || '')}</p>
           ${rateBadge(p)}
           <div class="card-price">
@@ -331,7 +347,7 @@
     const body = $('#coupon-body');
     if (!state.codes.length) {
       body.innerHTML = `<div class="coupon-empty">
-        <p class="coupon-lead">확인된 코드만 올립니다.<br>이번 달 코드는 아직 공개 전이에요.</p>
+        <p class="coupon-lead"><b>현재 진행 중인 공통 코드 없음</b> — 아래 카드·간편결제 혜택을 확인하세요.<br>확인된 코드만 올립니다. 새 코드는 영상과 블로그에서 가장 먼저 공개돼요.</p>
         <ol class="steps">
           <li><span class="n">1</span><span><b>유튜브 새 영상</b> 설명란에서 코드를 가장 먼저 공개합니다</span></li>
           <li><span class="n">2</span><span><b>네이버 블로그</b>에 제품별 구매 가이드와 함께 정리합니다</span></li>
@@ -787,6 +803,7 @@
       </span>
       <span class="rec-body">
         <span class="rec-name">${esc(p.name)}</span>
+        ${noteBadges(p, 1)}
         ${rateBadge(p, 'rec-rate')}
         <span class="rec-price"><span class="rp-sale">${esc(p.sale || '가격 확인')}</span>${krw ? `<span class="rp-krw">${krw}</span>` : ''}</span>
       </span>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-3271996001342132">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>관부가세 계산기 — 해외직구 예상 관세·부가세 1초 계산 | 직구가이드</title>
-<meta name="description" content="물품 종류와 금액만 넣으면 면세 한도($150 / 미국발 $200) 초과 여부와 예상 관세·부가세를 바로 계산합니다. 미니PC·태블릿·생활용품·의류 직구 전 필수 확인.">
+<title>관부가세·할인 최종가 계산기 — 관세·할인코드·원/달러 결제 비교 | 직구가이드</title>
+<meta name="description" content="관부가세 계산기와 할인 최종가 계산기를 한 페이지에. 상품 금액만 넣으면 면세 한도($150 / 미국발 $200)와 예상 관세·부가세, 지금 쓰는 할인코드·카드·간편결제 할인, 원화(KRW) vs 달러(USD) 결제 예상 차이를 바로 계산합니다.">
 <meta name="theme-color" content="#E52528">
-<meta name="keywords" content="관부가세 계산기, 해외직구 세금 계산, 면세 한도 150달러, 목록통관, 알리익스프레스 관세, 직구 부가세">
+<meta name="keywords" content="관부가세 계산기, 해외직구 세금 계산, 면세 한도 150달러, 목록통관, 알리익스프레스 관세, 직구 부가세, 알리 할인코드 계산기, 할인 최종가 계산기, 원화 달러 결제 비교, DCC 수수료">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YHLMG7GFSZ"></script>
 <script>
@@ -20,18 +20,18 @@
 <link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jikguguide.com/calculator/">
-<meta property="og:title" content="관부가세 계산기 — 해외직구 예상 관세·부가세 1초 계산 | 직구가이드">
-<meta property="og:description" content="면세 한도($150 / 미국발 $200) 초과 여부와 예상 관세·부가세를 바로 계산합니다.">
+<meta property="og:title" content="관부가세·할인 최종가 계산기 — 관세·할인코드·원/달러 결제 비교 | 직구가이드">
+<meta property="og:description" content="면세 한도($150 / 미국발 $200)와 예상 관세·부가세, 할인코드 자동 매칭과 원화·달러 결제 예상 차이를 바로 계산합니다.">
 <meta property="og:image" content="https://jikguguide.com/assets/logo.png">
 <meta property="og:site_name" content="직구가이드">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="관부가세 계산기 | 직구가이드">
-<meta name="twitter:description" content="면세 한도($150 / 미국발 $200) 초과 여부와 예상 관세·부가세를 바로 계산합니다.">
+<meta name="twitter:title" content="관부가세·할인 최종가 계산기 | 직구가이드">
+<meta name="twitter:description" content="면세 한도($150 / 미국발 $200)와 예상 관세·부가세, 할인코드·원화 vs 달러 결제 비교를 바로 계산합니다.">
 <meta name="twitter:image" content="https://jikguguide.com/assets/logo.png">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/logo-256.png">
-<link rel="stylesheet" href="../styles.css?v=a935fa14e6">
+<link rel="stylesheet" href="../styles.css?v=5155a90e5e">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,12 +39,12 @@
     {
       "@type": "WebApplication",
       "@id": "https://jikguguide.com/calculator/#app",
-      "name": "관부가세 계산기",
+      "name": "관부가세 · 할인 최종가 계산기",
       "url": "https://jikguguide.com/calculator/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web",
       "inLanguage": "ko-KR",
-      "description": "해외직구 물품의 면세 한도 초과 여부와 예상 관세·부가세를 계산하는 참고용 도구입니다.",
+      "description": "해외직구 물품의 면세 한도 초과 여부와 예상 관세·부가세, 지금 유효한 할인코드 자동 매칭, 원화(KRW)·달러(USD) 결제 예상 차이를 계산하는 참고용 도구입니다.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "publisher": { "@id": "https://jikguguide.com/#organization" }
     },
@@ -97,6 +97,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "이 계산기는 참고용입니다. 실제 세액은 통관 시점의 관세청 고시환율, 품목분류(HS코드)에 따른 세율, 국제운임·보험료 가산, 간이세율 적용 여부에 따라 달라집니다. 정확한 금액은 관세청 유니패스의 해외직구물품 예상세액 조회에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "할인 최종가 계산기의 할인코드는 어디서 오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사이트의 할인코드 데이터(codes.json)에서 오늘(KST)까지 유효한 코드만 자동으로 찾아 상품 금액 조건에 맞는 코드를 적용합니다. 진행 중인 공통 코드가 없으면 '현재 진행 중인 공통 코드 없음' 안내와 함께 카드·간편결제 혜택을 보여 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "원화(KRW)와 달러(USD) 중 어느 쪽이 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반 카드 결제는 달러(USD) 결제가 보통 유리합니다. 달러 결제에는 카드사·국제브랜드 해외결제 수수료(약 2.5% 수준)만 붙지만, 원화 결제(DCC)는 이중환전 수수료 3~8%가 더 붙을 수 있습니다. 계산기의 참고 환율은 고정 추정치이며 직접 수정할 수 있고, 실제 청구 금액은 카드사 환율과 수수료에 따라 달라집니다."
           }
         }
       ]
@@ -161,6 +177,12 @@
     <span><b>직구할 때마다 쓰는 도구함</b> — 즐겨찾기(북마크)해 두세요. 결제 전에 바로 꺼내 씁니다. <kbd>Ctrl</kbd>+<kbd>D</kbd> (Mac <kbd>⌘</kbd>+<kbd>D</kbd>)</span>
   </div>
 
+  <div class="calc-tabs" role="tablist" aria-label="계산기 종류">
+    <button type="button" class="calc-tab is-on" id="tab-btn-duty" role="tab" aria-selected="true" aria-controls="panel-duty" data-tab="duty">🧾 관부가세 계산기</button>
+    <button type="button" class="calc-tab" id="tab-btn-deal" role="tab" aria-selected="false" aria-controls="panel-deal" data-tab="deal">🧮 할인 최종가 계산기</button>
+  </div>
+
+  <div class="calc-panel" id="panel-duty" role="tabpanel" aria-labelledby="tab-btn-duty">
   <section class="doc-card" id="calc" aria-labelledby="calc-title">
     <h2 class="doc-h2" id="calc-title">금액 입력</h2>
 
@@ -269,6 +291,89 @@
     </div>
     <p class="res-foot">※ 참고용 계산기입니다. 실제 세액은 관세청 고시환율, 품목분류(HS코드)별 세율, 간이세율 적용 여부에 따라 달라질 수 있습니다. 정확한 예상세액은 <a href="https://customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do" target="_blank" rel="noopener" style="color:var(--red);font-weight:700;">관세청 해외직구물품 예상세액 조회</a>에서 확인하세요.</p>
   </section>
+  </div>
+
+  <div class="calc-panel" id="panel-deal" role="tabpanel" aria-labelledby="tab-btn-deal" hidden>
+  <section class="doc-card" id="deal" aria-labelledby="deal-title">
+    <h2 class="doc-h2" id="deal-title">할인 최종가 계산기</h2>
+    <p class="doc-sub">상품 금액을 넣으면 <b>지금 쓸 수 있는 할인코드 자동 매칭</b>과 <b>원화(KRW) vs 달러(USD) 결제 예상 차이</b>, <b>$150 면세 한도</b>를 한 번에 보여줍니다. 코드가 없을 때는 카드·간편결제 혜택을 안내합니다.</p>
+
+    <div class="field">
+      <span class="field-label">1. 상품 금액 <span style="font-weight:600;color:var(--muted)">— 원화·달러 전환 가능</span></span>
+      <div class="seg" id="deal-cur-seg" role="group" aria-label="금액 통화">
+        <button type="button" class="seg-btn is-on" data-deal-cur="KRW">원화 (₩)</button>
+        <button type="button" class="seg-btn" data-deal-cur="USD">달러 ($)</button>
+      </div>
+      <div class="field-row" style="margin-top:8px;">
+        <span class="field-unit" id="deal-cur-symbol">₩</span>
+        <input class="field-input" id="deal-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 49,900" value="">
+        <span class="field-unit" id="deal-amount-alt" style="white-space:nowrap;">= $0.00</span>
+      </div>
+      <p class="field-help">상품 페이지의 현재 판매가를 그대로 넣어 보세요. 달러로 입력하면 원화로 자동 환산됩니다.</p>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="deal-rate">참고 환율 <span style="font-weight:600;color:var(--muted)">— 고정 추정치 · 직접 수정 가능</span></label>
+      <div class="field-row">
+        <span class="field-unit">1 USD =</span>
+        <input class="field-input" id="deal-rate" type="text" inputmode="decimal" autocomplete="off" value="1,354">
+        <span class="field-unit">원</span>
+      </div>
+      <p class="field-help">고정 추정치인 참고 환율입니다. 실제 카드 청구 금액은 카드사 환율·수수료에 따라 달라질 수 있으니 직접 수정해 계산하세요. <b>$150 면세 한도 = 약 <span id="deal-limit-krw">203,100원</span></b></p>
+    </div>
+
+    <div class="field">
+      <span class="field-label">2. 지금 쓸 수 있는 할인코드 <span style="font-weight:600;color:var(--muted)">— 오늘(KST) 유효한 코드 자동 매칭</span></span>
+      <div id="deal-codes" class="deal-codes" aria-live="polite">
+        <p class="coupon-note">현재 진행 중인 공통 코드 없음 — 아래 카드·간편결제 혜택을 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-card" id="deal-result-card" aria-live="polite" aria-atomic="true">
+    <div class="res-head">
+      <span class="badge badge-info" id="deal-badge">금액을 입력하세요</span>
+      <span class="badge badge-info" id="deal-limit-badge">면세 한도 $150</span>
+    </div>
+    <p class="res-note" id="deal-note">상품 금액을 입력하면 할인코드·결제 통화별 예상 최종가가 바로 계산됩니다.</p>
+
+    <h3 class="deal-h3">할인 적용 최종가</h3>
+    <ul class="res-list">
+      <li class="res-row"><span>상품 금액</span><b id="d-amount">—</b></li>
+      <li class="res-row"><span>적용 할인코드</span><b id="d-code">—</b></li>
+      <li class="res-row"><span>할인 금액</span><b id="d-discount">—</b></li>
+    </ul>
+    <div class="res-total"><span>할인 후 결제 금액</span><b id="d-final">—</b></div>
+    <p class="res-foot" id="d-threshold">할인코드 최소 금액 조건까지 얼마나 남았는지도 여기에 표시됩니다.</p>
+
+    <h3 class="deal-h3">원화(KRW) vs 달러(USD) 결제 예상 비교</h3>
+    <div class="table-wrap">
+      <table class="doc-table deal-table">
+        <thead><tr><th>결제 방식</th><th class="num">예상 최종 금액</th><th>수수료 가정</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>달러(USD) 결제</b> <small>일반 카드</small></td>
+            <td class="num" id="d-usd-total">—</td>
+            <td>해외결제 수수료 약 2.5%</td>
+          </tr>
+          <tr>
+            <td><b>원화(KRW) 결제</b> <small>DCC</small></td>
+            <td class="num" id="d-krw-total">—</td>
+            <td>이중환전 수수료 약 3~8% <small>(5% 예시로 표시)</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="res-foot" id="d-compare-note">일반 카드 결제는 USD(달러)로 두는 편이 보통 유리합니다. 원화 결제(DCC)에는 3~8% 이중환전 수수료가 붙을 수 있어요. 간편결제(토스페이·네이버페이·카카오페이)는 원화 결제이며, 즉시할인은 결제창에서 확인하세요.</p>
+
+    <div class="res-actions">
+      <button type="button" class="share-btn share-btn--primary" id="btn-deal-share">계산 결과 복사</button>
+      <button type="button" class="share-btn" id="btn-deal-url">계산 링크 복사</button>
+      <button type="button" class="share-btn" id="btn-deal-duty">관부가세 계산기로 넘기기 →</button>
+    </div>
+    <p class="res-foot">※ 할인코드·카드·간편결제 혜택은 대상 상품·선착순·결제창에 따라 달라질 수 있습니다. 참고용 계산이며 최종 금액은 알리 결제 화면에서 확인하세요. <a href="../salecalendar/#payment" style="color:var(--red);font-weight:700;">카드·간편결제 혜택 표 보기</a></p>
+  </section>
+  </div>
 
   <section class="doc-card">
     <h2 class="doc-h2">합배송, 이렇게 하면 세금이 붙습니다</h2>
@@ -355,6 +460,14 @@
         <summary>계산 결과와 실제 고지서 금액이 다른 이유는 무엇인가요?</summary>
         <p class="faq-a">이 계산기는 참고용입니다. 실제 세액은 통관 시점의 관세청 고시환율, 품목분류(HS코드)에 따른 세율, 국제운임·보험료 가산, 간이세율 적용 여부에 따라 달라집니다. 정확한 금액은 관세청 유니패스의 해외직구물품 예상세액 조회에서 확인하세요.</p>
       </details>
+      <details>
+        <summary>할인 최종가 계산기의 할인코드는 어디서 오나요?</summary>
+        <p class="faq-a"><code>data/codes.json</code> 에 있는 할인코드 중 오늘(KST)까지 유효한 코드만 자동으로 찾아 상품 금액 조건에 맞는 코드를 적용합니다. 진행 중인 공통 코드가 없으면 “현재 진행 중인 공통 코드 없음” 안내와 함께 카드·간편결제 혜택을 보여 줍니다.</p>
+      </details>
+      <details>
+        <summary>원화(KRW)와 달러(USD) 중 어느 쪽이 유리한가요?</summary>
+        <p class="faq-a">일반 카드 결제는 <b>달러(USD) 결제</b>가 보통 유리합니다. 달러 결제에는 카드사·국제브랜드 해외결제 수수료(약 2.5% 수준)만 붙지만, 원화 결제(DCC)는 이중환전 수수료 <b>3~8%</b>가 더 붙을 수 있습니다. 계산기의 참고 환율은 고정 추정치이며 직접 수정할 수 있고, 실제 청구 금액은 카드사 환율과 수수료에 따라 달라집니다.</p>
+      </details>
     </div>
   </section>
 
@@ -385,7 +498,7 @@
 </main>
 
 <div class="toast doc-toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../share.js?v=a935fa14e6" defer></script>
+<script src="../share.js?v=5155a90e5e" defer></script>
 <script>
 (function () {
   'use strict';
@@ -567,6 +680,9 @@
     p.set('currency', state.currency);
     p.set('cat', state.cat);
     if (state.origin === 'us') p.set('origin', 'us');
+    var _tab = '';
+    try { _tab = new URLSearchParams(location.search).get('tab') || ''; } catch (e) {}
+    if (_tab === 'deal') p.set('tab', 'deal');
     try { history.replaceState(null, '', location.pathname + '?' + p.toString()); } catch (e) {}
   }
 
@@ -631,6 +747,7 @@
         $('rate-source').textContent = '실시간 공개 환율(open.er-api.com)' + stamp + '. 직접 수정할 수 있고, 실제 세액은 관세청 고시환율로 다시 계산됩니다.';
         syncCurrencyUI();
         calc();
+        try { window.dispatchEvent(new CustomEvent('jg-rate', { detail: state.usdKrw })); } catch (e) {}
       })
       .catch(function () {
         if (done) return;
@@ -648,6 +765,7 @@
     $('rate-source').textContent = msg + ' 참고 환율(1 USD = 1,354원)로 계산합니다. 직접 수정할 수 있습니다.';
     syncCurrencyUI();
     calc();
+    try { window.dispatchEvent(new CustomEvent('jg-rate', { detail: state.usdKrw })); } catch (e) {}
   }
 
   /* ---------------- 이벤트 ---------------- */
@@ -703,6 +821,7 @@
     this.value = nf2.format(state.usdKrw);
     if (state.currency === 'USD') state.cross = 0;
     calc();
+    try { window.dispatchEvent(new CustomEvent('jg-rate', { detail: state.usdKrw })); } catch (e) {}
   });
 
   $('rate-cross').addEventListener('change', function () {
@@ -822,6 +941,373 @@
   syncCurrencyUI();
   calc();
   loadRates();
+})();
+</script>
+
+<script>
+/* 할인 최종가 계산기 + 탭 전환 (2026-12-24) */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var nf = new Intl.NumberFormat('ko-KR');
+  var nf2 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+  function parseNum(v) {
+    var s = String(v == null ? '' : v).replace(/[^0-9.\-]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function kstToday() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+  function won(n) { return nf.format(Math.round(n)) + '원'; }
+  function usd(n) { return '$' + nf2.format(n); }
+  function fmtAmt(n) {
+    var dec = (Math.round(n * 100) / 100) % 1 === 0 ? 0 : 2;
+    return new Intl.NumberFormat('ko-KR', { maximumFractionDigits: dec }).format(n);
+  }
+  function track(name, params) {
+    var payload = params || {};
+    if (window.JGTrack) { JGTrack.send(name, payload); return; }
+    if (typeof gtag === 'function') gtag('event', name, payload);
+  }
+
+  var deal = { cur: 'KRW', amount: 0, rate: 1354, rateTouched: false, codes: [], sourceProduct: '' };
+  var USD_FEE = 0.025, DCC_FEE = 0.05, DCC_LOW = 0.03, DCC_HIGH = 0.08;
+
+  function dealRate() { return deal.rate > 0 ? deal.rate : 1354; }
+  function amountKrw() { return deal.cur === 'USD' ? deal.amount * dealRate() : deal.amount; }
+  function amountUsd() { return deal.cur === 'USD' ? deal.amount : (dealRate() > 0 ? deal.amount / dealRate() : 0); }
+
+  function parseCode(c) {
+    var label = String(c.label || c.benefit || '');
+    var min = 0, disc = 0;
+    var mMinWon = label.match(/₩\s*([\d,]+)\s*(?:원\s*)?이상/);
+    var mMinUsd = label.match(/\$\s*([\d,.]+)\s*이상/);
+    var mDiscWon = label.match(/₩\s*([\d,]+)\s*(?:원\s*)?할인/);
+    var mDiscUsd = label.match(/\$\s*([\d,.]+)\s*할인/);
+    if (mMinWon) min = parseNum(mMinWon[1]);
+    else if (mMinUsd) min = parseNum(mMinUsd[1]) * dealRate();
+    if (mDiscWon) disc = parseNum(mDiscWon[1]);
+    else if (mDiscUsd) disc = parseNum(mDiscUsd[1]) * dealRate();
+    if (!disc) {
+      var w = label.match(/₩\s*([\d,]+)/);
+      if (w) disc = parseNum(w[1]);
+    }
+    return { code: c.code || '', label: label, until: c.until || '', min: min, disc: disc };
+  }
+
+  function renderCodes() {
+    var box = $('deal-codes');
+    if (!box) return;
+    if (!deal.codes.length) {
+      box.innerHTML = '<p class="coupon-note">현재 진행 중인 공통 코드 없음 — 아래 카드·간편결제 혜택을 확인하세요.</p>';
+      return;
+    }
+    var aKrw = amountKrw();
+    box.innerHTML = deal.codes.map(function (c) {
+      var ok = aKrw > 0 && aKrw >= c.min;
+      var badge = ok ? '<em>적용 가능</em>' : ((aKrw > 0 && c.min) ? '<em class="no">' + won(c.min - aKrw) + ' 더 담으면 적용</em>' : '');
+      return '<div class="deal-code' + (ok ? ' is-ok' : '') + '"><b><code>' + c.code + '</code></b> <span>' + c.label + '</span>' +
+        (c.until ? ' <small>~' + c.until + '</small>' : '') + badge + '</div>';
+    }).join('');
+  }
+
+  function bestCode() {
+    var aKrw = amountKrw();
+    if (!(aKrw > 0)) return null;
+    var best = null;
+    deal.codes.forEach(function (c) { if (aKrw >= c.min && (!best || c.disc > best.disc)) best = c; });
+    return best;
+  }
+
+  var dealUseSent = 0;
+  function trackDealUse(finalKrw, disc, code, above150) {
+    if (!(deal.amount > 0)) return;
+    var now = Date.now();
+    if (now - dealUseSent < 4000) return;
+    dealUseSent = now;
+    track('calculator_use', {
+      calculator: 'deal_final',
+      placement: 'deal_calculator_result',
+      currency: deal.cur,
+      amount: Math.round(deal.amount),
+      amount_krw: Math.round(amountKrw()),
+      rate: dealRate(),
+      code: code || '',
+      discount_krw: Math.round(disc),
+      final_krw: Math.round(finalKrw),
+      above_150: above150 ? 1 : 0,
+      item_id: deal.sourceProduct || '',
+      item_category: '할인 최종가 계산기'
+    });
+  }
+
+  function syncDealUI() {
+    $('deal-cur-symbol').textContent = deal.cur === 'USD' ? '$' : '₩';
+    $('deal-amount').placeholder = deal.cur === 'USD' ? '예: 37.22' : '예: 49,900';
+    $('deal-amount').value = deal.amount ? fmtAmt(deal.amount) : '';
+    $('deal-amount-alt').textContent = deal.cur === 'USD' ? ('= ' + won(amountKrw())) : ('= ' + usd(amountUsd()));
+  }
+
+  function syncDealUrl() {
+    if (!window.history || !history.replaceState) return;
+    if ($('panel-deal').hidden) return;
+    try {
+      var p = new URLSearchParams(location.search);
+      p.set('tab', 'deal');
+      if (deal.amount > 0) p.set('da', Math.round(deal.amount * 100) / 100); else p.delete('da');
+      p.set('dc', deal.cur);
+      if (deal.rate > 0) p.set('dr', deal.rate);
+      history.replaceState(null, '', location.pathname + '?' + p.toString());
+    } catch (e) {}
+  }
+
+  function calcDeal() {
+    var rate = dealRate();
+    var aKrw = amountKrw(), aUsd = amountUsd();
+    var has = deal.amount > 0;
+    var best = bestCode();
+    var disc = best ? Math.min(best.disc, aKrw) : 0;
+    var finalKrw = Math.max(0, aKrw - disc);
+    var finalUsd = rate > 0 ? finalKrw / rate : 0;
+    var usdTotal = finalKrw * (1 + USD_FEE);
+    var krwTotal = finalKrw * (1 + DCC_FEE);
+    var krwLo = finalKrw * (1 + DCC_LOW), krwHi = finalKrw * (1 + DCC_HIGH);
+    var above = has && aUsd > 150.0001;
+
+    $('deal-limit-krw').textContent = won(150 * rate);
+    if (!deal.rateTouched) $('deal-rate').value = nf2.format(rate);
+
+    $('deal-badge').className = 'badge ' + (!has ? 'badge-info' : (above ? 'badge-tax' : 'badge-free'));
+    $('deal-badge').textContent = !has ? '금액을 입력하세요' : (above ? '과세 대상 예상 · $150 초과' : '면세 한도 이내');
+    $('deal-limit-badge').textContent = '면세 한도 $150 = ' + won(150 * rate);
+
+    if (!has) {
+      $('d-amount').textContent = '—'; $('d-code').textContent = '—'; $('d-discount').textContent = '—';
+      $('d-final').textContent = '—'; $('d-usd-total').textContent = '—'; $('d-krw-total').textContent = '—';
+      $('deal-note').textContent = '상품 금액을 입력하면 할인코드·결제 통화별 예상 최종가가 바로 계산됩니다.';
+      $('d-threshold').textContent = '할인코드 최소 금액 조건까지 얼마나 남았는지도 여기에 표시됩니다.';
+      renderCodes();
+      return;
+    }
+
+    $('d-amount').textContent = won(aKrw) + ' (' + usd(aUsd) + ')';
+    $('d-code').textContent = best ? (best.code + ' · ' + best.label) : (deal.codes.length ? '적용 가능한 코드 없음' : '유효한 공통 코드 없음');
+    $('d-discount').textContent = best ? ('-' + won(disc)) : '0원';
+    $('d-final').textContent = won(finalKrw) + ' (' + usd(finalUsd) + ')';
+    $('d-usd-total').innerHTML = won(usdTotal) + '<small>' + usd(finalUsd) + ' × (1 + 2.5%) · 환율 ' + nf.format(Math.round(rate)) + '원 기준</small>';
+    $('d-krw-total').innerHTML = won(krwTotal) + '<small>3~8% 범위: ' + won(krwLo) + ' ~ ' + won(krwHi) + '</small>';
+
+    if (above) {
+      $('deal-note').innerHTML = '할인 후 ' + usd(finalUsd) + ' 로 <b>$150 면세 한도를 ' + usd(finalUsd - 150) + ' 초과</b>했습니다. 관부가세가 붙을 수 있으니 “관부가세 계산기로 넘기기”로 세액을 확인하세요.';
+    } else {
+      $('deal-note').innerHTML = '할인 후 ' + usd(finalUsd) + ' — 면세 한도 $150까지 <b>' + usd(Math.max(0, 150 - finalUsd)) + '</b>(약 ' + won(Math.max(0, 150 * rate - finalKrw)) + ') 남았습니다.';
+    }
+
+    var next = null;
+    deal.codes.forEach(function (c) { if (aKrw < c.min && (!next || c.min < next.min)) next = c; });
+    if (best) {
+      $('d-threshold').textContent = '오늘(KST) 유효한 코드 중 조건을 충족하는 것 가운데 할인 금액이 가장 큰 코드를 적용했습니다. 한 주문에는 코드 하나만 붙습니다.' +
+        (next ? (' ' + next.code + ' 코드는 ' + won(next.min - aKrw) + ' 더 담으면 ' + won(next.disc) + ' 할인으로 커집니다.') : '');
+    } else if (next) {
+      $('d-threshold').textContent = next.code + ' 코드는 ' + won(next.min) + ' 이상 구매 시 ' + won(next.disc) + ' 할인 — ' + won(next.min - aKrw) + ' 더 담으면 적용됩니다.';
+    } else if (deal.codes.length) {
+      $('d-threshold').textContent = '입력한 금액에 적용 가능한 할인코드가 없습니다.';
+    } else {
+      $('d-threshold').textContent = '현재 진행 중인 공통 코드 없음 — 카드·간편결제 혜택(토스페이 등)과 결제창 할인 줄을 확인하세요.';
+    }
+
+    trackDealUse(finalKrw, disc, best ? best.code : '', above);
+    renderCodes();
+    syncDealUrl();
+  }
+
+  function showToast(msg) {
+    if (window.JGShare && JGShare.toast) { JGShare.toast(msg); return; }
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function shareCopy(text) {
+    if (window.JGShare && JGShare.copyText) return JGShare.copyText(text);
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
+    return Promise.resolve(false);
+  }
+
+  function buildDealText() {
+    var has = deal.amount > 0;
+    var lines = ['[직구가이드 할인 최종가 계산기]'];
+    if (has) {
+      lines.push('상품 금액: ' + $('d-amount').textContent);
+      lines.push('적용 할인코드: ' + $('d-code').textContent + ' · 할인 ' + $('d-discount').textContent);
+      lines.push('할인 후 결제 금액: ' + $('d-final').textContent);
+      lines.push('달러(USD) 결제 예상: ' + $('d-usd-total').firstChild.textContent + ' (해외결제 수수료 약 2.5%)');
+      lines.push('원화(KRW·DCC) 결제 예상: ' + $('d-krw-total').firstChild.textContent + ' (3~8% 이중환전 수수료)');
+      lines.push('면세 한도: ' + $('deal-badge').textContent);
+    } else {
+      lines.push('상품 금액을 넣으면 할인코드 자동 매칭과 원화 vs 달러 결제 차이, $150 면세 한도를 계산해 줍니다.');
+    }
+    lines.push('👉 ' + location.href);
+    return lines.join('\n');
+  }
+
+  function trackDealShare(method) {
+    var url = location.href;
+    var d = { type: 'tool', id: 'calculator', title: '할인 최종가 계산기', url: url };
+    var ex = { placement: 'deal_result', result_type: 'deal_final' };
+    if (window.JGShare && JGShare.track) { JGShare.track(method, d, ex); return; }
+    if (typeof gtag === 'function') {
+      gtag('event', 'share_click', { method: method, content_type: 'tool', item_id: 'calculator', item_name: d.title, placement: 'deal_result', link_url: url });
+    }
+  }
+
+  /* ---------------- 탭 전환 ---------------- */
+  function switchTab(to) {
+    var isDeal = to === 'deal';
+    $('tab-btn-duty').classList.toggle('is-on', !isDeal);
+    $('tab-btn-deal').classList.toggle('is-on', isDeal);
+    $('tab-btn-duty').setAttribute('aria-selected', isDeal ? 'false' : 'true');
+    $('tab-btn-deal').setAttribute('aria-selected', isDeal ? 'true' : 'false');
+    $('panel-duty').hidden = isDeal;
+    $('panel-deal').hidden = !isDeal;
+    try {
+      var p = new URLSearchParams(location.search);
+      if (isDeal) p.set('tab', 'deal'); else p.delete('tab');
+      history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p.toString() : ''));
+    } catch (e) {}
+    if (isDeal) {
+      if (!deal.amount) {
+        var dv = $('amount') ? parseNum($('amount').value) : 0;
+        var dc = $('currency') ? $('currency').value : 'USD';
+        if (dv > 0 && (dc === 'USD' || dc === 'KRW')) { deal.amount = dv; deal.cur = dc; }
+      }
+      if (!deal.rateTouched && $('rate-usd')) {
+        var rv = parseNum($('rate-usd').value);
+        if (rv > 0) deal.rate = rv;
+      }
+      syncDealUI();
+      calcDeal();
+    }
+  }
+  $('tab-btn-duty').addEventListener('click', function () { switchTab('duty'); });
+  $('tab-btn-deal').addEventListener('click', function () { switchTab('deal'); });
+
+  /* ---------------- 할인 최종가 계산기 이벤트 ---------------- */
+  $('deal-cur-seg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-deal-cur]');
+    if (!b) return;
+    var nextCur = b.getAttribute('data-deal-cur');
+    if (nextCur === deal.cur) return;
+    // 같은 가치가 되도록 금액을 환산해 전환
+    if (deal.amount > 0) {
+      if (nextCur === 'USD') deal.amount = Math.round((deal.amount / dealRate()) * 100) / 100;
+      else deal.amount = Math.round(deal.amount * dealRate());
+    }
+    deal.cur = nextCur;
+    var btns = $('deal-cur-seg').querySelectorAll('[data-deal-cur]');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-on', btns[i].getAttribute('data-deal-cur') === deal.cur);
+    syncDealUI();
+    calcDeal();
+  });
+
+  $('deal-amount').addEventListener('input', function () {
+    deal.amount = parseNum(this.value);
+    $('deal-amount-alt').textContent = deal.cur === 'USD' ? ('= ' + won(amountKrw())) : ('= ' + usd(amountUsd()));
+    calcDeal();
+  });
+  $('deal-amount').addEventListener('change', function () {
+    this.value = deal.amount ? fmtAmt(deal.amount) : '';
+  });
+
+  $('deal-rate').addEventListener('change', function () {
+    var v = parseNum(this.value);
+    if (v > 0) { deal.rate = v; deal.rateTouched = true; }
+    this.value = nf2.format(dealRate());
+    syncDealUI();
+    calcDeal();
+  });
+
+  $('btn-deal-share').addEventListener('click', function () {
+    shareCopy(buildDealText()).then(function (ok) {
+      if (!ok) { showToast('자동 복사가 막혔어요. 화면의 금액을 직접 복사해 주세요.'); return; }
+      showToast('계산 결과가 복사됐어요! 카톡·단톡방에 붙여넣기 하세요');
+      trackDealShare('copy_result');
+    });
+  });
+  $('btn-deal-url').addEventListener('click', function () {
+    syncDealUrl();
+    shareCopy(location.href).then(function (ok) {
+      if (!ok) { showToast('주소창의 링크를 직접 복사해 주세요'); return; }
+      showToast('계산 링크가 복사됐어요! 즐겨찾기(북마크)에 저장해 두세요');
+      trackDealShare('copy_link');
+    });
+  });
+  $('btn-deal-duty').addEventListener('click', function () {
+    var best = bestCode();
+    var aKrw = amountKrw();
+    var disc = best ? Math.min(best.disc, aKrw) : 0;
+    var finalKrw = Math.max(0, aKrw - disc);
+    var fUsd = dealRate() > 0 ? finalKrw / dealRate() : 0;
+    if (fUsd > 0) {
+      var sel = $('currency');
+      if (sel) { sel.value = 'USD'; sel.dispatchEvent(new Event('change')); }
+      var amt = $('amount');
+      if (amt) {
+        amt.value = fmtAmt(Math.round(fUsd * 100) / 100);
+        amt.dispatchEvent(new Event('input'));
+        amt.dispatchEvent(new Event('change'));
+      }
+    }
+    switchTab('duty');
+  });
+
+  window.addEventListener('jg-rate', function (e) {
+    var v = Number(e && e.detail);
+    if (v > 0 && !deal.rateTouched) { deal.rate = Math.round(v * 100) / 100; calcDeal(); }
+  });
+
+  /* ---------------- 초기화 ---------------- */
+  function readDealUrl() {
+    var p = new URLSearchParams(location.search);
+    var cur = (p.get('dc') || '').toUpperCase();
+    if (cur === 'USD' || cur === 'KRW') deal.cur = cur;
+    var amt = parseNum(p.get('da'));
+    var dr = parseNum(p.get('dr'));
+    if (dr > 0) { deal.rate = dr; deal.rateTouched = true; }
+    if (!(amt > 0)) {
+      var price = parseNum(p.get('price'));
+      var pcur = (p.get('currency') || '').toUpperCase();
+      if (price > 0) { if (pcur === 'USD' || pcur === 'KRW') deal.cur = pcur; amt = price; }
+    }
+    if (amt > 0) deal.amount = amt;
+    var n = (p.get('n') || '').replace(/\D/g, '');
+    if (n) deal.sourceProduct = n.padStart(3, '0');
+    return p.get('tab') === 'deal';
+  }
+
+  function loadDealCodes() {
+    if (!window.fetch) return;
+    fetch('../data/codes.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var today = kstToday();
+        deal.codes = ((d && d.codes) || []).filter(function (c) { return c && c.code && (!c.until || c.until >= today); }).map(parseCode);
+        renderCodes();
+        calcDeal();
+      })
+      .catch(function () { /* 코드가 없으면 빈 상태 안내 유지 */ });
+  }
+
+  var openDeal = readDealUrl();
+  if (!deal.rateTouched && $('rate-usd')) {
+    var rv0 = parseNum($('rate-usd').value);
+    if (rv0 > 0) deal.rate = rv0;
+  }
+  // 탭 버튼 상태 맞추기
+  $('panel-duty').hidden = false;
+  $('panel-deal').hidden = true;
+  if (openDeal) switchTab('deal'); else { syncDealUI(); calcDeal(); }
+  loadDealCodes();
 })();
 </script>
 </body>
