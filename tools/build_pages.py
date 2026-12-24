@@ -903,7 +903,9 @@ def main() -> None:
             f'<a class="cat-chip{" active" if cid == cat_id else ""}" href="../{esc(cid)}/">{esc(cinfo["label"])} ({len(by_cat[cid])})</a>'
             for cid, cinfo in cats.items()
         )
-        cards_html = "".join(rel_card_html(x, "../../") for x in items)
+        # /c/{cat}/ 페이지는 루트에서 2단계 깊이(/c/{cat}/) → 상품 상세 /p/{n}/ 로 가는 상대경로는 ../../p/
+        # (../p/ 로 두면 /c/p/{n}/ 이 되어 404. 썸네일은 rel_card_html 안에서 ../../ 고정)
+        cards_html = "".join(rel_card_html(x, "../../p/") for x in items)
         ld_json = json.dumps(
             {
                 "@context": "https://schema.org",
