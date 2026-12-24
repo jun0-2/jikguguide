@@ -2056,8 +2056,13 @@ button { cursor: pointer; }
 .related-body small{font-size:12px;line-height:1.45;color:var(--muted,#6b7280);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .article-body .related-card{text-decoration:none;}
 
-/* 허브·가이드 목록 카드 썸네일 */
-.guide-card,.hub-card{padding:0;overflow:hidden;gap:0;}
+/* 허브·가이드 목록 카드 썸네일 — 썸네일+내부 .hub-body/.guide-body 가 여백을 담당하는 목록형만 패딩 0,
+   홈 컬러 카드처럼 내용이 카드에 직접 들어가는 경우는 아래에서 자체 패딩을 준다 (2026-12-24 수정) */
+.guide-card:has(.guide-body),.hub-card:has(.hub-body),.brand-card:has(.brand-body){padding:0;overflow:hidden;gap:0;}
+.hub-card.hub-card--brands,.hub-card.hub-card--curation,.hub-card.hub-card--magazine{padding:20px;gap:8px;}
+.hub-card.hub-card--brands h3,.hub-card.hub-card--curation h3,.hub-card.hub-card--magazine h3{margin-top:4px;}
+.hub-card.hub-card--brands .hub-meta,.hub-card.hub-card--curation .hub-meta,.hub-card.hub-card--magazine .hub-meta{padding-top:10px;}
+@media (min-width:640px){.hub-card.hub-card--brands,.hub-card.hub-card--curation,.hub-card.hub-card--magazine{padding:24px;gap:10px;}}
 .guide-thumb,.hub-thumb,.brand-thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#f3f4f6;}
 .guide-body,.hub-body,.brand-body{display:flex;flex-direction:column;gap:7px;padding:13px 15px 15px;flex:1 1 auto;min-width:0;}
 .hub-card .hub-meta{margin-top:auto;}
@@ -2212,4 +2217,17 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 @media (max-width: 480px) {
   .pick-cta a { flex: 0 0 auto; height: 40px; }
   .pick-cta a.buy { min-height: 40px; }
+}
+
+/* 프로모션 패널 세일 달력 버튼: 긴 문구가 카드 밖으로 넘치지 않게 줄바꿈 허용 (2026-12-24 수정) */
+.promo-main .panel-head .promo-cal-btn {
+  display: flex; width: 100%; max-width: 100%; box-sizing: border-box;
+  height: auto; min-height: 44px; margin-top: 10px; padding: 10px 14px;
+  white-space: normal; line-height: 1.4; text-align: center;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.promo-cal-br { display: none; }
+@media (max-width: 640px) {
+  .promo-main .panel-head .promo-cal-btn { font-size: 13.5px; padding: 10px 12px; }
+  .promo-cal-br { display: inline; }
 }
