@@ -5,7 +5,7 @@
 - 공식 홈페이지: https://jikguguide.com/
 - 관부가세 계산기 (면세 한도·예상 세액): https://jikguguide.com/calculator/
 - 화물 통관·배송 조회 (유니패스·택배사): https://jikguguide.com/tracking/
-- 사이즈 변환표 (의류·신발·속옷·수영복 / 한·미·유럽·일본·중국): https://jikguguide.com/sizechart/
+- 사이즈 변환표 (의류·신발·속옷·수영복 / 한·미·유럽·일본·중국 + 브랜드별 사이즈표 42곳·추가 164곳): https://jikguguide.com/sizechart/
 - 알리익스프레스 세일 달력 (연간 세일 일정·진행 중 세일·다음 세일 D-day): https://jikguguide.com/salecalendar/
 - USB-C PD 충전기·케이블 W수 조합기 (기기별 필요 출력·케이블 스펙): https://jikguguide.com/charger-match/
 - 직구 초보 가이드 허브: https://jikguguide.com/guide/
@@ -30,7 +30,7 @@
 
 - 관부가세 계산기: https://jikguguide.com/calculator/ — 품목·금액·통화를 넣으면 면세 한도($150 / 미국발 $200) 초과 여부와 예상 관세·부가세를 계산
 - 화물 통관·배송 조회: https://jikguguide.com/tracking/ — 운송장·B/L 번호로 유니패스·CJ대한통운·한진·롯데·우체국·로젠·17TRACK 조회, 통관 단계와 보류 원인 정리
-- 사이즈 변환표: https://jikguguide.com/sizechart/ — 의류(90~110·44~88), 신발(mm·US·UK·EU), 속옷·브라(70A~90D), 수영복·래쉬가드를 한국·미국·유럽·일본·중국 기준으로 비교하고 내 사이즈로 바로 변환
+- 사이즈 변환표: https://jikguguide.com/sizechart/ — 의류(90~110·44~88), 신발(mm·US·UK·EU), 속옷·브라(70A~90D), 수영복·래쉬가드를 한국·미국·유럽·일본·중국 기준으로 비교·변환하고, 폴로 랄프로렌·나이키·아크테릭스·라코스테·몽클레르·룰루레몬 등 브랜드 42곳의 공식 사이즈표와 추가 164개 브랜드의 사이즈 방식을 함께 정리
 - 알리익스프레스 세일 달력: https://jikguguide.com/salecalendar/ — 초이스 데이·브랜드 데이·페이데이 등 연간 세일 일정과 진행 중인 할인코드(codes.json 자동 갱신), 다음 세일까지 D-day 계산 (공식 확인 일정과 통상 일정 구분)
 - USB-C PD 충전기·케이블 W수 조합기: https://jikguguide.com/charger-match/ — 스마트폰·태블릿·닌텐도 스위치·노트북 65W·100W·140W를 1~3포트로 고르면 필요한 총출력(W)·단일 포트 출력·케이블 스펙(60W 3A / 100W 5A E-Marker / 240W 5A EPR)을 계산하고 products.json 기준 GaN 충전기·케이블을 추천
 - 알리익스프레스 처음 하는 법: https://jikguguide.com/guide/first-aliexpress/
