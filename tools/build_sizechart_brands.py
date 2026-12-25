@@ -52,7 +52,7 @@ NAV_ITEMS = [
 ]
 
 MALE_REFS = [(90, "90 (XS)"), (95, "95 (S)"), (100, "100 (M)"), (105, "105 (L)"), (110, "110 (XL)"), (115, "115 (XXL)")]
-FEMALE_REFS = [(85, "85 (XS)"), (90, "90 (S)"), (95, "95 (M)"), (100, "100 (L)"), (105, "105 (XL)")]
+FEMALE_REFS = [(90, "90 (XS)"), (95, "95 (S)"), (100, "100 (M)"), (105, "105 (L)"), (110, "110 (XL)")]
 
 
 def esc(value: object) -> str:
@@ -679,7 +679,7 @@ def build_page(b: dict, brands: list[dict]) -> str:
                 )
             chest_tables_html.append(
                 f'    <h3 class="doc-h3">국내 가슴둘레 기준 {esc(ko)} 추천 사이즈{esc(var)}</h3>\n'
-                '    <p class="doc-sub">공식 표의 권장 가슴둘레 구간에 국내 표준 가슴둘레(남성 90~115 · 여성 85~105)를 대입한 참고값입니다. '
+                '    <p class="doc-sub">공식 표의 권장 가슴둘레 구간에 국내 표기 가슴둘레(90~115cm · 이 사이트 사이즈 변환표의 한국 KR 표기 기준)를 대입한 참고값입니다. '
                 '≈ 표시는 공식 구간에 정확히 들어가지 않아 가장 가까운 구간을 고른 값입니다.</p>\n'
                 '    <div class="table-wrap"><table class="doc-table">\n'
                 '      <thead><tr><th scope="col">구분</th><th scope="col">국내 가슴둘레</th><th scope="col">' + esc(ko) + ' 추천 사이즈</th><th scope="col">공식 권장 구간(cm)</th></tr></thead>\n'
