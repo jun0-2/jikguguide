@@ -2864,6 +2864,9 @@ html:has(body.home-v2) { scroll-padding-top: 0; }
 .szb-chip b { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg-soft); border-radius: 999px; padding: 1px 6px; }
 .szb-chip.is-on { border-color: var(--red); background: var(--red-soft); color: var(--red-dark); }
 .szb-chip.is-on b { background: #fff; color: var(--red-dark); }
+@media (min-width: 720px) {
+  .szb-cats { flex-wrap: wrap; overflow-x: visible; }
+}
 .szb-quick { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; min-width: 0; }
 .szb-quick-label { flex: none; padding-top: 9px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
 .szb-quick-scroll { display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
