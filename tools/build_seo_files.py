@@ -144,6 +144,27 @@ def main() -> None:
             "",
         ]
     )
+    # 브랜드별 사이즈표 상세 페이지 42곳 (2026-12-25 · tools/build_sizechart_brands.py)
+    sb_path = ROOT.parent / "work" / "sizechart-brands-20261225" / "brands_data.json"
+    if sb_path.exists():
+        try:
+            sb_brands = json.loads(sb_path.read_text(encoding="utf-8")).get("brands", [])
+        except Exception:
+            sb_brands = []
+        if sb_brands:
+            llms_lines.extend([
+                "",
+                f"## 브랜드별 의류 사이즈표 상세 ({len(sb_brands)}곳)",
+                "",
+                "- 허브: https://jikguguide.com/sizechart/ — 국가별 일반 환산표·신발·속옷·수영복 변환기 + 브랜드 42곳 카드(각 카드에서 상세 페이지로 이동)",
+                "",
+            ])
+            for sb in sb_brands:
+                llms_lines.append(
+                    f"- {sb['ko']} ({sb['en']}, {sb['country']} · {sb['category']}): "
+                    f"https://jikguguide.com/sizechart/{sb['id']}/ — {sb['target']} / {sb['items']}"
+                )
+
     for cid, label in cat_labels.items():
         cnt = cat_counts.get(label, 0)
         llms_lines.append(f"- **{label}** ({cnt}개): https://jikguguide.com/c/{cid}/")

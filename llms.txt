@@ -86,6 +86,53 @@
 
 ## 카테고리별 바로 찾기
 
+
+## 브랜드별 의류 사이즈표 상세 (42곳)
+
+- 허브: https://jikguguide.com/sizechart/ — 국가별 일반 환산표·신발·속옷·수영복 변환기 + 브랜드 42곳 카드(각 카드에서 상세 페이지로 이동)
+
+- 폴로 랄프로렌 (Polo Ralph Lauren, 미국 · 캐주얼): https://jikguguide.com/sizechart/polo-ralph-lauren/ — 남녀 공용 / 케이블 니트, 옥스퍼드 셔츠, 카라티, 여성 가디건
+- 나이키 (Nike, 미국 · 스포츠): https://jikguguide.com/sizechart/nike/ — 남녀 / 테크플리스, 후드티, 트레이닝복, 러닝웨어
+- 아크테릭스 (Arc'teryx, 캐나다 · 아웃도어): https://jikguguide.com/sizechart/arcteryx/ — 남녀 / 베타 재킷, 아톰 재킷, 감마 팬츠
+- 타미힐피거 (Tommy Hilfiger, 미국 · 캐주얼): https://jikguguide.com/sizechart/tommy-hilfiger/ — 남녀 / 셔츠, 카라티, 니트, 재킷
+- 파타고니아 (Patagonia, 미국 · 아웃도어): https://jikguguide.com/sizechart/patagonia/ — 남녀 / 레트로-X, 신칠라, 배기스, 토렌쉘
+- 노스페이스 (The North Face, 미국 · 아웃도어): https://jikguguide.com/sizechart/the-north-face/ — 남녀 / 눕시, 플리스, 바람막이, 패딩
+- 아디다스 (Adidas, 독일 · 스포츠): https://jikguguide.com/sizechart/adidas/ — 남녀 / 파이어버드, 베켄바우어, 트랙팬츠
+- 뉴발란스 (New Balance, 미국 · 스포츠): https://jikguguide.com/sizechart/new-balance/ — 남녀 / 트레이닝복
+- 언더아머 (Under Armour, 미국 · 스포츠): https://jikguguide.com/sizechart/under-armour/ — 남녀 / 운동복
+- 푸마 (Puma, 독일 · 스포츠): https://jikguguide.com/sizechart/puma/ — 남녀 / 스포츠웨어
+- 컬럼비아 (Columbia, 미국 · 아웃도어): https://jikguguide.com/sizechart/columbia/ — 남녀 / 스포츠웨어·아웃도어
+- 캐나다구스 (Canada Goose, 캐나다 · 아웃도어): https://jikguguide.com/sizechart/canada-goose/ — 남녀 / 패딩, 파카
+- 룰루레몬 (Lululemon, 캐나다 · 스포츠): https://jikguguide.com/sizechart/lululemon/ — 남녀 / 레깅스, 조거팬츠
+- 캘빈클라인 (Calvin Klein, 미국 · 캐주얼): https://jikguguide.com/sizechart/calvin-klein/ — 남녀 / 속옷, 티셔츠, 데님
+- 갭 (Gap, 미국 · 캐주얼): https://jikguguide.com/sizechart/gap/ — 남녀 / 후드티, 데님
+- 라코스테 (Lacoste, 프랑스 · 캐주얼): https://jikguguide.com/sizechart/lacoste/ — 남녀 / 피케 셔츠, 카라티, 니트, 가디건
+- 바버 (Barbour, 영국 · 캐주얼): https://jikguguide.com/sizechart/barbour/ — 남녀 / 비데일, 뷰포트, 퀼팅재킷
+- 프레드페리 (Fred Perry, 영국 · 캐주얼): https://jikguguide.com/sizechart/fred-perry/ — 남녀 / 카라티
+- 몽클레르 (Moncler, 프랑스 기원·이탈리아 기반 · 명품): https://jikguguide.com/sizechart/moncler/ — 남녀 / 프리미엄 패딩
+- 아크네스튜디오 (Acne Studios, 스웨덴 · 컨템포러리): https://jikguguide.com/sizechart/acne-studios/ — 남녀 / 니트, 데님, 아우터
+- 구찌 (Gucci, 이탈리아 · 명품): https://jikguguide.com/sizechart/gucci/ — 남녀 / 니트, 티셔츠, 셔츠
+- 르메르 (Lemaire, 프랑스 · 컨템포러리): https://jikguguide.com/sizechart/lemaire/ — 남녀 / 셔츠, 재킷, 팬츠
+- HUGO (HUGO, 독일 (BOSS 계열) · 컨템포러리): https://jikguguide.com/sizechart/hugo/ — 남성 / 정장, 셔츠 (남성 기준 유니섹스 표)
+- 타미진스 (Tommy Jeans, 미국 (타미힐피거 라인) · 캐주얼): https://jikguguide.com/sizechart/tommy-jeans/ — 남녀 / 타미힐피거와 별도 사이즈 체계
+- 알로요가 (Alo Yoga, 미국 · 스포츠): https://jikguguide.com/sizechart/alo-yoga/ — 여성 중심 / 레깅스, 브라탑
+- 스킴스 (Skims, 미국 · 스포츠): https://jikguguide.com/sizechart/skims/ — 여성 / 언더웨어, 라운지웨어
+- 망고 (Mango, 스페인 · 컨템포러리): https://jikguguide.com/sizechart/mango/ — 여성 / 원피스, 코트
+- 이자벨마랑 (Isabel Marant, 프랑스 · 컨템포러리): https://jikguguide.com/sizechart/isabel-marant/ — 여성 중심 / 블라우스, 재킷
+- 세잔 (Sézane, 프랑스 · 컨템포러리): https://jikguguide.com/sizechart/sezane/ — 여성 / 가디건, 블라우스
+- 산드로 (Sandro, 프랑스 · 컨템포러리): https://jikguguide.com/sizechart/sandro/ — 남녀 / 니트, 재킷
+- 마쥬 (Maje, 프랑스 · 컨템포러리): https://jikguguide.com/sizechart/maje/ — 여성 / 원피스, 가디건
+- 막스마라 (Max Mara, 이탈리아 · 명품): https://jikguguide.com/sizechart/max-mara/ — 여성 / 코트
+- 가니 (Ganni, 덴마크 · 컨템포러리): https://jikguguide.com/sizechart/ganni/ — 여성 중심 / 니트, 블라우스
+- 코스 (COS, 영국 출범·스웨덴 H&M 계열 · 컨템포러리): https://jikguguide.com/sizechart/cos/ — 남녀 / 셔츠, 니트, 슬랙스
+- 리포메이션 (Reformation, 미국 · 컨템포러리): https://jikguguide.com/sizechart/reformation/ — 여성 / 원피스, 데님
+- 짐머만 (Zimmermann, 호주 · 컨템포러리): https://jikguguide.com/sizechart/zimmermann/ — 여성 / 리조트웨어, 원피스
+- 메종키츠네 (Maison Kitsuné, 프랑스 · 컨템포러리): https://jikguguide.com/sizechart/maison-kitsune/ — 남녀 / 폭스헤드 티셔츠, 가디건, 맨투맨
+- 리바이스 (Levi's, 미국 · 캐주얼): https://jikguguide.com/sizechart/levis/ — 남녀 / 501, 505, 550 데님
+- 유니클로 (Uniqlo, 일본 · 캐주얼): https://jikguguide.com/sizechart/uniqlo/ — 남녀 / 일본 공식 남성·여성 재킷
+- 무인양품 (MUJI, 일본 · 캐주얼): https://jikguguide.com/sizechart/muji/ — 남성 / 일본 남성 공식 치수
+- 휴먼메이드 (Human Made, 일본 · 스트리트·일본): https://jikguguide.com/sizechart/human-made/ — 남녀 / 그래픽 티셔츠
+- 니들스 (Needles, 일본 · 스트리트·일본): https://jikguguide.com/sizechart/needles/ — 남녀 / 트랙재킷, 팬츠
 - **미니PC·태블릿** (35개): https://jikguguide.com/c/mini-pc/
 - **테크·가젯** (89개): https://jikguguide.com/c/tech/
 - **충전·전원** (54개): https://jikguguide.com/c/power/

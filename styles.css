@@ -2944,3 +2944,61 @@ html:has(body.home-v2) { scroll-padding-top: 0; }
   .szb-name { font-size: 16.5px; }
   .szb-quick-label { display: none; }
 }
+
+/* ---------- 브랜드별 사이즈표 상세 페이지 (/sizechart/{slug}/) · 2026-12-25 ---------- */
+.szp .szp-hero { margin: 0 0 14px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #f3f4f6; box-shadow: 0 20px 46px -34px rgba(20,22,27,.55); }
+.szp .szp-hero img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.szp .szp-hero figcaption { margin: 0; padding: 8px 12px; font-size: 11.5px; line-height: 1.55; color: var(--muted); background: #fff; border-top: 1px solid var(--line-soft); word-break: keep-all; overflow-wrap: anywhere; }
+.szp .szp-hero figcaption a { color: var(--muted); text-decoration: underline; }
+.szp .szp-facts { margin: 12px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (min-width: 560px) { .szp .szp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.szp .szp-facts > div { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-soft); min-width: 0; }
+.szp .szp-facts > div:last-child { grid-column: 1 / -1; }
+.szp .szp-facts dt { flex: none; min-width: 86px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
+.szp .szp-facts dd { margin: 0; font-size: 13px; line-height: 1.55; font-weight: 600; color: var(--ink); min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.szp .szp-priority { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--red-soft); border: 1px solid #fbd5d5; font-size: 13px; line-height: 1.65; color: #9f181b; word-break: keep-all; }
+.szp .szp-keym { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.szp .szp-keym li { padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.szp .szp-keym b { color: var(--ink); font-weight: 800; }
+.szp .szp-keym .szp-mval { font-weight: 800; color: var(--red-dark); }
+.szp .szp-table-block { margin-top: 18px; }
+.szp .szp-table-block:first-of-type { margin-top: 8px; }
+.szp .szp-badges { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; margin-left: 4px; }
+.szp .szp-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: 0; border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink-2); white-space: nowrap; }
+.szp .szp-badge--body { background: #eef6ff; border-color: #c9defa; color: #1d4f91; }
+.szp .szp-badge--product { background: #fff4e5; border-color: #fad7a5; color: #8a4b00; }
+.szp .szp-badge--convert { background: #f3f0ff; border-color: #ddd3fb; color: #4b2ca8; }
+.szp .szp-badge--guide { background: var(--bg-soft); color: var(--muted); }
+.szp .szp-badge--unit { background: #fff; color: var(--muted); }
+.szp .szp-table th, .szp .szp-table td { white-space: nowrap; }
+.szp .szp-table td.szp-size { font-weight: 800; }
+.szp .szp-table td.szp-wrap, .szp .szp-table th.szp-wrap { white-space: normal; min-width: 140px; }
+.szp .szp-steps { margin: 8px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; }
+.szp .szp-steps li + li { margin-top: 4px; }
+.szp .szp-checklist { margin: 12px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; }
+.szp .szp-checklist li + li { margin-top: 5px; }
+.szp .szp-checklist a { color: var(--red); font-weight: 700; }
+.szp .szp-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 14px; }
+@media (min-width: 560px) { .szp .szp-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.szp .szp-tool { display: block; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-decoration: none; }
+.szp .szp-tool b { display: block; font-size: 13px; color: var(--ink); }
+.szp .szp-tool small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+.szp .szp-nearby { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (min-width: 760px) { .szp .szp-nearby { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.szp .szp-ncard { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; text-decoration: none; box-shadow: var(--shadow-sm); min-width: 0; }
+.szp .szp-ncard img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #f3f4f6; }
+.szp .szp-ncard span { display: block; padding: 9px 11px 11px; }
+.szp .szp-ncard b { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.szp .szp-ncard small { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+.szp .szp-hub-row { margin: 14px 0 0; }
+.szp .szp-hub-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 9px 14px; border-radius: 999px; border: 1px solid #fbd5d5; background: var(--red-soft); color: var(--red-dark); font-size: 12.5px; font-weight: 800; text-decoration: none; }
+/* 광고 자리 (승인 전에는 완전히 접힘 — 홈 v2 .ad-slot-reserve 와 동일 규칙) */
+.szp .ad-slot-reserve { display: none; height: 0; margin: 0; padding: 0; overflow: hidden; }
+.szp .ad-slot-reserve.is-live { display: block; height: auto; overflow: visible; margin: 30px 0; padding: 0; min-height: 100px; text-align: center; }
+.szp .ad-slot-reserve.is-live::before { content: "광고"; display: block; margin-bottom: 4px; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+/* /sizechart/ 허브 카드 썸네일·상세 링크 */
+.szb-thumb { display: block; margin: 0 0 12px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #f3f4f6; aspect-ratio: 3 / 2; }
+.szb-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.szb-detail-row { margin: 14px 0 0; }
+.szb-detail { display: inline-flex; align-items: center; min-height: 38px; padding: 8px 14px; border-radius: 999px; border: 1px solid #fbd5d5; background: var(--red-soft); color: var(--red-dark); font-size: 12.5px; font-weight: 800; }
+.szb-detail:hover { background: #fff; }
