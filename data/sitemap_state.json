@@ -3,1771 +3,1771 @@
  "note": "URL 별 콘텐츠 해시. 해시가 바뀐 URL만 sitemap.xml lastmod 를 갱신하고 IndexNow 로 보낸다.",
  "urls": {
   "https://jikguguide.com/": {
-   "hash": "994e003d97a5285c598d0cac9791fcb6",
+   "hash": "ba607e8a34e0237502aa1e2c8cf31ba2",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/brands/": {
-   "hash": "5f80733a58b7d80fa3120073e759ff8a",
+   "hash": "95f6a658fa89b1884d7ffe803d8b43c2",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/brands/baseus/": {
-   "hash": "19beb7adcc8ae6b16822818f8248c998",
+   "hash": "0cca6205f4b889bc815c040e35784d01",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/brands/edifier/": {
-   "hash": "1a5d9114caafa92499824ca4bffdf626",
+   "hash": "9d42e6a48681dee04317ad1e394d7f2c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/brands/gmktec/": {
-   "hash": "c247489828d49cff8badea83d1692ae8",
+   "hash": "c22fd0e16539ea8b480a46a3b530789d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/brands/lenovo/": {
-   "hash": "51904efb4cc274bd48d397ef105010f7",
+   "hash": "26c5d398570f0a5ced3846fe2a15a61e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/brands/naturehike/": {
-   "hash": "3aba83acb39e562788d0208e5370f603",
+   "hash": "c668eb00a84fea9c1aa5903b4dcc2759",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/brands/orico/": {
-   "hash": "9eb71cba9f29a3dfdd72cb172c0ee935",
+   "hash": "bab69c9a01f4f2067f9c63fcee0d22c9",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/brands/ugreen/": {
-   "hash": "66674f4219d3a2de8a3354f3bc9a583d",
+   "hash": "b263f1f431bba2a22d114b7f707d783f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/brands/xiaomi/": {
-   "hash": "51d29de7b37bf675586a15f5f8c931e1",
+   "hash": "c317323f3fe91af670e6178b62671574",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/c/av/": {
-   "hash": "f21a934829cabe7f9096aa62653ef477",
+   "hash": "2673dc2107763f6e40a15fc37f1d0c8f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/c/car/": {
-   "hash": "2e73728226885e585125ef38a00ee5fd",
+   "hash": "3d9860e6c934c560d70e659261a116c3",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/c/living/": {
-   "hash": "138d4c1995a14c36f681b05cfa669e61",
+   "hash": "063616897f7d161a2789d18f57e2c37b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/c/mini-pc/": {
-   "hash": "bcbdc43a9af6b8371d8c8ddd2e6acb13",
+   "hash": "0c316999d39732d0b75a15084308c946",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/c/outdoor/": {
-   "hash": "31df7efa4a46d5892ceb4e0c41945e88",
+   "hash": "25098a014cc9b08caa15b7dc1b8c823d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/c/power/": {
-   "hash": "9c189e7bbc241d2e1d7b1ca131b6fb44",
+   "hash": "f5080a9a210c978613180b2e4bf1cab0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/c/tech/": {
-   "hash": "0252be53058bafbde0f92ddec0761882",
+   "hash": "ef231180b6f40f5ccea8e8c20e847710",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/calculator/": {
-   "hash": "47854c8fcbbbba77afb0f65b61fab8b5",
+   "hash": "f5099f2798a5da68ada100ce530525d3",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/charger-match/": {
-   "hash": "42e628e65e2b72d4468c9a703a96c8af",
+   "hash": "beeb4b53b8d51673805b52784ab54757",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/curations/": {
-   "hash": "387eae10a14e1ef2c53059e1fc4c09db",
+   "hash": "ef907ccc6c79d79812098ca1b3261157",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/curations/budget-mini-pc/": {
-   "hash": "202c703e479ed932890761c419d9cb2a",
+   "hash": "a09da49dfcd4659ebde39256b18f31be",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/curations/camping-car-essentials/": {
-   "hash": "f9c700772746bd226d722dc53371bbc2",
+   "hash": "a0f1ebe4113d18472111adaa7ccce83b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/curations/desk-setup-gadgets/": {
-   "hash": "1a4d0ece52544ee17acf94a80b7e1514",
+   "hash": "e21e63e9876745982522de2d669b5397",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/curations/gan-100w-chargers/": {
-   "hash": "8f6124ff22be83a53883c06339484dc2",
+   "hash": "412cb8228241d2a0cd8154e4481f142c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/curations/minipc-cpu-compare/": {
-   "hash": "6a4ba202545bcf86d240c074200bd15d",
+   "hash": "fc8d8d86bbb64e3bbcd721a2b35ea73d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/curations/retro-handheld-compare/": {
-   "hash": "fc500452321353f2c9f67f35ef985c6a",
+   "hash": "f009dbcec88b97ac6d1d9dc267e63f40",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/curations/under-200k-mini-pc/": {
-   "hash": "d2ed69efa6486d6b7e727630d5df56cb",
+   "hash": "4b62024a52cb3c0f19097d6dcf3af225",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/": {
-   "hash": "a6bbf8d7435a9ed26f44fc223bdbd704",
+   "hash": "eedabc6be9c578cc9257690fd46a662e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/aliexpress-choice-vs-normal/": {
-   "hash": "d0c61df99f39b036e7e70df81d4b2809",
+   "hash": "a0287e281bec2f404f86c160f546ccb7",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/aliexpress-coupon-stack/": {
-   "hash": "93dc01cbcc03a35ccd6392f5433bfb64",
+   "hash": "8d7e8ef96c72048ee6839bd3ac2e52f9",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/amazon-taobao-guide/": {
-   "hash": "7b46a54a348bdf9b8dd699a13d9ec9f3",
+   "hash": "25e64eb5d85363a4d6647e1735ea4653",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/car-accessories-by-model/": {
-   "hash": "03ae1fb54515e5a47913c99c4ad8d40c",
+   "hash": "8e4c8a8628392741e69c05c5edc1a32f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/car-hyundai/": {
-   "hash": "77b5f03f51aeaaeb006ad440701648d2",
+   "hash": "745004a7accb5c6bc5418392ed4c294c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/car-kia/": {
-   "hash": "b33f49593caf1cfa79595e51cfd35ed0",
+   "hash": "0d4eb54780cacfa60c5cc65697820484",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/car-tesla/": {
-   "hash": "f15e9b12b265dc9995eabcc744644e79",
+   "hash": "c0fc8bf6aa152504d0876dcd9dc56362",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/coupon-refund-tips/": {
-   "hash": "7d477ca0ad6bb0700c77da6a5a712a8b",
+   "hash": "aab91f7b9a8edfca28dc2c1f9bccf95a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/customs-duty/": {
-   "hash": "25ec08dabddbdc0f9e13f256c9b9c638",
+   "hash": "3517a659728aa7983c5b8ba94d22c081",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/customs-hold-solution/": {
-   "hash": "95a1d8d0dfd32a9e510a245e86972ea8",
+   "hash": "af76adc4861ce8ad1b99b8827fa2534a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/customs-refund/": {
-   "hash": "75d5bdd0fc524d85132074d7d9eae991",
+   "hash": "f4d70fd6af00b032054d30446763b50e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/dcc-block/": {
-   "hash": "db4fbd57d5d769f1df850b66b95c2ed4",
+   "hash": "e8e37943259f4dac3122227f42612f70",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/electronics-import/": {
-   "hash": "265276eb3456954485ac69d392d9d78b",
+   "hash": "cfaffed9a046312f860b23482344da64",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/english-address-forwarder/": {
-   "hash": "c6beeda85bced3996005805602a8a1e3",
+   "hash": "8ac2e4b02bc23fa33d38d751e5a4ae94",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/first-aliexpress/": {
-   "hash": "7d511feff3a5945a7dcf0870fda0f418",
+   "hash": "c8dd8a2edba9f6d8707f633afb0cd250",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/hapsan-tax/": {
-   "hash": "0b3994818308fb385406bef343491bf4",
+   "hash": "61c72807b91cd0fcad9e858846969115",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/mini-pc-tech-checklist/": {
-   "hash": "77dddb7d4e031c65b37b0b479325f1f6",
+   "hash": "e840cab67fab7970051e6f614238f82b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/mini-pc-windows-check/": {
-   "hash": "1b03b06e0097c394d2796caaa7fa2bfa",
+   "hash": "79e14187f4a0804d9710d11e20feaf30",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/personal-customs-code/": {
-   "hash": "ea9f1c53c7fc28cf131c0a9aec9d3436",
+   "hash": "843ce06f3e05f2b79746d0b129951c8d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/guide/supplements-6-bottles/": {
-   "hash": "4e898f12c7e0a82803fa088c70f50920",
+   "hash": "e4e7116934696b2580102b0dbf6c6a10",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/llms-full.txt": {
-   "hash": "74b8495b81ee05ae860af116a0f70ea3",
+   "hash": "c56a9d26ac8e94842b5950694d9b2359",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/llms.txt": {
-   "hash": "b159e09981a726f503081044be9ec676",
+   "hash": "a13614cfa3adc4877f91a7c072ee6f03",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/magazine/": {
-   "hash": "e04e1099e56acd2f6e87ece9f046e994",
+   "hash": "a57b6a33ab976cf203c6e32dbde4e912",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/magazine/december-aliexpress-sale-strategy/": {
-   "hash": "331a3d78d1847154b0016d82b2d2d0a8",
+   "hash": "c7eb48e45d9904e8bca3508bcabcef0d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/magazine/gan-charger-pd31-guide/": {
-   "hash": "e268e3bd0d902d676743f2d865b22511",
+   "hash": "dea46315a482ba654b9bb6402af8f4b6",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/magazine/mini-pc-n100-n150-ryzen/": {
-   "hash": "bd9a2e51af3b5d3a3f71ea0d86904d22",
+   "hash": "6dfe5a34e00169da8a8f716df8c4007f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/1/": {
-   "hash": "c9ff7ec1103ecb07e3bc9ae224256512",
+   "hash": "2b64fc998f8e0db998523075cdc75bf1",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/10/": {
-   "hash": "1d4c5ef37838bf4cb797d34e607c2fe7",
+   "hash": "b6fa958ae4b6f09835d556cdffac6c0a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/100/": {
-   "hash": "f1fb0fcb822ec4246579a5df9d13ef97",
+   "hash": "058bbf4f2adef6d1e7cffa6cf62fa199",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/101/": {
-   "hash": "6cdb4f74f7cc27c457c5d5ca86b573bb",
+   "hash": "1844253641c5cf43d960cee51fdb0b66",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/102/": {
-   "hash": "25f08c91540b9bc720d30a78bf1e132d",
+   "hash": "30c3a4561745d518392dee0b6a9c13b0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/103/": {
-   "hash": "5f9460faf4e5450cca29869066a43e21",
+   "hash": "ac809ac20e8035f91fbb351801966059",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/104/": {
-   "hash": "ebdf26554bcca66a34b4f3a54a25fb9d",
+   "hash": "ba89edee6fc3966aa904a2caf4263817",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/105/": {
-   "hash": "b5c1a975169279c39db202eea0135143",
+   "hash": "89bca5e04f2c9147c1f2b6ac67f77e5e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/106/": {
-   "hash": "acd114b9ebf815629023a230204cd16d",
+   "hash": "e76a879bcf8d15a1c4ef4302d7adaada",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/107/": {
-   "hash": "5ed8c68a1cc2777a5286ef8cf6be3ba5",
+   "hash": "e5d80ed566fd4ea1f943ef0220ffe5be",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/108/": {
-   "hash": "be1d600fb6719e2013cb37732f3edc53",
+   "hash": "69b2866016cf194845e8b58601d04478",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/109/": {
-   "hash": "8e53c96d71e0f89a1c70965b0bc05be7",
+   "hash": "5194518b650421e25a3f1d19c0ad03d5",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/11/": {
-   "hash": "1a56b63ee9d97c772ad1aa217329590e",
+   "hash": "0eff9d804a45cd0c8586a4f4c61194ec",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/110/": {
-   "hash": "ef4f98e3be61cb4294616bbbd724cc56",
+   "hash": "3c2812ecaed797622cb6849bfd6ec28b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/111/": {
-   "hash": "8862ac3bb42f0af2e057142da852b554",
+   "hash": "f561526e951789c8c05e8766dfbe705a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/112/": {
-   "hash": "b48baf543a9a334466ca75b921e30082",
+   "hash": "bb62a431996517f7a3d95d1fc0516119",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/113/": {
-   "hash": "e7e9f2fb25680d84786ffef70d2dc7c8",
+   "hash": "459d508d3c10ad48d3fc58b320b37c12",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/114/": {
-   "hash": "2cb5829be2ccaf0a72665f98a02e1662",
+   "hash": "2add2890ff4c41f562bddb8511ac4cdc",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/115/": {
-   "hash": "9c7c4f7688a1aee430c48f8ea92c8e84",
+   "hash": "604dc9d53f79743792dc275b5bda6789",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/116/": {
-   "hash": "6aac30fa99add665faa8bbfea8d53d9e",
+   "hash": "fbad44290c13ce0f7cba82a0bf072c17",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/117/": {
-   "hash": "cd52e8892aba457ca30db658ebd5b80b",
+   "hash": "e6d7e2e890ecdced5770940f958e53d8",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/118/": {
-   "hash": "0412b6c7d9938d2a2157611f51d0734c",
+   "hash": "a97e2fb212974c0b7690ac3399587633",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/119/": {
-   "hash": "d6160fd9550dc25d2ee700cdd9154f9b",
+   "hash": "f291c082656ece4723dd10a0f1058bfb",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/12/": {
-   "hash": "541051e8d07e16da266b018f419635e6",
+   "hash": "4162950aa629aad95d90faeb4175d973",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/120/": {
-   "hash": "30188de0d643578f8eb43d704d2b855f",
+   "hash": "f32b01e536928520ad4af35224a672e1",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/121/": {
-   "hash": "74b6193a0730fa7fe6c44ed1c7563edb",
+   "hash": "0a55b0996614e88895072caec7a60d04",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/122/": {
-   "hash": "8462a893d680b54944594664cd0ad608",
+   "hash": "ed27c6430001d29fb44a3dbd8e0076f0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/123/": {
-   "hash": "ce964c01252e5c7cd0e374d5f52f33c9",
+   "hash": "3b1f01c862e7c693dcd45cdf8607db11",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/124/": {
-   "hash": "2e416a4e58fbe99c4da02456e1ac26f5",
+   "hash": "0bc26e885471d4d6c7482075c642477d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/125/": {
-   "hash": "a9d535177e9e36828a2d74a7b48ab1a7",
+   "hash": "c351cfa944fb138c2016ebf99d33be64",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/126/": {
-   "hash": "f5b35ad58f422035515e8051123ad569",
+   "hash": "089b9fc9cad1d2f0ea325be1eceadda2",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/127/": {
-   "hash": "0be082273ce71243a814f4941c6ade29",
+   "hash": "b66b0c80815ab3e3c6d0e9c33331f36c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/128/": {
-   "hash": "3348f681a47c7aa9c3885d8af069e305",
+   "hash": "3cbcb4de6bea0f586b284317202cca00",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/129/": {
-   "hash": "d97b053a83600f159b3837e6ab73b14a",
+   "hash": "c4be659faf9059c02b1044259fc5dcc2",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/13/": {
-   "hash": "1cdb271331a6eca4dd3218896bb945c4",
+   "hash": "7942f9aa96fa330a943e1557d47b2158",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/130/": {
-   "hash": "53e1cec4e7c810f99eb5553bd3cf6d88",
+   "hash": "25bf1de0c6b94b6ccbb906fb970f45fc",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/131/": {
-   "hash": "94c8d05edabf112b9fc42b594d05b12d",
+   "hash": "30958c3e70821a74cd95e9e3735aaa88",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/132/": {
-   "hash": "7a6bf44283b60914fa4703bef96b0f30",
+   "hash": "606406bd7eb84a388bc184c1f8d9252e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/133/": {
-   "hash": "372b338d52b4ff183e6761ef9435ab47",
+   "hash": "7ea5d05556e4c862cabe43d8cf7bae40",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/134/": {
-   "hash": "f1cacc33451960c61c4653c9deff5198",
+   "hash": "46464626b0dc970fa35def483f647020",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/135/": {
-   "hash": "a5ac9a871eaa55be868c947c0c6941e0",
+   "hash": "03e22570992c54ce8fd4608c80c4353b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/136/": {
-   "hash": "8ad74d7a59655a29805403f9118bb720",
+   "hash": "c5cb473e33c4c947f3c4f0f4a63c0302",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/137/": {
-   "hash": "4256336219c84ef19721e24b12027d86",
+   "hash": "7eaa5b23c3df79aa40e7ba2ebe7f0715",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/138/": {
-   "hash": "65ad8350ca4fc01afbf645bd6df6fc6a",
+   "hash": "6b45b8fb231c45f3db20bac8dfeb4dc5",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/139/": {
-   "hash": "c1924fb71a72c35410ee20b0870e7b77",
+   "hash": "896b3bc92b31c5754835bfe61eb57781",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/14/": {
-   "hash": "d44626c8a5b5074f9af6b1d232492af5",
+   "hash": "23f76f1e434f46f3fb12667f9795ffce",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/140/": {
-   "hash": "6e9f529e29f6be281a995f25c6784125",
+   "hash": "c62208bd3959694399fe898dbfad5d05",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/141/": {
-   "hash": "f27640b17551834a078a675b84bbd82c",
+   "hash": "eade12e8b95ca77fd5ae97e6f7efbe4e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/142/": {
-   "hash": "a1ea5abe59089085dc812a3f93f551b3",
+   "hash": "38b45cfecfb4e4e88f3ae8e832e259d3",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/143/": {
-   "hash": "56dc6dcdf9099ec0934b384c417cb1c4",
+   "hash": "5f94b190f1e3a95019024bab687f679f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/144/": {
-   "hash": "c99af3387474ded499493c217697199d",
+   "hash": "b6352d7f19a63fd78859cfd01eaca5ca",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/145/": {
-   "hash": "c1a4603ab33fe0a63420b67bd76a4bb7",
+   "hash": "e453387673d64cadcb9d7a3739abd35e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/146/": {
-   "hash": "8df3b14031986a987db450c84c89dd8d",
+   "hash": "ed57a5e866fe19ee2c0e2b36b4b38135",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/147/": {
-   "hash": "b50e5f39f00bdceee2e0cbed364ac0a5",
+   "hash": "caeb51fe3ba4ad30e0b238b82860a29a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/148/": {
-   "hash": "3877b9dbdd767a2080c66942a1dc0763",
+   "hash": "adc529cd70744b3f6cc50470b327d445",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/149/": {
-   "hash": "a706f5d70632d9efca1442fef2ba241a",
+   "hash": "372399b31ca500a9ca4e71f12a28efe1",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/15/": {
-   "hash": "8a36366511b03d17a140c6bee8e5d685",
+   "hash": "ec1e705f51a7844d339f1f9d59b8b8f8",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/150/": {
-   "hash": "a3c40ccaa8c0a6fbd0937d3f355f38f7",
+   "hash": "16bd27ccee20107c5d83db320b03438d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/151/": {
-   "hash": "e25c5dadad946cf684091e7d5babd384",
+   "hash": "9ec02842607a5c7ebc74b78a83434a70",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/152/": {
-   "hash": "1fba3118bbc7163ab23e884bc7a41614",
+   "hash": "959ca2cf36da7be7d8256805e99eb101",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/153/": {
-   "hash": "41ef47633c8a716552da95b7e6ec5cd2",
+   "hash": "8345e48e815afebf9b6b2f38605c8e9f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/154/": {
-   "hash": "4d1308fc745f9c543e52e00651ef31b6",
+   "hash": "cffed0f1b771739d66683452e6e70464",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/155/": {
-   "hash": "8673c3aaeafad8c1e98b747ab45a2828",
+   "hash": "6931431318ffc2a2068031322e82a631",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/156/": {
-   "hash": "ce435cfbc5b7ce8ce11e1d642fbdcd50",
+   "hash": "d1524d96adfaee28719bc6c29c3bc878",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/157/": {
-   "hash": "345b770d8a76c07dc864e09174446afa",
+   "hash": "b6984610c87caa66ae9bb7ae42ba3739",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/158/": {
-   "hash": "5bb1241280e6343580d032daf3766ee3",
+   "hash": "17df9055b49a77efce8196d9a81a1af8",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/159/": {
-   "hash": "f3b0ed309edaf7839b99311b99f121ad",
+   "hash": "3387433a5cc532d7a72ba8098a06852e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/16/": {
-   "hash": "bdd6a0461e9fad6fe0ae44a516da2b35",
+   "hash": "7a72690d04ccb4d5d7a18954d7bc0571",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/160/": {
-   "hash": "db1da0c6ab3d3f31f19dc2a095423eb7",
+   "hash": "a36418cc65a571baa9a8bd1830689af5",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/161/": {
-   "hash": "348872f38f4289009b864a51a4ed8574",
+   "hash": "5d00086fa99e5b17b3bd0923dce8e2b6",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/162/": {
-   "hash": "7380136ffbd377c33d0b84bf4545c02a",
+   "hash": "9a4d63c8656ee401a1bd2cb4eb08a6bf",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/163/": {
-   "hash": "1cc6e0a81111286e51cb034514994f2a",
+   "hash": "50b7e17ba41e1a95af993ecdedc3036b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/164/": {
-   "hash": "9c5d23b2ab7f6a3446bad5faa0eefbef",
+   "hash": "ca54eae38814fc0c61e895b672caee39",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/165/": {
-   "hash": "2dd74a0743d94767839563e5fafff979",
+   "hash": "4446c607d154e2758b614b427d08c1d0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/166/": {
-   "hash": "8907fac2968351f3ec2684ad729e2b09",
+   "hash": "ac473750ee866fb4dcabb3cf22197658",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/167/": {
-   "hash": "f0326635de317258efca91e4c82bdfa1",
+   "hash": "5d5b0d515b07b47c9ae5e431f85c3bfe",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/168/": {
-   "hash": "7c40e37a9e02962cedc53c88c45232b6",
+   "hash": "6a5430b2695709f9ecc39716cef60344",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/169/": {
-   "hash": "ab511eec2c7b0fbc7bd3b3c1639dfde3",
+   "hash": "d57ef409d98b3258a5c60753e1daf1b7",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/17/": {
-   "hash": "915daf2cb2812d5a8eb80de3fa1263bf",
+   "hash": "dea2e570047f6a073c141d6da0f14676",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/170/": {
-   "hash": "203b2ec9716621f41284bc8f78c74fc5",
+   "hash": "0eb59c487cab2a631ba8280afb24dea7",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/171/": {
-   "hash": "e3a08e161be5f6efd66c666c0538fc8f",
+   "hash": "30d4feb85e4a609665100b1159c136fc",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/172/": {
-   "hash": "aa57e3990ec0664eb53716b4d9820357",
+   "hash": "40665ce931cb988e45411b0c407fd2db",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/173/": {
-   "hash": "0bf4431e7a821f024039dbd2197b987d",
+   "hash": "fb4560f6507cf81def0b8dff6a313c80",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/174/": {
-   "hash": "98ef6296d1fcdc93677f9a415276afcc",
+   "hash": "61f956f9ff02fad954ca36c77a2c478c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/175/": {
-   "hash": "22a616c68c0f30c39e93cc75ba0a2491",
+   "hash": "887a7f2793fc6c9c26bc75d18594f849",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/176/": {
-   "hash": "e095e43cc0ab79ab47a8149d9529a3ae",
+   "hash": "12c51393f3c61c81e98da03c083fb8f0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/177/": {
-   "hash": "d491590d79b283624d716adfeade9219",
+   "hash": "75778295969224ba222841a8acedab09",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/178/": {
-   "hash": "09d33840a81385b1eef5b93378b1134f",
+   "hash": "51ac453f4b00fcad1215dadd752a52c0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/179/": {
-   "hash": "1c490bafb2b7df5ff6cffc272cf30080",
+   "hash": "58d0283c6827a437d963504fc3b0840e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/18/": {
-   "hash": "75f653a4340b9f2879b17415d38f187d",
+   "hash": "68c5ca7a83186f4719fde49ca9bf7daa",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/180/": {
-   "hash": "ee4711d4122275ddd21013dbb471537e",
+   "hash": "d76b5a8a68858c66736a41dbbf184814",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/181/": {
-   "hash": "2a63b2d22ddfd286c8194b00a13ea3fb",
+   "hash": "37d4244ed33237762d830ebc3fe4394b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/182/": {
-   "hash": "71a8ba9531c833c787693feb0fe01e0a",
+   "hash": "8e6c1e73aeb1a336c27e1c62c68311c3",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/183/": {
-   "hash": "b05a11c72c38162dde5ef6acc63c00d2",
+   "hash": "d26ed2d541c263649464a4537382b8f5",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/184/": {
-   "hash": "4f0ebb114f9352666aeb00986f202580",
+   "hash": "9897d0226a2af63221271e8335786c93",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/185/": {
-   "hash": "dd6326e19fb13ed7f2dadd0ee529a4da",
+   "hash": "4b2e5cfcbd0e765eb51408dc3e89c63b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/186/": {
-   "hash": "15187aab6b7b06aa7deea87066711015",
+   "hash": "ee71af377ca24b17cf1aa3c442e0dab4",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/187/": {
-   "hash": "db35b7878d4906bf7d5f2666f5cbcf0a",
+   "hash": "0e1616b4378b86a7510d65c12929c51e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/188/": {
-   "hash": "800f22ff60fee0b46df2a0ac3a2a0f44",
+   "hash": "8d6cac12e9447b3da26dced21f25f38a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/189/": {
-   "hash": "3086e8265d99e35a1e769528fb21a7cd",
+   "hash": "8a0d624685d1d67b29c04bf92fc12318",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/19/": {
-   "hash": "4d24d40266e946b399d1916d5f09c0d9",
+   "hash": "647d5dfe7c4d6947acaf2addef1012f2",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/190/": {
-   "hash": "5c15a598f17a394a36aeef0069a97513",
+   "hash": "39016c541a8dd36c6ee7f7b8850ec68c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/191/": {
-   "hash": "76d4ff6e0727d36df47cf5ea014b8045",
+   "hash": "4876570350469941bbc985d8e90a096c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/192/": {
-   "hash": "4062ef327d4a06a5ba1a5472941c07db",
+   "hash": "1b8e0e9295bb878d9315326d05badcb1",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/193/": {
-   "hash": "0f9426416d713697c7703e9b1330f0e7",
+   "hash": "7c4fd32b8cb78e8480f2f8d13b922835",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/194/": {
-   "hash": "ef445337c3b7498ef44ddb0af031ea97",
+   "hash": "2e2dc4b642e67a106a28fb0a36a54c0b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/195/": {
-   "hash": "cc3df7a62c833f11c9683370f114f05e",
+   "hash": "dc96a25e41294968564fd5430bef4062",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/196/": {
-   "hash": "1555255782e71e898c23c56e842af3b5",
+   "hash": "7d9153eec18e36ee796d89ecf9bdf8e4",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/197/": {
-   "hash": "48d8b14bb67de11e80befbf859030b14",
+   "hash": "39e31775445d869c64b1f0c26489eaf4",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/198/": {
-   "hash": "730ae05c4fe1bb568a23e441eafe354c",
+   "hash": "6ceaec7d9d3158b0ceb677a97127591b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/199/": {
-   "hash": "839d72c0444af0553e5731786dd467ef",
+   "hash": "66eca36cd72d8d85954f65589adc5fa0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/2/": {
-   "hash": "c9e0fd8ce032a40a573759d1313cc4fa",
+   "hash": "1ff5f3e404b3812c2fe25597d21635f6",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/20/": {
-   "hash": "d0bdb8e9ad049f1e1e2a53c0f17fd264",
+   "hash": "d9d464b5c29bf3939d2b0c2bbb7f03a7",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/200/": {
-   "hash": "fbc5635f5d2ba3ac7ed94d11e40fc773",
+   "hash": "067f327aa455bfd939b4c35408ee2120",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/201/": {
-   "hash": "e6df0a1cde05a58544d806f5e31d6a80",
+   "hash": "cca820e0918df3b9fa649f375eff46bb",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/202/": {
-   "hash": "95296f12cad5291cf271a960b752857b",
+   "hash": "2da282b4f40808f4d05592bce56f1d46",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/203/": {
-   "hash": "6b3f2170d9437a3c64c9bc773af80dbb",
+   "hash": "1f1de42991dbf966e9cf8988943c0f2a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/204/": {
-   "hash": "f1bb87b0e0fb5e682b135d3806631537",
+   "hash": "049f6ba58bc02b96478e7b0dfdd4fc86",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/205/": {
-   "hash": "7fd2655b416fdec747503009db45d04a",
+   "hash": "dcde2811292d325a30009d432e29b87f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/206/": {
-   "hash": "347d317315effb7421a67a838cd43add",
+   "hash": "a01ea26f93e22e5dde64dea105204e3d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/207/": {
-   "hash": "bff85bb439e2982ad01fb3b8c162f067",
+   "hash": "e766128321c4898667debb2ac6644c55",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/208/": {
-   "hash": "d00fd1f7296a5fe26c02d6a5bf9f18fe",
+   "hash": "d963775ba9274b42ff73553a7328abc9",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/209/": {
-   "hash": "df688c1eacf983bc2a118a491b69b1d4",
+   "hash": "d90c631ac1b9fe8206920c0ff974fce6",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/21/": {
-   "hash": "67a7c2608484556ab225f5eb4938d60e",
+   "hash": "8b67ab1a48584d4aa7f727173a9c2cb7",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/210/": {
-   "hash": "e4dac0cc25c42c08bec4dea2be856418",
+   "hash": "bc9c31013f6a3c0d86f0dcdc44cab58b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/211/": {
-   "hash": "589411eb2c22bca28ff35977f45afc24",
+   "hash": "33080ea937dec363fc5fad75361bef90",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/212/": {
-   "hash": "1b0afb4d35ad7bb4c689fcf7dfa757c8",
+   "hash": "cbbc5df43a1b57aa6e39e95de8ec145e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/213/": {
-   "hash": "61a4464fa40b983fc0ce09f6915ae601",
+   "hash": "dabef1760596a00142a051ad169370f0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/214/": {
-   "hash": "551c112aca5756fa43301b2dc9a183ce",
+   "hash": "f37db8135b1b71a9c0b1a1c3567b5487",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/215/": {
-   "hash": "67b54f9b3bbb1f5fc6813b069f911566",
+   "hash": "18dbd6f685e165d9eea6f4d40db607dc",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/216/": {
-   "hash": "44c1876670b9087f4fbca63905935c77",
+   "hash": "8ad4c3f3262457d02a771caf1a48fcc6",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/217/": {
-   "hash": "7065e4e65038c12bf32d3c2809b547b7",
+   "hash": "6b3aa7f36a800100d7f43e32c70140c9",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/218/": {
-   "hash": "831b39b1f63753859c7937591a7210c8",
+   "hash": "b753232fc2befd2b9bfcd2b80a817b22",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/219/": {
-   "hash": "3ec2d52cf5dfccc9cfb284660b68376b",
+   "hash": "d3c78e7188fc65f680065e93824592dd",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/22/": {
-   "hash": "55b36348bf02bde7697879f64d528971",
+   "hash": "c200ba951e68be3c162b50a3c515df1f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/220/": {
-   "hash": "48e090e23c5ac18c9876f234743a38be",
+   "hash": "dba47a7aabdc94d4277f40a5ea9edd12",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/221/": {
-   "hash": "c79e4a304a9bed2bb72186f42b16836e",
+   "hash": "7f32e857fd56787d704d37f718f2293b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/222/": {
-   "hash": "2eb47b1e51b6d7ef706d88e08276a5ab",
+   "hash": "2b2515a8578df85073f3da5476e046ca",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/223/": {
-   "hash": "e55e41e64b723299808d27e090fe626b",
+   "hash": "b98ac6f456a96e3301ab18380b01faa4",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/224/": {
-   "hash": "8d5cd9fe76b6c838fbb5a502e6fa465d",
+   "hash": "0e6c55a19942dba526c75bb277a9bdb4",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/225/": {
-   "hash": "ac2594add65acc2c14cf53597b429977",
+   "hash": "735377129527e78b5c0ce5c50e22a48d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/226/": {
-   "hash": "de283ed07abfa75f7988b5eba975404b",
+   "hash": "c8aed2242ef30196e353b9d28967f357",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/227/": {
-   "hash": "0eb492b74aa789cbe2dd3d9522b9fd1f",
+   "hash": "33e35d056ecc37c94de5b035fb39b14d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/228/": {
-   "hash": "78204ca19a1b037e41ddbf3ca63f8aad",
+   "hash": "cc3fb458791a00a7aab0a2b2e20c1796",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/229/": {
-   "hash": "ed8fd51af52c385a03a733a18a60bbaf",
+   "hash": "697491be3c5a32173ac2194f15b83b89",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/23/": {
-   "hash": "ddb5e115cb3e3e9a0c3023ae11b92781",
+   "hash": "cccf7dc96025fa3dd4eff1510569350c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/230/": {
-   "hash": "18f04b22f90d725e2c3777361559d5d9",
+   "hash": "23973c7fbe9a9d55f6c5f943570e60d8",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/231/": {
-   "hash": "d57399aaf63dfa707ec23226ea31e830",
+   "hash": "c6a23aab12481f842ee073d26cd93cc6",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/232/": {
-   "hash": "8f29d0016e6ea91500c027c21eed1e5f",
+   "hash": "9df5563fd6325d7093753fb072725eb9",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/233/": {
-   "hash": "be6d34e84f4fcf061841fdbe630371bb",
+   "hash": "866e18c019ab5fbf352d2d9d271564fe",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/234/": {
-   "hash": "da2d1def70c18e27231ad2681ddff276",
+   "hash": "e3aed34e491a3761bc446294c5d79078",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/235/": {
-   "hash": "6e6ec02709e37fe327911fc5e1b21696",
+   "hash": "153f82fd8468b3dfac113a11a4976052",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/236/": {
-   "hash": "14a0e56e06d8ec6076e861924cd44edc",
+   "hash": "6390dab78ba31e4645ee6609c332f121",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/237/": {
-   "hash": "4d9f112b48b22df9c881322dcb43162d",
+   "hash": "5da6266cdb1f187d32b6d2bfd1af850a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/238/": {
-   "hash": "916f81894f9f51baf7c2faf808938248",
+   "hash": "e827c6808e235c2f48b59211517160ea",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/239/": {
-   "hash": "5d2c0c9269776226e88e98b63ff2d78c",
+   "hash": "544e99e0773426ec27be709d852e4d24",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/24/": {
-   "hash": "e8050bed802830abec4f5f07240a491d",
+   "hash": "fb60e0e7b1e7a122c820f6d2e8df60a5",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/240/": {
-   "hash": "16eb3ef9eb0e73a05748e704658de843",
+   "hash": "77ca45673b22cf36e61e8f5eb9716c47",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/241/": {
-   "hash": "0332696c2ef91912fe9f60b857eb26f4",
+   "hash": "b616a7394a34cae5e1c4def9a081e5f8",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/242/": {
-   "hash": "693e85442640636b7c58625ff53b973c",
+   "hash": "d5443939ac34a192296c6423b555ee18",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/243/": {
-   "hash": "a464249e27e527340d110e7164a6d7d1",
+   "hash": "a75861475b863b7d8e10b5f7071ebbe0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/244/": {
-   "hash": "97122fb67dbba893b2b839130dcdc0fa",
+   "hash": "c81bc6b5aed7b2dcf2e42f87aa637670",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/245/": {
-   "hash": "8908c92a362984b2a56e1adff3fc02e4",
+   "hash": "ee422afbdf3f014631e4811a251ce137",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/246/": {
-   "hash": "b9db65478d5be2199687e2fc095565c8",
+   "hash": "e2f1a556c6157bdeef9f5a9e1276cbc7",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/247/": {
-   "hash": "6e01a5d01f4bd256581ce614431fda21",
+   "hash": "46a198e266c030a7cc41cfedf1f247ec",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/248/": {
-   "hash": "74992eb013db5d1fbdad0cde03c94556",
+   "hash": "d6dc85eda4619929458157b34f1b99cf",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/249/": {
-   "hash": "2bb14df2326dfb51c2d75c3c4ec48d3c",
+   "hash": "1a1229d5b631657bbb065a73325d232b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/25/": {
-   "hash": "e9352d36a21c0ccc1ab2d0b11711fcb1",
+   "hash": "6cd0cc6ffaf53a2a375c82093e05361b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/250/": {
-   "hash": "b78ec3d31cc48ad70ec87d6428eb153e",
+   "hash": "9305ae7da989d205b61caba67f3d8d24",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/251/": {
-   "hash": "ba9e37ad2106f496d27d8bbdd6b3daf5",
+   "hash": "20227eb909a9103cb800176d7f579194",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/252/": {
-   "hash": "b97e5317bb01be07c8cdb99aa604aaaa",
+   "hash": "94954eeae5118b71aa498ca6386f0485",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/253/": {
-   "hash": "2c4890774243af0367418c9dd0145d89",
+   "hash": "42c4f0f7ec25f94dffb3b9aee39be093",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/254/": {
-   "hash": "47f6530bb2d4bb6d8d2c09a76b476786",
+   "hash": "066688653ffa22bccc6d655d23bea56f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/255/": {
-   "hash": "de9666c1c661ef4acfc3fdba63acb36a",
+   "hash": "8b8667aff1b6ccfe1432d834ae1532ee",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/256/": {
-   "hash": "0babad6c76a1c81cbbb630af523ae76b",
+   "hash": "119fb305fc74302d0f7c5b37711ce923",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/257/": {
-   "hash": "f41e376ec2bc25847f56cca2de5f5f3b",
+   "hash": "df4e828c9f1b9f941267be74eb0149ef",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/258/": {
-   "hash": "637a26b748cad93b692ea8f9ef47bc7a",
+   "hash": "da5b586fd73721420226acc1beeb2512",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/259/": {
-   "hash": "8f5d605d75201b51f08bd438993891d0",
+   "hash": "915c63a8bd991b1810f3689f48c5ca1c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/26/": {
-   "hash": "12cda4488c0e4cda6360d9175c0cb8c4",
+   "hash": "66d21cc489c32db9cfa07386d9684a37",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/260/": {
-   "hash": "2d5c711ec1878417e5604431158a8d36",
+   "hash": "c2cac9073334afce84449e2ed21a6709",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/261/": {
-   "hash": "a011dbf578c6199b8f389bafea7ba4a0",
+   "hash": "4cb8f02e84b28d5d1b5f80cc5dfabc36",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/262/": {
-   "hash": "c8ba1db2dd4cf280e5bfd21e38d73ad5",
+   "hash": "04bcac9bf2af9c3228c6288de55fceea",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/263/": {
-   "hash": "88002ba8acc9b47d8bc608d785cb9f23",
+   "hash": "2f680c652bd187b9a0e0d49344ca7444",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/264/": {
-   "hash": "b55fa9aba89778bf0a07c14f06fb5b1d",
+   "hash": "0d9c644bc6daaa53e2c22c0b753f8fd8",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/265/": {
-   "hash": "d755ed3c4d78350d0514b66370b2b96d",
+   "hash": "5318ae6fee9099902878744f196ca589",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/266/": {
-   "hash": "d7991fc61a2ffb62a6880cc362dc7693",
+   "hash": "c6c2286c23f1b29d2c58b6330430dfa7",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/267/": {
-   "hash": "e061a627b2e484792b353aaebf94ba04",
+   "hash": "6061dc6c245531f616eef2b1b63e017f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/268/": {
-   "hash": "5144dc5de46567a8f4d75f9ace790a01",
+   "hash": "fd19c685a194133a3a570b673b6cbfc1",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/269/": {
-   "hash": "35c5395c826481aea1fdf63c1db5fac6",
+   "hash": "ee8890bbc7e3029c04ed8aa9a58d4376",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/27/": {
-   "hash": "0e007a514ba4a9262ade3d6c4491e254",
+   "hash": "64cb14257a075b1471533f4384f02f0a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/270/": {
-   "hash": "cd9dbf08d4e42e73b1308ed02788ddaf",
+   "hash": "2eacbbeef1005f34eb1f1dccc9be9181",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/271/": {
-   "hash": "1794e32142f37f48f96dc20636ff62a1",
+   "hash": "3bebf28526462e2456b58269bd9bb445",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/272/": {
-   "hash": "11419c74153a43bd7f434d85acd3790b",
+   "hash": "a59a628a36ecfd1314e59f1503e70395",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/273/": {
-   "hash": "f771ff6eda3d1f7b36f9067f50450cdb",
+   "hash": "41c9ae7e3f6836d0ef8f0824cdba47fa",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/274/": {
-   "hash": "3e8d213e86625e99d9973960cec15a70",
+   "hash": "e7ad198a9c7ca4d39f04b2ca02bd4e62",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/275/": {
-   "hash": "d530794cf0e061394c2339d21e0f4ec5",
+   "hash": "e5eb06c5cd064c4b407521b997510e70",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/276/": {
-   "hash": "0d40b1e67decb0712fe06584735b19c5",
+   "hash": "845a332166f806a30fc6d31194e04006",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/277/": {
-   "hash": "1aa4886ef4d9061dabeb6df3e18e1ccd",
+   "hash": "231acbf1fc8993d481636e5e40d8ce75",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/278/": {
-   "hash": "2e6c6e360b22aa606c6eb2427507c6c1",
+   "hash": "4ad360df117d46e0d2ba4a27855914af",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/279/": {
-   "hash": "f98a1bf96b05169b5e9615d48218fbb8",
+   "hash": "5eee9cab406567a18b39462d4fbab250",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/28/": {
-   "hash": "94a5f9ec724ebfee96c9b73f04b8d539",
+   "hash": "8e46a708fa029b3734e52277590c17c6",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/280/": {
-   "hash": "500cac7bc0f16b6b9b637b6d7c479a4b",
+   "hash": "c64da00c5aad4019eda8848fbd1519cc",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/281/": {
-   "hash": "bcfa76a69363c08ccd1d3f14e4a6f7eb",
+   "hash": "ea0c27f583db23d716135091404a6469",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/282/": {
-   "hash": "f12a20fa1b840e224780c744f353f443",
+   "hash": "944a0e3ea94ff982df3212336c777e71",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/283/": {
-   "hash": "a3496d7e06935332e98294af2929740a",
+   "hash": "14cac48fab27de3d138370ccf0796691",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/284/": {
-   "hash": "46a62fc36227ee7669309912716355ab",
+   "hash": "4582d640327e66972dbc8d7c5297ce9e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/285/": {
-   "hash": "ed10e0fd1071726f8eed01bdb2558e2b",
+   "hash": "06dda1b136a4ff97ff9c99744f9bc2f3",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/286/": {
-   "hash": "8033947793b0b4aea7b17064e015eeb0",
+   "hash": "5bbfb5e7e1cf8737f904969a1844a440",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/287/": {
-   "hash": "0d0b62915a61d597f1cc0f2f64238456",
+   "hash": "6b054bdaae5cad7b93d6ad302c062d07",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/288/": {
-   "hash": "e214ae4948e5f0ccf462d013413d4042",
+   "hash": "2ec968bcddeac58fc5758547351417cd",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/289/": {
-   "hash": "a8899d1412e9b74d707d8174ee43099a",
+   "hash": "012023d8709795aed6d54b043c314f96",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/29/": {
-   "hash": "1d7447896327631caa37cdbe65a3279d",
+   "hash": "2b54775d1b58e2437885a288141148e1",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/290/": {
-   "hash": "afb627f16f449662bf4b975eb18b5f7d",
+   "hash": "76aabc4a308e4018793fb404546649be",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/291/": {
-   "hash": "2001a3b2f77df103ce2dc9b5a27ccdce",
+   "hash": "292dee97300b2f875b9e9b25a697bd1f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/292/": {
-   "hash": "991aa9653219ff8186c786683f8612a0",
+   "hash": "15a4f2f11784f7fad6684a146be6ef24",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/293/": {
-   "hash": "3e5452fa9af893bd179cfe2320589e2b",
+   "hash": "8c16fc2de6bdb22b36789fa34581d075",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/294/": {
-   "hash": "63957b355caed8dff71a80b26f709a5f",
+   "hash": "600fdccb3d3b8e64059358aef960c27c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/295/": {
-   "hash": "ac12ace6aa2f2abf644ccba612a092da",
+   "hash": "591d448d0ab100df43f292f551e548a1",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/296/": {
-   "hash": "0f56fb6fe928476d14c5822416f11fc3",
+   "hash": "65fdbf59c2860465592218d945af3312",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/297/": {
-   "hash": "fd5f8ebc32b2653331fd1f7280fdb2e2",
+   "hash": "9d6521d0aacac0a2d4a8153f211e46f5",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/298/": {
-   "hash": "a1dd56c2e72845be49a0e991b2536984",
+   "hash": "b4896ef7b2c4b3367ce423e567545ffe",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/299/": {
-   "hash": "852a61eece5a4196f06b2a799f014391",
+   "hash": "f0fb0aad2a4cedea253dda06edb5de4d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/3/": {
-   "hash": "52baaf014dbd97226a92db00292b618b",
+   "hash": "2d48f85f744bd732623b4a27fe765994",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/30/": {
-   "hash": "e192d34ef94dcc2ff7daab5a51d807b7",
+   "hash": "8ab8790a2b018d97d28b20df8589badb",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/300/": {
-   "hash": "984354bace896da7a0cb07ccb490a357",
+   "hash": "b1c6b1b2fb01e4440c337906c2baeeed",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/301/": {
-   "hash": "3dc1a235c105c38d998f256a83b62e47",
+   "hash": "614e0915fb4c09c64d375d34f8170dfe",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/302/": {
-   "hash": "4f86573f414d3cce7e1526eaded0ac88",
+   "hash": "5cc196c3f8019cfbdb44b8514406e153",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/303/": {
-   "hash": "a6dd693a92eeba4ec06f540265668180",
+   "hash": "fef6807874f776a7eec15ab354a8a04f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/304/": {
-   "hash": "bd81a32a2b8ebf31a3722424ab7cae91",
+   "hash": "679560e62ace7ce8adb42eca0e81abd4",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/305/": {
-   "hash": "dcc0297832997cb191b97b362cce6050",
+   "hash": "270d274333963976e9826c7892b418b6",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/306/": {
-   "hash": "10e45687b4a13a8a6da21af0372e467e",
+   "hash": "2688a87a5b21d1ce14a6f36cd4802fcc",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/307/": {
-   "hash": "f36a28658f925486917439af47e75378",
+   "hash": "b67ef70c140f8930331f8ce1a6c47e22",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/308/": {
-   "hash": "5936eb15a9df5480af5d0a69ae382b6d",
+   "hash": "619db584a59e546dcca15a6797a6fa0c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/309/": {
-   "hash": "04e3be421c4de53441c7e177249d6c4e",
+   "hash": "c92149f4f32044dcbc9bcbb3133b14f4",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/31/": {
-   "hash": "dab3b762997073e8df261e24b5e204a7",
+   "hash": "09b2f3007eed429b9d5262e946955ab3",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/310/": {
-   "hash": "c0d492976557b984a6022c6d0fde59be",
+   "hash": "d6986a4e39e802734cb5cfc1bb15ebe5",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/311/": {
-   "hash": "b8f1c6a1fe3f2cad2332b50e2345ab39",
+   "hash": "c1ec44f15ab0ca71a4bf52b4e55fb9be",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/312/": {
-   "hash": "8e50a7234f8313bdcb9ccded3c77fb63",
+   "hash": "462ec87fb1c5bf1c50e8c395f3ee130b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/313/": {
-   "hash": "52fd6240381280441a59073e96fcdb13",
+   "hash": "068473891e01f7bf01fac88d30e1f021",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/314/": {
-   "hash": "a397d134d2e96657c344dc681964d0a4",
+   "hash": "7bda8c6e4bf02ea7a8250b97af7dc7d0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/315/": {
-   "hash": "89c791f584733bb655ea5021718d5075",
+   "hash": "feda4557664b826590291b7558b29e61",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/316/": {
-   "hash": "9f8e0f40acbf62509202ee88a26b6fa9",
+   "hash": "9d2883c642f36f85d45d0263d390013a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/317/": {
-   "hash": "b13e36222a5db883622f8785ee92620c",
+   "hash": "0cc9ce9db1ca80296d10a0f84d3dba58",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/318/": {
-   "hash": "308bc99c6d445af48f5fe5b048d3e772",
+   "hash": "7db7513b3031fea3becf908413834bc1",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/319/": {
-   "hash": "820ca2e18ab39b7d7d3c39a99b08d1eb",
+   "hash": "17a1c7c0b3906f4e0e7309dc3c7861f8",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/32/": {
-   "hash": "3bd9886db1807b077834f993fb02dd0f",
+   "hash": "c64ee8f30717a283f780cf4023de000d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/320/": {
-   "hash": "7b76ae54200cc28af21a9af3f1dee58f",
+   "hash": "c54433b0622dac9c89e02d7881dcb2ad",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/321/": {
-   "hash": "8b8c97275ef53f0c7e682d9ec6fa9f85",
+   "hash": "f4c6d9010937359c8dbd126995183557",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/322/": {
-   "hash": "6a25ba43175ef8791cc8bdf5fd02dd50",
+   "hash": "48794d3a2b917875ac58619a82b2b0f0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/323/": {
-   "hash": "17089481ef94767cdb8e7c04f8600d42",
+   "hash": "a423c21d59d6abf61fcf05ca6dfbb5b5",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/324/": {
-   "hash": "64eac6d28fcdd908ad02d6cb06939c39",
+   "hash": "2a50bc3012d7e803b69add2fbe50691e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/325/": {
-   "hash": "56b4333feb098aac763d097ae63f1bf3",
+   "hash": "4c7b0bdf4e990454d732630def0d82ad",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/326/": {
-   "hash": "0e281f6836a7004111a79b4a4d8dac68",
+   "hash": "b03cfdf439320f8ef04774fde72b28c0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/327/": {
-   "hash": "98f83362fa8c348c54c8971d12fdc8f9",
+   "hash": "d2988776efde90901dc91a598c577448",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/328/": {
-   "hash": "8cd3414c374d221051e42959590b5e9a",
+   "hash": "b6f0f8c5e50023ce235a075ed56fb7ec",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/329/": {
-   "hash": "587393d4141d4926ad3df1ebcfb65402",
+   "hash": "48abfbd960d69f7e8923619e7342490f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/33/": {
-   "hash": "84bee5b87fc6b1a4e37c6297ada6700e",
+   "hash": "2b4d84492498a91b60224e8a81693f8c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/330/": {
-   "hash": "9f003f2a1609ca8a2faf50048b4c6d5d",
+   "hash": "d251ca696cdb4fa86f45726169a52df4",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/331/": {
-   "hash": "fb2ff5357bc9537d2ceea7379b93a9c2",
+   "hash": "63424e7bafa513034b4d6197d5a9966f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/332/": {
-   "hash": "b787eb96773ce31f8400305004da57de",
+   "hash": "9b73d9958894f988dbfddbfb5888486e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/333/": {
-   "hash": "7709b5bdf88334e2266072b8636f8cfd",
+   "hash": "cd94a7d326e9f7bbafe59405e00c764f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/334/": {
-   "hash": "7b3a876ce61e964923bd1e02520c6df0",
+   "hash": "ef9d59141a4f86db3052998669a9c246",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/335/": {
-   "hash": "10e675d60dab29c7701a08050f792328",
+   "hash": "9eec7afcdb3e91586e8ca09beedfb367",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/336/": {
-   "hash": "34c6f71d4f3036badad807adf3758edb",
+   "hash": "26f249752ad3d084f9dd65a62a690e4f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/337/": {
-   "hash": "6c5e819e6afa495ff0569355c9de4221",
+   "hash": "6c6b04fe3b5649a80e8db95ca73d046c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/338/": {
-   "hash": "60eaa68866817a9153a3b77ca06b18a9",
+   "hash": "7f2b2a29418c4148ab849809c0c839dd",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/339/": {
-   "hash": "5d83f30f9af03face1cf6162c420114b",
+   "hash": "4c200920666b7a9e4d962166eb5476ec",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/34/": {
-   "hash": "b31016b39826d7100bd9b6ff8bd8a0f9",
+   "hash": "5601cc82a88811c03da8647dbc52383a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/340/": {
-   "hash": "be26938cd958141ca7cf516ad8778d13",
+   "hash": "1ec6394631f097b7971cc75a2f451e40",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/341/": {
-   "hash": "6fc0077c76843fc20ef0d2e7f7098e0a",
+   "hash": "d288c65768b3f7c481ccc793bce17b07",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/342/": {
-   "hash": "53e8cb0dbd8ef4c273190f4fa43a4467",
+   "hash": "b68c4bb40178f557abc603c681d18f09",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/343/": {
-   "hash": "56da746b0f3178be8db3a14c3d1a9c38",
+   "hash": "0860113357104c506647bfba7bc67536",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/344/": {
-   "hash": "e27169e72ed78c899f37b88432db43db",
+   "hash": "0827546b980a64346cecd9c2a1647be1",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/345/": {
-   "hash": "9ad8ca62edaec88f1839a48feced239b",
+   "hash": "7663ec35314be3bd3221a54ffe53d9b3",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/346/": {
-   "hash": "6594bd12b2f1ff4db558ce0d98e044b5",
+   "hash": "fea558d323e41a0baf8506c360b87c1d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/347/": {
-   "hash": "a0a4ec8ca4bb74fe9931be4a62a4ab36",
+   "hash": "4d987d0b62dddf1d2e9bb61e8bf1ad16",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/348/": {
-   "hash": "aee10e3691e2f3b952df6f023230e859",
+   "hash": "51ecf4e55ac581600ea1c3a431cecaf3",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/349/": {
-   "hash": "2f2fcdfa6ddb8903fe98d35cffe9b081",
+   "hash": "3e7e7e4fd721affbcabd69195843bf96",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/35/": {
-   "hash": "5db73308647ca8a9d7acdf4c9eb67ca9",
+   "hash": "28519daf41826a01a451920f94bb1e6b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/350/": {
-   "hash": "1dd4a7a3d0b8c5430c734261730f0cf5",
+   "hash": "2145524dd9388164f21c7144f9d1eec5",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/351/": {
-   "hash": "aed70dbeeb57d77de4f02ffdf72ee551",
+   "hash": "1e52c80c0120b02e7abe88f33c7de5a8",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/352/": {
-   "hash": "bd0bc37567539f5aab1595ea4cf5b9f9",
+   "hash": "e197377b11d8090196f6d5e06ef7f957",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/353/": {
-   "hash": "038c8b3e5fbc90c3a1730c19b854853d",
+   "hash": "67db24813170587accd8fac00427cc51",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/354/": {
-   "hash": "4d4282a06fe6968d2320f87e4e92d454",
+   "hash": "27d7f3db2440f9f9e89f07d2da950758",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/355/": {
-   "hash": "62288ade3ab102baa3837d60e3a078ee",
+   "hash": "0f843a3076518eefccd30d23e7cd62b0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/356/": {
-   "hash": "7f684ccef061db1591b690d66186e7a6",
+   "hash": "580e52a9cdacf9049ecae2529bda98bb",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/357/": {
-   "hash": "8c9009a278d3482012ea8592ecedd9cc",
+   "hash": "bed5c8ef70c73e57c8cb5e9c88a10f95",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/358/": {
-   "hash": "74f15cae6e06e0298cf36099e4fbd638",
+   "hash": "de7ff371b866a78dead36e0f72507b78",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/359/": {
-   "hash": "9e103f4ee67a2b06c1b0a0eebac97047",
+   "hash": "9f22745518abf8d5188e56d5e0fd41e6",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/36/": {
-   "hash": "901926d7fc89f4e6246dec1824abb6cc",
+   "hash": "aca95f1e879b374c07b6f992e9de05c8",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/360/": {
-   "hash": "cd10d3574a6fb796291c7a63498eb9dd",
+   "hash": "9ccffc98297dd1529b94d469d7041e3b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/361/": {
-   "hash": "67fbfc052f1d9160c432a20c84a6e999",
+   "hash": "3785cfe9e0fff7bd080910c6b96ca627",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/362/": {
-   "hash": "343e6f3cad4a3de9f4ee976ede4f911d",
+   "hash": "eb681ab3e17bc2063295dd2e691b933a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/363/": {
-   "hash": "3a8a8e61227d5ee316106e09b9825cf3",
+   "hash": "61bcf4d4b81c3a78f708c1c53fb4b940",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/364/": {
-   "hash": "7d9ec32056a976c4283c8ce4e0729388",
+   "hash": "a70aa914d18e307cdf9f6fd41f5d7408",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/365/": {
-   "hash": "985d8ec396ed07141ee71cd238e90b99",
+   "hash": "437390d85dbbcdd8276fc86869113418",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/366/": {
-   "hash": "495c254fe5612139ea7edd1e6a39c8e0",
+   "hash": "8e9b549da65a69fec67677336eca3399",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/367/": {
-   "hash": "55e52429a3091b2a57fd8b9e97715748",
+   "hash": "be6195d828600abca83557b2cb65121e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/368/": {
-   "hash": "3857770b9efc3b1b6b1bf567e922dd2b",
+   "hash": "5a76e371ebc65f7113dd54c9fbb84e09",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/369/": {
-   "hash": "686363a53cfae0fe3f28e6a85e645c69",
+   "hash": "d162a090946f3db8e5b42a8fc0d27a31",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/37/": {
-   "hash": "70d0c179a4cee0558acd9d6852450002",
+   "hash": "f1243f611aae941472f349a62cedbdcd",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/370/": {
-   "hash": "2ab559890f92e81e8ca304ff5d7412f1",
+   "hash": "a32cf4d577cce2206a052a7fe00cb187",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/371/": {
-   "hash": "4376ee237a909147b07241b9101d484d",
+   "hash": "26efb5ddf47772f8a4642938ae6b2b4d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/372/": {
-   "hash": "8435973f1935b4319831cf98ebb827de",
+   "hash": "f870a49bd2505d22f505a8f066277728",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/373/": {
-   "hash": "37a2cbe0356f640d072bffc9a57f6155",
+   "hash": "eca88ebcec03b070f40f522d5b836149",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/374/": {
-   "hash": "a8dc7af9b2f41b2ea73c70a5fec282f8",
+   "hash": "9f0521eccbaa85ad95106bc2fce9b17d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/375/": {
-   "hash": "48d0f6d9da1579b485ca03c59b38ebd9",
+   "hash": "81dabf81fad24c103896aeb498785a5f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/376/": {
-   "hash": "a83b69624cfefcd04d08b7be6c3ef360",
+   "hash": "9350295d4952422826a15342c7e10b31",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/377/": {
-   "hash": "684abbed3be3500e2c33333fbc80b17e",
+   "hash": "faa163a58d86bae78f824051a3e22e76",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/378/": {
-   "hash": "ca91c11a7b62375fac64b200fa4910f7",
+   "hash": "f942801b8fb5218d3bab672c57048985",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/379/": {
-   "hash": "a169eff2d57c4cd4be2b31de5c97c3fb",
+   "hash": "b3f3d145c5ccbee171cab652ede034b5",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/38/": {
-   "hash": "d2cf2f8ed870835bd9443249cdd8692f",
+   "hash": "c826c71a2de41f989d3ebd854075f548",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/380/": {
-   "hash": "bac10ae1cb0460085acd0846ab6ac384",
+   "hash": "efce7c33f2f3660dd6cce79ea477c6dd",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/381/": {
-   "hash": "9d3b9c1e4e246ff533c3f289c406d2ed",
+   "hash": "9edd800bc86bbd182c9ba2f6ff3f146c",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/382/": {
-   "hash": "a0be47d0e5251c435e8ed8797d2cde3f",
+   "hash": "7288c833a5d0b0fc3ac352da6d307564",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/39/": {
-   "hash": "e8ecbf18b29465c6d1aa6ffdb44c765b",
+   "hash": "e4d4190c03762b01639e5d360d9e627d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/4/": {
-   "hash": "7a49f290b169076e4aa862ddb1a4ce72",
+   "hash": "ccc45f366530f99fbc73d1f5aac8042a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/40/": {
-   "hash": "f7f41c5b51c0bff0af747de5221e054d",
+   "hash": "b5c1f4bda97057e05d2cd7d434def9e4",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/41/": {
-   "hash": "b34a885a6221de5005c926209fafb518",
+   "hash": "2e02b40b419bf488e5d322ed4f8ed1e9",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/42/": {
-   "hash": "0edb3d0eea5a363c2ac6b49f3a85e938",
+   "hash": "2b2c592c1f305338674296adc5b73eb0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/43/": {
-   "hash": "b578e087290a6a1bb6c84ea9a6498d96",
+   "hash": "189606f2fdebd81cc5a99c0ccb7eff49",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/44/": {
-   "hash": "70c6a14cb36e5bc3f86c7158bd0d916f",
+   "hash": "f232426164e270574350cd70b53c73cc",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/45/": {
-   "hash": "dd257e2e1d40fdaae3a908b16af9ae60",
+   "hash": "77f6b22f84e5e10e0e48b59884c5c616",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/46/": {
-   "hash": "1d78bd934be8e22989f25b1c63bda01d",
+   "hash": "5cfcb6ba5f358a26cbb674737930df5d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/47/": {
-   "hash": "e5189677379e23bd3761e127c81dc560",
+   "hash": "3ff624c76ec60e9297467ae03efc47eb",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/48/": {
-   "hash": "a2c31889d0af5de100e31d792dba5bc3",
+   "hash": "9221ce89f9c892abec02526440a9b4a7",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/49/": {
-   "hash": "042bdf4fa886a4a9d02fe48fb1cd2d64",
+   "hash": "5c7e09b975a52df96744fec42fb10bd6",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/5/": {
-   "hash": "31a57d449a0e84d0732aa68094b9beb5",
+   "hash": "2465a6fd2746de252a52ee7300f8628f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/50/": {
-   "hash": "92ff24a2d9e52ecd2a68a827b156063b",
+   "hash": "b17db85a4a7e652d309a03268545de47",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/51/": {
-   "hash": "131dd040d0509163f85c4ce42e2d0d3c",
+   "hash": "efe72ba12d56bb4c1815dedad1e12d3b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/52/": {
-   "hash": "9e66576811b01d29d41ddc54a740c69b",
+   "hash": "0bea58237eaa88ff488a5f112481bad0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/53/": {
-   "hash": "f3b5b36c03a1c03d326741fac6b7260e",
+   "hash": "f2eb05c9251f6d7c859e8c8c7c12b501",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/54/": {
-   "hash": "b37d1dcd3ee99dee38d7be1620317191",
+   "hash": "9573525d5b2cf5e9f63ab8253f545919",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/55/": {
-   "hash": "6f76d7383922f9c16fb59de0891a0115",
+   "hash": "d244fecd934eeb180d1bd5533d0dd248",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/56/": {
-   "hash": "44c2a0b54fbd3f7d505bc91f23db31bf",
+   "hash": "b2b5df6e0006d1aa9360ab984ce6ad3d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/57/": {
-   "hash": "cfbd7234cb79c0ad90f53f86d2bc9a0c",
+   "hash": "913664148040b1cff39dd746d90b8c9b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/58/": {
-   "hash": "9de6dc019c56b9745db729c455e09a8c",
+   "hash": "ebf412ca4456491e2d2eb8072ece541d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/59/": {
-   "hash": "b08ff389a58b12ffe599b54fb946ad82",
+   "hash": "dc187cbf4c0f0fe3e1e4e1fd023cb806",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/6/": {
-   "hash": "6d3085349794203bed150bd4d2d6892c",
+   "hash": "ddd2ecafa95f6e4132c8bd39d60361b1",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/60/": {
-   "hash": "26a345a3cb42d3bd0b7a9e4ccff87319",
+   "hash": "c3e39bf9ab39b4ee80ad0fa6b59c52f3",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/61/": {
-   "hash": "0c4b2349bceb07aedacf192e9a8bd63f",
+   "hash": "5a5e7fd3d0ddc7be9c5b390557ec0055",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/62/": {
-   "hash": "f7028b39a7835207d11a31830dfb397d",
+   "hash": "ef3acc72dda077f485bc6c13799e9cbe",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/63/": {
-   "hash": "598bece3f6e4a543612b442f483fccc7",
+   "hash": "89e2fa240aaffefe29c926671947b3c6",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/64/": {
-   "hash": "45cba1e0b93a0f82ad7d83fb308a8e2f",
+   "hash": "0f692e14736b9ac63b9c6470c5543492",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/65/": {
-   "hash": "df9bc4db953e4734268d33efc8edf575",
+   "hash": "03ea3136bfd87ae5072941dbcf5a4a34",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/66/": {
-   "hash": "b72ae73f4b6dc8970a835209925dbb68",
+   "hash": "1339db87fd0871ab6a2826f68aa11a1b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/67/": {
-   "hash": "8f4762fc40565068a0b65077ca39ccce",
+   "hash": "c41389f9905c3685f2683362ab0ce014",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/68/": {
-   "hash": "17cf45d363bab059bc47732ae6f52001",
+   "hash": "4addb4cdad17eb386b58c567ab4d7443",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/69/": {
-   "hash": "35c3c9cad9d23a8bb3fa27d3baf73013",
+   "hash": "dcc40e8fa24eb1e42de0f13249621711",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/7/": {
-   "hash": "415a104a20fd735db0b8abae0dcc8009",
+   "hash": "88f5cad3a2a3e0f0f77cc454b0c4ba6f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/70/": {
-   "hash": "30697e6c40926c3527e8f50a0959e1a8",
+   "hash": "377c137d2cca79406f0124ddde018e09",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/71/": {
-   "hash": "1bb22a73dec5e49725d29d569617d481",
+   "hash": "49f9fde6166ed42a83f6f8f4c606d557",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/72/": {
-   "hash": "d8a1d536f68fcc1037bfed712957e5ea",
+   "hash": "72373c6fc6a178dfc83a59e3071d22e5",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/73/": {
-   "hash": "6d2e519bf2721c269b591acb0fc479fd",
+   "hash": "e4a1091625c4b31fcc1f15ffff68a910",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/74/": {
-   "hash": "53a11ad8c07b762d8c3ce015d2500cd4",
+   "hash": "49d3ccca0218e3f666f9dee4b0bd28a4",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/75/": {
-   "hash": "0c8e01e892942994aaefdf9bbbeaee38",
+   "hash": "cb169b1fbd1d1474fbcbba7e56e61d0f",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/76/": {
-   "hash": "3136a6944a787caca97b78c2bd1b0a39",
+   "hash": "af6fc085a9ff39838b77bf84db147337",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/77/": {
-   "hash": "d1de6c886a8f77acc415cc0c47acd159",
+   "hash": "f05cf4bbd95ffe2bc72c123d29923e56",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/78/": {
-   "hash": "9ca99d1b9e38076c791c41a88a1d06ca",
+   "hash": "cdb62bd879228947946c3196f5732f41",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/79/": {
-   "hash": "5a5163cab01f22363066598fac6d11d1",
+   "hash": "ea98691c33ec9a8b24ab9537d2998452",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/8/": {
-   "hash": "ad74fd06b77e6650435acd818109128e",
+   "hash": "814e5a46c5a97fb3f915b102515d0bdd",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/80/": {
-   "hash": "5afc9a72258d05e43086d45ab9dcebda",
+   "hash": "7a4ce188852d6ea081c794626bee1564",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/81/": {
-   "hash": "e2f66f3a6b7a09a6802c3a9c07f07588",
+   "hash": "e1ddd9ecbfa15f8960263ce41959fbe9",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/82/": {
-   "hash": "273b0d76958a5dd00ea9aa589272c0bb",
+   "hash": "1884677aa713703586915b2bd6c79b18",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/83/": {
-   "hash": "8d8884780c7b98acd924dba8d8516160",
+   "hash": "484fb1656ba5b8750bdf3b82eae7e9d7",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/84/": {
-   "hash": "ca072c4f26ce9c28a408dd343cee0276",
+   "hash": "a1b7ee54bf4c515359137f22ad452806",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/85/": {
-   "hash": "cf28190dce13d065b14558cb03b863b1",
+   "hash": "693bcb5d5d4457ef1ace5bb8b190e4fb",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/86/": {
-   "hash": "39aa18544776570c658b4c12f0e978f8",
+   "hash": "a8bad9d32c1a3df0dc25cce8ba272e3e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/87/": {
-   "hash": "0ca0c48c70fd22199e6593df8273589f",
+   "hash": "14d2e704a8b4cfe1e8bc883f6eed4c1a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/88/": {
-   "hash": "6b881283e4547f2120d81e409586cfda",
+   "hash": "049d3ba87adb06e14db615df29f76198",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/89/": {
-   "hash": "d049617a22942774e8d708ef41b4f1bb",
+   "hash": "125f1ad9e27062a8ababe02e9d1e37f6",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/9/": {
-   "hash": "04632bc6995653d5132cbcab273c47af",
+   "hash": "2c1c63399e6fcb548ab4e95ce38de67e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/90/": {
-   "hash": "1850cc8f5cff1025e19027b84dfb7bb2",
+   "hash": "0cbbe11f49ea0c69389d7f882402edd8",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/91/": {
-   "hash": "002c6223b358d17d9600a0e1f53c9476",
+   "hash": "96ef9104d03d304b1ed479a64298baa5",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/92/": {
-   "hash": "1183eb8c48133dd56638de987afd1aec",
+   "hash": "cccdcbd2e6f9cfeacdfe3cfdc252a4b0",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/93/": {
-   "hash": "0ba8d6a96dda5026910a4212523246a6",
+   "hash": "5b89d43f83e803225fb3a9469524986d",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/94/": {
-   "hash": "54d21077195a5c219ba64110cb0f622b",
+   "hash": "3a4b03941eafe06f963274f11c290dc7",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/95/": {
-   "hash": "d73faa02089f9b3c5ed12e6cb2fbb643",
+   "hash": "723c9243bb9a6f701c748714f562ee7b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/96/": {
-   "hash": "b5236eadcc3aaeb6e23c38b9044ec5e8",
+   "hash": "6a119e0106be54df35f6a31b4d14383b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/97/": {
-   "hash": "8ae143dc22d653403067ff865e997482",
+   "hash": "2ab1588867cdc5480ff0471b322bb1ed",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/98/": {
-   "hash": "63d1533d9b31ea6662486995a76e3cce",
+   "hash": "da5b1af556d77644df367ba176597502",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/p/99/": {
-   "hash": "df50a4af0d5bc2136c3266bcf1b7f896",
+   "hash": "3a0e659d2ed6b6bfb10caddd8fc967ff",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/privacy/": {
-   "hash": "e4c7db3594b7df3039f24647b3ba6ae5",
+   "hash": "f4561426dd2f8183828ecb523804848e",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/qna/": {
-   "hash": "1a90034f52cc572c628126250b319cc8",
+   "hash": "32a3960d2465f5c1f83737e87b007a0a",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/rss.xml": {
-   "hash": "90d0bc9cf2f4b66af2c3e01c2fd51138",
+   "hash": "4e9ee70a77c171a32dcbacafe737d9ee",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/salecalendar/": {
-   "hash": "15d59cbe3dfaa5c3f7ad6f89d0100f55",
+   "hash": "e684b4a2f087700294086b3ad1a11a39",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/sizechart/": {
-   "hash": "1b07bd108fdcbfb35e69191473ac73e0",
+   "hash": "bc1e6b04377af77136fa4e33643b873b",
    "lastmod": "2026-12-25"
   },
   "https://jikguguide.com/tracking/": {
-   "hash": "37ecd58acb29bc5a83e73266efe1920d",
+   "hash": "e22e17899e0983e19e902a3c0ccfaea7",
    "lastmod": "2026-12-25"
   }
  }
