@@ -453,6 +453,16 @@
     const search = $('#search');
     const clear = $('#search-clear');
 
+    /* 상단 바 검색·카테고리 필은 카탈로그(#products) 위에 있으므로,
+       결과가 화면 밖일 때만 결과 그리드로 부드럽게 이동시킨다 */
+    const goProducts = () => {
+      const target = $('#products');
+      if (!target) return;
+      if (target.getBoundingClientRect().top > window.innerHeight * 0.55) {
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    };
+
     const applySearch = () => {
       const next = search.value.trim();
       if (next === state.q) return;
@@ -466,8 +476,17 @@
     search.addEventListener('search', onSearch);
     search.addEventListener('change', () => trackSearch('submit'));
     search.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { onSearch.cancel(); applySearch(); trackSearch('submit'); }
+      if (e.key === 'Enter') { onSearch.cancel(); applySearch(); trackSearch('submit'); goProducts(); }
     });
+    if (search.form) {
+      search.form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        onSearch.cancel();
+        applySearch();
+        trackSearch('submit');
+        goProducts();
+      });
+    }
 
     clear.addEventListener('click', () => {
       onSearch.cancel();
@@ -489,6 +508,7 @@
       });
       btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
       apply();
+      goProducts();
       if (window.JGTrack) {
         JGTrack.send('filter_use', {
           filter_type: 'category',

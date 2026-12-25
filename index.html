@@ -45,21 +45,15 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="styles.css?v=87f8eaff4f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap">
+<link rel="stylesheet" href="styles.css?v=05d40926bc">
 <style>
-/* 도구함 확장: 세일 달력 · 충전기 조합 카드 (2026-12-22) */
-.tool-grid--6 { grid-template-columns: 1fr; }
-@media (min-width: 560px) { .tool-grid--6 { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 900px) { .tool-grid--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.tool-card--sale { --tc-accent: #7C3AED; --tc-glow: rgba(139, 92, 246, .36); --tc-border-hover: #C4B5FD; background: linear-gradient(150deg, #F5F3FF 0%, #EDE9FE 50%, #FDF2F8 100%); border-color: #DDD6FE; }
-.tool-card--charger { --tc-accent: #0369A1; --tc-glow: rgba(14, 165, 233, .36); --tc-border-hover: #7DD3FC; background: linear-gradient(150deg, #F0F9FF 0%, #E0F2FE 50%, #ECFEFF 100%); border-color: #BAE6FD; }
-.tool-grid > .tool-card-lg.tool-card--sale .tc-ico { background: #fff; color: #7C3AED; box-shadow: 0 8px 18px -10px rgba(124, 58, 237, .6); }
-.tool-grid > .tool-card-lg.tool-card--charger .tc-ico { background: #fff; color: #0369A1; box-shadow: 0 8px 18px -10px rgba(3, 105, 161, .55); }
-.tool-card--sale .tc-more { color: #7C3AED; }
-.tool-card--charger .tc-more { color: #0369A1; }
-/* 홈 정적 상품 fallback (JS 있으면 숨김, 크롤러·no-JS 에서는 카드로 보임) */
+/* 홈 하이브리드(2026-12-25): JS 가 있으면 정적 상품 fallback 숨김 — 크롤러·no-JS 에서는 카드로 보임 */
 .home-fallback { display: contents; }
 html.js .home-fallback { display: none; }
+/* 홈 광고 자리는 styles.css 의 .ad-slot-reserve 가 승인 전까지 display:none(height 0)으로 접는다 */
 </style>
 <script type="application/ld+json">
 {
@@ -139,85 +133,66 @@ html.js .home-fallback { display: none; }
 }
 </script>
 </head>
-<body>
+<body class="home-v2">
 <a class="skip" href="#products">제품 목록으로 바로가기</a>
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-<header class="topbar" id="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#top" aria-label="직구가이드 홈">
-      <img src="assets/logo.png" alt="직구가이드 로고 — 알리익스프레스 직구·할인코드 허브" width="36" height="36" class="brand-logo">
-      <span class="brand-text">
-        <strong>직구가이드</strong>
-        <small>알리 가성비 직구 허브</small>
-      </span>
+<!-- 상단 슬림 프로모션 띠 — share.js(data-promo-strip)가 세일 단계·마감 카운트다운을 갱신 -->
+<a class="hv-strip" href="#promo" data-promo-strip aria-label="12월 알급날·페이데이 세일 12.24~12.28 — 일정·할인코드 보기">
+  <span class="wrap hv-strip-in">
+    <span class="ps-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5h6L9.5 21.5 19 10h-6.5l.5-7.5Z" fill="currentColor"/></svg>12월 알급날·페이데이</span>
+    <span class="ps-txt"><b>12/24~28</b> 진행 중 · 토스페이 <b>12.15~31</b> · 마감까지 <span data-cd-strip>계산 중…</span></span>
+    <span class="hv-strip-toss">토스페이 12.15~31 · 6만원↑ 4,500원 / 16만원↑ 13,000원 선착순</span>
+    <span class="ps-cta">일정 보기
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </span>
+</a>
+
+<!-- 상단 바: 로고 + 검색(기존 #search 와 연동) + 주요 메뉴 / 카테고리 필(기존 #chips) -->
+<header class="hv-top" id="topbar">
+  <div class="wrap hv-top-row">
+    <a class="hv-brand" href="#top" aria-label="직구가이드 홈">
+      <img src="assets/logo.png" alt="직구가이드 로고 — 알리익스프레스 직구·할인코드 허브" width="36" height="36">
+      <span class="hv-brand-tx"><strong>직구가이드</strong><small>ALIEXPRESS DEAL HUB</small></span>
     </a>
-    <nav class="topnav" aria-label="채널 바로가기">
-      <a class="nav-btn" href="https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1" target="_blank" rel="noopener" aria-label="유튜브 채널">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3-5.2 3Z" fill="currentColor" stroke="none"/></svg>
-        <span>유튜브</span>
-      </a>
-      <a class="nav-btn" href="https://blog.naver.com/rankingshortss" target="_blank" rel="noopener" aria-label="네이버 블로그">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4.6l6.3 8.3V5H20v14h-4.6L9.1 10.7V19H4V5Z" fill="currentColor" stroke="none"/></svg>
-        <span>블로그</span>
-      </a>
-      <a class="nav-btn" href="qna/" aria-label="문의 및 Q&amp;A">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>문의·Q&amp;A</span>
-      </a>
+    <form class="hv-search" role="search" aria-label="제품 검색" action="#products">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="제품명·특징 검색 (예: 미니PC)" aria-label="제품 검색">
+      <button id="search-clear" class="hv-search-clear" type="button" aria-label="검색어 지우기" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="hv-search-go" type="submit">검색</button>
+    </form>
+    <nav class="hv-topnav" aria-label="주요 메뉴">
+      <a href="guide/">가이드</a>
+      <a href="brands/">브랜드관</a>
+      <a href="curations/">비교표</a>
+      <a href="magazine/">매거진</a>
+      <a href="qna/">Q&amp;A</a>
     </nav>
+  </div>
+  <div class="hv-catbar">
+    <div class="wrap hv-catbar-in">
+      <div class="chips hv-chips" id="chips" role="tablist" aria-label="카테고리 필터"></div>
+    </div>
   </div>
 </header>
 
 <main id="top">
-  <!-- 상단 슬림 프로모션 배너 -->
-  <a class="promo-strip" href="#promo" data-promo-strip aria-label="12월 알급날·페이데이 세일 12.24~12.28 — 일정·할인코드 보기">
-    <span class="wrap promo-strip-in">
-      <span class="ps-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5h6L9.5 21.5 19 10h-6.5l.5-7.5Z" fill="currentColor"/></svg>12월 알급날·페이데이</span>
-      <span class="ps-txt"><b>12/24~28</b> 월말 <em>특가</em> · 진행 중</span>
-      <span class="ps-cta">일정 보기
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-    </span>
-  </a>
-
-  <!-- 실시간 인기 검색어 롤링 티커 -->
-  <div class="ticker-bar" role="region" aria-label="실시간 인기 검색어">
-    <div class="wrap ticker-in">
-      <span class="tk-label"><i class="tk-dot" aria-hidden="true"></i>실시간 인기 검색어</span>
-      <div class="tk-viewport">
-        <ol class="tk-track" id="tk-track">
-          <li class="tk-page">
-            <button type="button" class="tk-kw" data-q="GMKtec"><em>1</em>GMKtec 미니PC</button>
-            <button type="button" class="tk-kw" data-q="베이스어스"><em>2</em>베이스어스 100W</button>
-            <button type="button" class="tk-kw" data-q="레노버"><em>3</em>레노버 Y700</button>
-          </li>
-          <li class="tk-page">
-            <button type="button" class="tk-kw" data-q="무드등"><em>4</em>샤오미 무드등</button>
-            <button type="button" class="tk-kw" data-q="충전기"><em>5</em>GaN 충전기</button>
-            <button type="button" class="tk-kw" data-q="미니PC"><em>6</em>미니PC</button>
-          </li>
-          <li class="tk-page">
-            <button type="button" class="tk-kw" data-q="태블릿"><em>7</em>태블릿</button>
-            <button type="button" class="tk-kw" data-q="캠핑"><em>8</em>캠핑</button>
-            <button type="button" class="tk-kw" data-q="모니터"><em>9</em>모니터</button>
-          </li>
-        </ol>
-      </div>
-      <a class="tk-all" href="#products">전체 보기 →</a>
-    </div>
-  </div>
-
-  <!-- 히어로 -->
-  <section class="wrap hero-wrap">
-    <div class="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <span class="live-pill"><i class="live-dot" aria-hidden="true"></i>LIVE · 매일 19:00 새 영상</span>
-        <span class="eyebrow" style="margin-top:12px;"><i></i>ALIEXPRESS DEAL HUB</span>
-        <h1>직구가이드 <em>알리 가성비</em><br>테크·생활 직구 허브</h1>
-        <p class="hero-sub">직접 뜯어보고 추천하는 직구 꿀템 <b>382개</b>.<br>매일 저녁 7시, 새 제품 영상이 올라옵니다.</p>
-        <div class="quick-tags" role="group" aria-label="인기 검색어">
+  <!-- 히어로: 에디토리얼 톤 + 12월 프로모션/토스페이 + 신뢰 칩 -->
+  <section class="wrap hv-hero-wrap" aria-labelledby="hv-h1">
+    <div class="hv-hero">
+      <div class="hv-hero-main">
+        <span class="hv-kicker"><i></i>ALIEXPRESS DEAL HUB · 2026.12.25 업데이트</span>
+        <h1 id="hv-h1">12월 알급날·페이데이,<br><em>검증한 직구템</em>만 골랐습니다</h1>
+        <p class="hv-deck">사양과 가격을 확인한 알리 추천제품 <b>382개</b>를 실측 가격·평점과 함께 정리했습니다. 지금 많이 찾는 검증템부터 가이드에서 추천한 연관 제품까지 바로 확인하세요.</p>
+        <ul class="hv-promo-list">
+          <li><b>알급날·페이데이</b><span>12.24 ~ 12.28 진행 중 · 월말 특가</span></li>
+          <li><b>토스페이</b><span>12.15 ~ 31 · 6만원 이상 결제 4,500원 / 16만원 이상 결제 13,000원 할인 (선착순 한정수량)</span></li>
+        </ul>
+        <div class="hv-quick" role="group" aria-label="인기 검색어">
+          <span>인기 검색어</span>
           <button type="button" class="quick-tag" data-q="미니PC">미니PC</button>
           <button type="button" class="quick-tag" data-q="태블릿">태블릿</button>
           <button type="button" class="quick-tag" data-q="충전기">GaN 충전기</button>
@@ -225,18 +200,10 @@ html.js .home-fallback { display: none; }
           <button type="button" class="quick-tag" data-q="모니터">모니터</button>
           <button type="button" class="quick-tag" data-q="무드등">무드등</button>
         </div>
-        <div class="hero-cta">
-          <a class="btn btn-red" href="https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/></svg>
-            영상 보러가기
-          </a>
-          <a class="btn btn-ghost" href="#products">제품 둘러보기</a>
+        <div class="hv-hero-cta">
+          <a class="hv-btn-coral" href="#top4">검증템 TOP 4 보기 →</a>
+          <a class="hv-btn-line" href="salecalendar/">세일 일정·달력</a>
         </div>
-        <ul class="hero-stats">
-          <li><b>382</b><span>제품</span></li>
-          <li><b>7</b><span>카테고리</span></li>
-          <li><b>매일</b><span>19:00 업로드</span></li>
-        </ul>
         <div class="visitor-live" id="visitor-live" hidden aria-live="polite">
           <span class="vl-dot" aria-hidden="true"></span>
           <span class="vl-item" id="vl-item-total">누적 방문 <b id="vl-total">0</b></span>
@@ -244,260 +211,346 @@ html.js .home-fallback { display: none; }
           <span class="vl-item" id="vl-item-today">오늘 <b id="vl-today">0</b></span>
         </div>
       </div>
-      <aside class="hero-panel" aria-labelledby="hp-title" id="hero-panel">
-        <div class="hp-head">
-          <b id="hp-title">이번 주 추천 장비</b>
-          <span>BRAND DAY PICK 3</span>
-        </div>
-        <div class="hp-list" id="hp-list"></div>
-        <a class="hp-more" href="#products">전체 382개 보기 →</a>
-      </aside>
-      <img class="hero-mark" src="assets/logo.png" alt="" aria-hidden="true" width="260" height="260">
+      <ul class="hv-trust" aria-label="직구가이드 신뢰 지표">
+        <li><b>382개</b><span>실측 제품</span></li>
+        <li><b>12-25</b><span>최신 가격 확인일</span></li>
+        <li><b>가이드 20편 · 비교표 7편</b><span>읽고 바로 담는 연관 추천</span></li>
+        <li><b>7개</b><span>카테고리</span></li>
+      </ul>
     </div>
   </section>
 
-  <!-- 커머스 스타일 롤링 쇼케이스 -->
-  <section class="wrap showcase reveal" id="showcase" aria-labelledby="showcase-title">
-    <div class="section-head showcase-head">
+  <!-- 지금 많이 찾는 검증템 TOP 4 -->
+  <section class="wrap hv-sec" id="top4" aria-labelledby="top4-title">
+    <div class="hv-sec-head">
       <div>
-        <span class="eyebrow"><i></i>TRENDING NOW</span>
-        <h2 id="showcase-title">이번 주 인기 특가</h2>
+        <span class="hv-eyebrow">EDITOR'S CHECKED · TOP 4</span>
+        <h2 id="top4-title">지금 많이 찾는 <em>검증템 TOP 4</em></h2>
+        <p class="hv-sec-desc">평점·리뷰·판매량 상위 · 카테고리별 대표 4종. 카드별 가격 확인일은 실측 데이터 기준입니다.</p>
       </div>
-      <p class="section-desc">영상에 소개된 실제 판매 제품을 롤링 배너로. 제품을 누르면 확인 페이지로 이어집니다.</p>
+      <a class="hv-sec-more" href="#products">전체 382개 →</a>
     </div>
+    <div class="hv-top4">
+      <article class="hv-pcard" data-item-id="330" data-item-name="레노버 XT53 게이밍 헤드셋" data-item-category="카메라·오디오" data-item-list-name="home_top4" data-placement="home_top4" data-jg-view>
+        <a class="hv-pmedia" href="p/330/" tabindex="-1" aria-label="레노버 XT53 게이밍 헤드셋 제품 상세 보기">
+          <img src="assets/products/t/330.webp" alt="레노버 XT53 게이밍 헤드셋 (카메라 · 알리 직구 추천)" width="400" height="400" loading="eager" decoding="async" fetchpriority="high">
+          <span class="hv-rank hv-rank1">1위</span>
+        </a>
+        <a class="hv-pname" href="p/330/">레노버 XT53 게이밍 헤드셋</a>
+        <div class="hv-pprice"><b>11,900원</b><span>$8.88</span></div>
+        <div class="hv-pmeta">★ 4.9 · 리뷰 13,396 · 판매 100,000+</div>
+        <span class="hv-chk">✓ 12-25 확인</span>
+        <a class="hv-pcta" href="https://s.click.aliexpress.com/e/_c3DOHRUW" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_top4" data-item-list-name="home_top4" aria-label="레노버 XT53 게이밍 헤드셋 — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+      </article>
+      <article class="hv-pcard" data-item-id="325" data-item-name="베이스어스 45W 미니 보조배터리 10000mAh" data-item-category="충전·전원" data-item-list-name="home_top4" data-placement="home_top4" data-jg-view>
+        <a class="hv-pmedia" href="p/325/" tabindex="-1" aria-label="베이스어스 45W 미니 보조배터리 10000mAh 제품 상세 보기">
+          <img src="assets/products/t/325.webp" alt="베이스어스 45W 미니 보조배터리 10000mAh (보조배터리 · 알리 직구 추천)" width="400" height="400" loading="eager" decoding="async" fetchpriority="high">
+          <span class="hv-rank">2위</span>
+        </a>
+        <a class="hv-pname" href="p/325/">베이스어스 45W 미니 보조배터리 10000mAh</a>
+        <div class="hv-pprice"><b>86,800원</b><span>$64.74</span></div>
+        <div class="hv-pmeta">★ 4.9 · 리뷰 5,070 · 판매 50,000+</div>
+        <span class="hv-chk">✓ 12-25 확인</span>
+        <a class="hv-pcta" href="https://s.click.aliexpress.com/e/_c2yUBaga" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_top4" data-item-list-name="home_top4" aria-label="베이스어스 45W 미니 보조배터리 10000mAh — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+      </article>
+      <article class="hv-pcard" data-item-id="046" data-item-name="GMKtec G3S 미니PC" data-item-category="미니PC·태블릿" data-item-list-name="home_top4" data-placement="home_top4" data-jg-view>
+        <a class="hv-pmedia" href="p/46/" tabindex="-1" aria-label="GMKtec G3S 미니PC 제품 상세 보기">
+          <img src="assets/products/t/046.webp" alt="GMKtec G3S 미니PC (미니PC · 알리 직구 추천)" width="400" height="400" loading="eager" decoding="async" fetchpriority="high">
+          <span class="hv-rank">3위</span>
+        </a>
+        <a class="hv-pname" href="p/46/">GMKtec G3S 미니PC</a>
+        <div class="hv-pprice"><b>241,400원</b><span>$180.05</span></div>
+        <div class="hv-pmeta">★ 4.9 · 리뷰 496 · 판매 5,000+</div>
+        <span class="hv-chk">✓ 12-21 확인</span>
+        <a class="hv-pcta" href="https://s.click.aliexpress.com/e/_c3MrGUnx" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_top4" data-item-list-name="home_top4" aria-label="GMKtec G3S 미니PC — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+      </article>
+      <article class="hv-pcard" data-item-id="360" data-item-name="YZ 테슬라 마그네틱 에어벤트 휴대폰 거치대" data-item-category="자동차·드라이브" data-item-list-name="home_top4" data-placement="home_top4" data-jg-view>
+        <a class="hv-pmedia" href="p/360/" tabindex="-1" aria-label="YZ 테슬라 마그네틱 에어벤트 휴대폰 거치대 제품 상세 보기">
+          <img src="assets/products/t/360.webp" alt="YZ 테슬라 마그네틱 에어벤트 휴대폰 거치대 (차량용 거치대 · 알리 직구 추천)" width="400" height="400" loading="eager" decoding="async" fetchpriority="high">
+          <span class="hv-rank">4위</span>
+        </a>
+        <a class="hv-pname" href="p/360/">YZ 테슬라 마그네틱 에어벤트 휴대폰 거치대</a>
+        <div class="hv-pprice"><b>18,850원</b><span>$14.06</span></div>
+        <div class="hv-pmeta">★ 4.9 · 리뷰 3,685 · 판매 10,000+</div>
+        <span class="hv-chk">✓ 12-25 확인</span>
+        <a class="hv-pcta" href="https://s.click.aliexpress.com/e/_c3yBZiua" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_top4" data-item-list-name="home_top4" aria-label="YZ 테슬라 마그네틱 에어벤트 휴대폰 거치대 — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+      </article>
+    </div>
+  </section>
 
-    <div class="showcase-grid" style="margin-top:14px;">
-      <!-- 좌측 메인 롤링 배너 -->
-      <div class="show-main" id="show-main" role="region" aria-roledescription="carousel" aria-label="이번 주 인기 특가 롤링 배너">
-        <div class="show-viewport">
-          <article class="show-slide show-slide--lav is-active" data-slide="0" aria-hidden="false">
-            <div class="show-copy">
-              <span class="show-badge">알급날·페이데이 진행 중 (12.24 ~ 12.28)</span>
-              <h3 class="show-title">GMKtec G3S 미니PC</h3>
-              <p class="show-desc">N95·8GB·128GB 구성, 241,400원. 사무·영상용 가성비 미니PC예요.</p>
-              <div class="show-price"><span class="sp-now">241,400원</span><s class="sp-was">약 262,000원</s></div>
-              <a class="show-cta" href="p/46/" data-name="GMKtec G3S 미니PC">알리 현재가 확인
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-            <div class="show-media">
-              <span class="show-blob" aria-hidden="true"></span>
-              <img src="assets/products/046.jpg" alt="GMKtec G3S 미니PC - 알리익스프레스 직구 미니PC 실측 이미지" width="900" height="900" decoding="async" fetchpriority="high">
-              <span class="show-sticker" aria-hidden="true">페이데이 진행 중</span>
-            </div>
-          </article>
+  <!-- ============================================================
+       [AdSense 자리 · home-top] 홈 상단(검증템 TOP 4 ↔ 가이드 연동 사이)
+       · 승인 후: 아래 빈 div 를 AdSense 반응형 코드로 바꾸고 class 에 is-live 를 붙인다.
+           <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3271996001342132" data-ad-slot="SLOT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+       · 승인 전에는 display:none(height 0) 이라 방문자 화면에 빈 박스·점선이 보이지 않는다.
+       · 정책: 이 자리는 버튼·내비·상품 CTA 와 24px 이상 떨어뜨린다 (.ad-slot-reserve.is-live{margin:30px 0}).
+       ============================================================ -->
+  <div class="ad-slot-reserve" data-ad-zone="home-top" aria-hidden="true"></div>
 
-          <article class="show-slide show-slide--navy" data-slide="1" aria-hidden="true">
-            <div class="show-copy">
-              <span class="show-badge">알급날·페이데이 진행 중 (12.24 ~ 12.28)</span>
-              <h3 class="show-title">에디파이어 MR4 MK2 스피커</h3>
-              <p class="show-desc">80W 바이앰프 스튜디오 모니터 스피커예요. 블루투스 6.0·Hi-Res 지원, 149,400원.</p>
-              <div class="show-price"><span class="sp-now">149,400원</span></div>
-              <a class="show-cta" href="p/61/" data-name="에디파이어 MR4 MK2 스피커">알리 현재가 확인
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-            <div class="show-media">
-              <span class="show-blob" aria-hidden="true"></span>
-              <img src="assets/products/061.jpg" alt="에디파이어 MR4 MK2 스피커 - 알리익스프레스 직구 스피커 실측 이미지" width="900" height="900" loading="lazy" decoding="async">
-              <span class="show-sticker" aria-hidden="true">페이데이 진행 중</span>
-            </div>
-          </article>
-
-          <article class="show-slide show-slide--mint" data-slide="2" aria-hidden="true">
-            <div class="show-copy">
-              <span class="show-badge">알급날·페이데이 진행 중 (12.24 ~ 12.28)</span>
-              <h3 class="show-title">샤오미 레드미 워치 6</h3>
-              <p class="show-desc">2.07인치 AMOLED·150+ 스포츠 모드·5ATM 방수의 레드미 워치 6이에요. 128,200원.</p>
-              <div class="show-price"><span class="sp-now">128,200원</span></div>
-              <a class="show-cta" href="p/63/" data-name="샤오미 레드미 워치 6">알리 현재가 확인
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-            <div class="show-media">
-              <span class="show-blob" aria-hidden="true"></span>
-              <img src="assets/products/063.jpg" alt="샤오미 레드미 워치 6 - 알리익스프레스 직구 스마트워치 실측 이미지" width="900" height="900" loading="lazy" decoding="async">
-              <span class="show-sticker" aria-hidden="true">페이데이 진행 중</span>
-            </div>
-          </article>
-
-          <article class="show-slide show-slide--amber" data-slide="3" aria-hidden="true">
-            <div class="show-copy">
-              <span class="show-badge">★ 4.9 · 판매 2,000+</span>
-              <h3 class="show-title">샤오미 야간 무드등 3</h3>
-              <p class="show-desc">움직임을 감지해 켜지는 샤오미 센서등이에요. 침실·복도에 딱 맞는 가성비 조명.</p>
-              <div class="show-price"><span class="sp-now">$9.19</span><span class="sp-krw">약 1만 2천원</span></div>
-              <a class="show-cta" href="p/5/" data-name="샤오미 야간 무드등 3">알리 현재가 확인
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-            <div class="show-media">
-              <span class="show-blob" aria-hidden="true"></span>
-              <img src="assets/products/005.jpg" alt="샤오미 야간 무드등 3 - 알리익스프레스 직구 무드등 실측 이미지" width="900" height="900" loading="lazy" decoding="async">
-              <span class="show-sticker" aria-hidden="true">베스트</span>
-            </div>
-          </article>
-
-          <article class="show-slide show-slide--sky" data-slide="4" aria-hidden="true">
-            <div class="show-copy">
-              <span class="show-badge">★ 4.8 · 판매 600+</span>
-              <h3 class="show-title">블랙뷰 MEGA 5 AI 태블릿</h3>
-              <p class="show-desc">키보드·펜·마우스까지 기본 구성으로 들어오는 블랙뷰 MEGA 5예요.</p>
-              <div class="show-price"><span class="sp-now">$261.58</span><span class="sp-krw">약 35만 1천원</span></div>
-              <a class="show-cta" href="p/14/" data-name="블랙뷰 MEGA 5 AI 태블릿">알리 현재가 확인
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-            <div class="show-media">
-              <span class="show-blob" aria-hidden="true"></span>
-              <img src="assets/products/014.jpg" alt="블랙뷰 MEGA 5 AI 태블릿 - 알리익스프레스 직구 가성비 태블릿 실측 이미지" width="900" height="900" loading="lazy" decoding="async">
-              <span class="show-sticker" aria-hidden="true">세일</span>
-            </div>
-          </article>
-
-          <article class="show-slide show-slide--lime" data-slide="5" aria-hidden="true">
-            <div class="show-copy">
-              <span class="show-badge">★ 4.9 · 판매 3,000+</span>
-              <h3 class="show-title">XPPen Deco 640 타블릿</h3>
-              <p class="show-desc">필압·기울기 인식과 단축키를 갖춘 XPPen Deco 640이에요.</p>
-              <div class="show-price"><span class="sp-now">$26.71</span><span class="sp-krw">약 3만 6천원</span></div>
-              <a class="show-cta" href="p/9/" data-name="XPPen Deco 640 타블릿">알리 현재가 확인
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-            <div class="show-media">
-              <span class="show-blob" aria-hidden="true"></span>
-              <img src="assets/products/009.jpg" alt="XPPen Deco 640 타블릿 - 알리익스프레스 직구 그림 태블릿 실측 이미지" width="900" height="900" loading="lazy" decoding="async">
-              <span class="show-sticker" aria-hidden="true">인기</span>
-            </div>
-          </article>
-        </div>
-
-        <div class="show-ctrl">
-          <span class="show-count" aria-live="polite"><b id="show-cur">1</b><span class="show-slash">/</span><span id="show-total">6</span></span>
-          <div class="show-dots" id="show-dots" aria-label="슬라이드 선택"></div>
-          <button type="button" class="sc-btn" id="show-prev" aria-label="이전 슬라이드">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <button type="button" class="sc-btn sc-toggle" id="show-toggle" aria-label="자동 재생 일시정지" aria-pressed="false">
-            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12 8 5.2Z" fill="currentColor"/></svg>
-          </button>
-          <button type="button" class="sc-btn" id="show-next" aria-label="다음 슬라이드">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
+  <!-- 가이드 하나 읽고, 연관 제품 바로 담기 -->
+  <section class="wrap hv-sec" id="guide-buy" aria-labelledby="guide-buy-title">
+    <div class="hv-sec-head">
+      <div>
+        <span class="hv-eyebrow">READ → BUY</span>
+        <h2 id="guide-buy-title">가이드 하나 읽고, <em>연관 제품 바로 담기</em></h2>
+        <p class="hv-sec-desc">정보성 가이드에 연결된 추천 제품을 썸네일·가격·확인일과 함께 모았습니다.</p>
       </div>
-
-      <!-- 우측 오늘의 추천 특가 3카드 캐러셀 -->
-      <aside class="show-side" aria-labelledby="rec-title">
-        <div class="rec-head">
-          <div class="rec-head-txt">
-            <h3 class="rec-eyebrow" id="rec-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5h6L9.5 21.5 19 10h-6.5l.5-7.5Z" fill="currentColor"/></svg>오늘의 추천 특가</h3>
-            <p class="rec-sub">알급날·페이데이(12.24~28) 진행 중 · 대표 브랜드·인기템</p>
-          </div>
-          <div class="rec-nav">
-            <span class="rec-count" aria-live="polite"><b id="rec-cur">1</b>/<span id="rec-total">4</span></span>
-            <button type="button" class="sc-btn" id="rec-prev" aria-label="이전 추천 상품">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <button type="button" class="sc-btn" id="rec-next" aria-label="다음 추천 상품">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
+      <a class="hv-sec-more" href="guide/">가이드 20편 전체 →</a>
+    </div>
+    <div class="hv-guides">
+      <article class="hv-gcard">
+        <div class="hv-ghead">
+          <a class="hv-gcover" href="guide/car-tesla/" tabindex="-1" aria-label="테슬라 모델 Y·3 차량용품 가이드 읽기"><img src="assets/editorial/thumbs/cover-guide-car-tesla.webp" alt="테슬라 모델 Y·3 차량용품 가이드 대표 이미지" width="480" height="270" loading="lazy" decoding="async"></a>
+          <div>
+            <span class="hv-gk">가이드 · 테슬라</span>
+            <h3 class="hv-gtitle"><a href="guide/car-tesla/">테슬라 모델 Y·3 차량용품</a></h3>
+            <p class="hv-gdesc">주니퍼·하이랜드·기존형 구분과 12종 호환 정리</p>
+            <a class="hv-glink" href="guide/car-tesla/">가이드 읽기 →</a>
           </div>
         </div>
-        <div class="rec-viewport">
-          <div class="rec-track" id="rec-track"></div>
+        <div class="hv-gbuy">
+          <div class="hv-gbuy-h"><b>이 글에서 추천한 제품 3종</b><span>가격 12-25 확인 · 썸네일로 바로 확인</span></div>
+          <div class="hv-srow" data-item-id="353" data-item-name="YZ 테슬라 모델 Y 주니퍼 TPE 바닥·트렁크 매트 세트" data-item-category="자동차·드라이브" data-item-list-name="home_guide_buy" data-placement="home_guide_buy" data-jg-view>
+            <a class="hv-simg" href="p/353/" tabindex="-1" aria-label="YZ 테슬라 모델 Y 주니퍼 TPE 바닥·트렁크 매트 세트 제품 상세 보기"><img src="assets/products/t/353.webp" alt="YZ 테슬라 모델 Y 주니퍼 TPE 바닥·트렁크 매트 세트 (차량용품 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"></a>
+            <div class="hv-sbody">
+              <a class="hv-sname" href="p/353/">YZ 테슬라 모델 Y 주니퍼 TPE 바닥·트렁크 매트 세트</a>
+              <div class="hv-sprice"><b>56,100원</b><span>$41.84 · 12-25 확인</span></div>
+            </div>
+            <a class="hv-scta" href="https://s.click.aliexpress.com/e/_c4Wc1O7Y" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_guide_buy" data-item-list-name="home_guide_buy" aria-label="YZ 테슬라 모델 Y 주니퍼 TPE 바닥·트렁크 매트 세트 — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+          </div>
+          <div class="hv-srow" data-item-id="354" data-item-name="YZ 테슬라 모델 Y·3 그래핀 루프 선쉐이드" data-item-category="자동차·드라이브" data-item-list-name="home_guide_buy" data-placement="home_guide_buy" data-jg-view>
+            <a class="hv-simg" href="p/354/" tabindex="-1" aria-label="YZ 테슬라 모델 Y·3 그래핀 루프 선쉐이드 제품 상세 보기"><img src="assets/products/t/354.webp" alt="YZ 테슬라 모델 Y·3 그래핀 루프 선쉐이드 (차량용품 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"></a>
+            <div class="hv-sbody">
+              <a class="hv-sname" href="p/354/">YZ 테슬라 모델 Y·3 그래핀 루프 선쉐이드</a>
+              <div class="hv-sprice"><b>40,683원</b><span>$30.34 · 12-25 확인</span></div>
+            </div>
+            <a class="hv-scta" href="https://s.click.aliexpress.com/e/_c4bGmCCa" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_guide_buy" data-item-list-name="home_guide_buy" aria-label="YZ 테슬라 모델 Y·3 그래핀 루프 선쉐이드 — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+          </div>
+          <div class="hv-srow" data-item-id="360" data-item-name="YZ 테슬라 마그네틱 에어벤트 휴대폰 거치대" data-item-category="자동차·드라이브" data-item-list-name="home_guide_buy" data-placement="home_guide_buy" data-jg-view>
+            <a class="hv-simg" href="p/360/" tabindex="-1" aria-label="YZ 테슬라 마그네틱 에어벤트 휴대폰 거치대 제품 상세 보기"><img src="assets/products/t/360.webp" alt="YZ 테슬라 마그네틱 에어벤트 휴대폰 거치대 (차량용 거치대 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"></a>
+            <div class="hv-sbody">
+              <a class="hv-sname" href="p/360/">YZ 테슬라 마그네틱 에어벤트 휴대폰 거치대</a>
+              <div class="hv-sprice"><b>18,850원</b><span>$14.06 · 12-25 확인</span></div>
+            </div>
+            <a class="hv-scta" href="https://s.click.aliexpress.com/e/_c3yBZiua" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_guide_buy" data-item-list-name="home_guide_buy" aria-label="YZ 테슬라 마그네틱 에어벤트 휴대폰 거치대 — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+          </div>
         </div>
-      </aside>
+      </article>
+      <article class="hv-gcard">
+        <div class="hv-ghead">
+          <a class="hv-gcover" href="guide/mini-pc-tech-checklist/" tabindex="-1" aria-label="미니PC·태블릿 직구 체크리스트 가이드 읽기"><img src="assets/editorial/thumbs/cover-guide-mini-pc-tech-checklist.webp" alt="미니PC·태블릿 직구 체크리스트 가이드 대표 이미지" width="480" height="270" loading="lazy" decoding="async"></a>
+          <div>
+            <span class="hv-gk">가이드 · 전자기기</span>
+            <h3 class="hv-gtitle"><a href="guide/mini-pc-tech-checklist/">미니PC·태블릿 직구 체크리스트</a></h3>
+            <p class="hv-gdesc">전파인증 1대 면제 · 220V 어댑터 · 관세 0% 품목</p>
+            <a class="hv-glink" href="guide/mini-pc-tech-checklist/">가이드 읽기 →</a>
+          </div>
+        </div>
+        <div class="hv-gbuy">
+          <div class="hv-gbuy-h"><b>이 글에서 추천한 제품 3종</b><span>가격 12-21 확인 · 썸네일로 바로 확인</span></div>
+          <div class="hv-srow" data-item-id="046" data-item-name="GMKtec G3S 미니PC" data-item-category="미니PC·태블릿" data-item-list-name="home_guide_buy" data-placement="home_guide_buy" data-jg-view>
+            <a class="hv-simg" href="p/46/" tabindex="-1" aria-label="GMKtec G3S 미니PC 제품 상세 보기"><img src="assets/products/t/046.webp" alt="GMKtec G3S 미니PC (미니PC · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"></a>
+            <div class="hv-sbody">
+              <a class="hv-sname" href="p/46/">GMKtec G3S 미니PC</a>
+              <div class="hv-sprice"><b>241,400원</b><span>$180.05 · 12-21 확인</span></div>
+            </div>
+            <a class="hv-scta" href="https://s.click.aliexpress.com/e/_c3MrGUnx" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_guide_buy" data-item-list-name="home_guide_buy" aria-label="GMKtec G3S 미니PC — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+          </div>
+          <div class="hv-srow" data-item-id="045" data-item-name="BNCF BPad X1 8.68인치 태블릿" data-item-category="미니PC·태블릿" data-item-list-name="home_guide_buy" data-placement="home_guide_buy" data-jg-view>
+            <a class="hv-simg" href="p/45/" tabindex="-1" aria-label="BNCF BPad X1 8.68인치 태블릿 제품 상세 보기"><img src="assets/products/t/045.webp" alt="BNCF BPad X1 8.68인치 태블릿 (가성비 태블릿 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"></a>
+            <div class="hv-sbody">
+              <a class="hv-sname" href="p/45/">BNCF BPad X1 8.68인치 태블릿</a>
+              <div class="hv-sprice"><b>119,000원</b><span>$88.76 · 12-24 확인</span></div>
+            </div>
+            <a class="hv-scta" href="https://s.click.aliexpress.com/e/_c420P2kV" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_guide_buy" data-item-list-name="home_guide_buy" aria-label="BNCF BPad X1 8.68인치 태블릿 — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+          </div>
+          <div class="hv-srow" data-item-id="262" data-item-name="MLLSE M2 미니PC" data-item-category="미니PC·태블릿" data-item-list-name="home_guide_buy" data-placement="home_guide_buy" data-jg-view>
+            <a class="hv-simg" href="p/262/" tabindex="-1" aria-label="MLLSE M2 미니PC 제품 상세 보기"><img src="assets/products/t/262.webp" alt="MLLSE M2 미니PC (미니PC · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"></a>
+            <div class="hv-sbody">
+              <a class="hv-sname" href="p/262/">MLLSE M2 미니PC</a>
+              <div class="hv-sprice"><b>109,917원</b><span>$81.98 · 12-25 확인</span></div>
+            </div>
+            <a class="hv-scta" href="https://s.click.aliexpress.com/e/_c3acquQ5" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_guide_buy" data-item-list-name="home_guide_buy" aria-label="MLLSE M2 미니PC — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+          </div>
+        </div>
+      </article>
+      <article class="hv-gcard">
+        <div class="hv-ghead">
+          <a class="hv-gcover" href="guide/car-accessories-by-model/" tabindex="-1" aria-label="차종별 자동차 용품 가이드 가이드 읽기"><img src="assets/editorial/thumbs/cover-guide-car-accessories-by-model.webp" alt="차종별 자동차 용품 가이드 가이드 대표 이미지" width="480" height="270" loading="lazy" decoding="async"></a>
+          <div>
+            <span class="hv-gk">가이드 · 자동차</span>
+            <h3 class="hv-gtitle"><a href="guide/car-accessories-by-model/">차종별 자동차 용품 가이드</a></h3>
+            <p class="hv-gdesc">2026 국내 판매 TOP 10 차종별 알리 차량용품 총정리</p>
+            <a class="hv-glink" href="guide/car-accessories-by-model/">가이드 읽기 →</a>
+          </div>
+        </div>
+        <div class="hv-gbuy">
+          <div class="hv-gbuy-h"><b>이 글에서 추천한 제품 3종</b><span>가격 12-25 확인 · 썸네일로 바로 확인</span></div>
+          <div class="hv-srow" data-item-id="379" data-item-name="칼린킷 5.0 Mini Ultra 3 무선 카플레이 어댑터" data-item-category="자동차·드라이브" data-item-list-name="home_guide_buy" data-placement="home_guide_buy" data-jg-view>
+            <a class="hv-simg" href="p/379/" tabindex="-1" aria-label="칼린킷 5.0 Mini Ultra 3 무선 카플레이 어댑터 제품 상세 보기"><img src="assets/products/t/379.webp" alt="칼린킷 5.0 Mini Ultra 3 무선 카플레이 어댑터 (무선 카플레이 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"></a>
+            <div class="hv-sbody">
+              <a class="hv-sname" href="p/379/">칼린킷 5.0 Mini Ultra 3 무선 카플레이 어댑터</a>
+              <div class="hv-sprice"><b>21,300원</b><span>$15.89 · 12-25 확인</span></div>
+            </div>
+            <a class="hv-scta" href="https://s.click.aliexpress.com/e/_c3SrCsCa" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_guide_buy" data-item-list-name="home_guide_buy" aria-label="칼린킷 5.0 Mini Ultra 3 무선 카플레이 어댑터 — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+          </div>
+          <div class="hv-srow" data-item-id="380" data-item-name="베이스어스 차량용 무선 진공청소기" data-item-category="자동차·드라이브" data-item-list-name="home_guide_buy" data-placement="home_guide_buy" data-jg-view>
+            <a class="hv-simg" href="p/380/" tabindex="-1" aria-label="베이스어스 차량용 무선 진공청소기 제품 상세 보기"><img src="assets/products/t/380.webp" alt="베이스어스 차량용 무선 진공청소기 (차량용품 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"></a>
+            <div class="hv-sbody">
+              <a class="hv-sname" href="p/380/">베이스어스 차량용 무선 진공청소기</a>
+              <div class="hv-sprice"><b>27,000원</b><span>$20.14 · 12-25 확인</span></div>
+            </div>
+            <a class="hv-scta" href="https://s.click.aliexpress.com/e/_c39pJqwW" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_guide_buy" data-item-list-name="home_guide_buy" aria-label="베이스어스 차량용 무선 진공청소기 — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+          </div>
+          <div class="hv-srow" data-item-id="382" data-item-name="차량용 접이식 앞유리 선쉐이드 파라솔" data-item-category="자동차·드라이브" data-item-list-name="home_guide_buy" data-placement="home_guide_buy" data-jg-view>
+            <a class="hv-simg" href="p/382/" tabindex="-1" aria-label="차량용 접이식 앞유리 선쉐이드 파라솔 제품 상세 보기"><img src="assets/products/t/382.webp" alt="차량용 접이식 앞유리 선쉐이드 파라솔 (차량용품 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"></a>
+            <div class="hv-sbody">
+              <a class="hv-sname" href="p/382/">차량용 접이식 앞유리 선쉐이드 파라솔</a>
+              <div class="hv-sprice"><b>3,880원</b><span>$2.89 · 12-25 확인</span></div>
+            </div>
+            <a class="hv-scta" href="https://s.click.aliexpress.com/e/_c403JexY" target="_blank" rel="nofollow sponsored noopener" data-jg-select data-placement="home_guide_buy" data-item-list-name="home_guide_buy" aria-label="차량용 접이식 앞유리 선쉐이드 파라솔 — 알리익스프레스에서 현재 판매가 확인 (새 창)">알리 현재가 확인 →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="hv-more-guides"><span class="mg-l">인기 가이드</span><a href="guide/customs-duty/">관부가세 완벽 정리</a><a href="guide/hapsan-tax/">합산과세 기준</a><a href="guide/personal-customs-code/">개인통관고유부호</a><a href="guide/aliexpress-coupon-stack/">할인코드 중복 적용</a><a href="guide/coupon-refund-tips/">무료반품·환불</a></div>
+  </section>
+
+  <!-- ============================================================
+       [AdSense 자리 · home-mid] 가이드 연동 ↔ 직구 도구 사이 (본문용)
+       · 승인 후: 아래 빈 div 를 AdSense 반응형 코드로 바꾸고 class 에 is-live 를 붙인다.
+           <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3271996001342132" data-ad-slot="SLOT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+       · 승인 전에는 display:none(height 0) 이라 방문자 화면에 빈 박스·점선이 보이지 않는다.
+       · 정책: 주변 버튼·링크와 24px 이상 분리 (.ad-slot-reserve.is-live{margin:30px 0}).
+       ============================================================ -->
+  <div class="ad-slot-reserve" data-ad-zone="home-mid" aria-hidden="true"></div>
+
+  <!-- 실용 도구 5종 퀵 바 -->
+  <section class="wrap hv-sec" id="tools" aria-labelledby="tools-title">
+    <div class="hv-sec-head">
+      <div>
+        <span class="hv-eyebrow">TOOLS</span>
+        <h2 id="tools-title">사기 전에 쓰는 <em>직구 도구 5종</em></h2>
+        <p class="hv-sec-desc">관부가세 계산부터 통관 조회, 사이즈 변환, 세일 일정, 충전기 조합까지 — 결제 전에 확인하세요.</p>
+      </div>
+      <a class="hv-sec-more" href="guide/">직구 초보 가이드 →</a>
+    </div>
+    <div class="hv-tools">
+      <a class="hv-tool" href="calculator/">
+        <span class="hv-tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 11.5h.01M12 11.5h.01M16 11.5h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01M8 19h.01M16 19h.01"/></svg></span>
+        <b>관부가세 계산기</b><small>면세 한도 $150 초과 여부와 예상 관세·부가세를 바로 계산</small><em>계산하기 →</em>
+      </a>
+      <a class="hv-tool" href="tracking/">
+        <span class="hv-tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.2 12 3 3 8.2l9 5.2 9-5.2Z"/><path d="M3 8.2v8l9 5.2 9-5.2v-8"/><path d="M12 13.4v8"/></svg></span>
+        <b>통관·배송 조회</b><small>운송장 번호 하나로 유니패스·택배사 조회</small><em>조회하기 →</em>
+      </a>
+      <a class="hv-tool" href="sizechart/">
+        <span class="hv-tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16.5 16.5 3.5l4 4L7.5 20.5l-4-4Z"/><path d="m7 13 1.5 1.5M10 10l1.5 1.5M13 7l1.5 1.5"/></svg></span>
+        <b>해외 사이즈 변환표</b><small>의류·신발·속옷·수영복을 한·미·유럽·일본·중국으로</small><em>변환하기 →</em>
+      </a>
+      <a class="hv-tool" href="salecalendar/">
+        <span class="hv-tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <b>알리 세일 달력</b><small>진행 중인 세일·다음 세일 D-day 한눈에</small><em>확인하기 →</em>
+      </a>
+      <a class="hv-tool" href="charger-match/">
+        <span class="hv-tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 4.5 13.5h6L9.5 21.5 19 10h-6.5l.5-7.5Z"/></svg></span>
+        <b>충전기·케이블 조합기</b><small>기기 1~3개로 필요한 W수와 케이블 계산</small><em>조합하기 →</em>
+      </a>
     </div>
   </section>
 
-  <!-- 직구 도구 · 가이드 -->
-  <section class="wrap tools-wrap reveal" aria-labelledby="tools-title">
-    <div class="section-head">
+  <!-- 브랜드관 8곳 + 자동차 TOP 10 차종별 바로가기 -->
+  <section class="wrap hv-sec" id="brands-cars" aria-labelledby="brands-cars-title">
+    <div class="hv-sec-head">
       <div>
-        <span class="eyebrow"><i></i>TOOLS</span>
-        <h2 id="tools-title">직구 도구 · 가이드</h2>
+        <span class="hv-eyebrow">BRANDS &amp; CARS</span>
+        <h2 id="brands-cars-title">브랜드관 8곳 · <em>차종별 바로가기</em></h2>
+        <p class="hv-sec-desc">알리 핵심 브랜드 8곳과 2026 국내 판매 TOP 10 차종(테슬라·현대·기아) 차량용품 가이드입니다.</p>
       </div>
-      <p class="section-desc">세금 계산부터 통관 조회, 사이즈 변환, 세일 일정, 충전기 조합까지 — 사기 전에 확인하세요.</p>
+      <a class="hv-sec-more" href="brands/">브랜드관 전체 →</a>
     </div>
-    <div class="tool-grid tool-grid--6" style="margin-top:14px;">
-      <a class="tool-card-lg tool-card--duty" href="calculator/">
-        <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h3M13 12h3M8 16.5h3M13 16.5h3"/></svg></span>
-        <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h3M13 12h3M8 16.5h3M13 16.5h3"/></svg></span>
-        <b>관부가세 계산기</b>
-        <p>면세 한도 $150 초과 여부와 예상 관세·부가세를 바로 계산</p>
-        <span class="tc-more">계산하기 →</span>
-      </a>
-      <a class="tool-card-lg tool-card--track" href="tracking/">
-        <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h10v10H5z"/><path d="M15 10h3.5l2.5 3v4h-6z"/><circle cx="8.5" cy="18.5" r="1.7"/><circle cx="17.8" cy="18.5" r="1.7"/><path d="M1.5 10h2M1 13.5h2.5"/></svg></span>
-        <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18.5" r="1.6"/><circle cx="17.5" cy="18.5" r="1.6"/></svg></span>
-        <b>화물 통관·배송 조회</b>
-        <p>송장번호 복사 한 번으로 유니패스·택배사 조회</p>
-        <span class="tc-more">조회하기 →</span>
-      </a>
-      <a class="tool-card-lg tool-card--size" href="sizechart/">
-        <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 7v3.5M10 7v5M14 7v3.5M18 7v5"/><path d="M6 17v-2M10 17v-3M14 17v-2M18 17v-3"/></svg></span>
-        <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg></span>
-        <b>사이즈 변환표</b>
-        <p>의류·신발·속옷·수영복을 한·미·유럽·일본·중국으로</p>
-        <span class="tc-more">변환하기 →</span>
-      </a>
-      <a class="tool-card-lg tool-card--guide" href="guide/">
-        <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 4.8 7 4.5 4 5v13c3-.5 6-.2 8 1.5 2-1.7 5-2 8-1.5V5c-3-.5-6-.2-8 1.5Z"/><path d="M12 6.5v13"/><path d="M17 3v5l1.6-1.4L20.2 8V3"/></svg></span>
-        <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h7v15H4zM13 4.5h7v15h-7z"/></svg></span>
-        <b>직구 초보 가이드</b>
-        <p>알리 시작부터 관세·배대지·차량용품까지 20편</p>
-        <span class="tc-more">읽어보기 →</span>
-      </a>
-      <a class="tool-card-lg tool-card--sale" href="salecalendar/">
-        <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.8v4M16 2.8v4"/><path d="M7.5 13.5h3M13.5 13.5h3M7.5 17h3M13.5 17h3"/></svg></span>
-        <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.8v4M16 2.8v4"/><path d="M7.5 13.5h3M13.5 13.5h3M7.5 17h3M13.5 17h3"/></svg></span>
-        <b>알리 세일 달력</b>
-        <p>진행 중인 세일·할인코드와 다음 세일 D-day 한눈에</p>
-        <span class="tc-more">확인하기 →</span>
-      </a>
-      <a class="tool-card-lg tool-card--charger" href="charger-match/">
-        <span class="tc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4"/><rect x="5" y="7" width="14" height="9" rx="2.5"/><path d="M12 16v5"/></svg></span>
-        <span class="tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4"/><rect x="5" y="7" width="14" height="9" rx="2.5"/><path d="M12 16v5"/></svg></span>
-        <b>충전기·케이블 조합기</b>
-        <p>노트북·스위치·폰에 필요한 충전기 W와 케이블 스펙</p>
-        <span class="tc-more">계산하기 →</span>
-      </a>
+    <div class="hv-two">
+      <div class="hv-panel">
+        <div class="hv-panel-h"><b>브랜드관 8곳</b><a href="brands/">전체 보기 →</a></div>
+        <div class="hv-brandgrid">
+        <a class="hv-btile" href="brands/xiaomi/">
+          <img src="assets/editorial/thumbs/cover-brand-xiaomi.webp" alt="샤오미 브랜드관 대표 이미지" width="480" height="270" loading="lazy" decoding="async">
+          <span><b>샤오미</b><small>가이드 제품 22종</small></span>
+        </a>
+        <a class="hv-btile" href="brands/baseus/">
+          <img src="assets/editorial/thumbs/cover-brand-baseus.webp" alt="베이스어스 브랜드관 대표 이미지" width="480" height="270" loading="lazy" decoding="async">
+          <span><b>베이스어스</b><small>가이드 제품 16종</small></span>
+        </a>
+        <a class="hv-btile" href="brands/lenovo/">
+          <img src="assets/editorial/thumbs/cover-brand-lenovo.webp" alt="레노버 브랜드관 대표 이미지" width="480" height="270" loading="lazy" decoding="async">
+          <span><b>레노버</b><small>가이드 제품 13종</small></span>
+        </a>
+        <a class="hv-btile" href="brands/ugreen/">
+          <img src="assets/editorial/thumbs/cover-brand-ugreen.webp" alt="유그린 브랜드관 대표 이미지" width="480" height="270" loading="lazy" decoding="async">
+          <span><b>유그린</b><small>가이드 제품 17종</small></span>
+        </a>
+        <a class="hv-btile" href="brands/orico/">
+          <img src="assets/editorial/thumbs/cover-brand-orico.webp" alt="오리코 브랜드관 대표 이미지" width="480" height="270" loading="lazy" decoding="async">
+          <span><b>오리코</b><small>가이드 제품 11종</small></span>
+        </a>
+        <a class="hv-btile" href="brands/edifier/">
+          <img src="assets/editorial/thumbs/cover-brand-edifier.webp" alt="에디파이어 브랜드관 대표 이미지" width="480" height="270" loading="lazy" decoding="async">
+          <span><b>에디파이어</b><small>가이드 제품 10종</small></span>
+        </a>
+        <a class="hv-btile" href="brands/naturehike/">
+          <img src="assets/editorial/thumbs/cover-brand-naturehike.webp" alt="네이처하이크 브랜드관 대표 이미지" width="480" height="270" loading="lazy" decoding="async">
+          <span><b>네이처하이크</b><small>가이드 제품 10종</small></span>
+        </a>
+        <a class="hv-btile" href="brands/gmktec/">
+          <img src="assets/editorial/thumbs/cover-brand-gmktec.webp" alt="GMKtec 브랜드관 대표 이미지" width="480" height="270" loading="lazy" decoding="async">
+          <span><b>GMKtec</b><small>가이드 제품 7종</small></span>
+        </a>
+        </div>
+      </div>
+      <div class="hv-panel">
+        <div class="hv-panel-h"><b>자동차 TOP 10 차종별</b><a href="guide/car-accessories-by-model/">가이드 →</a></div>
+        <a class="hv-crow" href="guide/car-tesla/"><span>테슬라 모델 Y·3<small class="hv-csub">주니퍼·하이랜드·기존형 구분</small></span><span class="hv-cright"><span class="hv-cnt">12종</span><span class="hv-cgo">보러 가기 →</span></span></a>
+        <a class="hv-crow" href="guide/car-hyundai/"><span>현대차<small class="hv-csub">그랜저·아반떼·쏘나타·싼타페·투싼</small></span><span class="hv-cright"><span class="hv-cnt">6종</span><span class="hv-cgo">보러 가기 →</span></span></a>
+        <a class="hv-crow" href="guide/car-kia/"><span>기아차<small class="hv-csub">쏘렌토·스포티지·카니발·셀토스·레이</small></span><span class="hv-cright"><span class="hv-cnt">8종</span><span class="hv-cgo">보러 가기 →</span></span></a>
+        <a class="hv-crow" href="guide/car-accessories-by-model/"><span>전 차종 공용<small class="hv-csub">카플레이·청소기·선쉐이드·스노우폼</small></span><span class="hv-cright"><span class="hv-cnt">TOP 10</span><span class="hv-cgo">보러 가기 →</span></span></a>
+      </div>
     </div>
   </section>
 
-  <!-- 콘텐츠: 브랜드관 · 비교표 · 매거진 -->
-  <section class="wrap tools-wrap band-soft reveal" aria-labelledby="content-title">
-    <div class="section-head">
+  <!-- 비교표 · 매거진 · Q&amp;A · 가이드 진입 -->
+  <section class="wrap hv-sec" id="hubs" aria-labelledby="hubs-title">
+    <div class="hv-sec-head">
       <div>
-        <span class="eyebrow"><i></i>GUIDE &amp; MAGAZINE</span>
-        <h2 id="content-title">브랜드관 · 비교표 · 매거진</h2>
+        <span class="hv-eyebrow">CONTENTS</span>
+        <h2 id="hubs-title">비교표 · 매거진 · <em>Q&amp;A</em></h2>
       </div>
-      <p class="section-desc">어떤 브랜드를 사야 할지, 예산별로 뭐가 나은지, 칩·규격은 어떻게 다른지.</p>
     </div>
-    <div class="hub-grid hub-grid--3" style="margin-top:14px;">
-      <a class="hub-card hub-card--brands" href="brands/">
-        <span class="hub-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 5 4.5h14l1.5 5"/><path d="M4.5 9.5v10h15v-10"/><path d="M9.5 19.5v-5h5v5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.8 0"/></svg></span>
-        <span class="hub-tag">브랜드관</span>
-        <h3>알리 핵심 브랜드 8곳 비교</h3>
-        <p>샤오미·베이스어스·레노버·유그린·오리코·에디파이어·네이처하이크·GMKtec. 정품 공식 스토어 판별법과 AS·관세까지.</p>
-        <span class="hub-meta">브랜드 가이드 8편 열기 →</span>
+    <div class="hv-hubs">
+      <a class="hv-hub" href="guide/">
+        <span class="hv-hub-tag">가이드</span>
+        <b>직구 초보 가이드 20편</b>
+        <p>알리 시작부터 관세·배대지·차량용품까지 순서대로</p>
+        <em>가이드 20편 →</em>
       </a>
-      <a class="hub-card hub-card--curation" href="curations/">
-        <span class="hub-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9.5h18M9 9.5v10M15 9.5v10"/><path d="M5.5 7h1.5M11 7h1.5M16.5 7h2"/></svg></span>
-        <span class="hub-tag">비교표</span>
-        <h3>예산·용도별 TOP 비교표</h3>
-        <p>미니PC CPU별·레트로 게임기 비교부터 데스크셋업·차박 필수템, 100W GaN 충전기까지 7편.</p>
-        <span class="hub-meta">비교표 7편 열기 →</span>
+      <a class="hv-hub" href="curations/">
+        <span class="hv-hub-tag">비교표</span>
+        <b>예산·용도별 비교표 7편</b>
+        <p>미니PC CPU별·GaN 100W·차박 필수템을 한 표로</p>
+        <em>비교표 7편 →</em>
       </a>
-      <a class="hub-card hub-card--magazine" href="magazine/">
-        <span class="hub-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Z"/><path d="M17 8h3v9a2 2 0 0 1-2 2h-1"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg></span>
-        <span class="hub-tag">매거진</span>
-        <h3>알리 테크 매거진</h3>
-        <p>N100 vs N150 vs 라이젠, 12월 세일 전략, GaN·PD 3.1 충전 규격 해설.</p>
-        <span class="hub-meta">트렌드 리포트 3편 열기 →</span>
+      <a class="hv-hub" href="magazine/">
+        <span class="hv-hub-tag">매거진</span>
+        <b>알리 테크 매거진 3편</b>
+        <p>12월 세일 전략 · GaN PD 3.1 · 미니PC 칩 비교</p>
+        <em>매거진 3편 →</em>
+      </a>
+      <a class="hv-hub" href="qna/">
+        <span class="hv-hub-tag">Q&amp;A</span>
+        <b>문의·Q&amp;A 25건</b>
+        <p>관부가세·통관·할인코드 자주 묻는 질문과 제품 추천 문의</p>
+        <em>Q&amp;A 25건 →</em>
       </a>
     </div>
   </section>
@@ -616,7 +669,7 @@ html.js .home-fallback { display: none; }
         <span class="eyebrow"><i></i>PRODUCTS</span>
         <h2 id="products-title">직구 꿀템 전체 보기</h2>
       </div>
-      <p class="section-desc">제품을 누르면 알리익스프레스 판매 페이지가 새 창으로 열립니다. 모든 가격은 <b>가격 확인일: 2026-12-18</b> 기준 참고가입니다.</p>
+      <p class="section-desc">제품을 누르면 알리익스프레스 판매 페이지가 새 창으로 열립니다. 검색과 카테고리 필터는 위 상단 바에서 바로 됩니다. 모든 가격은 <b>가격 확인일: 2026-12-18</b> 기준 참고가입니다.</p>
     </div>
 
     <div class="share-band">
@@ -637,15 +690,6 @@ html.js .home-fallback { display: none; }
     </div>
 
     <div class="controls" id="controls">
-      <div class="searchbox">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="제품명·특징으로 검색 (예: 미니PC, 무드등)" aria-label="제품 검색">
-        <button id="search-clear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-
-      <div class="chips" id="chips" role="tablist" aria-label="카테고리 필터"></div>
 
       <div class="resultbar">
         <p class="result" id="result" aria-live="polite">전체 제품을 불러오는 중…</p>
@@ -1181,7 +1225,6 @@ html.js .home-fallback { display: none; }
     </div>
     <div id="sentinel" class="sentinel" aria-hidden="true"></div>
   </section>
-
 </main>
 
 <footer class="footer">
@@ -1233,8 +1276,8 @@ html.js .home-fallback { display: none; }
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="share.js?v=87f8eaff4f" defer></script>
-<script src="app.js?v=87f8eaff4f" defer></script>
+<script src="share.js?v=05d40926bc" defer></script>
+<script src="app.js?v=05d40926bc" defer></script>
 <script>
 /* SearchAction 지원: /?q=키워드 가 들어오면 검색창에 자동 반영 (앱 초기화 시점에 맞춰 재시도) */
 (function () {
