@@ -70,7 +70,8 @@ def _rel_prefix(path: Path) -> str:
 
 def normalize_counts(text: str) -> str:
     count = str(COUNT)
-    known = sorted({"261", "311", "314", "295", "352", count}, key=len, reverse=True)
+    # 과거 배포 시점의 제품 수 표기(311·352·382 등)를 현재 COUNT 로 통일한다.
+    known = sorted({"261", "311", "314", "295", "352", "382", count}, key=len, reverse=True)
     num = "|".join(known)
     # '제품 261개', '전체 311개 보기', '꿀템 311개를', '(311종)' 등 — 숫자+개/종
     text = re.sub(rf"(?<![\d.,$])({num})(\s?)(개|종)", rf"{count}\2\3", text)

@@ -1,7 +1,7 @@
-# 직구가이드 전체 제품 카탈로그 (382종)
+# 직구가이드 전체 제품 카탈로그 (402종)
 
-업데이트: 2026-12-25 | 공식 허브: https://jikguguide.com/
-직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 충전기 조합기 https://jikguguide.com/charger-match/ · 초보 가이드 https://jikguguide.com/guide/
+업데이트: 2026-12-26 | 공식 허브: https://jikguguide.com/
+직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 충전기·케이블·Qi2·보조배터리·차량용 조합기 https://jikguguide.com/charger-match/ · 초보 가이드 https://jikguguide.com/guide/
 브랜드관 https://jikguguide.com/brands/ · 비교표 https://jikguguide.com/curations/ · 매거진 https://jikguguide.com/magazine/
 
 가격 확인일 2026-12-18 · 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받을 수 있습니다.
@@ -393,3 +393,23 @@
 - [380] **베이스어스 차량용 무선 진공청소기** | 자동차·드라이브 | $20.14 (약 27,000원) | 흡입·송풍·에어펌프·공기주입 4-in-1으로 시트 틈과 트렁크까지 한 대로 정리해요. | 상세: https://jikguguide.com/p/380/ | 구매: https://s.click.aliexpress.com/e/_c39pJqwW
 - [381] **MJJC 스노우 폼 랜스 PRO 2.0** | 자동차·드라이브 | $49.75 (약 66,700원) | 1.2L 대용량 병과 누출 방지 설계로 차체에 두꺼운 폼을 풍성하게 뿜어 줘요. | 상세: https://jikguguide.com/p/381/ | 구매: https://s.click.aliexpress.com/e/_c3OXcYUK
 - [382] **차량용 접이식 앞유리 선쉐이드 파라솔** | 자동차·드라이브 | $2.89 (약 3,880원) | 자외선과 열을 막아 여름철 차 안 온도를 낮춰 주고, 접으면 작아 보관도 간편해요. | 상세: https://jikguguide.com/p/382/ | 구매: https://s.click.aliexpress.com/e/_c403JexY
+- [383] **투키 GaN 30W 여행용 충전기 KR 플러그** | 충전·전원 | $6.21 (약 8,330원) | 작은 몸체에 PD·QC 고속 충전, KR 플러그라 어댑터 없이 꽂아 쓰는 30W 충전기예요. | 상세: https://jikguguide.com/p/383/ | 구매: https://s.click.aliexpress.com/e/_c3HhRA58
+- [384] **베이스어스 45W GaN 충전기** | 충전·전원 | $14.77 (약 19,804원) | PD 3.0과 QC 4.0 고속 충전을 담은 45W GaN 벽충전기예요. | 상세: https://jikguguide.com/p/384/ | 구매: https://s.click.aliexpress.com/e/_c3cIBXLU
+- [385] **유그린 45W GaN 충전기 (X524)** | 충전·전원 | $14.04 (약 18,818원) | 45W GaN 벽충전기로 스마트폰·태블릿을 충전하는 휴대용 충전기예요. | 상세: https://jikguguide.com/p/385/ | 구매: https://s.click.aliexpress.com/e/_c3D4mJjk
+- [386] **투키 67W GaN 접지형 충전기 KR 플러그 3C1A** | 충전·전원 | $15.85 (약 21,250원) | 노트북부터 폰까지 동시에 충전하는 PD3.0·PPS 67W 멀티 충전기예요. | 상세: https://jikguguide.com/p/386/ | 구매: https://s.click.aliexpress.com/e/_c3fjfz4m
+- [387] **투키 67W GaN 디지털 디스플레이 충전기 KR 플러그** | 충전·전원 | $13.39 (약 17,950원) | 디지털 디스플레이와 PD·PPS, KR 플러그로 노트북까지 채우는 멀티 충전기예요. | 상세: https://jikguguide.com/p/387/ | 구매: https://s.click.aliexpress.com/e/_c4FWRnv0
+- [388] **베이스어스 67W GaN 듀얼 케이블 충전기** | 충전·전원 | $41.84 (약 56,100원) | 접이식 케이블 두 개를 몸체에 숨긴 67W GaN 멀티 충전기예요. | 상세: https://jikguguide.com/p/388/ | 구매: https://s.click.aliexpress.com/e/_c4q1gmAe
+- [389] **베이스어스 140W GaN 충전기** | 충전·전원 | $46.15 (약 61,872원) | PD 3.1 140W 고속 충전으로 노트북·태블릿·폰을 함께 채워요. | 상세: https://jikguguide.com/p/389/ | 구매: https://s.click.aliexpress.com/e/_c3U8lyyS
+- [390] **투키 140W GaN 5in1 데스크톱 충전기** | 충전·전원 | $32.59 (약 43,700원) | LED 디스플레이와 멀티 포트로 맥북과 여러 기기를 한 번에 충전해요. | 상세: https://jikguguide.com/p/390/ | 구매: https://s.click.aliexpress.com/e/_c40QFC0E
+- [391] **아소메텍 240W GaN 6in1 충전 스테이션** | 충전·전원 | $27.10 (약 36,334원) | C1·C2 140W PD3.1에 4C2A, 디지털 디스플레이까지 단 데스크톱 충전기예요. | 상세: https://jikguguide.com/p/391/ | 구매: https://s.click.aliexpress.com/e/_c3ngIWoE
+- [392] **유그린 100W 5A E-Marker C-to-C 케이블** | 충전·전원 | $5.15 (약 6,900원) | 0.5~3m 길이와 앵글형까지, 100W PD 노트북·폰 충전용 C-to-C 케이블이에요. | 상세: https://jikguguide.com/p/392/ | 구매: https://s.click.aliexpress.com/e/_c3DbzIHM
+- [393] **투키 240W PD3.1 디스플레이 C-to-C 케이블** | 충전·전원 | $3.28 (약 4,400원) | 디지털 디스플레이에 6A 240W EPR, 1m·2m로 고르는 C-to-C 케이블이에요. | 상세: https://jikguguide.com/p/393/ | 구매: https://s.click.aliexpress.com/e/_c3CfhFZg
+- [394] **beixi 240W 실리콘 LED 디스플레이 C-to-C 케이블** | 충전·전원 | $2.07 (약 2,780원) | 1.2m·1.8m 실리콘 C-to-C 케이블로 PD 3.1 240W 초고속 충전을 지원해요. | 상세: https://jikguguide.com/p/394/ | 구매: https://s.click.aliexpress.com/e/_c336SEOq
+- [395] **AUFU 180도 회전 마그네틱 240W 케이블** | 충전·전원 | $5.52 (약 7,400원) | 마그네틱 팁으로 붙이는 16핀 케이블, PD 3.1 240W 고속 충전을 지원해요. | 상세: https://jikguguide.com/p/395/ | 구매: https://s.click.aliexpress.com/e/_c41M1lS6
+- [396] **에사거 ㄱ자형 100W C-to-C 케이블** | 충전·전원 | $4.37 (약 5,858원) | 꺾인 단자에 5A 100W PD, 1m·2m로 고르는 C-to-C 고속 충전 케이블이에요. | 상세: https://jikguguide.com/p/396/ | 구매: https://s.click.aliexpress.com/e/_c2ROQ3pu
+- [397] **에사거 Qi2.2 25W 3in1 무선충전 스탠드** | 충전·전원 | $27.15 (약 36,400원) | 아이폰을 붙이면 25W 초고속 무선충전, 무드등까지 담은 거치대예요. | 상세: https://jikguguide.com/p/397/ | 구매: https://s.click.aliexpress.com/e/_c301XM42
+- [398] **MagSafe 3in1 마그네틱 무선충전 스탠드** | 충전·전원 | $11.11 (약 14,900원) | MagSafe 마그네틱 거치에 고속 무선충전, 무드등까지 담은 충전 스테이션이에요. | 상세: https://jikguguide.com/p/398/ | 구매: https://s.click.aliexpress.com/e/_c3PDAHMq
+- [399] **무브스피드 M25Pro 140W 25000mAh 보조배터리** | 충전·전원 | $47.85 (약 64,154원) | 25000mAh에 PD3.1 140W, 내장 케이블과 디지털 디스플레이를 담았어요. | 상세: https://jikguguide.com/p/399/ | 구매: https://s.click.aliexpress.com/e/_c3xGkHjc
+- [400] **유그린 165W 25000mAh 보조배터리** | 충전·전원 | $68.58 (약 91,946원) | 25000mAh에 PD3.1 140W 출력, 내장 C타입 케이블 두 개를 담았어요. | 상세: https://jikguguide.com/p/400/ | 구매: https://s.click.aliexpress.com/e/_c4CAxGXY
+- [401] **벤션 165W 차량용 충전기 3포트** | 자동차·드라이브 | $15.85 (약 21,250원) | PD 100W로 맥북까지 채우는 3포트 차량용 고속 충전기예요. | 상세: https://jikguguide.com/p/401/ | 구매: https://s.click.aliexpress.com/e/_c43Z8jMm
+- [402] **베이스어스 4포트 리트랙터블 차량용 충전기** | 자동차·드라이브 | $31.35 (약 42,026원) | 내장 듀얼 접이식 케이블에 4포트, 30W~240W 옵션으로 고르는 시거잭 충전기예요. | 상세: https://jikguguide.com/p/402/ | 구매: https://s.click.aliexpress.com/e/_c4TNbZWa

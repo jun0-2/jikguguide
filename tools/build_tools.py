@@ -7,12 +7,15 @@
     * data/codes.json 을 빌드 시점에 읽어 진행 중인 할인코드를 서버 렌더링하고,
       페이지에서 다시 ../data/codes.json 을 fetch 해 최신 상태로 갱신한다.
     * 공식 확인 완료 일정(2026-12-20~23 브랜드 데이 · 2026-12-24~28 알급날·페이데이)과 통상 일정(변동 가능)을 구분한다.
-- /charger-match/ : USB-C PD 충전기 · 케이블 W수 조합기
+- /charger-match/ : 충전기·케이블·무선충전·보조배터리·차량용 W수 조합기
     * 기기 1~3개(스마트폰·태블릿·스위치·노트북 등)를 고르면 필요한 총 출력, 권장 단일 포트
       출력, 케이블 스펙(60W 3A / 100W 5A E-Marker / 240W 5A EPR)을 계산한다.
-    * 추천 카드는 data/products.json 의 GaN 충전기·케이블만 골라 실측가·제휴 링크·/p/{n}/
-      링크를 그대로 표시한다(가격·제품 하드코딩 없음). 페이지에서도 products.json 을 다시
-      fetch 해 추천 카드를 갱신한다.
+    * POOL_KIND 로 5개 카테고리(charger/cable/wireless/powerbank/carcharger) 풀을 번호로 못 박는다
+      (2026-12-25 확장: 49개 — 멀티탭 #338 은 풀에서 제외).
+    * 추천 카드는 data/products.json 의 실측가·제휴 링크·/p/{n}/ 링크를 그대로 표시하고,
+      추가 장비(무선충전·보조배터리·차량용)와 전체 충전 카탈로그(탭·KR 플러그·100W↑ 필터)를
+      빌드 시점 HTML 로 렌더링한다. 페이지에서는 products.json 을 다시 fetch 하지 않는다
+      (정적 POOL 이 정본 — classify() 문자열 추론으로 풀이 덮이지 않게).
 
 기존 도구(/calculator/ · /tracking/ · /sizechart/)와 같은 doc-nav·doc-wrap·share-band·
 tool-save·doc-card·FAQ·footer 구조와, share.js 의 share_click · coupon_copy · select_item ·
@@ -774,7 +777,9 @@ def build_salecalendar() -> None:
 
 
 # ============================================================================
-# 2. /charger-match/ — USB-C PD 충전기 · 케이블 W수 조합기
+# 2. /charger-match/ — 충전기·케이블·무선충전·보조배터리·차량용 W수 조합기
+#    2026-12-25 확장: 풀 22개 → 49개(5개 카테고리) · #338 멀티탭 오분류 수정 ·
+#    추가 장비 추천(무선충전/보조배터리/차량용) · 전체 충전 카탈로그(탭·필터)
 # ============================================================================
 
 DEVICES = [
@@ -787,7 +792,36 @@ DEVICES = [
     {"id": "laptop140", "name": "크리에이터 노트북 140W+ (PD 3.1)", "watt": 140, "note": "PD 3.1 EPR 필요"},
 ]
 
-# 제품명에 W·포트 수가 없는 제품의 확인된 사양 힌트(기존 매거진·비교표에서 확인한 값)
+# 충전 풀 5개 카테고리 (2026-12-25 확장)
+KINDS = [
+    ("charger", "GaN 충전기"),
+    ("cable", "케이블"),
+    ("wireless", "무선충전"),
+    ("powerbank", "보조배터리"),
+    ("carcharger", "차량용"),
+]
+KIND_LABEL = dict(KINDS)
+
+# 풀에 넣는 제품 번호 → 카테고리. 제품명 문자열 classify 대신 번호로 못 박는다.
+# - 기존 풀 22개 중 #338(오리코 케이블랩 65W GaN 여행용 멀티탭)은 콘센트 멀티탭인데
+#   이름에 '케이블'이 있어 65W 케이블로 잘못 분류되던 버그 → 풀에서 제외한다.
+# - 보유 제품(무선충전 #210·#213·#322, 고출력 보조배터리 #320·#200·#86, 차량용 #186·#230)과
+#   신규 20종(#383~#402)을 함께 쓴다.
+POOL_KIND: dict[int, str] = {}
+for _n in (21, 64, 66, 69, 109, 146, 182, 187, 190, 221, 224, 251, 279, 280, 281, 282, 283, 284, 321,
+           383, 384, 385, 386, 387, 388, 389, 390, 391):
+    POOL_KIND[_n] = "charger"
+for _n in (179, 261, 392, 393, 394, 395, 396):
+    POOL_KIND[_n] = "cable"
+for _n in (397, 398, 210, 213, 322):
+    POOL_KIND[_n] = "wireless"
+for _n in (399, 400, 320, 200, 86):
+    POOL_KIND[_n] = "powerbank"
+for _n in (401, 402, 186, 230):
+    POOL_KIND[_n] = "carcharger"
+
+# 제품명에 W·포트 수가 없는 제품의 확인된 사양 힌트
+# (기존: 매거진·비교표 / 2026-12-25 신규 20종: work/charger-expand-20261225/verified_chargers.json 실측)
 CHARGER_HINTS = {
     64: {"watt": 260, "ports": 4},    # 매거진 GaN·PD 3.1 가이드: 260W·릴 케이블 4개 내장
     69: {"ports": 6},                 # 제품명 GaN 6in1
@@ -796,7 +830,46 @@ CHARGER_HINTS = {
     182: {"ports": 8},                # 100W 이상 GaN 충전기 비교표: 8포트
     221: {"ports": 6},                # 제품명 100W 6포트
     251: {"ports": 12},               # 제품명 1200W 12포트
+    # 2026-12-25 신규 20종 — 실측 확인
+    383: {"watt": 30, "ports": 1},    # 투키 GaN 30W KR (1C)
+    384: {"watt": 45, "ports": 1},    # 베이스어스 45W (1C)
+    385: {"watt": 45, "ports": 1},    # 유그린 45W X524 (USB-C 1)
+    386: {"watt": 67, "ports": 4},    # 투키 67W 3C1A
+    387: {"watt": 67, "ports": 3},    # 투키 67W 2C1A
+    388: {"watt": 67, "ports": 3},    # 베이스어스 67W 1C + 내장 케이블 2
+    389: {"watt": 140},               # 베이스어스 140W (멀티포트)
+    390: {"watt": 140, "ports": 5},   # 투키 140W 5in1
+    391: {"watt": 240, "ports": 6},   # 아소메텍 240W 6in1 (4C2A · 단일 포트 최대 140W)
+    392: {"watt": 100},               # 유그린 100W 5A E-Marker
+    393: {"watt": 240},               # 투키 240W 디스플레이
+    394: {"watt": 240},               # beixi 240W 실리콘
+    395: {"watt": 240},               # AUFU 240W 마그네틱
+    396: {"watt": 100},               # 에사거 ㄱ자형 100W
+    397: {"watt": 25, "ports": 3},    # 에사거 Qi2.2 25W 3in1
+    398: {"watt": 15, "ports": 3},    # MagSafe 3in1 (15W급 · Qi2 미표기)
+    399: {"watt": 140},               # 무브스피드 M25Pro 140W
+    400: {"watt": 140},               # 유그린 165W (단일 포트 140W · 총출력 165W)
+    401: {"watt": 165, "ports": 3},   # 벤션 165W 3포트
+    402: {"watt": 100, "ports": 4},   # 베이스어스 4포트 (100W 옵션 기준 · 30~240W 옵션)
+    # 보유 제품 추가
+    213: {"watt": 25},                # 유그린 Qi2.2 25W 무선 충전기
+    322: {"watt": 25},                # 유그린 Qi2.2 25W 차량용 무선충전 거치대
+    320: {"watt": 140},               # 유그린 140W 25000mAh 보조배터리
+    200: {"watt": 165},               # 벤션 165W 보조배터리
+    86: {"watt": 300},                # 앤커 프라임 300W 보조배터리
+    186: {"watt": 120},               # 베이스어스 120W 차량용 충전기
+    230: {"watt": 100},               # 투키 100W 차량용 충전기
 }
+
+# 플러그 옵션 · KC 인증 — 2026-12-25 실측(product_overrides·product_notes) 근거가 있는 값만 적는다.
+# 비어 있으면 '미확인'으로 두고 KR 플러그 필터에서 빼는 것이 안전하다.
+PLUG_BY_N = {
+    64: "KR/EU/US", 66: "EU", 69: "EU", 109: "US", 146: "EU/US/UK", 182: "EU", 187: "EU",
+    221: "EU/US/UK/BR", 279: "KR", 321: "KR/US",
+    383: "KR", 384: "EU", 385: "EU/US/UK", 386: "KR", 387: "KR/EU/US", 388: "EU",
+    389: "EU/US", 390: "KR", 391: "KR/EU/US/UK/AU",
+}
+KC_BY_N = {279: "KC 인증", 321: "KC R-R-ugL-X757", 387: "KC HU101170-24015"}
 
 STANDARD_CLASSES = [30, 45, 65, 100, 140, 240, 380, 550, 1200]
 
@@ -818,39 +891,90 @@ def _ports_of(p: dict) -> int | None:
     return hint.get("ports")
 
 
-def _is_cable(p: dict) -> bool:
-    name = p.get("name", "")
-    return ("케이블" in name) and ("충전기" not in name)
+def _rating(p: dict) -> float:
+    try:
+        return float(p.get("rating") or 0)
+    except (TypeError, ValueError):
+        return 0.0
 
 
-def _is_charger(p: dict) -> bool:
+def _cable_desc(name: str) -> str:
+    for kw, lab in (("디스플레이", "디스플레이"), ("실리콘", "실리콘"), ("마그네틱", "마그네틱"),
+                    ("ㄱ자형", "ㄱ자형"), ("수납형", "수납형"), ("E-Marker", "E-Marker")):
+        if kw in name:
+            return lab
+    return ""
+
+
+def _wireless_blurb(name: str, watt: int | None) -> str:
+    bits = []
+    if "Qi2.2" in name:
+        bits.append("Qi2.2 25W")
+    elif "Qi2" in name:
+        bits.append("Qi2")
+    elif "MagSafe" in name:
+        bits.append("MagSafe 15W급 · Qi2 미표기")
+    elif watt:
+        bits.append(f"{watt}W 무선")
+    if "차량용" in name:
+        bits.append("차량용 거치대")
+    elif "3in1" in name:
+        bits.append("3in1 스탠드")
+    elif "접이식" in name:
+        bits.append("접이식 무선")
+    return " · ".join(bits) or "무선충전"
+
+
+def _pool_blurb(kind: str, p: dict, watt: int | None, ports: int | None, plug: str) -> str:
     name = p.get("name", "")
-    if _is_cable(p):
-        return False
-    if not re.search(r"충전기|충전 스테이션|GaN", name):
-        return False
-    if re.search(r"보조배터리|무선 충전기|차량용|멀티탭|도킹", name):
-        return False
-    return _watt_of(p) is not None
+    if kind == "charger":
+        bits = [f"{watt}W"] if watt else []
+        if ports:
+            bits.append(f"{ports}포트")
+        if "KR" in plug.split("/"):
+            bits.append("KR 플러그")
+        elif plug:
+            bits.append(f"{plug} 플러그")
+        return " · ".join(bits)
+    if kind == "cable":
+        base = f"{watt}W" if watt else "허용 W 미표기"
+        d = _cable_desc(name)
+        return f"{base} · {d}" if d else base
+    if kind == "wireless":
+        return _wireless_blurb(name, watt)
+    if kind == "powerbank":
+        m = re.search(r"(\d+)mAh", name)
+        bits = [f"{watt}W"] if watt else []
+        if m:
+            bits.append(f"{m.group(1)}mAh")
+        return " · ".join(bits) or "보조배터리"
+    # carcharger
+    bits = [f"{watt}W"] if watt else []
+    if ports:
+        bits.append(f"{ports}포트")
+    return " · ".join(bits) or "차량용 충전기"
 
 
 def charger_pool() -> list[dict]:
-    """products.json 에서 충전기·케이블만 골라 카드용 데이터로 만든다(가격·이름 모두 데이터에서)."""
+    """products.json 에서 충전 풀(5개 카테고리)을 만든다(가격·이름 모두 데이터에서)."""
     pool = []
     for p in PRODUCTS:
-        kind = None
-        if _is_charger(p):
-            kind = "charger"
-        elif _is_cable(p) and ("충전 케이블" in p.get("name", "") or "W" in p.get("name", "")):
-            kind = "cable"
+        n = p["n"]
+        kind = POOL_KIND.get(n)
         if not kind:
             continue
+        watt = _watt_of(p)
+        ports = _ports_of(p)
+        plug = PLUG_BY_N.get(n, "")
+        kc = KC_BY_N.get(n, "")
         pool.append({
-            "n": p["n"],
+            "n": n,
             "id": p["id"],
             "name": p["name"],
             "nameEn": p.get("nameEn", ""),
-            "catLabel": CATS.get(p.get("cat", ""), ""),
+            "catLabel": KIND_LABEL.get(kind, ""),
+            "kind": kind,
+            "kindLabel": KIND_LABEL.get(kind, ""),
             "feature": p.get("feature", ""),
             "sale": p.get("sale", ""),
             "krw": p.get("krw"),
@@ -862,10 +986,15 @@ def charger_pool() -> list[dict]:
             "orders": p.get("orders", ""),
             "reviews": p.get("reviews", ""),
             "priceCheckedAt": p.get("priceCheckedAt") or PRICE_CHECKED,
-            "watt": _watt_of(p),
-            "ports": _ports_of(p),
-            "kind": kind,
+            "watt": watt,
+            "ports": ports,
+            "plug": plug,
+            "kr": ("KR" in plug.split("/")) if plug else False,
+            "kc": kc,
+            "blurb": _pool_blurb(kind, p, watt, ports, plug),
         })
+    order = {k: i for i, (k, _) in enumerate(KINDS)}
+    pool.sort(key=lambda x: (order.get(x["kind"], 9), x["watt"] or 0, -_rating(x), x["n"]))
     return pool
 
 
@@ -903,24 +1032,114 @@ def _card_html(p: dict, note: str, up: str = "../") -> str:
     )
 
 
-def _recommend(pool: list[dict], total: int, max_need: int) -> tuple[list[dict], list[dict], dict]:
+def _mini_card_html(p: dict, note: str, up: str = "../") -> str:
+    img = thumbs.thumb_path(p["img"], up) if p.get("img") else f"{up}assets/logo.png"
+    price = f"약 {int(p['krw']):,}원" if p.get("krw") else esc(p.get("sale") or "가격 확인")
+    return (
+        f'<article class="cm-mini" data-item-id="{esc(p["id"])}" data-item-name="{esc(p["name"])}" '
+        f'data-item-category="{esc(p["catLabel"])}" data-item-list-name="charger_match_extra" data-placement="charger_match_extra">\n'
+        f'  <a class="cm-mini-img" href="{up}p/{p["n"]}/"><img src="{esc(img)}" alt="{esc(p["alt"])}" width="400" height="400" loading="lazy" decoding="async"></a>\n'
+        f'  <div class="cm-mini-body">\n'
+        f'    <a class="cm-mini-name" href="{up}p/{p["n"]}/">{esc(p["name"])}</a>\n'
+        f'    <p class="cm-mini-note">{esc(note)}</p>\n'
+        f'    <p class="cm-mini-price">{price}</p>\n'
+        f'    <div class="cm-mini-cta">\n'
+        f'      <a class="buy" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener" data-placement="charger_match_extra_cta">알리 현재가 확인</a>\n'
+        f'      <a href="{up}p/{p["n"]}/">상세</a>\n'
+        f'    </div>\n'
+        f'  </div>\n'
+        f'</article>'
+    )
+
+
+def _catalog_card_html(p: dict, up: str = "../") -> str:
+    img = thumbs.thumb_path(p["img"], up) if p.get("img") else f"{up}assets/logo.png"
+    if p.get("krw"):
+        price = f"약 {int(p['krw']):,}원"
+    else:
+        price = esc(p.get("sale") or "가격 확인")
+    usd = f'<span class="pick-usd">{esc(p["sale"])}</span>' if str(p.get("sale", "")).startswith("$") else ""
+    bits = []
+    if p.get("watt"):
+        bits.append(f'<span class="cm-b cm-b--w">{p["watt"]}W</span>')
+    if p.get("ports"):
+        bits.append(f'<span class="cm-b">{p["ports"]}포트</span>')
+    if p.get("kr"):
+        bits.append('<span class="cm-b cm-b--kr">KR 플러그</span>')
+    elif p.get("plug"):
+        bits.append(f'<span class="cm-b cm-b--plug">{esc(p["plug"])} 플러그</span>')
+    if p.get("kc"):
+        bits.append(f'<span class="cm-b cm-b--kc">{esc(p["kc"])}</span>')
+    meta = ""
+    if p.get("rating"):
+        meta = f'★{float(p["rating"]):.1f}'
+        try:
+            rv = int(str(p.get("reviews") or "0").replace(",", ""))
+            if rv:
+                meta += f" · 리뷰 {rv:,}"
+        except ValueError:
+            pass
+        if p.get("orders"):
+            meta += f" · {esc(p['orders'])} 판매"
+    return (
+        f'<article class="cm-item" data-n="{p["n"]}" data-kind="{p["kind"]}" data-kr="{1 if p.get("kr") else 0}" '
+        f'data-watt="{p.get("watt") or 0}" data-item-id="{esc(p["id"])}" data-item-name="{esc(p["name"])}" '
+        f'data-item-category="{esc(p["catLabel"])}" data-item-list-name="charger_catalog" data-placement="charger_catalog">\n'
+        f'  <a class="cm-item-img" href="{up}p/{p["n"]}/"><img src="{esc(img)}" alt="{esc(p["alt"])}" width="400" height="400" loading="lazy" decoding="async"></a>\n'
+        f'  <div class="cm-item-body">\n'
+        f'    <span class="cm-item-kind">{esc(p["kindLabel"])}</span>\n'
+        f'    <a class="cm-item-name" href="{up}p/{p["n"]}/">{esc(p["name"])}</a>\n'
+        f'    <div class="cm-item-badges">{"".join(bits)}</div>\n'
+        f'    <p class="cm-item-price">{price}{usd}<span class="pick-date">가격 확인일 {esc(p["priceCheckedAt"])}</span></p>\n'
+        + (f'    <p class="cm-item-meta">{meta}</p>\n' if meta else '')
+        + f'    <div class="cm-item-cta">\n'
+        f'      <a class="buy" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener" data-placement="charger_catalog_cta">알리 현재가 확인</a>\n'
+        f'      <a href="{up}p/{p["n"]}/">상세</a>\n'
+        f'    </div>\n'
+        f'  </div>\n'
+        f'</article>'
+    )
+
+
+def _recommend(pool: list[dict], total: int, max_need: int):
+    """기기 조합 → 추천 GaN 충전기 4 · 케이블 4 · 추가 장비(무선/보조배터리/차량용) 3씩."""
     chargers = [p for p in pool if p["kind"] == "charger"]
     cables = [p for p in pool if p["kind"] == "cable"]
     cls_need = next((c for c in STANDARD_CLASSES if c >= total), STANDARD_CLASSES[-1])
-    ok = [p for p in chargers if p["watt"] >= total]
-    ok.sort(key=lambda p: (p["watt"], -(float(p.get("rating") or 0)), p.get("krw") or 10**9))
+    ok = [p for p in chargers if (p["watt"] or 0) >= total]
+    ok.sort(key=lambda p: (p["watt"], -_rating(p), p.get("krw") or 10**9))
     picked = ok[:4]
     if len(picked) < 4:
-        rest = sorted([p for p in chargers if p not in picked], key=lambda p: (-p["watt"], -(float(p.get("rating") or 0))))
+        rest = sorted([p for p in chargers if p not in picked],
+                      key=lambda p: (-(p["watt"] or 0), -_rating(p)))
         for p in rest:
             if len(picked) >= 4:
                 break
             picked.append(p)
     cab_cls = cable_class(max_need)
     cab_ok = [p for p in cables if p.get("watt") and p["watt"] >= cab_cls["need"]]
-    cab_ok.sort(key=lambda p: (p["watt"], -(float(p.get("rating") or 0))))
-    cab_unknown = [p for p in cables if not p.get("watt")]
-    return picked, cab_ok + cab_unknown, {"class": cls_need, "cable": cab_cls}
+    cab_ok.sort(key=lambda p: (p["watt"], -_rating(p), p.get("krw") or 10**9))
+    cab_picked = cab_ok[:4]
+    if len(cab_picked) < 4:
+        cab_picked += [p for p in cables if not p.get("watt")][: 4 - len(cab_picked)]
+
+    wireless = sorted([p for p in pool if p["kind"] == "wireless"],
+                      key=lambda p: (-_rating(p), p.get("krw") or 10**9))[:3]
+    pb = [p for p in pool if p["kind"] == "powerbank" and (p["watt"] or 0) >= max_need]
+    if not pb:
+        pb = [p for p in pool if p["kind"] == "powerbank"]
+    pb.sort(key=lambda p: (p["watt"] or 0, -_rating(p), p.get("krw") or 10**9))
+    cc = [p for p in pool if p["kind"] == "carcharger" and (p["watt"] or 0) >= max_need]
+    if not cc:
+        cc = [p for p in pool if p["kind"] == "carcharger"]
+    cc.sort(key=lambda p: (-(p["watt"] or 0), -_rating(p), p.get("krw") or 10**9))
+
+    extras = {
+        "wireless": wireless,
+        "powerbank": pb[:3],
+        "carcharger": cc[:3],
+    }
+    return picked, cab_picked, extras, {"class": cls_need, "cable": cab_cls}
 
 
 def _charger_note(p: dict, total: int, max_need: int) -> str:
@@ -931,6 +1150,10 @@ def _charger_note(p: dict, total: int, max_need: int) -> str:
         bits.append(f"필요 합산 {total}W 충족")
     else:
         bits.append(f"필요 합산 {total}W에 부족")
+    if p.get("kr"):
+        bits.append("KR 플러그")
+    elif p.get("plug"):
+        bits.append(f"{p['plug']} 플러그(어댑터 확인)")
     if max_need > 100:
         bits.append("PD 3.1 규격 확인")
     return " · ".join(bits)
@@ -938,8 +1161,22 @@ def _charger_note(p: dict, total: int, max_need: int) -> str:
 
 def _cable_note(p: dict, cab_cls: dict) -> str:
     if p.get("watt"):
-        return f"허용 {p['watt']}W · 필요 {cab_cls['label']} 충족"
-    return "허용 전류(W) 표기 없음 · 상품 페이지에서 3A/5A 확인"
+        base = f"허용 {p['watt']}W · 필요 {cab_cls['label']} 충족"
+    else:
+        base = "허용 전류(W) 표기 없음 · 상품 페이지에서 3A/5A 확인"
+    d = _cable_desc(p.get("name", ""))
+    return f"{base} · {d}" if d else base
+
+
+def _extra_note(kind: str, p: dict, max_need: int) -> str:
+    w = p.get("watt") or 0
+    b = p.get("blurb", "")
+    if kind in ("powerbank", "carcharger"):
+        if w >= max_need:
+            b = (b + " · " if b else "") + f"최대 필요 {max_need}W 충족"
+        else:
+            b = (b + " · " if b else "") + f"최대 필요 {max_need}W보다 낮음"
+    return b
 
 
 def _charger_jsonld(faqs: list[tuple[str, str]]) -> dict:
@@ -949,12 +1186,12 @@ def _charger_jsonld(faqs: list[tuple[str, str]]) -> dict:
             {
                 "@type": "WebApplication",
                 "@id": f"{CHARGER_URL}#app",
-                "name": "USB-C PD 충전기·케이블 W수 조합기",
+                "name": "충전기·케이블 W수 조합기 — GaN·Qi2·보조배터리",
                 "url": CHARGER_URL,
                 "applicationCategory": "UtilitiesApplication",
                 "operatingSystem": "Web",
                 "inLanguage": "ko-KR",
-                "description": "기기를 1~3개 고르면 필요한 총 출력(W), 권장 단일 포트 출력, 필요한 USB-C 케이블 스펙(60W 3A / 100W 5A E-Marker / 240W 5A EPR)을 계산하고 등록된 GaN 충전기·케이블을 추천하는 참고용 도구입니다.",
+                "description": "기기를 1~3개 고르면 필요한 총 출력(W), 권장 단일 포트 출력, 필요한 USB-C 케이블 스펙(60W 3A / 100W 5A E-Marker / 240W 5A EPR)을 계산하고 등록된 GaN 충전기·C-to-C 케이블·Qi2 무선충전·노트북 보조배터리·차량용 충전기를 추천하는 참고용 도구입니다.",
                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
                 "publisher": {"@id": f"{SITE}/#organization"},
             },
@@ -985,7 +1222,7 @@ def build_charger_match() -> None:
     needs = [dev_map[i]["watt"] for i in default_ports if i]
     total = sum(needs)
     max_need = max(needs) if needs else 0
-    picked, cables, info = _recommend(pool, total, max_need)
+    picked, cables, extras, info = _recommend(pool, total, max_need)
     cls_need = info["class"]
     cab_cls = info["cable"]
 
@@ -1005,6 +1242,18 @@ def build_charger_match() -> None:
 
     charger_cards = "\n".join(_card_html(p, _charger_note(p, total, max_need)) for p in picked)
     cable_cards = "\n".join(_card_html(p, _cable_note(p, cab_cls)) for p in cables)
+    extra_wireless = "\n".join(_mini_card_html(p, _extra_note("wireless", p, max_need)) for p in extras["wireless"])
+    extra_powerbank = "\n".join(_mini_card_html(p, _extra_note("powerbank", p, max_need)) for p in extras["powerbank"])
+    extra_carcharger = "\n".join(_mini_card_html(p, _extra_note("carcharger", p, max_need)) for p in extras["carcharger"])
+
+    kind_counts = {k: sum(1 for p in pool if p["kind"] == k) for k, _ in KINDS}
+    tab_btns = [f'<button type="button" class="cm-tab is-active" role="tab" aria-selected="true" data-kind="all">전체 <b>{len(pool)}</b></button>']
+    for k, lab in KINDS:
+        tab_btns.append(
+            f'<button type="button" class="cm-tab" role="tab" aria-selected="false" data-kind="{k}">{esc(lab)} <b>{kind_counts.get(k, 0)}</b></button>'
+        )
+    catalog_tabs = "\n      ".join(tab_btns)
+    catalog_cards = "\n".join(_catalog_card_html(p) for p in pool)
 
     faqs = [
         ("100W 충전기면 100W 노트북을 항상 100W로 충전할 수 있나요?",
@@ -1015,20 +1264,28 @@ def build_charger_match() -> None:
          "닌텐도 스위치 독 모드 충전은 USB-C PD 15V×2.6A, 약 39W를 요구합니다. 휴대 모드 충전만 한다면 더 낮은 출력으로도 충전되지만, 독을 쓰면서 충전하려면 39W 이상을 한 포트에서 낼 수 있는 PD 충전기를 고르세요. 이 계산기에서는 '닌텐도 스위치'를 선택하면 39W 기준으로 계산합니다."),
         ("고성능 노트북 140W는 어떤 충전기와 케이블이 필요한가요?",
          "140W 노트북은 PD 3.1 EPR(28V)을 쓰므로 140W 이상을 낼 수 있는 충전기와 240W(50V 5A) EPR 케이블이 필요합니다. 100W 케이블로는 100W까지만 충전됩니다. 노트북 어댑터에 적힌 출력(W)을 먼저 확인하고, 충전기·케이블·노트북이 모두 EPR을 지원하는지 보세요."),
+        ("Qi2·MagSafe 무선충전 스탠드는 몇 W까지 나오나요?",
+         "Qi2는 최대 15W, Qi2.2는 최대 25W(아이폰 25W 무선충전 기준)까지 지원하고, 일반 MagSafe 거치대는 15W급입니다. 무선충전 스탠드에 충전 어댑터가 포함되지 않는 경우가 많아 별도 USB-C 충전기(20W 이상)가 필요합니다. 등록 제품 중 에사거 Qi2.2 25W 3in1은 어댑터가 별도, MagSafe 3in1 스탠드는 Qi2 표기 없이 15W급입니다."),
+        ("노트북용 고출력 보조배터리는 몇 W를 골라야 하나요?",
+         "노트북 보조배터리는 단일 포트 출력이 노트북 최대 입력(W) 이상이어야 합니다. 65W 노트북은 65W 이상, 100W 노트북은 100W 이상, 140W 노트북(PD 3.1)은 140W 이상이 필요합니다. 이 계산기는 선택한 기기의 가장 큰 W를 기준으로 보조배터리를 추천합니다. 25000mAh(약 90Wh)는 기내 반입이 가능한 용량입니다."),
+        ("한국 플러그(KR) 충전기는 어떻게 구분하나요?",
+         "알리익스프레스 충전기는 같은 제품이라도 옵션에 EU·US·UK·KR 플러그가 나뉩니다. KR 플러그 옵션이 없으면 변환어댑터가 필요하므로 상품 페이지의 '플러그 유형' 옵션을 먼저 확인하세요. 아래 카탈로그의 'KR 플러그만' 필터는 실측으로 KR 플러그 옵션이 확인된 제품만 보여 줍니다(KC 인증번호가 표시된 제품은 배지로 표시)."),
+        ("차량용 165W 충전기는 시거잭에서 정말 165W가 나오나요?",
+         "차량 시거잭은 보통 12V×15A=180W 안팎까지 공급되므로 조건이 맞으면 165W 출력이 가능하지만, 실제 출력은 차량 시거잭 퓨즈 용량과 포트 분배에 따라 달라집니다. 표시 가격이 기본 100W 등 낮은 옵션 기준인 경우가 있어 결제 전 옵션을 확인하세요."),
         ("추천 카드의 가격은 실제 결제 금액인가요?",
          "아니요. 직구가이드 제품 데이터(products.json)에 기록된 실측 참고가이고 가격 확인일이 카드에 표시됩니다. 플러그(EU·US·KR)·출력(W) 옵션에 따라 가격이 달라지므로 결제 화면에서 최종 금액을 확인하세요. 추천 카드는 계산 결과에 맞는 등록 제품만 보여 주며, 조건이 부족한 제품은 표시하지 않습니다."),
     ]
 
-    title = "USB-C PD 충전기·케이블 W수 조합기 — 노트북·스위치·스마트폰 동시 충전 계산 | 직구가이드"
-    desc = "기기(스마트폰·태블릿·닌텐도 스위치·노트북 65W·고성능 노트북 100W+·140W)를 1~3개 고르면 필요한 총출력(W)과 케이블(60W 3A·100W 5A·240W EPR)을 바로 계산하고 등록된 GaN 충전기·케이블을 추천합니다."
-    keywords = "USB-C PD 충전기 계산기, 충전기 와트 계산, 노트북 충전기 W, 100W 충전기, 140W 충전기, 240W 케이블, E-Marker 케이블, 닌텐도 스위치 충전기, GaN 충전기 추천"
+    title = "충전기·케이블 W수 조합기 — GaN·Qi2·보조배터리 추천 | 직구가이드"
+    desc = "기기 1~3개를 고르면 필요한 충전기 총출력(W)과 케이블 스펙을 계산하고, GaN 충전기·C-to-C 케이블·Qi2 무선충전·노트북 보조배터리·차량용 충전기 49개 중 알맞은 제품을 추천합니다."
+    keywords = "USB-C PD 충전기 계산기, 충전기 와트 계산, 노트북 충전기 W, 100W 충전기, 140W 충전기, 240W 케이블, E-Marker 케이블, GaN 충전기 추천, Qi2 무선충전 스탠드, 노트북 보조배터리, 차량용 고속충전기"
     head = head_block(title=title, desc=desc, canonical=CHARGER_URL, keywords=keywords,
                       jsonld=_charger_jsonld(faqs))
     nav = doc_nav("charger-match").replace("%LOGO_ALT%", esc(alt_text.logo_alt("USB-C PD 충전기·케이블 W수 조합기")))
-    share_text = "기기만 고르면 필요한 충전기 총출력(W)과 케이블 스펙(60W 3A·100W 5A·240W EPR)을 바로 계산해 줍니다."
-    share_line = "[직구가이드] USB-C PD 충전기·케이블 W수 조합기 — 노트북·스위치·폰 충전기 몇 W 사야 할지 1초 계산 👉 https://jikguguide.com/charger-match/"
-    share_top = share_band("charger-match", "USB-C PD 충전기·케이블 W수 조합기 | 직구가이드", share_text, share_line, CHARGER_URL)
-    share_foot = share_band("charger-match", "USB-C PD 충전기·케이블 W수 조합기 | 직구가이드", share_text, share_line, CHARGER_URL, foot=True)
+    share_text = "기기만 고르면 필요한 충전기 총출력(W)과 케이블 스펙(60W 3A·100W 5A·240W EPR)을 계산하고 GaN 충전기·케이블·Qi2 무선충전·보조배터리·차량용 충전기까지 추천해 줍니다."
+    share_line = "[직구가이드] 충전기·케이블 W수 조합기 — 노트북·스위치·폰에 몇 W 충전기·케이블이 필요한지 1초 계산 👉 https://jikguguide.com/charger-match/"
+    share_top = share_band("charger-match", "충전기·케이블 W수 조합기 | 직구가이드", share_text, share_line, CHARGER_URL)
+    share_foot = share_band("charger-match", "충전기·케이블 W수 조합기 | 직구가이드", share_text, share_line, CHARGER_URL, foot=True)
 
     faq_html = "\n".join(
         f'      <details{" open" if i == 0 else ""}>\n        <summary>{esc(q)}</summary>\n        <p class="faq-a">{esc(a)}</p>\n      </details>'
@@ -1065,6 +1322,49 @@ def build_charger_match() -> None:
   .cm-spec .on b{color:#b91c1c;}
   .cm-result-note{margin:4px 0 8px;font-size:13px;line-height:1.6;color:#374151;}
   .cm-warn{margin:8px 0 0;font-size:12px;line-height:1.55;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;}
+  .cm-block-title{font-size:14px;font-weight:800;color:#111827;margin:18px 0 4px;}
+  .cm-extra-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px;}
+  @media(min-width:680px){.cm-extra-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  .cm-mini{display:flex;gap:10px;border:1px solid #e5e7eb;border-radius:12px;padding:9px;background:#fff;min-width:0;}
+  .cm-mini-img{flex:0 0 64px;width:64px;height:64px;border-radius:9px;overflow:hidden;border:1px solid #eef0f3;background:#f9fafb;}
+  .cm-mini-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .cm-mini-body{min-width:0;display:flex;flex-direction:column;gap:3px;}
+  .cm-mini-name{font-size:13px;font-weight:800;color:#111827;text-decoration:none;line-height:1.35;overflow-wrap:anywhere;}
+  .cm-mini-name:hover{color:#b91c1c;}
+  .cm-mini-note{margin:0;font-size:11.5px;color:#6b7280;line-height:1.45;}
+  .cm-mini-price{margin:0;font-size:12.5px;font-weight:800;color:#111827;}
+  .cm-mini-cta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px;font-size:12px;}
+  .cm-mini-cta a{color:#374151;}
+  .cm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;}
+  .cm-tab{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;color:#374151;cursor:pointer;font-family:inherit;}
+  .cm-tab b{font-weight:800;color:#b91c1c;margin-left:2px;}
+  .cm-tab.is-active{background:#E52528;border-color:#E52528;color:#fff;}
+  .cm-tab.is-active b{color:#fff;}
+  .cm-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;}
+  .cm-filter{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:#374151;cursor:pointer;font-family:inherit;}
+  .cm-filter[aria-pressed="true"]{background:#111827;border-color:#111827;color:#fff;}
+  .cm-count{font-size:12px;font-weight:700;color:#6b7280;margin-left:auto;}
+  .cm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}
+  .cm-item{display:flex;flex-direction:column;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;background:#fff;min-width:0;}
+  .cm-item[hidden]{display:none;}
+  .cm-item-img{display:flex;align-items:center;justify-content:center;height:150px;padding:8px;box-sizing:border-box;background:#f9fafb;border-bottom:1px solid #f1f3f5;}
+  .cm-item-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px;}
+  .cm-item-body{display:flex;flex-direction:column;gap:5px;padding:10px 11px 11px;min-width:0;}
+  .cm-item-kind{font-size:11px;font-weight:800;color:#6b7280;letter-spacing:.02em;}
+  .cm-item-name{font-size:13px;font-weight:800;color:#111827;text-decoration:none;line-height:1.4;overflow-wrap:anywhere;}
+  .cm-item-name:hover{color:#b91c1c;}
+  .cm-item-badges{display:flex;flex-wrap:wrap;gap:4px;}
+  .cm-b{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid #e5e7eb;background:#f3f4f6;color:#374151;white-space:nowrap;}
+  .cm-b--w{background:#fff7ed;border-color:#fed7aa;color:#c2410c;}
+  .cm-b--kr{background:#ecfdf5;border-color:#a7f3d0;color:#047857;}
+  .cm-b--plug{background:#eef2ff;border-color:#c7d2fe;color:#4338ca;}
+  .cm-b--kc{background:#fef3c7;border-color:#fde68a;color:#92400e;}
+  .cm-item-price{margin:0;font-size:13px;font-weight:800;color:#111827;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;}
+  .cm-item-price .pick-date{font-size:11px;font-weight:600;color:#9ca3af;width:100%;}
+  .cm-item-meta{margin:0;font-size:11.5px;color:#6b7280;}
+  .cm-item-cta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:3px;font-size:12px;}
+  .cm-item-cta a{color:#374151;}
+  @media(max-width:420px){.cm-grid{grid-template-columns:1fr;}}
   @media(max-width:480px){.doc-links{max-width:100%;}}
 </style>"""
 
@@ -1082,8 +1382,8 @@ def build_charger_match() -> None:
 
   <div class="doc-head">
     <span class="doc-eyebrow"><i></i>CHARGER MATCH</span>
-    <h1 class="doc-title">USB-C PD 충전기·케이블 W수 조합기</h1>
-    <p class="doc-lead">충전할 기기를 고르면 <b>필요한 총 출력(W)</b>, <b>권장 단일 포트 출력</b>, <b>필요한 케이블 스펙</b>(60W 3A · 100W 5A E-Marker · 240W 5A EPR)을 바로 계산하고, 등록된 GaN 충전기·케이블을 찾아 줍니다.</p>
+    <h1 class="doc-title">충전기·케이블 W수 조합기</h1>
+    <p class="doc-lead">기기를 고르면 <b>필요한 총 출력(W)</b>, <b>권장 단일 포트 출력</b>, <b>필요한 케이블 스펙</b>(60W 3A · 100W 5A E-Marker · 240W 5A EPR)을 계산해 <b>GaN 충전기·C-to-C 케이블</b>을 추천하고, <b>Qi2 무선충전·노트북 보조배터리·차량용 충전기</b>까지 함께 골라 줍니다. 아래 <b>전체 충전 카탈로그({len(pool)}개)</b>에서 카테고리·KR 플러그·100W↑ 필터로 둘러보세요.</p>
   </div>
 
 {share_top}
@@ -1169,18 +1469,56 @@ def build_charger_match() -> None:
 
   <section class="doc-card" aria-labelledby="rec-title">
     <h2 class="doc-h2" id="rec-title">4. 이 조합에 맞는 충전기</h2>
-    <p class="doc-sub" id="cm-rec-sub">필요 합산 {total}W 이상을 낼 수 있는 등록 충전기입니다. 카드의 가격은 products.json 기준 실측 참고가입니다.</p>
+    <p class="doc-sub" id="cm-rec-sub">필요 합산 {total}W 이상을 낼 수 있는 등록 GaN 충전기입니다. 카드의 가격은 products.json 기준 실측 참고가입니다.</p>
     <div class="pick-grid" id="cm-chargers">
 {charger_cards}
     </div>
     <p class="cm-warn">멀티포트 충전기는 동시 사용 시 포트별 출력이 나뉩니다. 노트북을 최대 속도로 충전해야 하면 '단일 포트 최대 출력'을 상품 페이지에서 확인하세요. 플러그(EU·US·KR) 옵션과 포함 케이블도 함께 확인하세요.</p>
 
     <h2 class="doc-h2" id="cable-rec-title" style="margin-top:22px;">5. 필요한 케이블</h2>
-    <p class="doc-sub" id="cm-cable-sub">필요 스펙: {esc(cab_cls['label'])}. 등록된 케이블 제품입니다.</p>
+    <p class="doc-sub" id="cm-cable-sub">필요 스펙: {esc(cab_cls['label'])}. 등록된 C-to-C 케이블 제품입니다.</p>
     <div class="pick-grid" id="cm-cables">
 {cable_cards}
     </div>
     <p class="table-note">케이블 카드의 가격·옵션은 알리 판매 페이지에서 확인하세요. 240W EPR 케이블은 60W·100W 충전에도 함께 쓸 수 있습니다.</p>
+  </section>
+
+  <section class="doc-card" aria-labelledby="extra-title">
+    <h2 class="doc-h2" id="extra-title">6. 함께 있으면 좋은 추가 장비 <small style="font-weight:600;color:#6b7280;font-size:12px;">(선택)</small></h2>
+    <p class="doc-sub">위 조합에 더해 무선충전 스탠드·노트북 보조배터리·차량용 충전기를 함께 추천합니다. 기기를 바꾸면 추천도 함께 바뀝니다.</p>
+
+    <h3 class="cm-block-title">Qi2 · MagSafe 무선충전 스탠드</h3>
+    <div class="cm-extra-grid" id="cm-extra-wireless">
+{extra_wireless}
+    </div>
+
+    <h3 class="cm-block-title">노트북용 고출력 보조배터리</h3>
+    <div class="cm-extra-grid" id="cm-extra-powerbank">
+{extra_powerbank}
+    </div>
+
+    <h3 class="cm-block-title">차량용 고출력 충전기</h3>
+    <div class="cm-extra-grid" id="cm-extra-carcharger">
+{extra_carcharger}
+    </div>
+    <p class="table-note">추가 장비는 선택 품목입니다. 무선충전 스탠드 중에는 충전 어댑터가 별도인 제품이 있고, 차량용 충전기는 표시가가 기본 100W 옵션 기준인 제품이 있으니 상품 페이지의 옵션을 확인하세요.</p>
+  </section>
+
+  <section class="doc-card" id="catalog" aria-labelledby="catalog-title">
+    <h2 class="doc-h2" id="catalog-title">7. 전체 충전 카탈로그 ({len(pool)}개)</h2>
+    <p class="doc-sub">GaN 충전기 {kind_counts.get('charger', 0)} · 케이블 {kind_counts.get('cable', 0)} · 무선충전 {kind_counts.get('wireless', 0)} · 보조배터리 {kind_counts.get('powerbank', 0)} · 차량용 {kind_counts.get('carcharger', 0)}개 제품의 실측가·평점·플러그/KC 정보입니다. 카드를 누르면 제품 상세(/p/번호/)로 이동합니다.</p>
+    <div class="cm-tabs" role="tablist" aria-label="충전 카테고리">
+      {catalog_tabs}
+    </div>
+    <div class="cm-filters" aria-label="카탈로그 필터">
+      <button type="button" class="cm-filter" data-filter="kr" aria-pressed="false">KR 플러그만</button>
+      <button type="button" class="cm-filter" data-filter="w100" aria-pressed="false">100W↑</button>
+      <span class="cm-count" id="cm-catalog-count" aria-live="polite">표시 {len(pool)}개</span>
+    </div>
+    <div class="cm-grid" id="cm-catalog">
+{catalog_cards}
+    </div>
+    <p class="table-note">멀티탭·도킹 스테이션(예: 오리코 케이블랩 65W GaN 여행용 멀티탭)은 충전기·케이블 추천에서 제외합니다. 'KR 플러그만' 필터는 실측으로 KR 플러그 옵션이 확인된 제품만 보여 주며, KC 인증번호가 확인된 제품은 KC 배지로 표시합니다.</p>
   </section>
 
   <section class="doc-card" aria-labelledby="faq-title">
@@ -1225,11 +1563,10 @@ def build_charger_match() -> None:
   'use strict';
   var DEVICES = {json.dumps(DEVICES, ensure_ascii=False)};
   var POOL = {json.dumps(pool, ensure_ascii=False)};
-  var HINTS = {json.dumps(CHARGER_HINTS, ensure_ascii=False)};
   var CLASSES = {json.dumps(STANDARD_CLASSES)};
   var PRICE_CHECKED = {json.dumps(PRICE_CHECKED)};
   var PAGE_URL = 'https://jikguguide.com/charger-match/';
-  var state = {{ ports: ['laptop65', 'phone', ''] }};
+  var state = {{ ports: ['laptop65', 'phone', ''], catKind: 'all', krOnly: false, w100: false }};
 
   var $ = function (s) {{ return document.querySelector(s); }};
   function esc(s) {{
@@ -1238,47 +1575,7 @@ def build_charger_match() -> None:
     }});
   }}
   function devById(id) {{ for (var i = 0; i < DEVICES.length; i++) if (DEVICES[i].id === id) return DEVICES[i]; return null; }}
-
-  function wattOf(p) {{
-    var m = String(p.name || '').match(/(\\d{{2,4}})\\s*W/);
-    if (m) return parseInt(m[1], 10);
-    var h = HINTS[p.n];
-    return h && h.watt ? h.watt : null;
-  }}
-  function portsOf(p) {{
-    var n = String(p.name || '');
-    var m = n.match(/(\\d+)\\s*포트/) || n.match(/(\\d+)\\s*in1/i);
-    if (m) return parseInt(m[1], 10);
-    var h = HINTS[p.n];
-    return h && h.ports ? h.ports : null;
-  }}
-  function classify(p) {{
-    var n = String(p.name || '');
-    var isCable = n.indexOf('케이블') !== -1 && n.indexOf('충전기') === -1;
-    if (isCable) {{
-      if (n.indexOf('충전 케이블') !== -1 || /\\d+\\s*W/.test(n)) return 'cable';
-      return null;
-    }}
-    if (!/충전기|충전 스테이션|GaN/.test(n)) return null;
-    if (/보조배터리|무선 충전기|차량용|멀티탭|도킹/.test(n)) return null;
-    return wattOf(p) !== null ? 'charger' : null;
-  }}
-  function poolFromProducts(data) {{
-    var list = (data && data.products) || [];
-    var out = [];
-    for (var i = 0; i < list.length; i++) {{
-      var p = list[i];
-      var kind = classify(p);
-      if (!kind) continue;
-      out.push({{
-        n: p.n, id: p.id, name: p.name, catLabel: p.catLabel || (p.cat || ''), sale: p.sale || '', krw: p.krw,
-        url: p.url || '', img: p.img || '', alt: p.alt || p.name, badge: p.badge || '',
-        rating: p.rating || 0, orders: p.orders || '', priceCheckedAt: p.priceCheckedAt || PRICE_CHECKED,
-        watt: wattOf(p), ports: portsOf(p), kind: kind
-      }});
-    }}
-    return out;
-  }}
+  function num(v) {{ var n = Number(v); return isNaN(n) ? 0 : n; }}
 
   function cableFor(w) {{
     if (w <= 60) return {{ label: '3A 케이블 (60W)', need: 60 }};
@@ -1289,22 +1586,39 @@ def build_charger_match() -> None:
     for (var i = 0; i < CLASSES.length; i++) if (CLASSES[i] >= total) return CLASSES[i];
     return CLASSES[CLASSES.length - 1];
   }}
+  function sortCost(a, b) {{ return (num(a.krw) || 1e12) - (num(b.krw) || 1e12); }}
+
   function recommend(pool, total, maxNeed) {{
     var chargers = pool.filter(function (p) {{ return p.kind === 'charger'; }});
     var cables = pool.filter(function (p) {{ return p.kind === 'cable'; }});
-    var ok = chargers.filter(function (p) {{ return p.watt >= total; }});
-    ok.sort(function (a, b) {{ return (a.watt - b.watt) || ((b.rating || 0) - (a.rating || 0)) || ((a.krw || 1e12) - (b.krw || 1e12)); }});
+    var ok = chargers.filter(function (p) {{ return num(p.watt) >= total; }});
+    ok.sort(function (a, b) {{ return (num(a.watt) - num(b.watt)) || (num(b.rating) - num(a.rating)) || sortCost(a, b); }});
     var picked = ok.slice(0, 4);
     if (picked.length < 4) {{
       var rest = chargers.filter(function (p) {{ return picked.indexOf(p) === -1; }});
-      rest.sort(function (a, b) {{ return (b.watt - a.watt) || ((b.rating || 0) - (a.rating || 0)); }});
+      rest.sort(function (a, b) {{ return (num(b.watt) - num(a.watt)) || (num(b.rating) - num(a.rating)); }});
       for (var i = 0; i < rest.length && picked.length < 4; i++) picked.push(rest[i]);
     }}
     var cabCls = cableFor(maxNeed);
-    var cabOk = cables.filter(function (p) {{ return p.watt && p.watt >= cabCls.need; }});
-    cabOk.sort(function (a, b) {{ return (a.watt - b.watt) || ((b.rating || 0) - (a.rating || 0)); }});
-    var cabUnknown = cables.filter(function (p) {{ return !p.watt; }});
-    return {{ chargers: picked, cables: cabOk.concat(cabUnknown), clsNeed: classFor(total), cabCls: cabCls }};
+    var cabOk = cables.filter(function (p) {{ return num(p.watt) && num(p.watt) >= cabCls.need; }});
+    cabOk.sort(function (a, b) {{ return (num(a.watt) - num(b.watt)) || (num(b.rating) - num(a.rating)) || sortCost(a, b); }});
+    var cabPick = cabOk.slice(0, 4);
+    var cabUnknown = cables.filter(function (p) {{ return !num(p.watt); }});
+    for (var j = 0; j < cabUnknown.length && cabPick.length < 4; j++) cabPick.push(cabUnknown[j]);
+
+    var wireless = pool.filter(function (p) {{ return p.kind === 'wireless'; }});
+    wireless.sort(function (a, b) {{ return (num(b.rating) - num(a.rating)) || sortCost(a, b); }});
+
+    var pb = pool.filter(function (p) {{ return p.kind === 'powerbank' && num(p.watt) >= maxNeed; }});
+    if (!pb.length) pb = pool.filter(function (p) {{ return p.kind === 'powerbank'; }});
+    pb.sort(function (a, b) {{ return (num(a.watt) - num(b.watt)) || (num(b.rating) - num(a.rating)) || sortCost(a, b); }});
+
+    var cc = pool.filter(function (p) {{ return p.kind === 'carcharger' && num(p.watt) >= maxNeed; }});
+    if (!cc.length) cc = pool.filter(function (p) {{ return p.kind === 'carcharger'; }});
+    cc.sort(function (a, b) {{ return (num(b.watt) - num(a.watt)) || (num(b.rating) - num(a.rating)) || sortCost(a, b); }});
+
+    return {{ chargers: picked, cables: cabPick, clsNeed: classFor(total), cabCls: cabCls,
+      wireless: wireless.slice(0, 3), powerbank: pb.slice(0, 3), carcharger: cc.slice(0, 3) }};
   }}
 
   function cardHtml(p, note) {{
@@ -1313,7 +1627,7 @@ def build_charger_match() -> None:
     var usd = (p.sale && String(p.sale).charAt(0) === '$') ? '<span class="pick-usd">' + esc(p.sale) + '</span>' : '';
     return '<article class="pick-card reveal is-visible" data-item-id="' + esc(p.id) + '" data-item-name="' + esc(p.name) +
       '" data-item-category="' + esc(p.catLabel) + '" data-item-list-name="charger_match" data-placement="charger_match">' +
-      '<a class="pick-img" href="../p/' + p.n + '/"><im' + 'g src="' + esc(img) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async"></a>' +
+      '<a class="pick-img" href="../p/' + p.n + '/"><im' + 'g src="' + esc(img) + '" alt="' + esc(p.alt) + '" width="400" height="400" loading="lazy" decoding="async"></a>' +
       '<div class="pick-body">' +
       '<span class="pick-no">#' + esc(p.id) + ' · ' + esc(p.catLabel) + '</span>' +
       '<a class="pick-name" href="../p/' + p.n + '/">' + esc(p.name) + '</a>' +
@@ -1324,6 +1638,32 @@ def build_charger_match() -> None:
       '<a class="buy" href="' + esc(p.url) + '" target="_blank" rel="nofollow sponsored noopener" data-placement="charger_match_cta">알리 현재가 확인</a>' +
       '<a href="../p/' + p.n + '/">상세</a>' +
       '</div></div></article>';
+  }}
+
+  function miniHtml(p, note) {{
+    var img = p.img ? ('../' + p.img.replace('assets/products/', 'assets/products/t/').replace(/\\.jpg$/, '.webp')) : '../assets/logo.png';
+    var price = p.krw ? ('약 ' + Number(p.krw).toLocaleString('ko-KR') + '원') : esc(p.sale || '가격 확인');
+    return '<article class="cm-mini" data-item-id="' + esc(p.id) + '" data-item-name="' + esc(p.name) +
+      '" data-item-category="' + esc(p.catLabel) + '" data-item-list-name="charger_match_extra" data-placement="charger_match_extra">' +
+      '<a class="cm-mini-img" href="../p/' + p.n + '/"><im' + 'g src="' + esc(img) + '" alt="' + esc(p.alt) + '" width="400" height="400" loading="lazy" decoding="async"></a>' +
+      '<div class="cm-mini-body">' +
+      '<a class="cm-mini-name" href="../p/' + p.n + '/">' + esc(p.name) + '</a>' +
+      '<p class="cm-mini-note">' + esc(note) + '</p>' +
+      '<p class="cm-mini-price">' + price + '</p>' +
+      '<div class="cm-mini-cta">' +
+      '<a class="buy" href="' + esc(p.url) + '" target="_blank" rel="nofollow sponsored noopener" data-placement="charger_match_extra_cta">알리 현재가 확인</a>' +
+      '<a href="../p/' + p.n + '/">상세</a>' +
+      '</div></div></article>';
+  }}
+
+  function extraNote(kind, p, maxNeed) {{
+    var w = num(p.watt);
+    var b = p.blurb || '';
+    if (kind === 'powerbank' || kind === 'carcharger') {{
+      var tail = (w >= maxNeed) ? ('최대 필요 ' + maxNeed + 'W 충족') : ('최대 필요 ' + maxNeed + 'W보다 낮음');
+      b = b ? (b + ' · ' + tail) : tail;
+    }}
+    return b;
   }}
 
   var calcUseSent = 0;
@@ -1358,6 +1698,7 @@ def build_charger_match() -> None:
     var portTable = $('#cm-port-table'), chargersBox = $('#cm-chargers'), cablesBox = $('#cm-cables');
     var recSub = $('#cm-rec-sub'), cabSub = $('#cm-cable-sub');
     var specBox = $('#cm-spec');
+    var wBox = $('#cm-extra-wireless'), pbBox = $('#cm-extra-powerbank'), ccBox = $('#cm-extra-carcharger');
 
     if (!devs.length) {{
       if (badge) badge.textContent = '기기를 선택하세요';
@@ -1374,6 +1715,9 @@ def build_charger_match() -> None:
       if (cablesBox) cablesBox.innerHTML = '';
       if (recSub) recSub.textContent = '기기를 선택하면 조건에 맞는 충전기를 보여 줍니다.';
       if (cabSub) cabSub.textContent = '기기를 선택하면 필요한 케이블을 보여 줍니다.';
+      if (wBox) wBox.innerHTML = '';
+      if (pbBox) pbBox.innerHTML = '';
+      if (ccBox) ccBox.innerHTML = '';
       if (specBox) specBox.querySelectorAll('[data-cable]').forEach(function (x) {{ x.classList.remove('on'); }});
       return;
     }}
@@ -1417,7 +1761,9 @@ def build_charger_match() -> None:
       chargersBox.innerHTML = rec.chargers.map(function (p) {{
         var bits = ['총출력 ' + p.watt + 'W'];
         if (p.ports) bits.push(p.ports + '포트');
-        bits.push(p.watt >= total ? ('필요 합산 ' + total + 'W 충족') : ('필요 합산 ' + total + 'W에 부족'));
+        bits.push(num(p.watt) >= total ? ('필요 합산 ' + total + 'W 충족') : ('필요 합산 ' + total + 'W에 부족'));
+        if (p.kr) bits.push('KR 플러그');
+        else if (p.plug) bits.push(p.plug + ' 플러그(어댑터 확인)');
         if (maxNeed > 100) bits.push('PD 3.1 규격 확인');
         return cardHtml(p, bits.join(' · '));
       }}).join('');
@@ -1428,11 +1774,35 @@ def build_charger_match() -> None:
         return cardHtml(p, note);
       }}).join('');
     }}
-    if (recSub) recSub.textContent = '필요 합산 ' + total + 'W 이상을 낼 수 있는 등록 충전기입니다. 카드의 가격은 products.json 기준 실측 참고가입니다.';
-    if (cabSub) cabSub.textContent = '필요 스펙: ' + cabCls.label + '. 등록된 케이블 제품입니다.';
+    if (wBox) wBox.innerHTML = rec.wireless.map(function (p) {{ return miniHtml(p, extraNote('wireless', p, maxNeed)); }}).join('');
+    if (pbBox) pbBox.innerHTML = rec.powerbank.map(function (p) {{ return miniHtml(p, extraNote('powerbank', p, maxNeed)); }}).join('');
+    if (ccBox) ccBox.innerHTML = rec.carcharger.map(function (p) {{ return miniHtml(p, extraNote('carcharger', p, maxNeed)); }}).join('');
+
+    if (recSub) recSub.textContent = '필요 합산 ' + total + 'W 이상을 낼 수 있는 등록 GaN 충전기입니다. 카드의 가격은 products.json 기준 실측 참고가입니다.';
+    if (cabSub) cabSub.textContent = '필요 스펙: ' + cabCls.label + '. 등록된 C-to-C 케이블 제품입니다.';
 
     syncUrl();
     if (doTrack) trackCalcUse(total, maxNeed, devs.length);
+  }}
+
+  function applyCatalog() {{
+    var cards = document.querySelectorAll('#cm-catalog .cm-item');
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++) {{
+      var c = cards[i];
+      var ok = true;
+      if (state.catKind !== 'all' && c.getAttribute('data-kind') !== state.catKind) ok = false;
+      if (state.krOnly && c.getAttribute('data-kr') !== '1') ok = false;
+      if (state.w100 && !(Number(c.getAttribute('data-watt')) >= 100)) ok = false;
+      if (ok) {{
+        if (c.hasAttribute('hidden')) c.removeAttribute('hidden');
+        shown++;
+      }} else if (!c.hasAttribute('hidden')) {{
+        c.setAttribute('hidden', '');
+      }}
+    }}
+    var cnt = document.getElementById('cm-catalog-count');
+    if (cnt) cnt.textContent = '표시 ' + shown + '개';
   }}
 
   function syncUrl() {{
@@ -1463,7 +1833,7 @@ def build_charger_match() -> None:
   }}
   function shareUrl() {{ return location.origin + location.pathname + (location.search || ''); }}
   function trackShare(method, extra) {{
-    var d = {{ type: 'tool', id: 'charger-match', title: 'USB-C PD 충전기·케이블 조합기', url: shareUrl() }};
+    var d = {{ type: 'tool', id: 'charger-match', title: '충전기·케이블 W수 조합기', url: shareUrl() }};
     var ex = {{ placement: 'charger_match_result', result_type: 'charger_match' }};
     if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) ex[k] = extra[k];
     if (window.JGShare && JGShare.track) return JGShare.track(method, d, ex);
@@ -1471,7 +1841,7 @@ def build_charger_match() -> None:
   }}
   function buildText() {{
     var devs = currentDevs();
-    var lines = ['[직구가이드 USB-C PD 충전기·케이블 조합기]'];
+    var lines = ['[직구가이드 충전기·케이블 W수 조합기]'];
     if (!devs.length) {{ lines.push('기기를 선택하면 필요한 충전기 W와 케이블 스펙을 계산해 줍니다.'); }}
     else {{
       var total = 0, maxNeed = 0;
@@ -1511,6 +1881,30 @@ def build_charger_match() -> None:
     }});
   }}
 
+  document.querySelectorAll('.cm-tab').forEach(function (b) {{
+    b.addEventListener('click', function () {{
+      state.catKind = b.getAttribute('data-kind') || 'all';
+      document.querySelectorAll('.cm-tab').forEach(function (x) {{
+        var on = x === b;
+        x.classList.toggle('is-active', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      }});
+      applyCatalog();
+      if (window.JGTrack) JGTrack.send('filter_use', {{ filter_type: 'charger_catalog', filter_value: state.catKind, placement: 'charger_catalog' }});
+    }});
+  }});
+  document.querySelectorAll('.cm-filter').forEach(function (b) {{
+    b.addEventListener('click', function () {{
+      var f = b.getAttribute('data-filter');
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (f === 'kr') state.krOnly = on;
+      if (f === 'w100') state.w100 = on;
+      applyCatalog();
+      if (window.JGTrack) JGTrack.send('filter_use', {{ filter_type: 'charger_catalog', filter_value: f + ':' + (on ? 'on' : 'off'), placement: 'charger_catalog' }});
+    }});
+  }});
+
   var btnResult = document.getElementById('btn-copy-result');
   if (btnResult) btnResult.addEventListener('click', function () {{
     if (!currentDevs().length) {{ showToast('기기를 먼저 하나 이상 선택해 주세요.'); return; }}
@@ -1529,21 +1923,10 @@ def build_charger_match() -> None:
     }});
   }});
 
-  function refreshProducts() {{
-    if (!window.fetch) return;
-    fetch('../data/products.json', {{ cache: 'no-store' }})
-      .then(function (r) {{ return r.json(); }})
-      .then(function (d) {{
-        var next = poolFromProducts(d);
-        if (next.length) {{ POOL = next; render(false); }}
-      }})
-      .catch(function () {{}});
-  }}
-
   readUrl();
   syncSelects();
   render(false);
-  refreshProducts();
+  applyCatalog();
 }})();
 </script>
 </body>
@@ -1552,7 +1935,6 @@ def build_charger_match() -> None:
     out = ROOT / "charger-match" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(body, encoding="utf-8")
-
 
 def main() -> None:
     build_salecalendar()

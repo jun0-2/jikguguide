@@ -529,6 +529,7 @@ NOTE_CLASS = {
     "delay": "wbadge--delay",
     "review-agg": "wbadge--agg",
     "cert": "wbadge--delay",
+    "option": "wbadge--barebone",   # 옵션가·구성 확인 (2026-12-25 신규)
 }
 
 

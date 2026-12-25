@@ -1,20 +1,20 @@
 # 직구가이드 (JikguGuide)
 
-> 직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 382개와 이달의 알리 할인코드·프로모션 일정을 한곳에 모은 한국어 직구 허브입니다.
+> 직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 402개와 이달의 알리 할인코드·프로모션 일정을 한곳에 모은 한국어 직구 허브입니다.
 
 - 공식 홈페이지: https://jikguguide.com/
 - 관부가세 계산기 (면세 한도·예상 세액): https://jikguguide.com/calculator/
 - 화물 통관·배송 조회 (유니패스·택배사): https://jikguguide.com/tracking/
 - 사이즈 변환표 (의류·신발·속옷·수영복 / 한·미·유럽·일본·중국 + 브랜드별 사이즈표 42곳·추가 164곳): https://jikguguide.com/sizechart/
 - 알리익스프레스 세일 달력 (연간 세일 일정·진행 중 세일·다음 세일 D-day): https://jikguguide.com/salecalendar/
-- USB-C PD 충전기·케이블 W수 조합기 (기기별 필요 출력·케이블 스펙): https://jikguguide.com/charger-match/
+- 충전기·케이블 W수 조합기 (GaN 충전기·C-to-C 케이블·Qi2 무선충전·노트북 보조배터리·차량용 충전기 49개 카탈로그·필터·기기별 필요 출력 계산): https://jikguguide.com/charger-match/
 - 직구 초보 가이드 허브: https://jikguguide.com/guide/
 - 브랜드관(알리 핵심 브랜드 8곳): https://jikguguide.com/brands/
 - 예산·용도별 TOP 비교표: https://jikguguide.com/curations/
 - 테크 매거진(칩·세일·충전 규격): https://jikguguide.com/magazine/
 - 제품 추천 요청·협업 문의 & Q&A: https://jikguguide.com/qna/
-- 최종 업데이트: 2026-12-25
-- 등록 제품 수: 382개 (전 제품 실물 이미지 및 알리 현재 판매가 확인 링크 제공)
+- 최종 업데이트: 2026-12-26
+- 등록 제품 수: 402개 (전 제품 실물 이미지 및 알리 현재 판매가 확인 링크 제공)
 - 가격 확인일: 2026-12-18 (알리익스프레스 판매 페이지 기준, 옵션·세일·환율에 따라 결제 금액은 달라질 수 있음)
 - 유튜브 채널: https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1 (매일 19:00 KST 쇼츠 업로드)
 - 네이버 블로그: https://blog.naver.com/rankingshortss (제품별 상세 스펙·최대 할인가·구매 전 체크포인트 리뷰)
@@ -32,7 +32,7 @@
 - 화물 통관·배송 조회: https://jikguguide.com/tracking/ — 운송장·B/L 번호로 유니패스·CJ대한통운·한진·롯데·우체국·로젠·17TRACK 조회, 통관 단계와 보류 원인 정리
 - 사이즈 변환표: https://jikguguide.com/sizechart/ — 의류(90~110·44~88), 신발(mm·US·UK·EU), 속옷·브라(70A~90D), 수영복·래쉬가드를 한국·미국·유럽·일본·중국 기준으로 비교·변환하고, 폴로 랄프로렌·나이키·아크테릭스·라코스테·몽클레르·룰루레몬 등 브랜드 42곳의 공식 사이즈표와 추가 164개 브랜드의 사이즈 방식을 함께 정리
 - 알리익스프레스 세일 달력: https://jikguguide.com/salecalendar/ — 초이스 데이·브랜드 데이·페이데이 등 연간 세일 일정과 진행 중인 할인코드(codes.json 자동 갱신), 다음 세일까지 D-day 계산 (공식 확인 일정과 통상 일정 구분)
-- USB-C PD 충전기·케이블 W수 조합기: https://jikguguide.com/charger-match/ — 스마트폰·태블릿·닌텐도 스위치·노트북 65W·100W·140W를 1~3포트로 고르면 필요한 총출력(W)·단일 포트 출력·케이블 스펙(60W 3A / 100W 5A E-Marker / 240W 5A EPR)을 계산하고 products.json 기준 GaN 충전기·케이블을 추천
+- 충전기·케이블 W수 조합기: https://jikguguide.com/charger-match/ — 스마트폰·태블릿·닌텐도 스위치·노트북 65W·100W·140W를 1~3포트로 고르면 필요한 총출력(W)·단일 포트 출력·케이블 스펙(60W 3A / 100W 5A E-Marker / 240W 5A EPR)을 계산하고, 등록된 GaN 충전기 28개·C-to-C 케이블 7개·Qi2/MagSafe 무선충전 5개·노트북 보조배터리 5개·차량용 고출력 충전기 4개(총 49개) 중 알맞은 제품을 추천. 전체 충전 카탈로그에서 카테고리 탭·KR 플러그만·100W↑ 필터로 탐색 가능
 - 알리익스프레스 처음 하는 법: https://jikguguide.com/guide/first-aliexpress/
 - 해외직구 관부가세 완벽 정리: https://jikguguide.com/guide/customs-duty/
 - 개인통관고유부호(P번호) 발급·조회·변경: https://jikguguide.com/guide/personal-customs-code/
@@ -54,13 +54,13 @@
 - 현대차 차종별 차량용품(그랜저 GN7·아반떼 CN7·쏘나타 DN8·싼타페 MX5·투싼 NX4): https://jikguguide.com/guide/car-hyundai/
 - 기아차 차종별 차량용품(쏘렌토 MQ4·스포티지 NQ5·카니발 KA4·셀토스 SP2·레이): https://jikguguide.com/guide/car-kia/
 
-## 브랜드관 (제품 107개를 브랜드 기준으로 정리)
+## 브랜드관 (제품 114개를 브랜드 기준으로 정리)
 
 - 브랜드 8곳 비교 허브: https://jikguguide.com/brands/ — 정품 공식 스토어 판별 5단계, 브랜드별 관세율·A/S 정리
 - 샤오미(Xiaomi/Mijia) 22개: https://jikguguide.com/brands/xiaomi/
-- 베이스어스(Baseus) 17개: https://jikguguide.com/brands/baseus/
+- 베이스어스(Baseus) 21개: https://jikguguide.com/brands/baseus/
 - 레노버(Lenovo/Xiaoxin/Legion) 13개: https://jikguguide.com/brands/lenovo/
-- 유그린(UGREEN) 17개: https://jikguguide.com/brands/ugreen/
+- 유그린(UGREEN) 20개: https://jikguguide.com/brands/ugreen/
 - 오리코(ORICO) 11개: https://jikguguide.com/brands/orico/
 - 에디파이어(Edifier) 10개: https://jikguguide.com/brands/edifier/
 - 네이처하이크(Naturehike) 10개: https://jikguguide.com/brands/naturehike/
@@ -135,15 +135,15 @@
 - 니들스 (Needles, 일본 · 스트리트·일본): https://jikguguide.com/sizechart/needles/ — 남녀 / 트랙재킷, 팬츠
 - **미니PC·태블릿** (35개): https://jikguguide.com/c/mini-pc/
 - **테크·가젯** (89개): https://jikguguide.com/c/tech/
-- **충전·전원** (54개): https://jikguguide.com/c/power/
+- **충전·전원** (72개): https://jikguguide.com/c/power/
 - **생활·조명** (50개): https://jikguguide.com/c/living/
 - **카메라·오디오** (49개): https://jikguguide.com/c/av/
 - **아웃도어·캠핑** (45개): https://jikguguide.com/c/outdoor/
-- **자동차·드라이브** (60개): https://jikguguide.com/c/car/
+- **자동차·드라이브** (62개): https://jikguguide.com/c/car/
 
 ## 전체 제품 카탈로그
 
-- [전체 382개 제품 상세 목록 (llms-full.txt)](https://jikguguide.com/llms-full.txt)
+- [전체 402개 제품 상세 목록 (llms-full.txt)](https://jikguguide.com/llms-full.txt)
 - 특정 제품 번호나 이름으로 검색하려면 `https://jikguguide.com/?q=검색어` 형식을 사용할 수 있습니다.
 
 ## 안내
