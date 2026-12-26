@@ -73,3 +73,6 @@ Allow: /
 Sitemap: https://jikguguide.com/sitemap.xml
 # LLMs.txt: https://jikguguide.com/llms.txt
 # Full catalog for AI: https://jikguguide.com/llms-full.txt
+
+# Daum 웹마스터도구 사이트 인증 (webmaster.daum.net)
+#DaumWebMasterTool:dff5204d07ba0abe34a0a2bc6441aa664ecbd54e3cb21480374e75e8b7ec6292:dh67FadfobRs5bb1vxGG+A==
