@@ -3,7 +3,7 @@
 
     python3 tools/build_guide_temu_section.py
 
-- 단일 소스: data/temu_matches.json(테무 매칭 35종) + data/products.json(알리 실측가·제품명)
+- 단일 소스: data/temu_matches.json(테무 매칭 60종) + data/products.json(알리 실측가·제품명)
 - 가이드 HTML 의 `<!-- TEMU-LIST:START -->` ~ `<!-- TEMU-LIST:END -->` 사이만 다시 쓴다(멱등).
 - 모든 카드는 /p/{id}/ 내부 링크 — 테무 제휴 링크를 이 페이지에 직접 노출하지 않는다.
 - 구성: ① 동일품(exact) 카드 강조  ② 대표 강조 4종(#392·#279·#387·#322) 카드  ③ 나머지 한 줄 목록.

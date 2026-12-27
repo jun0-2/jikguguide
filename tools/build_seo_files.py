@@ -97,7 +97,7 @@ def main() -> None:
             "- 알리익스프레스 세일 달력: https://jikguguide.com/salecalendar/ — 초이스 데이·브랜드 데이·페이데이 등 연간 세일 일정과 진행 중인 할인코드(codes.json 자동 갱신), 다음 세일까지 D-day 계산 (공식 확인 일정과 통상 일정 구분)",
             "- 충전기·케이블 W수 조합기: https://jikguguide.com/charger-match/ — 스마트폰·태블릿·닌텐도 스위치·노트북 65W·100W·140W를 1~3포트로 고르면 필요한 총출력(W)·단일 포트 출력·케이블 스펙(60W 3A / 100W 5A E-Marker / 240W 5A EPR)을 계산하고, 등록된 GaN 충전기 28개·C-to-C 케이블 7개·Qi2/MagSafe 무선충전 5개·노트북 보조배터리 5개·차량용 고출력 충전기 4개(총 49개) 중 알맞은 제품을 추천. 전체 충전 카탈로그에서 카테고리 탭·KR 플러그만·100W↑ 필터로 탐색 가능",
             "- 알리익스프레스 처음 하는 법: https://jikguguide.com/guide/first-aliexpress/",
-            "- 테무 첫구매 할인·신규회원 쿠폰코드(추천 코드 acd847434·앱 설치 후 1시간 이내 입력·30% 할인·150,000원 쿠폰 묶음·무료배송 13,000원·알리 vs 테무 비교 35종): https://jikguguide.com/guide/temu-first-buy/",
+            "- 테무 첫구매 할인·신규회원 쿠폰코드(추천 코드 acd847434·앱 설치 후 1시간 이내 입력·30% 할인·150,000원 쿠폰 묶음·무료배송 13,000원·알리 vs 테무 비교 60종): https://jikguguide.com/guide/temu-first-buy/",
             "- 해외직구 관부가세 완벽 정리: https://jikguguide.com/guide/customs-duty/",
             "- 개인통관고유부호(P번호) 발급·조회·변경: https://jikguguide.com/guide/personal-customs-code/",
             "- 2027년 개인통관고유부호 갱신(유효기간 1년·생일 기준·만료 전후 30일·전자상거래 통관포털): https://jikguguide.com/guide/customs-code-2027/",
