@@ -481,6 +481,13 @@ def run(verbose: bool = True) -> dict[str, int]:
                 print("CHANGED:", path)
             path.write_text(text, encoding="utf-8")
             stats["files"] += 1
+    # 10) 전 페이지 styles.css·app.js·share.js ?v= 해시를 현재 값으로 통일
+    #     (build_tools·build_privacy 등이 템플릿에서 페이지를 다시 쓸 때 ?v= 가 빠지는 회귀를 막는다)
+    try:
+        import build_content
+        stats["css_version"] = build_content.apply_css_version()
+    except Exception as e:  # 해시 보정이 실패해도 나머지 정리는 마친다
+        print(f"finalize: css version step skipped ({e})")
     if verbose:
         show = {k: 0 for k in ("files", "counts", "wording", "adsense", "rss", "share", "privacy",
                                "logo_alt", "social", "icons", "robots", "og")}
