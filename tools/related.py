@@ -46,6 +46,12 @@ PAGES: dict[str, dict] = {
         "stem": "cover-guide-first-aliexpress",
         "alt": "스마트폰과 쇼핑백·택배 상자·신분증 일러스트 — 알리익스프레스 첫 직구 안내",
     },
+    "/guide/temu-first-buy/": {
+        "tag": "가이드 · 입문", "title": "테무 첫구매 할인·추천 코드",
+        "desc": "acd847434·앱 설치 혜택·알리 vs 테무 비교 10선",
+        "stem": "cover-guide-temu-first-buy",
+        "alt": "테무 첫구매 할인 추천 코드 acd847434와 30% 할인·150,000원 쿠폰 묶음 일러스트 — 테무 신규 앱 첫 구매 가이드",
+    },
     "/guide/customs-duty/": {
         "tag": "가이드 · 세금·통관", "title": "관부가세 완벽 정리",
         "desc": "$150 면세 한도, 목록통관 vs 일반통관, 합산과세",
@@ -310,7 +316,7 @@ PAGES: dict[str, dict] = {
     },
     # ---- 허브 ----
     "/guide/": {
-        "tag": "허브 · 가이드", "title": "직구 초보 가이드 21편",
+        "tag": "허브 · 가이드", "title": "직구 초보 가이드 22편",
         "desc": "가입부터 통관·결제·차량용품까지 순서대로",
         "stem": "cover-guide-first-aliexpress",
         "alt": "스마트폰과 택배 상자 일러스트 — 직구 초보 가이드 모음",
@@ -352,11 +358,12 @@ def img_paths(entry: dict, prefix: str) -> tuple[str, str]:
 # ---------------------------------------------------------------------------
 RELATED: dict[str, list[str]] = {
     # guides
-    "/guide/first-aliexpress/": ["/guide/personal-customs-code/", "/guide/customs-duty/", "/guide/mini-pc-tech-checklist/", "/sizechart/"],
+    "/guide/first-aliexpress/": ["/guide/personal-customs-code/", "/guide/customs-duty/", "/guide/mini-pc-tech-checklist/", "/guide/temu-first-buy/"],
     "/guide/customs-duty/": ["/calculator/", "/guide/hapsan-tax/", "/guide/customs-refund/", "/tracking/"],
     "/guide/hapsan-tax/": ["/calculator/", "/guide/customs-duty/", "/guide/customs-hold-solution/", "/guide/customs-refund/"],
     "/guide/personal-customs-code/": ["/guide/customs-code-2027/", "/guide/customs-duty/", "/guide/first-aliexpress/", "/tracking/"],
     "/guide/customs-code-2027/": ["/guide/personal-customs-code/", "/guide/customs-hold-solution/", "/guide/customs-duty/", "/tracking/"],
+    "/guide/temu-first-buy/": ["/guide/first-aliexpress/", "/guide/coupon-refund-tips/", "/guide/customs-code-2027/", "/calculator/"],
     "/guide/customs-refund/": ["/guide/customs-duty/", "/guide/coupon-refund-tips/", "/calculator/", "/tracking/"],
     "/guide/mini-pc-tech-checklist/": ["/guide/electronics-import/", "/guide/mini-pc-windows-check/", "/magazine/mini-pc-n100-n150-ryzen/", "/curations/budget-mini-pc/"],
     "/guide/electronics-import/": ["/guide/mini-pc-tech-checklist/", "/guide/customs-duty/", "/magazine/gan-charger-pd31-guide/", "/charger-match/"],
@@ -584,6 +591,12 @@ GUIDE_INLINE: dict[str, list[dict]] = {
          "alt": "다섯 단계 표시가 점선 길을 따라 쇼핑카트와 택배로 이어지는 일러스트 — 알리 첫 주문 순서",
          "caption": "가입·P번호·결제·배송 추적까지, 처음 한 번만 이 순서를 지키면 됩니다."},
         {"before": "END", "products": [46, 224, 90], "heading": "첫 주문에 많이 사는 제품 — 미니PC·충전기·스마트밴드"},
+    ],
+    "temu-first-buy": [
+        {"before": "2. 초보자가", "stem": "inline-guide-temu-first-buy-2",
+         "alt": "앱 설치 — 설치 후 1시간 이내 코드 입력 — 13,000원 이상 첫 주문 순서를 보여 주는 타임라인 도해 — 테무 신규 앱 첫 구매 가이드",
+         "caption": "코드는 앱을 처음 설치한 뒤 1시간 이내에 입력해야 합니다(테무 공식 FAQ 기준). 조건·혜택은 앱 내 표시 기준입니다."},
+        {"before": "END", "products": [392, 279, 387, 322], "heading": "이 글에서 비교한 테무 매칭 대표 4종 — 상세 페이지에서 알리·테무 가격 나란히 보기"},
     ],
     "customs-duty": [
         {"before": "4. 품목별", "stem": "inline-guide-customs-duty-2",

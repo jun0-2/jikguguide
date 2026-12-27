@@ -585,6 +585,8 @@
         var cpParams = JGTrack.itemAt(cp);
         cpParams.coupon_code = code;
         cpParams.placement = cp.getAttribute('data-placement') || cpParams.placement || 'coupon_box';
+        var cpPlatform = cp.getAttribute('data-platform');
+        if (cpPlatform) cpParams.platform = cpPlatform;
         JGTrack.send('coupon_copy', cpParams);
         return;
       }
