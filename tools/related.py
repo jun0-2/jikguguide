@@ -48,7 +48,7 @@ PAGES: dict[str, dict] = {
     },
     "/guide/temu-first-buy/": {
         "tag": "가이드 · 입문", "title": "테무 첫구매 할인·추천 코드",
-        "desc": "acd847434·앱 설치 혜택·알리 vs 테무 비교 10선",
+        "desc": "acd847434·앱 설치 혜택·알리 vs 테무 비교 35종",
         "stem": "cover-guide-temu-first-buy",
         "alt": "테무 첫구매 할인 추천 코드 acd847434와 30% 할인·150,000원 쿠폰 묶음 일러스트 — 테무 신규 앱 첫 구매 가이드",
     },

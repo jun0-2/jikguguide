@@ -3076,6 +3076,8 @@ html:has(body.home-v2) { scroll-padding-top: 0; }
 .tf-fimg { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); background: #fff; }
 .tf-fbody { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
 .tf-badge { display: inline-flex; padding: 2px 7px; border-radius: 6px; background: #fff1e3; border: 1px solid #fbd9b5; color: #b45309; font-size: 10.5px; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+.tf-badge--exact { background: #f27405; border-color: #f27405; color: #fff; }
+.tf-fcard--exact { border-color: #fbd9b5; background: linear-gradient(180deg, #fff8f1 0%, #fff 62%); box-shadow: 0 8px 20px -18px rgba(242, 116, 5, .55); }
 .tf-fname { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 .tf-fmeta { font-size: 11px; font-weight: 600; color: var(--muted-2); }
 .tf-prow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; }
