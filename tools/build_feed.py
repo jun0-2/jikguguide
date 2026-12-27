@@ -24,6 +24,7 @@ GUIDES = [
     ("guide/first-aliexpress/", "알리익스프레스 처음 하는 법 — 가입부터 첫 주문까지", "guide"),
     ("guide/customs-duty/", "해외직구 관부가세 완벽 정리 — 면세 한도와 계산법", "guide"),
     ("guide/personal-customs-code/", "개인통관고유부호(P번호) 발급·조회·변경", "guide"),
+    ("guide/customs-code-2027/", "2027년 개인통관고유부호 갱신 — 생일이 첫 만료일, 만료 전후 30일(총 60일) 안에 갱신", "guide"),
     ("guide/mini-pc-tech-checklist/", "미니PC·태블릿·전자기기 직구 체크리스트", "guide"),
     ("guide/coupon-refund-tips/", "알리 할인코드 중복 적용 · 무료반환·분쟁 환불", "guide"),
     ("guide/hapsan-tax/", "해외직구 합산과세 기준 — 예시 6개로 정리", "guide"),

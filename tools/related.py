@@ -64,6 +64,12 @@ PAGES: dict[str, dict] = {
         "stem": "cover-guide-personal-customs-code",
         "alt": "여권·신분증·바코드 휴대폰과 통관 도장 일러스트 — 개인통관고유부호 발급 안내",
     },
+    "/guide/customs-code-2027/": {
+        "tag": "가이드 · 세금·통관", "title": "2027 개인통관고유부호 갱신",
+        "desc": "생일이 첫 만료일, 전후 30일(총 60일) 안에 갱신",
+        "stem": "cover-guide-customs-code-2027",
+        "alt": "2027년 달력의 생일 표시와 개인통관고유부호 카드 일러스트 — 2027년 개인통관고유부호 갱신 안내",
+    },
     "/guide/customs-refund/": {
         "tag": "가이드 · 세금·통관", "title": "관세환급 방법",
         "desc": "반품하면 6개월 안에, 200만원 이하 간이 신청",
@@ -304,7 +310,7 @@ PAGES: dict[str, dict] = {
     },
     # ---- 허브 ----
     "/guide/": {
-        "tag": "허브 · 가이드", "title": "직구 초보 가이드 20편",
+        "tag": "허브 · 가이드", "title": "직구 초보 가이드 21편",
         "desc": "가입부터 통관·결제·차량용품까지 순서대로",
         "stem": "cover-guide-first-aliexpress",
         "alt": "스마트폰과 택배 상자 일러스트 — 직구 초보 가이드 모음",
@@ -349,7 +355,8 @@ RELATED: dict[str, list[str]] = {
     "/guide/first-aliexpress/": ["/guide/personal-customs-code/", "/guide/customs-duty/", "/guide/mini-pc-tech-checklist/", "/sizechart/"],
     "/guide/customs-duty/": ["/calculator/", "/guide/hapsan-tax/", "/guide/customs-refund/", "/tracking/"],
     "/guide/hapsan-tax/": ["/calculator/", "/guide/customs-duty/", "/guide/customs-hold-solution/", "/guide/customs-refund/"],
-    "/guide/personal-customs-code/": ["/guide/customs-duty/", "/guide/first-aliexpress/", "/guide/customs-hold-solution/", "/tracking/"],
+    "/guide/personal-customs-code/": ["/guide/customs-code-2027/", "/guide/customs-duty/", "/guide/first-aliexpress/", "/tracking/"],
+    "/guide/customs-code-2027/": ["/guide/personal-customs-code/", "/guide/customs-hold-solution/", "/guide/customs-duty/", "/tracking/"],
     "/guide/customs-refund/": ["/guide/customs-duty/", "/guide/coupon-refund-tips/", "/calculator/", "/tracking/"],
     "/guide/mini-pc-tech-checklist/": ["/guide/electronics-import/", "/guide/mini-pc-windows-check/", "/magazine/mini-pc-n100-n150-ryzen/", "/curations/budget-mini-pc/"],
     "/guide/electronics-import/": ["/guide/mini-pc-tech-checklist/", "/guide/customs-duty/", "/magazine/gan-charger-pd31-guide/", "/charger-match/"],
@@ -595,6 +602,12 @@ GUIDE_INLINE: dict[str, list[dict]] = {
          "alt": "휴대폰 QR코드와 신분증·통관 도장 일러스트 — 개인통관고유부호 발급·조회",
          "caption": "유니패스에서 1분이면 발급되고, 잊어버렸을 때도 같은 화면에서 조회할 수 있습니다."},
         {"before": "END", "products": [46, 224], "heading": "P번호 입력 후 많이 사는 제품"},
+    ],
+    "customs-code-2027": [
+        {"before": "2. 대상별", "stem": "inline-guide-customs-code-2027-2",
+         "alt": "2026년 이전 발급 — 2027년 생일 만료 — 만료 전후 30일 갱신 — 1년 연장 순서를 보여 주는 타임라인 도해 — 2027년 개인통관고유부호 갱신",
+         "caption": "만료일을 가운데 두고 앞뒤 30일, 총 60일이 갱신 신청 기간입니다. 놓치면 만료 30일이 지난 뒤 해지될 수 있습니다."},
+        {"before": "END", "products": [46, 224, 262], "heading": "P번호 갱신 후 다시 주문이 몰리는 제품 — 미니PC·충전기"},
     ],
     "customs-refund": [
         {"before": "4. 얼마가 돌아오나", "stem": "inline-guide-customs-refund-2",
