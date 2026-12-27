@@ -4,7 +4,8 @@
 모든 페이지 빌더는 상품명·상품번호·가격·카테고리·이미지·알리 링크·총 제품 수를
 여기서만 읽는다. 새 제품·가격을 코드에 직접 쓰지 않는다.
 
-    data/products.json         제품 311개 (tools/build_products.py 생성) — 유일한 제품 원본
+    data/products.json         제품 402개 (tools/build_products.py 생성) — 유일한 제품 원본
+    data/temu_matches.json     알리 제품 id → 테무 매칭 상품(가격·제휴링크·평점·매칭 유형)
     data/site_meta.json        가격 확인일·제휴 고지·GA ID·IndexNow 키·동의 문구
     data/product_details.json  /p/{n}/ 확장 영역(추천 대상·장단점·옵션·확인사항) + 직접 사용 확인 목록
     data/videos.json           제품번호 → 공개된 유튜브 쇼츠
@@ -47,6 +48,12 @@ PRODUCT_NOTES_UPDATED: str = PRODUCT_NOTES_RAW.get("updated", "")
 PRICE_HISTORY_RAW: dict = load_json("price_history.json", {"updated": "", "history": {}})
 PRICE_HISTORY: dict = PRICE_HISTORY_RAW.get("history", {}) or {}
 PRICE_HISTORY_UPDATED: str = PRICE_HISTORY_RAW.get("updated", "")
+# 알리 vs 테무 2열 비교 카드 데이터 — data/temu_matches.json 이 유일한 테무 원본
+TEMU_RAW: dict = load_json("temu_matches.json", {"items": []})
+TEMU_ITEMS: list[dict] = TEMU_RAW.get("items", []) or []
+TEMU_BY_ID: dict[int, dict] = {int(x["id"]): x for x in TEMU_ITEMS if x.get("id") is not None}
+TEMU_CHECKED: str = TEMU_RAW.get("checkedAt", "")
+TEMU_FREE_SHIPPING: int = int(TEMU_RAW.get("freeShippingKrw") or 0)
 
 COUNT = len(PRODUCTS)
 BY_N: dict[int, dict] = {p["n"]: p for p in PRODUCTS}
@@ -60,7 +67,7 @@ GA_ID = META.get("gaId", "G-YHLMG7GFSZ")
 PRICE_CHECKED = META.get("priceChecked", "")
 PRICE_NOTE = META.get("priceCheckedNote", "")
 AFFILIATE_DISCLOSURE = META.get(
-    "affiliateDisclosure", "알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받을 수 있습니다."
+    "affiliateDisclosure", "알리익스프레스 및 테무(Temu) 어필리에이트 활동으로 일정액의 수수료를 제공받을 수 있습니다."
 )
 CONSENT = META.get("consent", {})
 
@@ -212,6 +219,17 @@ def price_points(p: dict) -> list[dict]:
     """실측 가격 히스토리 — data/price_history.json 의 날짜별 실측가(오래된 순)."""
     pts = PRICE_HISTORY.get(str(p.get("id")), []) or []
     return sorted([x for x in pts if x.get("date") and x.get("krw")], key=lambda x: x["date"])
+
+
+def temu_for(p: dict) -> dict | None:
+    """알리 제품 p 의 테무 매칭 항목(가격·제휴링크가 있는 것만) — data/temu_matches.json."""
+    n = p.get("n")
+    if n is None:
+        return None
+    item = TEMU_BY_ID.get(int(n))
+    if not item or not item.get("temuAffiliateUrl") or not item.get("temuPriceKrw"):
+        return None
+    return item
 
 
 def videos_for(p: dict) -> list[dict]:

@@ -21,8 +21,8 @@ from pathlib import Path
 
 from site_data import (AFFILIATE_DISCLOSURE, BY_CAT, BY_N, CATS, CODES, CONSENT, COUNT, DETAILS, GA_ID, PRICE_CHECKED,
                        PRICE_HISTORY_UPDATED, PRICE_NOTE, PRODUCT_NOTES_UPDATED, PRODUCTS, QNA_DATA, QNA_ITEMS, SITE,
-                       buyer_notes, compare_for, detail_for, esc, krw_text, price_note_html, price_points, sale_usd,
-                       verification_badge, videos_for)
+                       TEMU_CHECKED, TEMU_FREE_SHIPPING, buyer_notes, compare_for, detail_for, esc, krw_text,
+                       price_note_html, price_points, sale_usd, temu_for, verification_badge, videos_for)
 import alt_text
 import related
 import thumbs
@@ -685,6 +685,99 @@ def videos_section(p: dict) -> str:
     return f'<section class="reveal" id="videos"><h2 class="sec-title">관련 영상</h2><div class="vid-grid">{items}</div></section>'
 
 
+def temu_compare_html(p: dict, cat_label: str) -> str:
+    """알리 vs 테무 2열 가격 비교 카드 — data/temu_matches.json 에 매칭이 있는 제품만.
+
+    테무 가격·링크·평점은 data/temu_matches.json, 알리 가격·링크·평점은 products.json 한 곳에서만 읽는다.
+    유사품(similar)은 동일 제품으로 오해하지 않도록 매칭 상품명과 스펙 요약을 반드시 함께 표시한다.
+    """
+    t = temu_for(p)
+    if not t:
+        return ""
+    pid = str(p["id"])
+    name = p["name"]
+    ali_price = f"{int(p['krw']):,}원" if p.get("krw") else (p.get("sale") or "가격 확인")
+    ali_checked = p.get("priceCheckedAt") or PRICE_CHECKED
+    ali_sub = f'할인 적용 기준 · <span class="tcmp-nowrap">확인일 {esc(ali_checked)}</span>'
+    ali_rate_parts: list[str] = []
+    try:
+        ali_rating = float(p.get("rating"))
+    except (TypeError, ValueError):
+        ali_rating = 0.0
+    if ali_rating > 0:
+        ali_rate_parts.append(f'<span class="tcmp-star" aria-hidden="true">★</span> {ali_rating:.1f}')
+    orders_txt = str(p.get("orders") or "").strip()
+    if orders_txt:
+        ali_rate_parts.append(f"{esc(orders_txt)} 판매")
+    ali_rate = " · ".join(ali_rate_parts) if ali_rate_parts else "알리 판매 페이지 집계"
+
+    exact = str(t.get("matchType") or "").lower() == "exact"
+    flag = "동일품" if exact else "유사품"
+    temu_sub = f"{flag} · 신규혜택 별도"
+    temu_rate_parts: list[str] = []
+    if t.get("temuRating") is not None:
+        try:
+            temu_rate_parts.append(f'<span class="tcmp-star" aria-hidden="true">★</span> {float(t["temuRating"]):.1f}')
+        except (TypeError, ValueError):
+            pass
+    if t.get("temuReviews"):
+        try:
+            temu_rate_parts.append(f"리뷰 {int(t['temuReviews']):,}")
+        except (TypeError, ValueError):
+            pass
+    if t.get("temuSold"):
+        temu_rate_parts.append(f"{esc(str(t['temuSold']))} 판매")
+    temu_rate = " · ".join(temu_rate_parts) if temu_rate_parts else "테무 평점 미확인"
+
+    title_txt = (t.get("temuTitle") or "").strip()
+    spec_txt = (t.get("specSummary") or "").strip()
+    if exact:
+        honest = "※ 동일 제품으로 확인된 상품과의 가격 비교입니다."
+        honest_cls = "tcmp-honest tcmp-honest--exact"
+        match_label = "테무 매칭 상품(동일품)"
+    else:
+        honest = "※ 동일 제품이 아닌 유사 스펙 제품 비교입니다 — 아래 테무 상품은 이 제품과 같은 모델이 아닙니다."
+        honest_cls = "tcmp-honest"
+        match_label = "테무 매칭 상품(유사품)"
+    checked = t.get("checkedAt") or TEMU_CHECKED
+    free_note = f"테무 {TEMU_FREE_SHIPPING:,}원↑ 무료" if TEMU_FREE_SHIPPING else "테무 무료배송 조건 별도"
+    note = f"확인일 {esc(checked)} · 세일·쿠폰·옵션·배송비({esc(free_note)})에 따라 변동될 수 있습니다."
+    spec_html = f'<p class="tcmp-spec"><span class="tcmp-k">스펙 요약</span>{esc(spec_txt)}</p>' if spec_txt else ""
+    short_title = title_txt if len(title_txt) <= 46 else title_txt[:45].rstrip() + "…"
+    return f'''<section class="tcmp reveal" id="ali-vs-temu" aria-labelledby="tcmp-title-{esc(pid)}">
+  <h2 class="sec-title tcmp-title" id="tcmp-title-{esc(pid)}">알리 vs 테무 가격 비교</h2>
+  <div class="tcmp-box">
+    <div class="tcmp-grid">
+      <div class="tcmp-col tcmp-col--ali">
+        <p class="tcmp-platform">AliExpress</p>
+        <p class="tcmp-price">{esc(ali_price)}</p>
+        <p class="tcmp-sub">{ali_sub}</p>
+        <p class="tcmp-rate">{ali_rate}</p>
+        <a class="tcmp-btn tcmp-btn--ali" href="{esc(p['url'])}" target="_blank" rel="sponsored noopener noreferrer"
+           data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="compare_ali"
+           aria-label="알리익스프레스에서 {esc(name)} 가격 확인 (새 창)">알리 가격 확인</a>
+      </div>
+      <div class="tcmp-col tcmp-col--temu">
+        <p class="tcmp-platform">TEMU</p>
+        <p class="tcmp-price">{int(t['temuPriceKrw']):,}원</p>
+        <p class="tcmp-sub">{esc(temu_sub)}</p>
+        <p class="tcmp-rate">{temu_rate}</p>
+        <a class="tcmp-btn tcmp-btn--temu" href="{esc(t['temuAffiliateUrl'])}" target="_blank" rel="sponsored noopener noreferrer"
+           data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="compare_temu"
+           aria-label="테무에서 {esc(flag)} {esc(short_title)} 가격 확인 (새 창)">테무 가격 확인</a>
+      </div>
+    </div>
+    <div class="tcmp-foot">
+      <p class="{honest_cls}">{honest}</p>
+      <p class="tcmp-match"><span class="tcmp-k">{match_label}</span>{esc(title_txt)}</p>
+      {spec_html}
+      <p class="tcmp-note">{note}</p>
+    </div>
+  </div>
+</section>
+  '''
+
+
 def compare_section(p: dict) -> str:
     peers = compare_for(p, 4)
     if not peers:
@@ -961,7 +1054,7 @@ def main() -> None:
     </div>
   </section>
 
-  {price_history_html(p)}
+  {temu_compare_html(p, cat_label)}{price_history_html(p)}
   {detail_html}
   {videos_html}
   {compare_html}
@@ -980,7 +1073,7 @@ def main() -> None:
   </div>
 
   <footer class="seo-foot">
-    ※ {esc(AFFILIATE_DISCLOSURE)} 실제 판매가·옵션·배송비는 결제 시점의 알리익스프레스 화면에서 확인해 주세요.<br>
+    ※ {esc(AFFILIATE_DISCLOSURE)} 실제 판매가·옵션·배송비는 결제 시점의 각 플랫폼(알리익스프레스·테무) 화면에서 확인해 주세요.<br>
     <a href="../../">직구가이드 홈</a> · <a href="../../c/{esc(cat_id)}/">{esc(cat_label)} 전체 보기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a> · <a href="../../privacy/">개인정보 처리방침</a> · <a href="https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1" target="_blank" rel="noopener">유튜브 직구가이드</a>
     <div class="tool-links">
       직구 도구: <a href="../../calculator/">관부가세 계산기</a> <a href="../../tracking/">통관·배송 조회</a> <a href="../../sizechart/">사이즈 변환표</a> <a href="../../salecalendar/">세일 달력</a> <a href="../../charger-match/">충전기 조합</a> <a href="../../guide/">직구 초보 가이드</a>
@@ -1083,7 +1176,7 @@ def main() -> None:
   <div class="cat-chips">{chips_html}</div>
   <section class="rel-grid reveal">{cards_html}</section>
   <footer class="seo-foot">
-    ※ 이 페이지의 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
+    ※ 이 페이지의 알리익스프레스·테무(Temu) 제휴 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
     <a href="../../">직구가이드 홈으로 돌아가기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a> · <a href="../../privacy/">개인정보 처리방침</a>
     <div class="tool-links">
       직구 도구: <a href="../../calculator/">관부가세 계산기</a> <a href="../../tracking/">통관·배송 조회</a> <a href="../../sizechart/">사이즈 변환표</a> <a href="../../salecalendar/">세일 달력</a> <a href="../../charger-match/">충전기 조합</a> <a href="../../guide/">직구 초보 가이드</a>
@@ -1381,7 +1474,7 @@ def main() -> None:
   {related_qna_html}
 
   <footer class="seo-foot">
-    ※ 이 페이지의 추천 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
+    ※ 이 페이지의 알리익스프레스·테무(Temu) 추천 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
     <a href="../">직구가이드 홈</a> · <a href="../c/mini-pc/">미니PC·태블릿</a> · <a href="../privacy/">개인정보 처리방침</a> · <a href="https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1" target="_blank" rel="noopener">유튜브 @직구가이드</a>
     <div class="tool-links">
       직구 도구: <a href="../calculator/">관부가세 계산기</a> <a href="../tracking/">통관·배송 조회</a> <a href="../sizechart/">사이즈 변환표</a> <a href="../salecalendar/">세일 달력</a> <a href="../charger-match/">충전기 조합</a> <a href="../guide/">직구 초보 가이드</a>

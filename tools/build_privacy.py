@@ -12,7 +12,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from site_data import AFFILIATE_DISCLOSURE, CONSENT, COUNT, GA_ID, META, PRICE_CHECKED, SITE, esc
+from site_data import AFFILIATE_DISCLOSURE, CONSENT, COUNT, GA_ID, META, PRICE_CHECKED, SITE, TEMU_CHECKED, esc
 import alt_text
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,8 +74,11 @@ SECTIONS = [
     ]),
     ("11. 제휴(어필리에이트) 고지", [
         f"{esc(AFFILIATE_DISCLOSURE)}",
-        "사이트의 제품 가격은 알리익스프레스 판매 페이지에서 확인한 참고가이며 "
-        f"(가격 확인일 {esc(PRICE_CHECKED)}), 실제 결제 금액은 옵션·세일·환율에 따라 달라집니다.",
+        "사이트의 알리익스프레스 제품 가격은 알리익스프레스 판매 페이지에서 확인한 참고가이고 "
+        f"(가격 확인일 {esc(PRICE_CHECKED)}), 일부 제품 상세 페이지에는 테무(Temu)의 유사·동일 스펙 상품 표시가를 함께 비교해 안내합니다 "
+        f"(테무 가격 확인일 {esc(TEMU_CHECKED)} 기준, 유사품은 동일 모델이 아님을 함께 표시).",
+        "가격은 옵션·세일·쿠폰·환율·배송비(테무 무료배송 최소 주문 13,000원, 판매자 배송 상품 제외)에 따라 달라지므로 "
+        "실제 결제 금액은 결제 화면에서 확인해 주세요.",
         f"등록 제품은 {COUNT}개이며, 가격·사양의 최종 확인은 결제 화면에서 해 주세요.",
     ]),
     ("12. 개인정보 보호 문의처", [

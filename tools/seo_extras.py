@@ -170,7 +170,7 @@ def build_404(products: list[dict], cats: dict) -> str:
     <div class="nf-cats">{cat_chips}</div>
   </section>
 
-  <p class="doc-sub" style="margin-top:18px;">※ 이 페이지의 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다. 가격 확인일: {esc(PRICE_CHECKED)}.</p>
+  <p class="doc-sub" style="margin-top:18px;">※ 이 페이지의 알리익스프레스·테무(Temu) 제휴 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다. 가격 확인일: {esc(PRICE_CHECKED)}.</p>
   <p class="doc-sub"><a href="/privacy/">개인정보 처리방침</a> · <a href="/guide/">직구 초보 가이드</a> · <a href="/tracking/">통관·배송 조회</a> · <a href="/sizechart/">사이즈 변환표</a> · <a href="/charger-match/">충전기·케이블 조합기</a></p>
 </main>
 <script src="/share.js" defer></script>

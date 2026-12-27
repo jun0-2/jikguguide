@@ -182,6 +182,20 @@ SCENARIOS = {
           return JSON.stringify(__dispatchClick(target));
         })()
     """,
+    "temu_click": """
+        (function () {
+          var link = mkEl({'href': 'https://temu.to/k/g861icobwr1', 'data-item-id': '392',
+                           'data-item-name': '유그린 100W 5A E-Marker C-to-C 케이블',
+                           'data-item-category': '충전·전원', 'data-placement': 'compare_temu'});
+          link.closest = function (sel) {
+            if (sel.indexOf('a[href') !== -1) return link;
+            if (sel.indexOf('[data-item-id]') !== -1) return link;
+            return null;
+          };
+          var target = mkEl({}, {'a[href': link, '[data-item-id]': link});
+          return JSON.stringify(__dispatchClick(target));
+        })()
+    """,
     "share_click": """
         (function () {
           JGShare.track('copy_line', { type: 'product', id: '045', title: '#045 올도큐브 iPlay 80', url: 'https://jikguguide.com/p/45/' });
@@ -315,6 +329,25 @@ if af:
     check("affiliate_click item_id=046", p.get("item_id") == "046", p)
     check("affiliate_click affiliate_network=aliexpress", p.get("affiliate_network") == "aliexpress", p)
     check("affiliate_click traffic_source", p.get("traffic_source") == "referrer:youtube", p)
+
+# 3-1) 테무 제휴 클릭 — affiliate_network · platform = temu, placement = compare_temu
+r = run(SCENARIOS["temu_click"], CFG["product_page"])
+af = events(r, "affiliate_click")
+si = events(r, "select_item")
+check("테무 클릭 → affiliate_click 발생", len(af) == 1, r)
+check("테무 클릭 → select_item 발생", len(si) == 1, r)
+if af:
+    p = af[0]
+    check("테무 클릭 affiliate_network=temu", p.get("affiliate_network") == "temu", p)
+    check("테무 클릭 platform=temu", p.get("platform") == "temu", p)
+    check("테무 클릭 placement=compare_temu", p.get("placement") == "compare_temu", p)
+    check("테무 클릭 item_id=392", p.get("item_id") == "392", p)
+    check("테무 클릭 link_url 에 temu.to", "temu.to/k/" in str(p.get("link_url")), p)
+# 알리 클릭에는 platform=aliexpress 가 함께 실린다
+r = run(SCENARIOS["product_click"], CFG["product_page"])
+af_ali = events(r, "affiliate_click")
+if af_ali:
+    check("알리 클릭 platform=aliexpress", af_ali[0].get("platform") == "aliexpress", af_ali[0])
 
 # 4) coupon_copy (할인코드 복사)
 r = run(SCENARIOS["coupon_copy"], CFG["product_page"])

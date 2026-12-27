@@ -189,7 +189,9 @@
       return payload;
     }
 
-    /* 상품 링크 클릭 — select_item + (제휴 링크면) affiliate_click */
+    /* 상품 링크 클릭 — select_item + (제휴 링크면) affiliate_click
+       알리익스프레스(s.click·aliexpress.com) · 테무(temu.to·temu.com) 모두 제휴 클릭으로 보낸다.
+       affiliate_network · platform 으로 어느 플랫폼 클릭인지 구분한다(aliexpress / temu). */
     function productClick(el, placement) {
       var p = itemAt(el);
       if (placement) p.placement = placement;
@@ -197,8 +199,12 @@
       var href = a ? a.getAttribute('href') || '' : '';
       p.link_url = href;
       if (p.item_id || p.item_name) send('select_item', p);
-      if (/s\.click\.aliexpress\.com|aliexpress\.com/.test(href)) {
-        p.affiliate_network = 'aliexpress';
+      var network = '';
+      if (/s\.click\.aliexpress\.com|aliexpress\.com/.test(href)) network = 'aliexpress';
+      else if (/temu\.to\/|temu\.com/.test(href)) network = 'temu';
+      if (network) {
+        p.affiliate_network = network;
+        p.platform = network;
         send('affiliate_click', p);
       }
       return p;
@@ -595,8 +601,8 @@
         return;
       }
 
-      /* 그 밖의 제휴 링크(본문·표 안의 구매 버튼) */
-      var aff = t.closest('a[href*="s.click.aliexpress.com"], a[href*="aliexpress.com"]');
+      /* 그 밖의 제휴 링크(본문·표 안의 구매 버튼 — 알리익스프레스·테무 포함) */
+      var aff = t.closest('a[href*="s.click.aliexpress.com"], a[href*="aliexpress.com"], a[href*="temu.to/"], a[href*="temu.com/"]');
       if (aff) JGTrack.productClick(aff);
     }, true);
   }
