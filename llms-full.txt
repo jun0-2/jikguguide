@@ -1,10 +1,10 @@
 # 직구가이드 전체 제품 카탈로그 (402종)
 
-업데이트: 2026-12-27 | 공식 허브: https://jikguguide.com/
+업데이트: 2026-12-28 | 공식 허브: https://jikguguide.com/
 직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 충전기·케이블·Qi2·보조배터리·차량용 조합기 https://jikguguide.com/charger-match/ · 초보 가이드 https://jikguguide.com/guide/
 브랜드관 https://jikguguide.com/brands/ · 비교표 https://jikguguide.com/curations/ · 매거진 https://jikguguide.com/magazine/
 
-가격 확인일 2026-12-18 · 알리익스프레스 및 테무(Temu) 어필리에이트 활동으로 일정액의 수수료를 제공받을 수 있습니다.
+가격 확인일 제품별 개별 확인일 표기 · 최신 2026-12-28 · 알리익스프레스 및 테무(Temu) 어필리에이트 활동으로 일정액의 수수료를 제공받을 수 있습니다.
 
 ## 진행 중인 할인코드
 
@@ -289,12 +289,12 @@
 - [276] **유그린 스팀덱 도킹 스테이션** | 테크·가젯 | $43.08 (약 57,762원) | 4K HDMI와 DP, RJ45 유선랜, PD100W 충전을 담고 접이식 스탠드가 붙은 게이밍 허브예요. | 상세: https://jikguguide.com/p/276/ | 구매: https://s.click.aliexpress.com/e/_c4BdR5mD
 - [277] **유그린 듀얼 HDMI 10-in-1 허브** | 테크·가젯 | $11.67 (약 15,641원) | HDMI 2개로 8K·4K 듀얼 화면을 만들고 RJ45와 PD100W까지 담은 10-in-1 허브예요. | 상세: https://jikguguide.com/p/277/ | 구매: https://s.click.aliexpress.com/e/_c3sD0Cpx
 - [278] **USB-C 8-in-1 도킹 허브** | 테크·가젯 | $5.89 (약 7,897원) | 4K HDMI와 RJ45 유선랜, VGA, PD 충전을 담아 8천원대에 나온 멀티 허브예요. | 상세: https://jikguguide.com/p/278/ | 구매: https://s.click.aliexpress.com/e/_c4oNZg8t
-- [279] **유그린 65W GaN 충전기** | 충전·전원 | $22.14 (약 29,682원) | QC4.0과 PD를 지원하는 65W GaN 충전기로, 노트북과 폰을 함께 충전해요. | 상세: https://jikguguide.com/p/279/ | 구매: https://s.click.aliexpress.com/e/_c37ngDTL
+- [279] **유그린 65W GaN 충전기** | 충전·전원 | $26.92 (약 36,086원) | QC4.0과 PD를 지원하는 65W GaN 충전기로, 노트북과 폰을 함께 충전해요. | 상세: https://jikguguide.com/p/279/ | 구매: https://s.click.aliexpress.com/e/_c37ngDTL
 - [280] **65W 케이블 일체형 GaN 충전기** | 충전·전원 | $5.30 (약 7,106원) | 케이블이 몸체에 말려 들어가는 65W GaN 충전기로, 가방에서 케이블을 찾을 일이 없어요. | 상세: https://jikguguide.com/p/280/ | 구매: https://s.click.aliexpress.com/e/_c4mw3fLx
 - [281] **에사거 65W GaN PPS 충전기** | 충전·전원 | $10.85 (약 14,547원) | PPS·PD·QC를 모두 지원해 갤럭시 고속충전까지 되는 65W GaN 충전기예요. | 상세: https://jikguguide.com/p/281/ | 구매: https://s.click.aliexpress.com/e/_c31oVI93
-- [282] **베이스어스 65W GaN 충전기** | 충전·전원 | $24.91 (약 33,397원) | PD와 QC를 함께 지원하는 65W GaN 충전기로 폰·태블릿·노트북을 한 번에 충전해요. | 상세: https://jikguguide.com/p/282/ | 구매: https://s.click.aliexpress.com/e/_c4LsKf0z
+- [282] **베이스어스 65W GaN 충전기** | 충전·전원 | $21.69 (약 29,084원) | PD와 QC를 함께 지원하는 65W GaN 충전기로 폰·태블릿·노트북을 한 번에 충전해요. | 상세: https://jikguguide.com/p/282/ | 구매: https://s.click.aliexpress.com/e/_c4LsKf0z
 - [283] **에사거 울트라씬 65W 충전기** | 충전·전원 | $16.45 (약 22,055원) | 두께를 줄인 65W GaN 여행용 충전기로 PD3.0과 PPS, QC4.0을 지원해요. | 상세: https://jikguguide.com/p/283/ | 구매: https://s.click.aliexpress.com/e/_c35bz9QZ
-- [284] **베이스어스 65W 포터블 충전기** | 충전·전원 | $23.42 (약 31,399원) | PD와 QC를 지원하는 65W GaN 충전기로, 작은 몸체에 발열까지 잡았어요. | 상세: https://jikguguide.com/p/284/ | 구매: https://s.click.aliexpress.com/e/_c2uL3U6H
+- [284] **베이스어스 65W 포터블 충전기** | 충전·전원 | $20.30 (약 27,216원) | PD와 QC를 지원하는 65W GaN 충전기로, 작은 몸체에 발열까지 잡았어요. | 상세: https://jikguguide.com/p/284/ | 구매: https://s.click.aliexpress.com/e/_c2uL3U6H
 - [285] **라우니 5L 에어프라이어** | 생활·조명 | $48.40 (약 64,893원) | 터치 조작과 비스킷 창, 논스틱 바스켓을 갖춘 5L 가족용 에어프라이어예요. | 상세: https://jikguguide.com/p/285/ | 구매: https://s.click.aliexpress.com/e/_c4okiQLr
 - [286] **이닉 4세대 스테인리스 에어프라이어** | 생활·조명 | $66.79 (약 89,546원) | 바스켓까지 올스테인리스로 만든 6L 에어프라이어로 코팅 벗겨짐 걱정이 없어요. | 상세: https://jikguguide.com/p/286/ | 구매: https://s.click.aliexpress.com/e/_c4Wa4yc1
 - [287] **이닉 대용량 에어프라이어 16L** | 생활·조명 | $114.50 (약 153,511원) | 16L 대용량 스테인리스 에어프라이어로 온 가족 요리와 오븐 요리를 한 번에 해요. | 상세: https://jikguguide.com/p/287/ | 구매: https://s.click.aliexpress.com/e/_c3CoDHEp
@@ -303,14 +303,14 @@
 - [290] **304 스테인리스 6.5L 에어프라이어** | 생활·조명 | $58.48 (약 78,405원) | 304 스테인리스 바스켓과 1700W 급속 열순환으로 기름 없이 바삭하게 튀기는 6.5L 에어프라이어예요. | 상세: https://jikguguide.com/p/290/ | 구매: https://s.click.aliexpress.com/e/_c3Tu3fC5
 - [291] **SJCAM C100 Plus 액션캠** | 카메라·오디오 | $33.04 (약 44,298원) | 4K 촬영과 30m 방수, 2.4G WiFi를 갖춰 물놀이·라이딩에 바로 쓰는 액션캠이에요. | 상세: https://jikguguide.com/p/291/ | 구매: https://s.click.aliexpress.com/e/_c4LYbRFL
 - [292] **아워라이프 5K 액션캠** | 카메라·오디오 | $43.04 (약 57,704원) | 5K 촬영과 4K60fps, 2인치 터치스크린과 170도 화각을 담은 액션캠이에요. | 상세: https://jikguguide.com/p/292/ | 구매: https://s.click.aliexpress.com/e/_c3k0figt
-- [293] **아워라이프 5K30 액션캠** | 카메라·오디오 | $38.56 (약 51,703원) | 5K30fps 촬영과 2인치 터치 LCD, 30m 방수 케이스를 갖춘 액션캠이에요. | 상세: https://jikguguide.com/p/293/ | 구매: https://s.click.aliexpress.com/e/_c41tsqrf
+- [293] **아워라이프 5K30 액션캠** | 카메라·오디오 | $46.47 (약 62,300원) | 5K30fps 촬영과 2인치 터치 LCD, 30m 방수 케이스를 갖춘 액션캠이에요. | 상세: https://jikguguide.com/p/293/ | 구매: https://s.click.aliexpress.com/e/_c41tsqrf
 - [294] **아워라이프 4K 짐벌 액션캠** | 카메라·오디오 | $50.79 (약 68,095원) | 330도 회전 짐벌과 페이스 트래킹으로 혼자서도 브이로그를 찍는 4K 액션캠이에요. | 상세: https://jikguguide.com/p/294/ | 구매: https://s.click.aliexpress.com/e/_c31K7cLB
-- [295] **5K 듀얼 LCD 액션캠** | 카메라·오디오 | $67.73 (약 90,806원) | 5K·4K60fps 촬영과 듀얼 IPS 터치 LCD, EIS 손떨림 보정을 담은 액션캠이에요. | 상세: https://jikguguide.com/p/295/ | 구매: https://s.click.aliexpress.com/e/_c4bLWfpn
+- [295] **5K 듀얼 LCD 액션캠** | 카메라·오디오 | $59.93 (약 80,348원) | 5K·4K60fps 촬영과 듀얼 IPS 터치 LCD, EIS 손떨림 보정을 담은 액션캠이에요. | 상세: https://jikguguide.com/p/295/ | 구매: https://s.click.aliexpress.com/e/_c4bLWfpn
 - [296] **드리프트 고스트 XL 액션캠** | 카메라·오디오 | $76.77 (약 102,924원) | IPX7 방수와 9시간 배터리로 라이딩·여행을 통째로 담는 1080P 액션캠이에요. | 상세: https://jikguguide.com/p/296/ | 구매: https://s.click.aliexpress.com/e/_c2JL94BP
 - [297] **1080P 브이로그 카메라** | 카메라·오디오 | $20.14 (약 27,000원) | 데스크 스탠드가 함께 오는 1080P 촬영용 미니 카메라로 유튜브·회의 녹화에 맞아요. | 상세: https://jikguguide.com/p/297/ | 구매: https://s.click.aliexpress.com/e/_c3Zvp5zB
-- [298] **10.26인치 카플레이 룸미러** | 자동차·드라이브 | $33.08 (약 44,346원) | 룸미러에 10.26인치 화면을 달아 무선 카플레이와 안드로이드 오토를 쓰는 제품이에요. | 상세: https://jikguguide.com/p/298/ | 구매: https://s.click.aliexpress.com/e/_c43ZpieV
-- [299] **지유인 10.26인치 카플레이 모니터** | 자동차·드라이브 | $27.41 (약 36,755원) | 10.26인치 화면에 후방 카메라와 DVR, 무선 카플레이·안드로이드 오토를 담은 제품이에요. | 상세: https://jikguguide.com/p/299/ | 구매: https://s.click.aliexpress.com/e/_c4BUFtS1
-- [300] **K2 프로 11.3인치 4K 카플레이** | 자동차·드라이브 | $46.94 (약 62,931원) | 11.3인치 AI 화면에 4K 듀얼 렌즈 DVR과 카플레이·안드로이드 오토, GPS를 담은 제품이에요. | 상세: https://jikguguide.com/p/300/ | 구매: https://s.click.aliexpress.com/e/_c4OUagvF
+- [298] **10.26인치 카플레이 룸미러** | 자동차·드라이브 | $39.16 (약 52,500원) | 룸미러에 10.26인치 화면을 달아 무선 카플레이와 안드로이드 오토를 쓰는 제품이에요. | 상세: https://jikguguide.com/p/298/ | 구매: https://s.click.aliexpress.com/e/_c43ZpieV
+- [299] **지유인 10.26인치 카플레이 모니터** | 자동차·드라이브 | $31.33 (약 42,000원) | 10.26인치 화면에 후방 카메라와 DVR, 무선 카플레이·안드로이드 오토를 담은 제품이에요. | 상세: https://jikguguide.com/p/299/ | 구매: https://s.click.aliexpress.com/e/_c4BUFtS1
+- [300] **K2 프로 11.3인치 4K 카플레이** | 자동차·드라이브 | $55.57 (약 74,500원) | 11.3인치 AI 화면에 4K 듀얼 렌즈 DVR과 카플레이·안드로이드 오토, GPS를 담은 제품이에요. | 상세: https://jikguguide.com/p/300/ | 구매: https://s.click.aliexpress.com/e/_c4OUagvF
 - [301] **데벨럭 11.26인치 4K 카플레이** | 자동차·드라이브 | $36.03 (약 48,303원) | 11.26인치 화면과 4K DVR, 5G WiFi·GPS 내비를 한 몸에 담은 무선 카플레이예요. | 상세: https://jikguguide.com/p/301/ | 구매: https://s.click.aliexpress.com/e/_c3u5IvA1
 - [302] **나비플라이 OD8 6.86인치 카플레이** | 자동차·드라이브 | $34.83 (약 46,697원) | 6.86인치 IPS 화면과 무선 카플레이·안드로이드 오토, FM 라디오를 담은 1DIN 플레이어예요. | 상세: https://jikguguide.com/p/302/ | 구매: https://s.click.aliexpress.com/e/_c3jvFgKV
 - [303] **힙크론 7인치 카플레이 내비** | 자동차·드라이브 | $25.14 (약 33,712원) | 7인치 IPS 터치와 무선 카플레이·안드로이드 오토, GPS 내비를 담아 12~24V 차량에 붙여요. | 상세: https://jikguguide.com/p/303/ | 구매: https://s.click.aliexpress.com/e/_c4aGNl21

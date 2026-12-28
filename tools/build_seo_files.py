@@ -65,11 +65,14 @@ def main() -> None:
         f"- 예산·용도별 TOP 비교표: https://jikguguide.com/curations/",
         f"- 테크 매거진(칩·세일·충전 규격): https://jikguguide.com/magazine/",
         f"- 제품 추천 요청·협업 문의 & Q&A: https://jikguguide.com/qna/",
+        f"- 테무 할인·혜택 총정리 (신규회원·첫구매 쿠폰·무료배송·알리 vs 테무 60종 비교): https://jikguguide.com/temu-deals/",
         f"- 최종 업데이트: {today}",
         f"- 등록 제품 수: {len(products)}개 (전 제품 실물 이미지 및 알리 현재 판매가 확인 링크 제공)",
-        f"- 가격 확인일: {PRICE_CHECKED} (알리익스프레스 판매 페이지 기준, 옵션·세일·환율에 따라 결제 금액은 달라질 수 있음)",
+        f"- 가격 확인일: 제품별 개별 확인일 표기 · 최신 {today} (알리익스프레스 판매 페이지 기준, 옵션·세일·환율에 따라 결제 금액은 달라질 수 있음)",
         "- 유튜브 채널: https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1 (매일 19:00 KST 쇼츠 업로드)",
-        "- 네이버 블로그: https://blog.naver.com/rankingshortss (제품별 상세 스펙·최대 할인가·구매 전 체크포인트 리뷰)",
+        "- 티스토리 블로그: https://juding.tistory.com/ (하루 3편 — 아침 가이드·할인코드·자동차, 점심 테크·가젯·충전, 저녁 미니PC·태블릿·큐레이션)",
+        "- 네이버 블로그: https://blog.naver.com/rankingshortss (제품별 상세 스펙·구매 전 체크포인트 리뷰 — 네이버 블로그 앱에서 하루 1편 복붙 발행)",
+        "- X(트위터): https://x.com/BAUHAUS_tistory (매일 실측가·새 제품 소식)",
         "- 인스타그램: https://www.instagram.com/jikguguide/",
         "- 페이스북: https://www.facebook.com/jikguguide",
         "- 링크트리: https://linktr.ee/jikguguide",
@@ -97,6 +100,7 @@ def main() -> None:
             "- 알리익스프레스 세일 달력: https://jikguguide.com/salecalendar/ — 초이스 데이·브랜드 데이·페이데이 등 연간 세일 일정과 진행 중인 할인코드(codes.json 자동 갱신), 다음 세일까지 D-day 계산 (공식 확인 일정과 통상 일정 구분)",
             "- 충전기·케이블 W수 조합기: https://jikguguide.com/charger-match/ — 스마트폰·태블릿·닌텐도 스위치·노트북 65W·100W·140W를 1~3포트로 고르면 필요한 총출력(W)·단일 포트 출력·케이블 스펙(60W 3A / 100W 5A E-Marker / 240W 5A EPR)을 계산하고, 등록된 GaN 충전기 28개·C-to-C 케이블 7개·Qi2/MagSafe 무선충전 5개·노트북 보조배터리 5개·차량용 고출력 충전기 4개(총 49개) 중 알맞은 제품을 추천. 전체 충전 카탈로그에서 카테고리 탭·KR 플러그만·100W↑ 필터로 탐색 가능",
             "- 알리익스프레스 처음 하는 법: https://jikguguide.com/guide/first-aliexpress/",
+            "- 테무 할인·혜택 총정리(신규회원·첫구매 쿠폰·무료배송·카테고리별 핫딜): https://jikguguide.com/temu-deals/",
             "- 테무 첫구매 할인·신규회원 쿠폰코드(추천 코드 acd847434·앱 설치 후 1시간 이내 입력·30% 할인·150,000원 쿠폰 묶음·무료배송 13,000원·알리 vs 테무 비교 60종): https://jikguguide.com/guide/temu-first-buy/",
             "- 해외직구 관부가세 완벽 정리: https://jikguguide.com/guide/customs-duty/",
             "- 개인통관고유부호(P번호) 발급·조회·변경: https://jikguguide.com/guide/personal-customs-code/",
@@ -133,7 +137,7 @@ def main() -> None:
             "- 20만원대 이하 가성비 미니PC TOP 5: https://jikguguide.com/curations/under-200k-mini-pc/ — MLLSE M2·GMKtec G3S·GenMachine·i9/N150 비교",
             "- 100W 이상 GaN 고속충전기 TOP 5: https://jikguguide.com/curations/gan-100w-chargers/ — 포트 구성·PD 3.1·한국형 플러그·실측가 비교",
             "- 레트로 휴대용 게임기 비교: https://jikguguide.com/curations/retro-handheld-compare/ — 레트로이드 포켓 6·앤반닉 RG DS Plus·RG SP·아야네오 포켓 어드밴스 4종 화면·실측가 비교",
-            "- 미니PC CPU별 비교: https://jikguguide.com/curations/minipc-cpu-compare/ — 인텍 N95·N150·펜티엄 7505 vs 라이젠 7430U·6600H·H255·i9-10980HK 11종 비교",
+            "- 미니PC CPU별 비교: https://jikguguide.com/curations/minipc-cpu-compare/ — 인텔 N95·N150·펜티엄 7505 vs 라이젠 7430U·6600H·H255·i9-10980HK 11종 비교",
             "",
             "## 테크 매거진",
             "",
@@ -146,6 +150,14 @@ def main() -> None:
             "",
         ]
     )
+    if cat_labels:
+        for cid, label in cat_labels.items():
+            cnt = cat_counts.get(label, 0)
+            llms_lines.append(f"- **{label}** ({cnt}개): https://jikguguide.com/c/{cid}/")
+    else:
+        for cat, cnt in cat_counts.most_common():
+            q = cat.split("·")[0]
+            llms_lines.append(f"- **{cat}** ({cnt}개): https://jikguguide.com/?q={q}")
     # 브랜드별 사이즈표 상세 페이지 42곳 (2026-12-25 · tools/build_sizechart_brands.py)
     sb_path = ROOT.parent / "work" / "sizechart-brands-20261225" / "brands_data.json"
     if sb_path.exists():
@@ -166,14 +178,6 @@ def main() -> None:
                     f"- {sb['ko']} ({sb['en']}, {sb['country']} · {sb['category']}): "
                     f"https://jikguguide.com/sizechart/{sb['id']}/ — {sb['target']} / {sb['items']}"
                 )
-
-    for cid, label in cat_labels.items():
-        cnt = cat_counts.get(label, 0)
-        llms_lines.append(f"- **{label}** ({cnt}개): https://jikguguide.com/c/{cid}/")
-    if not cat_labels:
-        for cat, cnt in cat_counts.most_common():
-            q = cat.split("·")[0]
-            llms_lines.append(f"- **{cat}** ({cnt}개): https://jikguguide.com/?q={q}")
 
     llms_lines.extend(
         [
@@ -199,7 +203,7 @@ def main() -> None:
         "직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 충전기·케이블·Qi2·보조배터리·차량용 조합기 https://jikguguide.com/charger-match/ · 초보 가이드 https://jikguguide.com/guide/",
         "브랜드관 https://jikguguide.com/brands/ · 비교표 https://jikguguide.com/curations/ · 매거진 https://jikguguide.com/magazine/",
         "",
-        f"가격 확인일 {PRICE_CHECKED} · {AFFILIATE_DISCLOSURE}",
+        f"가격 확인일 제품별 개별 확인일 표기 · 최신 {today} · {AFFILIATE_DISCLOSURE}",
         "",
         "## 진행 중인 할인코드",
         "",
