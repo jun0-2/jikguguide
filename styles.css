@@ -490,9 +490,71 @@ button { cursor: pointer; }
 .fineprint { margin: 0; font-size:12px; color: var(--muted-2); line-height: 1.6; }
 .copyright { margin: 0; font-size:12px; color: var(--muted-2); }
 
+/* ---------- 우측 하단 제휴 플로팅 버튼 (알리·테무) ---------- */
+:root {
+  --jg-fab-size: 46px;
+  --jg-fab-gap: 8px;
+  --jg-fab-right: 14px;
+  --jg-fab-bottom: calc(18px + env(safe-area-inset-bottom));
+  --jg-fab-ali: #E62E04;
+  --jg-fab-temu: #FB7701;
+}
+.jg-fab {
+  position: fixed; right: var(--jg-fab-right); bottom: var(--jg-fab-bottom);
+  display: flex; flex-direction: column; align-items: flex-end; gap: var(--jg-fab-gap);
+  z-index: 70; pointer-events: none;
+}
+.jg-fab-btn {
+  position: relative; pointer-events: auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--jg-fab-size); height: var(--jg-fab-size); border-radius: 50%;
+  color: #fff; text-decoration: none; line-height: 1;
+  box-shadow: 0 8px 20px -8px rgba(20, 22, 27, .5), 0 2px 5px rgba(20, 22, 27, .14);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.jg-fab-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(20, 22, 27, .55), 0 2px 6px rgba(20, 22, 27, .16); }
+.jg-fab-btn:active { transform: translateY(0) scale(.96); }
+.jg-fab-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.jg-fab-ali { background: var(--jg-fab-ali); }
+.jg-fab-temu { background: var(--jg-fab-temu); }
+.jg-fab-mark { font-size: 13.5px; font-weight: 800; letter-spacing: -.03em; }
+.jg-fab-temu .jg-fab-mark { font-size: 11.5px; letter-spacing: -.02em; }
+.jg-fab-tip {
+  position: absolute; right: calc(100% + 10px); top: 50%; transform: translate(6px, -50%);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  padding: 7px 10px; border-radius: 10px;
+  background: rgba(20, 22, 27, .94); color: #fff;
+  font-size: 12px; font-weight: 700; letter-spacing: -.01em;
+  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, .5);
+  opacity: 0; pointer-events: none;
+  transition: opacity .16s ease, transform .16s ease;
+}
+.jg-fab-tip em {
+  font-style: normal; font-weight: 700; font-size: 11px; letter-spacing: 0;
+  padding: 2px 6px; border-radius: 999px; background: rgba(255, 255, 255, .16); color: #FFD591;
+  font-variant-numeric: tabular-nums;
+}
+.jg-fab-btn:hover .jg-fab-tip, .jg-fab-btn:focus-visible .jg-fab-tip { opacity: 1; transform: translate(0, -50%); }
+@media (hover: none) { .jg-fab-tip { display: none; } }
+@media (max-width: 599px) {
+  :root { --jg-fab-size: 44px; --jg-fab-right: 12px; }
+  .jg-fab-mark { font-size: 13px; }
+  .jg-fab-temu .jg-fab-mark { font-size: 11px; }
+}
+/* 모바일 하단 고정 구매 바(sticky-buy, 실측 103px)가 있는 페이지(/p/, /c/, /qna/)에서는 그 위로 띄운다 */
+@media (max-width: 768px) {
+  .jg-fab--bar { bottom: calc(114px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jg-fab-btn, .jg-fab-tip { transition: none; }
+  .jg-fab-btn:hover, .jg-fab-btn:active { transform: none; }
+}
+
 /* ---------- 맨 위로 ---------- */
 .to-top {
-  position: fixed; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom));
+  position: fixed; right: var(--jg-fab-right, 14px);
+  bottom: calc(var(--jg-fab-bottom, calc(18px + env(safe-area-inset-bottom))) + var(--jg-fab-size, 46px) + var(--jg-fab-size, 46px) + var(--jg-fab-gap, 8px) + 10px);
   width: 42px; height: 42px; border-radius: 50%; border: 0;
   background: rgba(20, 22, 27, .88); color: #fff;
   display: grid; place-items: center; z-index: 60;
@@ -639,7 +701,7 @@ button { cursor: pointer; }
   font-size:12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--red);
 }
 .doc-eyebrow i { width: 14px; height: 2px; border-radius: 2px; background: var(--red); display: block; }
-.doc-title { margin: 10px 0 0; font-size: 25px; line-height: 1.3; font-weight: 800; letter-spacing: -0.04em; }
+.doc-title { margin: 10px 0 0; font-size: 25px; line-height: 1.3; font-weight: 800; letter-spacing: -0.04em; word-break: keep-all; overflow-wrap: break-word; }
 .doc-lead { margin: 10px 0 0; font-size: 13.5px; line-height: 1.68; color: var(--ink-2); }
 .doc-lead b { color: var(--ink); }
 

@@ -603,9 +603,10 @@
         return;
       }
 
-      /* 그 밖의 제휴 링크(본문·표 안의 구매 버튼 — 알리익스프레스·테무 포함) */
+      /* 그 밖의 제휴 링크(본문·표 안의 구매 버튼 — 알리익스프레스·테무 포함)
+         우측 하단 플로팅 버튼처럼 anchor 자체에 data-placement 가 있으면 그것을 placement 로 싣는다. */
       var aff = t.closest('a[href*="s.click.aliexpress.com"], a[href*="aliexpress.com"], a[href*="temu.to/"], a[href*="temu.com/"]');
-      if (aff) JGTrack.productClick(aff);
+      if (aff) JGTrack.productClick(aff, aff.getAttribute('data-placement') || aff.getAttribute('data-ga') || '');
     }, true);
   }
 

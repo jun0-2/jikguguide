@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -314,6 +315,67 @@ def ensure_privacy_link(text: str, prefix: str) -> str:
     return text[:idx] + block + text[idx:]
 
 
+# ---------------------------------------------------------------- 우측 하단 제휴 플로팅 버튼 (2026-12-28)
+# 전 페이지 오른쪽 아래 알리익스프레스(빨강)·테무(주황) 버튼을 같은 모양으로 넣는다.
+# 링크 값은 data/floating_links.json 한 곳에서 읽는다(단일 데이터 소스).
+FAB_START = "<!-- jg-fab:start -->"
+FAB_END = "<!-- jg-fab:end -->"
+FAB_DATA = ROOT / "data" / "floating_links.json"
+
+
+def _load_fab_config() -> dict | None:
+    try:
+        return json.loads(FAB_DATA.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def fab_html(cfg: dict, above_bar: bool = False) -> str:
+    """알리·테무 플로팅 버튼 마크업. 페이지 안에 고정 하단 구매 바(sticky-buy)가 있으면
+    모바일에서 그 위로 띄우도록 jg-fab--bar 클래스를 붙인다."""
+    ali = cfg["aliexpress"]
+    temu = cfg["temu"]
+    ali_url = html.escape(ali["url"], quote=True)
+    temu_url = html.escape(temu["url"], quote=True)
+    ali_mark = html.escape(ali.get("mark", "Ali"))
+    temu_mark = html.escape(temu.get("mark", "Temu"))
+    ali_label = html.escape(ali.get("label", "알리 특가 보기"))
+    temu_label = html.escape(temu.get("label", "테무 30%·쿠폰"))
+    ali_tip = html.escape(ali.get("tip", "제휴"))
+    temu_tip = html.escape(temu.get("tip", f"코드 {temu.get('code', '')} · 제휴"))
+    cls = "jg-fab jg-fab--bar" if above_bar else "jg-fab"
+    return (
+        f'{FAB_START}\n'
+        f'<div class="{cls}" id="jg-fab" role="complementary" aria-label="제휴 바로가기">\n'
+        f'  <a class="jg-fab-btn jg-fab-ali" href="{ali_url}" target="_blank" rel="sponsored noopener noreferrer" '
+        f'data-placement="floating_fab" data-ga="floating_fab" data-platform="aliexpress" '
+        f'aria-label="알리익스프레스 특가 보기 — 제휴 링크, 새 창에서 열림" title="알리 특가 보기 — 제휴 링크 (새 창)">'
+        f'<span class="jg-fab-mark" aria-hidden="true">{ali_mark}</span>'
+        f'<span class="jg-fab-tip">{ali_label} <em>{ali_tip}</em></span></a>\n'
+        f'  <a class="jg-fab-btn jg-fab-temu" href="{temu_url}" target="_blank" rel="sponsored noopener noreferrer" '
+        f'data-placement="floating_fab" data-ga="floating_fab" data-platform="temu" '
+        f'aria-label="테무 30% 할인·150,000원 쿠폰 — 추천 코드 {html.escape(temu.get("code", ""), quote=True)}, 제휴 링크, 새 창에서 열림" '
+        f'title="테무 30%·쿠폰 — 추천 코드 {html.escape(temu.get("code", ""), quote=True)}, 제휴 링크 (새 창)">'
+        f'<span class="jg-fab-mark" aria-hidden="true">{temu_mark}</span>'
+        f'<span class="jg-fab-tip">{temu_label} <em>{temu_tip}</em></span></a>\n'
+        f'</div>\n'
+        f'{FAB_END}'
+    )
+
+
+def ensure_fab(text: str, cfg: dict | None) -> str:
+    """전 페이지에 플로팅 버튼 블록을 넣는다(멱등 — 이미 있으면 같은 위치에서 최신 값으로 교체)."""
+    if not cfg or "</body>" not in text:
+        return text
+    block = fab_html(cfg, above_bar='class="sticky-buy"' in text)
+    if FAB_START in text and FAB_END in text:
+        a = text.index(FAB_START)
+        b = text.index(FAB_END, a) + len(FAB_END)
+        return text[:a] + block + text[b:]
+    idx = text.rfind("</body>")
+    return text[:idx] + block + "\n" + text[idx:]
+
+
 # 정적 도구·가이드 페이지 상단 로고 alt 에 결합할 네이버 핵심 검색어 (data/naver_keywords.json 조사)
 STATIC_LOGO_TOPICS = {
     "calculator": "해외직구 관부가세 계산기",
@@ -411,7 +473,8 @@ def ensure_doc_logo_alt(text: str, rel_dir: str = "") -> str:
 
 
 def run(verbose: bool = True) -> dict[str, int]:
-    stats = {"files": 0, "counts": 0, "wording": 0, "adsense": 0, "rss": 0, "share": 0, "privacy": 0, "logo_alt": 0}
+    stats = {"files": 0, "counts": 0, "wording": 0, "adsense": 0, "rss": 0, "share": 0, "privacy": 0, "logo_alt": 0, "fab": 0}
+    fab_cfg = _load_fab_config()
     # 제품 수가 바뀌었으면 파비콘·OG 이미지의 "N개" 문구와 매니페스트를 다시 만든다
     try:
         import build_brand_assets
@@ -475,6 +538,10 @@ def run(verbose: bool = True) -> dict[str, int]:
             text = ensure_privacy_link(text, prefix)
             if text != before:
                 stats["privacy"] += 1
+            before = text
+            text = ensure_fab(text, fab_cfg)
+            if text != before:
+                stats["fab"] += 1
         if text != orig:
             import os
             if os.environ.get("JG_DEBUG"):
@@ -495,7 +562,7 @@ def run(verbose: bool = True) -> dict[str, int]:
         print(
             "finalize: {files} files updated · counts {counts} · wording {wording} · "
             "adsense meta {adsense} · rss {rss} · share.js {share} · privacy link {privacy} · "
-            "logo alt {logo_alt} · icons {icons} · robots {robots} · og {og}".format(**show)
+            "logo alt {logo_alt} · icons {icons} · robots {robots} · og {og} · fab {fab}".format(**show)
         )
     return stats
 

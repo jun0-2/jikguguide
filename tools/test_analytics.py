@@ -196,6 +196,32 @@ SCENARIOS = {
           return JSON.stringify(__dispatchClick(target));
         })()
     """,
+    "fab_click_ali": """
+        (function () {
+          var link = mkEl({'href': 'https://s.click.aliexpress.com/e/_c3bpsJok',
+                           'data-placement': 'floating_fab', 'data-ga': 'floating_fab',
+                           'data-platform': 'aliexpress'});
+          link.closest = function (sel) {
+            if (sel.indexOf('a[href') !== -1) return link;
+            return null;
+          };
+          var target = mkEl({}, {'a[href': link});
+          return JSON.stringify(__dispatchClick(target));
+        })()
+    """,
+    "fab_click_temu": """
+        (function () {
+          var link = mkEl({'href': 'https://temu.to/m/uwo632re7e6',
+                           'data-placement': 'floating_fab', 'data-ga': 'floating_fab',
+                           'data-platform': 'temu'});
+          link.closest = function (sel) {
+            if (sel.indexOf('a[href') !== -1) return link;
+            return null;
+          };
+          var target = mkEl({}, {'a[href': link});
+          return JSON.stringify(__dispatchClick(target));
+        })()
+    """,
     "share_click": """
         (function () {
           JGShare.track('copy_line', { type: 'product', id: '045', title: '#045 올도큐브 iPlay 80', url: 'https://jikguguide.com/p/45/' });
@@ -348,6 +374,27 @@ r = run(SCENARIOS["product_click"], CFG["product_page"])
 af_ali = events(r, "affiliate_click")
 if af_ali:
     check("알리 클릭 platform=aliexpress", af_ali[0].get("platform") == "aliexpress", af_ali[0])
+
+# 3-2) 우측 하단 플로팅 버튼(FAB) 클릭 — anchor 의 data-placement 를 읽어 placement=floating_fab
+r = run(SCENARIOS["fab_click_ali"], CFG["direct"])
+af = events(r, "affiliate_click")
+check("FAB 알리 클릭 → affiliate_click 발생", len(af) == 1, r)
+if af:
+    p = af[0]
+    check("FAB 알리 platform=aliexpress", p.get("platform") == "aliexpress", p)
+    check("FAB 알리 placement=floating_fab", p.get("placement") == "floating_fab", p)
+    check("FAB 알리 link_url 에 s.click.aliexpress.com", "s.click.aliexpress.com/e/_c3bpsJok" in str(p.get("link_url")), p)
+check("FAB 알리 select_item 없음(상품이 아님)", len(events(r, "select_item")) == 0, r)
+
+r = run(SCENARIOS["fab_click_temu"], CFG["direct"])
+af = events(r, "affiliate_click")
+check("FAB 테무 클릭 → affiliate_click 발생", len(af) == 1, r)
+if af:
+    p = af[0]
+    check("FAB 테무 platform=temu", p.get("platform") == "temu", p)
+    check("FAB 테무 placement=floating_fab", p.get("placement") == "floating_fab", p)
+    check("FAB 테무 link_url 에 temu.to", "temu.to/m/uwo632re7e6" in str(p.get("link_url")), p)
+check("FAB 테무 select_item 없음(상품이 아님)", len(events(r, "select_item")) == 0, r)
 
 # 4) coupon_copy (할인코드 복사)
 r = run(SCENARIOS["coupon_copy"], CFG["product_page"])

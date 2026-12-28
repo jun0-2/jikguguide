@@ -1,0 +1,24 @@
+{
+  "$comment": "우측 하단 제휴 플로팅 버튼(알리·테무) 설정 — tools/finalize_output.py 의 ensure_fab 가 전 페이지에 이 값으로 버튼을 넣는다. 링크를 바꾸면 빌드(finalize_output.py)만 다시 돌리면 된다.",
+  "updated": "2026-12-28",
+  "aliexpress": {
+    "url": "https://s.click.aliexpress.com/e/_c3bpsJok",
+    "destination": "https://ko.aliexpress.com/",
+    "pid": "1713828386",
+    "shortKey": "_c3bpsJok",
+    "label": "알리 특가 보기",
+    "tip": "제휴",
+    "mark": "Ali",
+    "checkedAt": "2026-12-28",
+    "source": "알리익스프레스 어필리에이트 포털(portals.aliexpress.com) 링크 변환기 — 링크 생성(트래킹 ID default · 배송 대상 대한민국)으로 발급"
+  },
+  "temu": {
+    "url": "https://temu.to/m/uwo632re7e6",
+    "code": "acd847434",
+    "label": "테무 30%·쿠폰",
+    "tip": "코드 acd847434 · 제휴",
+    "mark": "Temu",
+    "checkedAt": "2026-12-28",
+    "source": "테무 제휴 대시보드 추천 혜택 — 150,000원 쿠폰 묶음·30% 할인(신규 앱/재설치) · SAVE BIG(모든 사용자)"
+  }
+}
