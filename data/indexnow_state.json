@@ -1,8 +1,8 @@
 {
  "note": "IndexNow 로 전송에 성공한 URL 의 콘텐츠 해시. build_sitemap.py 의 해시와 다르면 다시 보낸다.",
  "notified": {
-  "https://jikguguide.com/": "661efcec93f13bed8d3d6ca358fc27ee",
-  "https://jikguguide.com/brands/": "5c3e4f3a0cab8c23947183923b24dcff",
+  "https://jikguguide.com/": "5e92882650f0126c05e11112c623e85d",
+  "https://jikguguide.com/brands/": "689e1541fbdf306690eccbb40a7c3881",
   "https://jikguguide.com/brands/baseus/": "ec1f657383687b05b5b80b3f65994196",
   "https://jikguguide.com/brands/edifier/": "b1342202487644f06d4598baa4392728",
   "https://jikguguide.com/brands/gmktec/": "ff53b653d051d5c55d77c626dd5f73aa",
@@ -20,7 +20,7 @@
   "https://jikguguide.com/c/tech/": "b2a100d358b43ca097b7d1e5ea81e982",
   "https://jikguguide.com/calculator/": "2e071d26322a9d99820d999c76ffd60b",
   "https://jikguguide.com/charger-match/": "d2989775040bdce7d225d5e849f8ab67",
-  "https://jikguguide.com/curations/": "01f0a1304fd90c8335bcadd7ffa39f0d",
+  "https://jikguguide.com/curations/": "a4a4eb3fa6e6daaaf2d84757c258d72a",
   "https://jikguguide.com/curations/budget-mini-pc/": "ce754a1c957297c91b7c82987fad5bc2",
   "https://jikguguide.com/curations/camping-car-essentials/": "825c974ab89c3d6a86465f767118359c",
   "https://jikguguide.com/curations/danawa-hot-picks/": "b9be48efc4163f86aa349874671f2622",
@@ -29,7 +29,7 @@
   "https://jikguguide.com/curations/minipc-cpu-compare/": "e5ba5c2e81be1b8844867d2dfd3c7777",
   "https://jikguguide.com/curations/retro-handheld-compare/": "fd7b0f6eaa1312bcabbf64280b95d443",
   "https://jikguguide.com/curations/under-200k-mini-pc/": "322d160abbf831291868b797198f2d0c",
-  "https://jikguguide.com/guide/": "9f5daf612f020e7e2cfd9609267baf3f",
+  "https://jikguguide.com/guide/": "123a279fd6d07f6df98a4efce0e1ab24",
   "https://jikguguide.com/guide/ai-smart-glasses/": "e3751d388e8d6e6b747734b303194dab",
   "https://jikguguide.com/guide/aliexpress-choice-vs-normal/": "772ecb36a8566d5ecd776c77934b0a9b",
   "https://jikguguide.com/guide/aliexpress-coupon-stack/": "cd0c031816f2798d00eacc4b51057d10",
@@ -38,6 +38,7 @@
   "https://jikguguide.com/guide/car-hyundai/": "b5471035988017c0b0cf1da75b41e84f",
   "https://jikguguide.com/guide/car-kia/": "202a7985ecbb3b85f5f3fa730a22109f",
   "https://jikguguide.com/guide/car-tesla/": "c45069cdbdb7c60ce4fa408a4eda5efe",
+  "https://jikguguide.com/guide/chinese-new-year-2027/": "99d069261c7d6f39e2489332383e22fb",
   "https://jikguguide.com/guide/coupon-refund-tips/": "a819de60c21ccc7d83a4d4dfcce99b16",
   "https://jikguguide.com/guide/customs-code-2027/": "64c3f0bb223dcde2c43ee2f3f1e77b47",
   "https://jikguguide.com/guide/customs-duty/": "7c6e3f92796e3a395126db72108494d0",
@@ -54,8 +55,8 @@
   "https://jikguguide.com/guide/supplements-6-bottles/": "d70081d55d1f8020d60e5ec57b82d1ee",
   "https://jikguguide.com/guide/temu-first-buy/": "85c08e18892e7c5fb51fe8062d1f363a",
   "https://jikguguide.com/llms-full.txt": "bba601bf10e1ed34c6d1aa75b7a482dd",
-  "https://jikguguide.com/llms.txt": "269bf1bb782840b76b049a27cc067d62",
-  "https://jikguguide.com/magazine/": "2587aeb1877dfbb6a86391c8c8020fa6",
+  "https://jikguguide.com/llms.txt": "8143099ed64dfc23acd4c3ba92eca94d",
+  "https://jikguguide.com/magazine/": "2d11fbf8619ddf23c8ebdf27ab0d18a5",
   "https://jikguguide.com/magazine/december-aliexpress-sale-strategy/": "dc0d7b5efca2add6d805a3758053d9df",
   "https://jikguguide.com/magazine/gan-charger-pd31-guide/": "670176fd8a13fcf111ac597c21175d3c",
   "https://jikguguide.com/magazine/mini-pc-n100-n150-ryzen/": "918fed538d9d687be7afb1e7ff5a759c",
@@ -479,8 +480,8 @@
   "https://jikguguide.com/p/99/": "cf9a44ea5431000f0eba57ef4dcbc237",
   "https://jikguguide.com/privacy/": "8f71998ae0aa7d0ccd33705ea705a1d8",
   "https://jikguguide.com/qna/": "aef2d334bcbc99e0dcb8d07fcd5ba9c3",
-  "https://jikguguide.com/rss.xml": "3814cb016fd0ae2c4bc6995804da1d05",
-  "https://jikguguide.com/salecalendar/": "ab66202fa759a14fbe87c4b64aa58760",
+  "https://jikguguide.com/rss.xml": "2f3ac94d399bf5c401ca160197483241",
+  "https://jikguguide.com/salecalendar/": "1c287c85d8b52ee120db9946ef5eca45",
   "https://jikguguide.com/sizechart/": "1f262ad417af0bbfecf48061d558d893",
   "https://jikguguide.com/sizechart/acne-studios/": "d750331d94601f9ffed830706d96c7d3",
   "https://jikguguide.com/sizechart/adidas/": "bfbe03fce26b734192d9ac11147f09bf",
@@ -525,6 +526,6 @@
   "https://jikguguide.com/sizechart/uniqlo/": "a3b282a75d77e8ef4b10af14a955ed0c",
   "https://jikguguide.com/sizechart/zimmermann/": "8f1beccd2608bc65b1b234d5a90c3078",
   "https://jikguguide.com/temu-deals/": "37aee5dc2328d327e5aa0621c4dde001",
-  "https://jikguguide.com/tracking/": "7e5d278eb323c4bf12317e2ff89db618"
+  "https://jikguguide.com/tracking/": "b8809c2dff968adaf2ea07a612c9ae5f"
  }
 }
