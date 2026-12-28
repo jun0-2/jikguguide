@@ -681,8 +681,8 @@
   }
 
   async function initVisitors() {
+    // 홈에서 방문자 표시(#visitor-live)를 숨긴 뒤에도 방문 집계(abacus)는 화면 표시 없이 백그라운드로 유지한다.
     const box = $('#visitor-live');
-    if (!box) return;
     const day = kstDayKey();
     const SKEY = 'jgv-day';
     let seen = null;
@@ -696,6 +696,7 @@
     if (firstInSession && (total || today)) {
       try { sessionStorage.setItem(SKEY, day); } catch (e) {}
     }
+    if (!box) return;        // 표시 요소가 없으면 집계만 하고 끝 (DOM 표시 없음)
     if (!today) {
       box.hidden = true;   // 오늘 방문자 집계 실패 → 숨김 (가짜 숫자 금지)
       return;

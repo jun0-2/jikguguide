@@ -308,6 +308,12 @@ PAGES: dict[str, dict] = {
         "stem": "cover-magazine-sale-strategy",
         "alt": "달력과 쇼핑카트 일러스트 — 알리익스프레스 세일 달력",
     },
+    "/temu-deals/": {
+        "tag": "도구 · 테무 혜택", "title": "테무 할인·혜택 총정리",
+        "desc": "추천 코드 acd847434·무료배송 13,000원·공식 보장·알리 vs 테무 60종",
+        "stem": "cover-temu-deals",
+        "alt": "테무 할인·혜택 요약 — 추천 코드 acd847434와 30% 할인·150,000원 쿠폰 묶음, 반품 90일·가격 조정 30일·배송 지연 크레딧",
+    },
     "/charger-match/": {
         "tag": "도구 · 충전기 조합", "title": "충전기·케이블 조합기",
         "desc": "기기 1~3개로 필요한 W수와 케이블 계산",
@@ -405,7 +411,8 @@ RELATED: dict[str, list[str]] = {
     "/calculator/": ["/guide/hapsan-tax/", "/guide/customs-hold-solution/", "/guide/electronics-import/", "/guide/customs-refund/"],
     "/tracking/": ["/guide/customs-hold-solution/", "/guide/english-address-forwarder/", "/guide/hapsan-tax/", "/guide/customs-refund/"],
     "/sizechart/": ["/guide/first-aliexpress/", "/guide/aliexpress-choice-vs-normal/", "/guide/english-address-forwarder/", "/guide/customs-duty/"],
-    "/salecalendar/": ["/guide/aliexpress-coupon-stack/", "/guide/dcc-block/", "/calculator/", "/guide/first-aliexpress/"],
+    "/salecalendar/": ["/temu-deals/", "/guide/aliexpress-coupon-stack/", "/guide/dcc-block/", "/calculator/"],
+    "/temu-deals/": ["/salecalendar/", "/guide/temu-first-buy/", "/calculator/", "/guide/coupon-refund-tips/"],
     "/charger-match/": ["/guide/electronics-import/", "/curations/desk-setup-gadgets/", "/guide/customs-duty/", "/guide/coupon-refund-tips/"],
     # hubs
     "/guide/": ["/curations/", "/magazine/", "/salecalendar/", "/charger-match/"],

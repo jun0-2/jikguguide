@@ -164,7 +164,7 @@ def head_block(*, title: str, desc: str, canonical: str, keywords: str, jsonld: 
 def foot_block(type_id: str) -> str:
     return f"""  <footer class="article-foot">
     ※ 이 페이지의 일부 링크(알리익스프레스·테무(Temu))를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다. 가격·옵션·배송비는 결제 시점의 각 플랫폼 화면에서 확인해 주세요.<br>
-    <a href="../">직구가이드 홈</a> · <a href="../calculator/">관부가세 계산기</a> · <a href="../tracking/">통관·배송 조회</a> · <a href="../sizechart/">사이즈표</a> · <a href="../salecalendar/">세일 달력</a> · <a href="../charger-match/">충전기 조합</a> · <a href="../guide/">직구 가이드</a> · <a href="../qna/">문의 · Q&amp;A</a>
+    <a href="../">직구가이드 홈</a> · <a href="../calculator/">관부가세 계산기</a> · <a href="../tracking/">통관·배송 조회</a> · <a href="../sizechart/">사이즈표</a> · <a href="../salecalendar/">세일 달력</a> · <a href="../temu-deals/">테무 할인·혜택</a> · <a href="../charger-match/">충전기 조합</a> · <a href="../guide/">직구 가이드</a> · <a href="../qna/">문의 · Q&amp;A</a>
     <p class="foot-links"><a href="../privacy/">개인정보 처리방침</a></p>
   </footer>
 </main>
@@ -573,6 +573,11 @@ def build_salecalendar() -> None:
         <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3.5a2.5 2.5 0 0 0 0-5Z"/><path d="M12 6v12"/></svg></span>
         <span class="link-txt"><b>할인코드 중복·환불 가이드</b><small>코드가 안 붙을 때 확인법</small></span>
         <span class="link-go">읽기</span>
+      </a>
+      <a class="link-card" href="../temu-deals/">
+        <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3.5a2.5 2.5 0 0 0 0-5Z"/><path d="M12 6v12"/></svg></span>
+        <span class="link-txt"><b>테무 할인·혜택 총정리</b><small>추천 코드 acd847434·무료배송 13,000원·알리 vs 테무 60종</small></span>
+        <span class="link-go">보기</span>
       </a>
       <a class="link-card" href="../">
         <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
@@ -1945,7 +1950,13 @@ def main() -> None:
         p = ROOT / slug / "index.html"
         if p.exists():
             related.apply_visuals_to_file(p)
-    print("Generated /salecalendar/ and /charger-match/")
+    # 테무 할인·혜택 허브 (/temu-deals/) — data/temu_deals.json + temu_matches.json 로 다시 만든다
+    import build_temu_deals
+    build_temu_deals.main()
+    tp = ROOT / "temu-deals" / "index.html"
+    if tp.exists():
+        related.apply_visuals_to_file(tp)
+    print("Generated /salecalendar/, /charger-match/ and /temu-deals/")
 
 
 if __name__ == "__main__":
