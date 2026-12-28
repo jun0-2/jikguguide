@@ -39,7 +39,13 @@ def esc(s: object) -> str:
 #   alt  : 이미지 대체 텍스트(의미 있는 문장)
 # ---------------------------------------------------------------------------
 PAGES: dict[str, dict] = {
-    # ---- 가이드 20편 ----
+    # ---- 가이드 23편 ----
+    "/guide/ai-smart-glasses/": {
+        "tag": "가이드 · AI 안경", "title": "AI 안경·스마트 선글라스 비교 가이드",
+        "desc": "오디오형·카메라형·화면형 차이와 1~6만 원대 실사용 함정",
+        "stem": "cover-guide-ai-smart-glasses",
+        "alt": "GUHUAVMI M02S AI 카메라 스마트 안경 실물 제품 사진 — AI 안경·스마트 선글라스 비교 가이드",
+    },
     "/guide/first-aliexpress/": {
         "tag": "가이드 · 입문", "title": "알리익스프레스 처음 하는 법",
         "desc": "가입·개인통관고유부호·결제·배송 추적까지 7단계",
@@ -234,6 +240,12 @@ PAGES: dict[str, dict] = {
         "stem": "cover-curation-minipc-cpu-compare",
         "alt": "FIREBAT R3 미니PC 실물 제품 사진 — 미니PC CPU별 비교표 대표 이미지",
     },
+    "/curations/danawa-hot-picks/": {
+        "tag": "비교표 · 인기 소액템", "title": "국내 인기 직구 소액템 16종",
+        "desc": "AI 안경·스마트 선글라스 3종 포함 2026-12-28 큐레이션",
+        "stem": "cover-curation-danawa-hot-picks",
+        "alt": "클립형 오픈이어 무선 이어폰 실물 제품 사진 — 국내 인기 직구 소액템 16종 큐레이션",
+    },
     # ---- 브랜드관 5곳 ----
     "/brands/xiaomi/": {
         "tag": "브랜드관 · 샤오미", "title": "샤오미(Xiaomi/Mijia) 직구 가이드",
@@ -322,8 +334,8 @@ PAGES: dict[str, dict] = {
     },
     # ---- 허브 ----
     "/guide/": {
-        "tag": "허브 · 가이드", "title": "직구 초보 가이드 22편",
-        "desc": "가입부터 통관·결제·차량용품까지 순서대로",
+        "tag": "허브 · 가이드", "title": "직구 초보 가이드 23편",
+        "desc": "가입부터 통관·결제·차량용품·AI 안경까지 순서대로",
         "stem": "cover-guide-first-aliexpress",
         "alt": "스마트폰과 택배 상자 일러스트 — 직구 초보 가이드 모음",
     },
@@ -334,8 +346,8 @@ PAGES: dict[str, dict] = {
         "alt": "CPU 칩 일러스트 — 직구가이드 테크 매거진",
     },
     "/curations/": {
-        "tag": "허브 · 비교표", "title": "예산·용도별 비교표 7편",
-        "desc": "미니PC·충전기·게임기·차박 장비 비교",
+        "tag": "허브 · 비교표", "title": "예산·용도별 비교표 8편",
+        "desc": "미니PC·충전기·게임기·차박 장비·인기 소액템 비교",
         "stem": "cover-curation-budget-mini-pc",
         "alt": "GMKtec G3S 미니PC 실물 제품 사진 — 예산·용도별 비교표 모음",
     },
@@ -386,6 +398,7 @@ RELATED: dict[str, list[str]] = {
     "/guide/car-tesla/": ["/guide/car-accessories-by-model/", "/guide/car-hyundai/", "/guide/car-kia/", "/guide/electronics-import/"],
     "/guide/car-hyundai/": ["/guide/car-accessories-by-model/", "/guide/car-tesla/", "/guide/car-kia/", "/guide/customs-duty/"],
     "/guide/car-kia/": ["/guide/car-accessories-by-model/", "/guide/car-tesla/", "/guide/car-hyundai/", "/guide/coupon-refund-tips/"],
+    "/guide/ai-smart-glasses/": ["/curations/danawa-hot-picks/", "/guide/electronics-import/", "/guide/mini-pc-tech-checklist/", "/calculator/"],
     # magazine
     "/magazine/mini-pc-n100-n150-ryzen/": ["/curations/minipc-cpu-compare/", "/curations/budget-mini-pc/", "/guide/mini-pc-tech-checklist/", "/guide/mini-pc-windows-check/"],
     "/magazine/december-aliexpress-sale-strategy/": ["/salecalendar/", "/guide/aliexpress-coupon-stack/", "/guide/coupon-refund-tips/", "/calculator/"],
@@ -398,6 +411,7 @@ RELATED: dict[str, list[str]] = {
     "/curations/gan-100w-chargers/": ["/magazine/gan-charger-pd31-guide/", "/charger-match/", "/guide/electronics-import/", "/curations/desk-setup-gadgets/"],
     "/curations/retro-handheld-compare/": ["/guide/electronics-import/", "/guide/mini-pc-tech-checklist/", "/calculator/", "/curations/under-200k-mini-pc/"],
     "/curations/minipc-cpu-compare/": ["/magazine/mini-pc-n100-n150-ryzen/", "/curations/budget-mini-pc/", "/guide/mini-pc-windows-check/", "/calculator/"],
+    "/curations/danawa-hot-picks/": ["/guide/ai-smart-glasses/", "/curations/desk-setup-gadgets/", "/guide/electronics-import/", "/curations/"],
     # brands
     "/brands/xiaomi/": ["/guide/customs-duty/", "/curations/desk-setup-gadgets/", "/guide/coupon-refund-tips/", "/calculator/"],
     "/brands/baseus/": ["/magazine/gan-charger-pd31-guide/", "/curations/gan-100w-chargers/", "/charger-match/", "/guide/electronics-import/"],
@@ -417,7 +431,7 @@ RELATED: dict[str, list[str]] = {
     # hubs
     "/guide/": ["/curations/", "/magazine/", "/salecalendar/", "/charger-match/"],
     "/magazine/": ["/curations/", "/guide/", "/calculator/", "/salecalendar/"],
-    "/curations/": ["/magazine/", "/guide/", "/calculator/", "/charger-match/"],
+    "/curations/": ["/curations/danawa-hot-picks/", "/guide/ai-smart-glasses/", "/magazine/", "/guide/"],
     "/brands/": ["/guide/", "/curations/", "/calculator/", "/magazine/"],
     "/qna/": ["/calculator/", "/tracking/", "/guide/customs-duty/", "/guide/first-aliexpress/"],
 }

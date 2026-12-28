@@ -23,6 +23,7 @@ GUIDES = [
     ("guide/", "직구 초보 가이드 — 처음 알리익스프레스를 시작하는 순서", "guide"),
     ("guide/first-aliexpress/", "알리익스프레스 처음 하는 법 — 가입부터 첫 주문까지", "guide"),
     ("guide/temu-first-buy/", "테무 첫구매 할인 — 신규회원 쿠폰코드 acd847434·앱 설치 혜택과 알리 비교", "guide"),
+    ("guide/ai-smart-glasses/", "AI 안경·스마트 선글라스 비교 가이드 — 오디오형·카메라형·화면형 차이와 알리 8천~6만 원대 실사용 체크", "guide"),
     ("guide/customs-duty/", "해외직구 관부가세 완벽 정리 — 면세 한도와 계산법", "guide"),
     ("guide/personal-customs-code/", "개인통관고유부호(P번호) 발급·조회·변경", "guide"),
     ("guide/customs-code-2027/", "2027년 개인통관고유부호 갱신 — 생일이 첫 만료일, 만료 전후 30일(총 60일) 안에 갱신", "guide"),
@@ -59,6 +60,7 @@ CURATIONS = [
     ("curations/gan-100w-chargers/", "100W 이상 GaN 고속충전기·충전 스테이션 비교 TOP 5"),
     ("curations/retro-handheld-compare/", "레트로 휴대용 게임기 비교 — 레트로이드 포켓 6 · 앤버닉 RG DS Plus · RG SP · 아야네오"),
     ("curations/minipc-cpu-compare/", "미니PC CPU별 비교 — 인텔 N95·N150·펜티엄 vs 라이젠·i9"),
+    ("curations/danawa-hot-picks/", "국내 인기 직구 소액템 16종 — AI 안경·스마트 선글라스 포함"),
 ]
 
 BRANDS = [

@@ -480,6 +480,40 @@ def main() -> int:
             "url": pick_url(r[11], r[12]),
         })
 
+    # 구글 시트(402행) 밖에서 추가한 상품 — data/extra_products.json 의 items 를 이어 붙인다.
+    # (시트에 같은 번호가 나중에 추가되면 시트 행을 우선하고 중복 번호는 건너뛴다)
+    extra_path = ROOT / "data" / "extra_products.json"
+    if extra_path.exists():
+        try:
+            extra = json.loads(extra_path.read_text(encoding="utf-8"))
+            have = {p["n"] for p in products}
+            for row in extra.get("items") or []:
+                try:
+                    n = int(row.get("n"))
+                except (TypeError, ValueError):
+                    continue
+                if n in have:
+                    continue
+                p = {
+                    "n": n,
+                    "id": f"{n:03d}",
+                    "name": clean(row.get("name")),
+                    "nameEn": clean(row.get("nameEn")),
+                    "cat": row.get("cat") or DEFAULT_CAT,
+                    "feature": one_line(row.get("feature") or ""),
+                    "sale": clean(row.get("sale")),
+                    "regular": clean(row.get("regular") or ""),
+                    "krw": int(row["krw"]) if row.get("krw") not in (None, "") else None,
+                    "url": clean(row.get("url")),
+                }
+                for k in ("rating", "orders", "reviews", "itemId", "statsSource", "priceCheckedAt", "img"):
+                    if row.get(k) not in (None, ""):
+                        p[k] = row[k]
+                products.append(p)
+                have.add(n)
+        except Exception as e:  # 파일이 깨져도 기존 402개 빌드는 계속된다
+            print(f"extra_products.json 을 읽지 못했습니다: {e}", file=sys.stderr)
+
     missing = [p["id"] for p in products if not p["url"]]
     products.sort(key=lambda p: p["n"])
 

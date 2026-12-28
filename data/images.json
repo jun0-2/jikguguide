@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-28",
  "note": "상품 대표 이미지 — 알리익스프레스 상품 페이지(PDP) 이미지 우선, 그 외는 상품명 기반 이미지 검색 결과",
  "images": {
   "001": {
@@ -1608,6 +1608,70 @@
   },
   "402": {
    "file": "assets/products/402.jpg",
+   "src": "aliexpress"
+  },
+  "403": {
+   "file": "assets/products/403.jpg",
+   "src": "aliexpress"
+  },
+  "404": {
+   "file": "assets/products/404.jpg",
+   "src": "aliexpress"
+  },
+  "405": {
+   "file": "assets/products/405.jpg",
+   "src": "aliexpress"
+  },
+  "406": {
+   "file": "assets/products/406.jpg",
+   "src": "aliexpress"
+  },
+  "407": {
+   "file": "assets/products/407.jpg",
+   "src": "aliexpress"
+  },
+  "408": {
+   "file": "assets/products/408.jpg",
+   "src": "aliexpress"
+  },
+  "409": {
+   "file": "assets/products/409.jpg",
+   "src": "aliexpress"
+  },
+  "410": {
+   "file": "assets/products/410.jpg",
+   "src": "aliexpress"
+  },
+  "411": {
+   "file": "assets/products/411.jpg",
+   "src": "aliexpress"
+  },
+  "412": {
+   "file": "assets/products/412.jpg",
+   "src": "aliexpress"
+  },
+  "413": {
+   "file": "assets/products/413.jpg",
+   "src": "aliexpress"
+  },
+  "414": {
+   "file": "assets/products/414.jpg",
+   "src": "aliexpress"
+  },
+  "415": {
+   "file": "assets/products/415.jpg",
+   "src": "aliexpress"
+  },
+  "416": {
+   "file": "assets/products/416.jpg",
+   "src": "aliexpress"
+  },
+  "417": {
+   "file": "assets/products/417.jpg",
+   "src": "aliexpress"
+  },
+  "418": {
+   "file": "assets/products/418.jpg",
    "src": "aliexpress"
   }
  }

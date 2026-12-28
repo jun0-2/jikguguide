@@ -1,4 +1,4 @@
-# 직구가이드 전체 제품 카탈로그 (402종)
+# 직구가이드 전체 제품 카탈로그 (418종)
 
 업데이트: 2026-12-28 | 공식 허브: https://jikguguide.com/
 직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 충전기·케이블·Qi2·보조배터리·차량용 조합기 https://jikguguide.com/charger-match/ · 초보 가이드 https://jikguguide.com/guide/
@@ -413,3 +413,19 @@
 - [400] **유그린 165W 25000mAh 보조배터리** | 충전·전원 | $68.58 (약 91,946원) | 25000mAh에 PD3.1 140W 출력, 내장 C타입 케이블 두 개를 담았어요. | 상세: https://jikguguide.com/p/400/ | 구매: https://s.click.aliexpress.com/e/_c4CAxGXY
 - [401] **벤션 165W 차량용 충전기 3포트** | 자동차·드라이브 | $15.85 (약 21,250원) | PD 100W로 맥북까지 채우는 3포트 차량용 고속 충전기예요. | 상세: https://jikguguide.com/p/401/ | 구매: https://s.click.aliexpress.com/e/_c43Z8jMm
 - [402] **베이스어스 4포트 리트랙터블 차량용 충전기** | 자동차·드라이브 | $31.35 (약 42,026원) | 내장 듀얼 접이식 케이블에 4포트, 30W~240W 옵션으로 고르는 시거잭 충전기예요. | 상세: https://jikguguide.com/p/402/ | 구매: https://s.click.aliexpress.com/e/_c4TNbZWa
+- [403] **AI 번역 스마트 선글라스 (오디오형)** | 테크·가젯 | $5.99 (약 8,030원) | 안경 다리에 스피커를 넣어 통화·음악·AI 번역을 소리로 듣는 오디오형 스마트 선글라스예요. | 상세: https://jikguguide.com/p/403/ | 구매: https://s.click.aliexpress.com/e/_c31Pd7LK
+- [404] **GUHUAVMI M08T AI 카메라 스마트 안경** | 테크·가젯 | $39.76 (약 53,300원) | 800만 화소 카메라와 160개 이상 언어 번역·ChatGPT를 내세운 GUHUAVMI 카메라 스마트 안경이에요. | 상세: https://jikguguide.com/p/404/ | 구매: https://s.click.aliexpress.com/e/_c4t7om6c
+- [405] **GUHUAVMI M02S AI 카메라 스마트 안경** | 테크·가젯 | $47.59 (약 63,800원) | 4K 8MP를 표기하지만 실제 규격란은 1080p 30fps인 M02S 카메라 스마트 안경이에요. | 상세: https://jikguguide.com/p/405/ | 구매: https://s.click.aliexpress.com/e/_c3uXCgKy
+- [406] **클립형 오픈이어 무선 이어폰** | 카메라·오디오 | $3.01 (약 4,040원) | 귀를 막지 않는 클립형 오픈이어 이어폰으로 운동·출퇴근에 쓰기 좋아요. | 상세: https://jikguguide.com/p/406/ | 구매: https://s.click.aliexpress.com/e/_c3BjKrDA
+- [407] **무선 라발리어 마이크 Type-C** | 카메라·오디오 | $4.64 (약 6,220원) | 플러그 앤 플레이 Type-C 무선 라발리어 마이크로 1:1·1:2 구성을 고를 수 있어요. | 상세: https://jikguguide.com/p/407/ | 구매: https://s.click.aliexpress.com/e/_c4CJZEOU
+- [408] **이어폰 3-in-1 청소 키트** | 테크·가젯 | $1.36 (약 1,819원) | 이어폰·충전 케이스를 한 번에 닦는 3-in-1 청소 키트예요. | 상세: https://jikguguide.com/p/408/ | 구매: https://s.click.aliexpress.com/e/_c2xOMRtm
+- [409] **이어버드 청소 펜 (소프트 브러시)** | 테크·가젯 | $1.29 (약 1,734원) | 금속 펜팁과 부드러운 브러시를 한 몸에 넣은 이어버드 청소 펜이에요. | 상세: https://jikguguide.com/p/409/ | 구매: https://s.click.aliexpress.com/e/_c2xgbxpW
+- [410] **에사저 수면용 실리콘 귀마개** | 생활·조명 | $5.67 (약 7,600원) | 소음 차단 실리콘 귀마개로 수면·공부·여행에서 주변 소리를 줄여 줘요. | 상세: https://jikguguide.com/p/410/ | 구매: https://s.click.aliexpress.com/e/_c333yzas
+- [411] **UPSIREN UF-1 PRISM 4 PRO 12cm ARGB 케이스 팬** | 테크·가젯 | $3.54 (약 4,740원) | 12cm ARGB 4핀 PWM 케이스 팬으로 600~1500RPM, 45.2CFM 풍량이에요. | 상세: https://jikguguide.com/p/411/ | 구매: https://s.click.aliexpress.com/e/_c3IHTWTA
+- [412] **WiFi 6 USB 3.0 무선 어댑터 1800Mbps** | 테크·가젯 | $8.95 (약 12,000원) | USB 3.0으로 연결하는 WiFi 6·802.11ax 1800Mbps 무선 어댑터예요. | 상세: https://jikguguide.com/p/412/ | 구매: https://s.click.aliexpress.com/e/_c3PNJpvA
+- [413] **VGR V-353 전동 면도기·트리머** | 생활·조명 | $6.12 (약 8,200원) | USB 충전식 VGR V-353 전동 면도기·헤어 트리머예요. | 상세: https://jikguguide.com/p/413/ | 구매: https://s.click.aliexpress.com/e/_c3XsVAoY
+- [414] **R09 스마트 링 (충전 케이스·5ATM)** | 테크·가젯 | $19.84 (약 26,600원) | 충전 케이스가 포함된 R09 스마트 링으로 심박·혈중산소·피부 온도를 재는 5ATM 방수 기기예요. | 상세: https://jikguguide.com/p/414/ | 구매: https://s.click.aliexpress.com/e/_c36sYoA4
+- [415] **2-in-1 스크린 클리너 스프레이** | 생활·조명 | $1.79 (약 2,400원) | 스프레이와 극세사 천이 뚜껑 안에 들어 있는 휴대용 화면 클리너예요. | 상세: https://jikguguide.com/p/415/ | 구매: https://s.click.aliexpress.com/e/_c2RMIpj6
+- [416] **KZ OFC 실버 도금 이어폰 케이블 (Type-C 2PIN)** | 카메라·오디오 | $5.20 (약 6,970원) | OFC 실버 도금 + Type-C 2PIN으로 KZ 이어폰의 케이블을 바꾸는 업그레이드 케이블이에요. | 상세: https://jikguguide.com/p/416/ | 구매: https://s.click.aliexpress.com/e/_c3QyQu28
+- [417] **노트북 포트 실리콘 방진 마개 16개** | 테크·가젯 | $1.58 (약 2,120원) | 포트마다 끼워 먼지·액체를 막는 실리콘 방진 마개 16개 세트예요. | 상세: https://jikguguide.com/p/417/ | 구매: https://s.click.aliexpress.com/e/_c32AF5y4
+- [418] **XK C타입 유선 이어폰 (마이크 내장)** | 카메라·오디오 | $1.69 (약 2,260원) | 마이크와 컨트롤이 달린 XK Type-C 유선 이어폰이에요. | 상세: https://jikguguide.com/p/418/ | 구매: https://s.click.aliexpress.com/e/_c2vUakMg

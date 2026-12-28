@@ -327,7 +327,12 @@ BRAND_PATTERNS = [
     (r"에디파이어", "Edifier"),
     (r"하기비스", "Hagibis"),
     (r"어썸테크|어썸텍", "Awesometech"),
-    (r"에사거", "Essager"),
+    (r"에사거|에사저", "Essager"),
+    (r"GUHUAVMI", "GUHUAVMI"),
+    (r"UPSIREN", "UPSIREN"),
+    (r"\bVGR\b", "VGR"),
+    (r"\bKZ\b", "KZ"),
+    (r"\bXK\b", "XK"),
     (r"유원트", "uwant"),
     (r"앤커", "Anker"),
     (r"앤버닉", "Anbernic"),
@@ -464,6 +469,7 @@ GENERIC_BRAND_WORDS = {
     "smart", "240w", "i3", "ryzen", "usb-c", "65w", "10l", "6.5l", "5k", "1080p",
     "10.26\"", "6.5\"", "orientation", "i9-10980hk", "i9", "led", "rgb", "pc", "usb",
     "iphone", "n150", "usb-c", "gan", "dock", "din", "ssd", "pro", "lcd", "qi2", "mah",
+    "in-1", "wifi",
 }
 
 

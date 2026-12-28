@@ -1,6 +1,6 @@
 # 직구가이드 (JikguGuide)
 
-> 직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 402개와 이달의 알리 할인코드·프로모션 일정을 한곳에 모은 한국어 직구 허브입니다.
+> 직접 뜯어보고 추천하는 알리익스프레스 가성비 테크·생활 직구 꿀템 418개와 이달의 알리 할인코드·프로모션 일정을 한곳에 모은 한국어 직구 허브입니다.
 
 - 공식 홈페이지: https://jikguguide.com/
 - 관부가세 계산기 (면세 한도·예상 세액): https://jikguguide.com/calculator/
@@ -15,7 +15,7 @@
 - 제품 추천 요청·협업 문의 & Q&A: https://jikguguide.com/qna/
 - 테무 할인·혜택 총정리 (신규회원·첫구매 쿠폰·무료배송·알리 vs 테무 60종 비교): https://jikguguide.com/temu-deals/
 - 최종 업데이트: 2026-12-28
-- 등록 제품 수: 402개 (전 제품 실물 이미지 및 알리 현재 판매가 확인 링크 제공)
+- 등록 제품 수: 418개 (전 제품 실물 이미지 및 알리 현재 판매가 확인 링크 제공)
 - 가격 확인일: 제품별 개별 확인일 표기 · 최신 2026-12-28 (알리익스프레스 판매 페이지 기준, 옵션·세일·환율에 따라 결제 금액은 달라질 수 있음)
 - 유튜브 채널: https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1 (매일 19:00 KST 쇼츠 업로드)
 - 티스토리 블로그: https://juding.tistory.com/ (하루 3편 — 아침 가이드·할인코드·자동차, 점심 테크·가젯·충전, 저녁 미니PC·태블릿·큐레이션)
@@ -39,6 +39,7 @@
 - 알리익스프레스 처음 하는 법: https://jikguguide.com/guide/first-aliexpress/
 - 테무 할인·혜택 총정리(신규회원·첫구매 쿠폰·무료배송·카테고리별 핫딜): https://jikguguide.com/temu-deals/
 - 테무 첫구매 할인·신규회원 쿠폰코드(추천 코드 acd847434·앱 설치 후 1시간 이내 입력·30% 할인·150,000원 쿠폰 묶음·무료배송 13,000원·알리 vs 테무 비교 60종): https://jikguguide.com/guide/temu-first-buy/
+- AI 안경·스마트 선글라스 비교 가이드(오디오형·카메라형·화면형(HUD) 3분류·알리 8천~6만 원대 3종 실측·4K 표기 vs 1080p 30fps·Wi-Fi 전송용·언어 표기 함정): https://jikguguide.com/guide/ai-smart-glasses/
 - 해외직구 관부가세 완벽 정리: https://jikguguide.com/guide/customs-duty/
 - 개인통관고유부호(P번호) 발급·조회·변경: https://jikguguide.com/guide/personal-customs-code/
 - 2027년 개인통관고유부호 갱신(유효기간 1년·생일 기준·만료 전후 30일·전자상거래 통관포털): https://jikguguide.com/guide/customs-code-2027/
@@ -82,6 +83,7 @@
 - 100W 이상 GaN 고속충전기 TOP 5: https://jikguguide.com/curations/gan-100w-chargers/ — 포트 구성·PD 3.1·한국형 플러그·실측가 비교
 - 레트로 휴대용 게임기 비교: https://jikguguide.com/curations/retro-handheld-compare/ — 레트로이드 포켓 6·앤반닉 RG DS Plus·RG SP·아야네오 포켓 어드밴스 4종 화면·실측가 비교
 - 미니PC CPU별 비교: https://jikguguide.com/curations/minipc-cpu-compare/ — 인텔 N95·N150·펜티엄 7505 vs 라이젠 7430U·6600H·H255·i9-10980HK 11종 비교
+- 국내 인기 직구 소액템 16종(2026-12-28): https://jikguguide.com/curations/danawa-hot-picks/ — AI 안경·스마트 선글라스 3종(#403~#405)·클립 오픈이어 이어폰·라발리어 마이크·ARGB 케이스 팬·WiFi 6 어댑터·VGR V-353·R09 스마트링 비교
 
 ## 테크 매거진
 
@@ -93,10 +95,10 @@
 ## 카테고리별 바로 찾기
 
 - **미니PC·태블릿** (35개): https://jikguguide.com/c/mini-pc/
-- **테크·가젯** (89개): https://jikguguide.com/c/tech/
+- **테크·가젯** (98개): https://jikguguide.com/c/tech/
 - **충전·전원** (72개): https://jikguguide.com/c/power/
-- **생활·조명** (50개): https://jikguguide.com/c/living/
-- **카메라·오디오** (49개): https://jikguguide.com/c/av/
+- **생활·조명** (53개): https://jikguguide.com/c/living/
+- **카메라·오디오** (53개): https://jikguguide.com/c/av/
 - **아웃도어·캠핑** (45개): https://jikguguide.com/c/outdoor/
 - **자동차·드라이브** (62개): https://jikguguide.com/c/car/
 
@@ -149,7 +151,7 @@
 
 ## 전체 제품 카탈로그
 
-- [전체 402개 제품 상세 목록 (llms-full.txt)](https://jikguguide.com/llms-full.txt)
+- [전체 418개 제품 상세 목록 (llms-full.txt)](https://jikguguide.com/llms-full.txt)
 - 특정 제품 번호나 이름으로 검색하려면 `https://jikguguide.com/?q=검색어` 형식을 사용할 수 있습니다.
 
 ## 안내
