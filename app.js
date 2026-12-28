@@ -631,7 +631,8 @@
   }
 
   /* ---------------- 실제 방문자 카운터 --------------
-     abacus.jasoncameron.dev (공개 카운터, CORS 허용) — 값이 없거나 실패하면 가짜 숫자 없이 영역을 숨김 */
+     abacus.jasoncameron.dev (공개 카운터, CORS 허용) — 화면에는 오늘 방문자만 표시하고
+     누적 방문은 집계만 백그라운드로 유지. 값이 없거나 실패하면 가짜 숫자 없이 영역을 숨김 */
   const VISIT_NS = 'jikguguide';
   const VISIT_TIMEOUT = 7000;
 
@@ -689,24 +690,17 @@
     const firstInSession = seen !== day;
     const mode = firstInSession ? 'hit' : 'get';   // 세션당 1회만 집계, 새로고침은 조회
     const [total, today] = await Promise.all([
-      abacus(mode, 'visits'),
+      abacus(mode, 'visits'),              // 누적 방문: 화면에 표시하지 않고 집계만 유지
       abacus(mode, 'visits-' + day),
     ]);
-    if (!total && !today) {
-      box.hidden = true;   // 집계 실패 → 숨김 (가짜 숫자 금지)
-      return;
-    }
-    if (firstInSession) {
+    if (firstInSession && (total || today)) {
       try { sessionStorage.setItem(SKEY, day); } catch (e) {}
     }
-    const totalItem = $('#vl-item-total');
-    const todayItem = $('#vl-item-today');
-    const sep = $('#vl-sep');
-    if (total) countUp($('#vl-total'), total);
-    else if (totalItem) totalItem.hidden = true;
-    if (today) countUp($('#vl-today'), today);
-    else if (todayItem) todayItem.hidden = true;
-    if (!total || !today) { if (sep) sep.hidden = true; }
+    if (!today) {
+      box.hidden = true;   // 오늘 방문자 집계 실패 → 숨김 (가짜 숫자 금지)
+      return;
+    }
+    countUp($('#vl-today'), today);
     box.hidden = false;
   }
 
