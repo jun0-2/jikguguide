@@ -330,19 +330,25 @@ def _load_fab_config() -> dict | None:
         return None
 
 
-def fab_html(cfg: dict, above_bar: bool = False) -> str:
+def fab_html(cfg: dict, above_bar: bool = False, prefix: str = "") -> str:
     """알리·테무 플로팅 버튼 마크업. 페이지 안에 고정 하단 구매 바(sticky-buy)가 있으면
-    모바일에서 그 위로 띄우도록 jg-fab--bar 클래스를 붙인다."""
+    모바일에서 그 위로 띄우도록 jg-fab--bar 클래스를 붙인다.
+    버튼 안은 텍스트 대신 브랜드 앱 아이콘 이미지(assets/icons/*.webp, alt="")를 넣는다.
+    테무 버튼에는 추천 코드를 data-copy-code 로 실어 클릭 시 share.js 가 클립보드로 복사한다."""
     ali = cfg["aliexpress"]
     temu = cfg["temu"]
     ali_url = html.escape(ali["url"], quote=True)
     temu_url = html.escape(temu["url"], quote=True)
-    ali_mark = html.escape(ali.get("mark", "Ali"))
-    temu_mark = html.escape(temu.get("mark", "Temu"))
+    ali_icon = html.escape(ali.get("icon", "assets/icons/aliexpress.webp"), quote=True)
+    temu_icon = html.escape(temu.get("icon", "assets/icons/temu.webp"), quote=True)
     ali_label = html.escape(ali.get("label", "알리 특가 보기"))
     temu_label = html.escape(temu.get("label", "테무 30%·쿠폰"))
     ali_tip = html.escape(ali.get("tip", "제휴"))
     temu_tip = html.escape(temu.get("tip", f"코드 {temu.get('code', '')} · 제휴"))
+    temu_code = html.escape(str(temu.get("code", "")), quote=True)
+    copy_attr = f' data-copy-code="{temu_code}"' if temu_code else ""
+    copy_aria = f"추천 코드 {temu_code} 자동 복사, " if temu_code else ""
+    copy_title = f" — 추천 코드 {temu_code} 자동 복사" if temu_code else ""
     cls = "jg-fab jg-fab--bar" if above_bar else "jg-fab"
     return (
         f'{FAB_START}\n'
@@ -350,24 +356,24 @@ def fab_html(cfg: dict, above_bar: bool = False) -> str:
         f'  <a class="jg-fab-btn jg-fab-ali" href="{ali_url}" target="_blank" rel="sponsored noopener noreferrer" '
         f'data-placement="floating_fab" data-ga="floating_fab" data-platform="aliexpress" '
         f'aria-label="알리익스프레스 특가 보기 — 제휴 링크, 새 창에서 열림" title="알리 특가 보기 — 제휴 링크 (새 창)">'
-        f'<span class="jg-fab-mark" aria-hidden="true">{ali_mark}</span>'
+        f'<img class="jg-fab-img" src="{prefix}{ali_icon}" width="44" height="44" alt="" aria-hidden="true" decoding="async">'
         f'<span class="jg-fab-tip">{ali_label} <em>{ali_tip}</em></span></a>\n'
-        f'  <a class="jg-fab-btn jg-fab-temu" href="{temu_url}" target="_blank" rel="sponsored noopener noreferrer" '
+        f'  <a class="jg-fab-btn jg-fab-temu" href="{temu_url}" target="_blank" rel="sponsored noopener noreferrer"{copy_attr} '
         f'data-placement="floating_fab" data-ga="floating_fab" data-platform="temu" '
-        f'aria-label="테무 30% 할인·150,000원 쿠폰 — 추천 코드 {html.escape(temu.get("code", ""), quote=True)}, 제휴 링크, 새 창에서 열림" '
-        f'title="테무 30%·쿠폰 — 추천 코드 {html.escape(temu.get("code", ""), quote=True)}, 제휴 링크 (새 창)">'
-        f'<span class="jg-fab-mark" aria-hidden="true">{temu_mark}</span>'
+        f'aria-label="테무 30% 할인·150,000원 쿠폰 — {copy_aria}제휴 링크, 새 창에서 열림" '
+        f'title="테무 30%·쿠폰{copy_title} · 제휴 링크 (새 창)">'
+        f'<img class="jg-fab-img" src="{prefix}{temu_icon}" width="44" height="44" alt="" aria-hidden="true" decoding="async">'
         f'<span class="jg-fab-tip">{temu_label} <em>{temu_tip}</em></span></a>\n'
         f'</div>\n'
         f'{FAB_END}'
     )
 
 
-def ensure_fab(text: str, cfg: dict | None) -> str:
+def ensure_fab(text: str, cfg: dict | None, prefix: str = "") -> str:
     """전 페이지에 플로팅 버튼 블록을 넣는다(멱등 — 이미 있으면 같은 위치에서 최신 값으로 교체)."""
     if not cfg or "</body>" not in text:
         return text
-    block = fab_html(cfg, above_bar='class="sticky-buy"' in text)
+    block = fab_html(cfg, above_bar='class="sticky-buy"' in text, prefix=prefix)
     if FAB_START in text and FAB_END in text:
         a = text.index(FAB_START)
         b = text.index(FAB_END, a) + len(FAB_END)
@@ -539,7 +545,7 @@ def run(verbose: bool = True) -> dict[str, int]:
             if text != before:
                 stats["privacy"] += 1
             before = text
-            text = ensure_fab(text, fab_cfg)
+            text = ensure_fab(text, fab_cfg, prefix)
             if text != before:
                 stats["fab"] += 1
         if text != orig:

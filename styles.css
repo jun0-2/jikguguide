@@ -496,7 +496,7 @@ button { cursor: pointer; }
   --jg-fab-gap: 8px;
   --jg-fab-right: 14px;
   --jg-fab-bottom: calc(18px + env(safe-area-inset-bottom));
-  --jg-fab-ali: #E62E04;
+  --jg-fab-ali: #FF2751;
   --jg-fab-temu: #FB7701;
 }
 .jg-fab {
@@ -508,6 +508,7 @@ button { cursor: pointer; }
   position: relative; pointer-events: auto;
   display: inline-flex; align-items: center; justify-content: center;
   width: var(--jg-fab-size); height: var(--jg-fab-size); border-radius: 50%;
+  padding: 0; border: 1px solid rgba(255, 255, 255, .35);
   color: #fff; text-decoration: none; line-height: 1;
   box-shadow: 0 8px 20px -8px rgba(20, 22, 27, .5), 0 2px 5px rgba(20, 22, 27, .14);
   transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
@@ -518,8 +519,12 @@ button { cursor: pointer; }
 .jg-fab-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .jg-fab-ali { background: var(--jg-fab-ali); }
 .jg-fab-temu { background: var(--jg-fab-temu); }
-.jg-fab-mark { font-size: 13.5px; font-weight: 800; letter-spacing: -.03em; }
-.jg-fab-temu .jg-fab-mark { font-size: 11.5px; letter-spacing: -.02em; }
+/* 버튼 안은 브랜드 앱 아이콘 이미지 — 원형으로 꽉 채운다 */
+.jg-fab-img {
+  display: block; width: 100%; height: 100%;
+  border-radius: 50%; object-fit: cover; pointer-events: none;
+  -webkit-user-drag: none; user-select: none;
+}
 .jg-fab-tip {
   position: absolute; right: calc(100% + 10px); top: 50%; transform: translate(6px, -50%);
   display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
@@ -537,17 +542,34 @@ button { cursor: pointer; }
 }
 .jg-fab-btn:hover .jg-fab-tip, .jg-fab-btn:focus-visible .jg-fab-tip { opacity: 1; transform: translate(0, -50%); }
 @media (hover: none) { .jg-fab-tip { display: none; } }
+/* 테무 플로팅 버튼 클릭 시 추천 코드 복사 안내 미니 토스트 */
+.jg-fab-toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 10px);
+  max-width: min(92vw, 420px); padding: 10px 14px; border-radius: 14px;
+  background: rgba(20, 22, 27, .94); color: #fff;
+  font-size: 12.5px; font-weight: 700; line-height: 1.45; letter-spacing: -.01em;
+  text-align: center; word-break: keep-all; overflow-wrap: anywhere;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .5);
+  opacity: 0; pointer-events: none; z-index: 95;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.jg-fab-toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 599px) {
   :root { --jg-fab-size: 44px; --jg-fab-right: 12px; }
-  .jg-fab-mark { font-size: 13px; }
-  .jg-fab-temu .jg-fab-mark { font-size: 11px; }
+}
+@media (max-width: 768px) {
+  /* 모바일: 토스트는 화면 하단에 두되, FAB 스택(우측)과 가로로 겹치지 않게 폭을 줄이고
+     sticky-buy 바가 있는 페이지(/p/, /c/, /qna/)에서는 그 바로 위로 올린다 */
+  .jg-fab-toast { max-width: calc(100vw - 140px); padding: 10px 12px; }
+  .jg-fab-toast--bar { bottom: calc(114px + env(safe-area-inset-bottom)); }
 }
 /* 모바일 하단 고정 구매 바(sticky-buy, 실측 103px)가 있는 페이지(/p/, /c/, /qna/)에서는 그 위로 띄운다 */
 @media (max-width: 768px) {
   .jg-fab--bar { bottom: calc(114px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .jg-fab-btn, .jg-fab-tip { transition: none; }
+  .jg-fab-btn, .jg-fab-tip, .jg-fab-toast { transition: none; }
   .jg-fab-btn:hover, .jg-fab-btn:active { transform: none; }
 }
 
@@ -2006,6 +2028,8 @@ button { cursor: pointer; }
 .card-vb { display: inline-block; margin-top: 6px; font-size:12px; font-weight: 700; color: #6b7280; }
 .price-checked { margin: 6px 0 0; font-size:12px; font-weight: 600; color: var(--muted, #8b95a1); }
 .price-checked time { font-variant-numeric: tabular-nums; }
+/* 가격 확인일 바로 아래 평점·판매량 줄이 -8px 마진으로 겹치지 않게 한 줄 띄운다 (2026-12-28) */
+.price-checked + .prod-rate { margin-top: 6px; }
 
 /* ── 도구 결과 공유 · 즐겨찾기 안내 (2026-12-19 추가) ─────────────── */
 .res-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }

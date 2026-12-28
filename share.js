@@ -192,7 +192,7 @@
     /* 상품 링크 클릭 — select_item + (제휴 링크면) affiliate_click
        알리익스프레스(s.click·aliexpress.com) · 테무(temu.to·temu.com) 모두 제휴 클릭으로 보낸다.
        affiliate_network · platform 으로 어느 플랫폼 클릭인지 구분한다(aliexpress / temu). */
-    function productClick(el, placement) {
+    function productClick(el, placement, extra) {
       var p = itemAt(el);
       if (placement) p.placement = placement;
       var a = el && el.closest ? el.closest('a[href]') : null;
@@ -205,6 +205,11 @@
       if (network) {
         p.affiliate_network = network;
         p.platform = network;
+        if (extra) {
+          for (var k in extra) {
+            if (Object.prototype.hasOwnProperty.call(extra, k) && extra[k] !== undefined && extra[k] !== null && extra[k] !== '') p[k] = extra[k];
+          }
+        }
         send('affiliate_click', p);
       }
       return p;
@@ -565,6 +570,84 @@
   }
 
   /* ====================================================================
+     우측 하단 테무 플로팅 버튼 — 클릭할 때 추천 코드를 자동 복사
+     · preventDefault 하지 않는다: 새 창 이동은 기본 동작 그대로
+     · 클릭 제스처 안에서 동기 execCommand 복사 → iOS Safari 포함 최대한 확실히
+     · 안내는 하단 미니 토스트(.jg-fab-toast)로 2.4초간
+     ==================================================================== */
+  var fabToastTimer = 0;
+
+  function fabToastEl() {
+    var el = document.getElementById('jg-fab-toast');
+    if (el) return el;
+    el = document.createElement('div');
+    el.className = 'jg-fab-toast';
+    el.id = 'jg-fab-toast';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function fabToast(msg) {
+    try {
+      var el = fabToastEl();
+      el.textContent = msg;
+      if (document.querySelector && document.querySelector('.jg-fab--bar')) el.classList.add('jg-fab-toast--bar');
+      el.classList.add('show');
+      clearTimeout(fabToastTimer);
+      fabToastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+    } catch (e) {}
+  }
+
+  /* 클릭 제스처 안에서 동기로 실행하는 복사(execCommand) — iOS Safari 등에서도 사용자 제스처 유지 */
+  function copyTextSync(text) {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      ta.style.fontSize = '16px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    return ok;
+  }
+
+  /* 테무 플로팅 버튼 클릭 → 추천 코드 복사. GA4 affiliate_click 에 함께 실을 파라미터를 돌려준다. */
+  function copyFabCode(el) {
+    var code = '';
+    try { code = el.getAttribute('data-copy-code') || ''; } catch (e) { code = ''; }
+    if (!code) return null;
+    var syncOK = copyTextSync(code);
+    var hasAsync = !!(navigator.clipboard && navigator.clipboard.writeText);
+    var copiedMsg = '추천 코드 ' + code + ' 복사됨 · 테무 앱에서 붙여넣기';
+    var fallbackMsg = '추천 코드: ' + code;
+    if (syncOK) {
+      if (hasAsync) { try { navigator.clipboard.writeText(code).then(function () {}, function () {}); } catch (e) {} }
+      fabToast(copiedMsg);
+      return { copy_code: code, copy_result: 'sync' };
+    }
+    if (hasAsync) {
+      fabToast(copiedMsg);
+      try {
+        navigator.clipboard.writeText(code).then(function () {}, function () { fabToast(fallbackMsg); });
+      } catch (e) { fabToast(fallbackMsg); }
+      return { copy_code: code, copy_result: 'clipboard_api' };
+    }
+    fabToast(fallbackMsg);
+    return { copy_code: code, copy_result: 'failed' };
+  }
+
+  /* ====================================================================
      3. GA4 이벤트 위임 — 상품 클릭·제휴 클릭·쿠폰 복사
      ==================================================================== */
   function trackDelegatedClicks() {
@@ -606,7 +689,11 @@
       /* 그 밖의 제휴 링크(본문·표 안의 구매 버튼 — 알리익스프레스·테무 포함)
          우측 하단 플로팅 버튼처럼 anchor 자체에 data-placement 가 있으면 그것을 placement 로 싣는다. */
       var aff = t.closest('a[href*="s.click.aliexpress.com"], a[href*="aliexpress.com"], a[href*="temu.to/"], a[href*="temu.com/"]');
-      if (aff) JGTrack.productClick(aff, aff.getAttribute('data-placement') || aff.getAttribute('data-ga') || '');
+      if (aff) {
+        var extra = null;
+        if (aff.getAttribute && aff.getAttribute('data-copy-code')) extra = copyFabCode(aff);
+        JGTrack.productClick(aff, aff.getAttribute('data-placement') || aff.getAttribute('data-ga') || '', extra);
+      }
     }, true);
   }
 
@@ -733,6 +820,6 @@
     copyText: copyText,
     observeImpressions: watchImpressions,
     track: track,
-    productClick: function (el, placement) { return JGTrack.productClick(el, placement); }
+    productClick: function (el, placement, extra) { return JGTrack.productClick(el, placement, extra); }
   };
 })();

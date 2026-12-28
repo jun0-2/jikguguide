@@ -222,6 +222,19 @@ SCENARIOS = {
           return JSON.stringify(__dispatchClick(target));
         })()
     """,
+    "fab_click_temu_copy": """
+        (function () {
+          var link = mkEl({'href': 'https://temu.to/m/uwo632re7e6',
+                           'data-placement': 'floating_fab', 'data-ga': 'floating_fab',
+                           'data-platform': 'temu', 'data-copy-code': 'acd847434'});
+          link.closest = function (sel) {
+            if (sel.indexOf('a[href') !== -1) return link;
+            return null;
+          };
+          var target = mkEl({}, {'a[href': link});
+          return JSON.stringify(__dispatchClick(target));
+        })()
+    """,
     "share_click": """
         (function () {
           JGShare.track('copy_line', { type: 'product', id: '045', title: '#045 올도큐브 iPlay 80', url: 'https://jikguguide.com/p/45/' });
@@ -395,6 +408,18 @@ if af:
     check("FAB 테무 placement=floating_fab", p.get("placement") == "floating_fab", p)
     check("FAB 테무 link_url 에 temu.to", "temu.to/m/uwo632re7e6" in str(p.get("link_url")), p)
 check("FAB 테무 select_item 없음(상품이 아님)", len(events(r, "select_item")) == 0, r)
+
+# 3-3) 테무 플로팅 버튼에 추천 코드(data-copy-code)가 붙으면 복사 결과도 affiliate_click 에 함께 실린다
+#      (가짜 DOM 에는 클립보드·appendChild 가 없어 실패로 기록되지만, 예외로 이벤트가 끊기면 안 된다)
+r = run(SCENARIOS["fab_click_temu_copy"], CFG["direct"])
+af = events(r, "affiliate_click")
+check("FAB 테무(코드 복사) affiliate_click 유지", len(af) == 1, r)
+if af:
+    p = af[0]
+    check("FAB 테무(코드 복사) platform=temu", p.get("platform") == "temu", p)
+    check("FAB 테무(코드 복사) placement=floating_fab", p.get("placement") == "floating_fab", p)
+    check("FAB 테무(코드 복사) copy_code=acd847434", p.get("copy_code") == "acd847434", p)
+    check("FAB 테무(코드 복사) copy_result 기록", p.get("copy_result") in ("sync", "clipboard_api", "failed"), p)
 
 # 4) coupon_copy (할인코드 복사)
 r = run(SCENARIOS["coupon_copy"], CFG["product_page"])
