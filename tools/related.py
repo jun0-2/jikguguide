@@ -39,7 +39,13 @@ def esc(s: object) -> str:
 #   alt  : 이미지 대체 텍스트(의미 있는 문장)
 # ---------------------------------------------------------------------------
 PAGES: dict[str, dict] = {
-    # ---- 가이드 23편 ----
+    # ---- 가이드 24편 ----
+    "/guide/chinese-new-year-2027/": {
+        "tag": "가이드 · 중국 춘절", "title": "2027 중국 춘절 직구 구매 가이드",
+        "desc": "공식 연휴 2/5~13·주문 마감·배송조회 대처·분쟁 기한",
+        "stem": "cover-guide-cny-2027",
+        "alt": "2027년 2월 달력에 표시된 중국 춘절 연휴 2월 5일~13일 — 2027 중국 춘절 직구 주문 마감 가이드",
+    },
     "/guide/ai-smart-glasses/": {
         "tag": "가이드 · AI 안경", "title": "AI 안경·스마트 선글라스 비교 가이드",
         "desc": "오디오형·카메라형·화면형 차이와 1~6만 원대 실사용 함정",
@@ -334,8 +340,8 @@ PAGES: dict[str, dict] = {
     },
     # ---- 허브 ----
     "/guide/": {
-        "tag": "허브 · 가이드", "title": "직구 초보 가이드 23편",
-        "desc": "가입부터 통관·결제·차량용품·AI 안경까지 순서대로",
+        "tag": "허브 · 가이드", "title": "직구 초보 가이드 24편",
+        "desc": "가입부터 통관·결제·차량용품·AI 안경·중국 춘절까지 순서대로",
         "stem": "cover-guide-first-aliexpress",
         "alt": "스마트폰과 택배 상자 일러스트 — 직구 초보 가이드 모음",
     },
@@ -399,6 +405,7 @@ RELATED: dict[str, list[str]] = {
     "/guide/car-hyundai/": ["/guide/car-accessories-by-model/", "/guide/car-tesla/", "/guide/car-kia/", "/guide/customs-duty/"],
     "/guide/car-kia/": ["/guide/car-accessories-by-model/", "/guide/car-tesla/", "/guide/car-hyundai/", "/guide/coupon-refund-tips/"],
     "/guide/ai-smart-glasses/": ["/curations/danawa-hot-picks/", "/guide/electronics-import/", "/guide/mini-pc-tech-checklist/", "/calculator/"],
+    "/guide/chinese-new-year-2027/": ["/salecalendar/", "/tracking/", "/calculator/", "/guide/customs-code-2027/"],
     # magazine
     "/magazine/mini-pc-n100-n150-ryzen/": ["/curations/minipc-cpu-compare/", "/curations/budget-mini-pc/", "/guide/mini-pc-tech-checklist/", "/guide/mini-pc-windows-check/"],
     "/magazine/december-aliexpress-sale-strategy/": ["/salecalendar/", "/guide/aliexpress-coupon-stack/", "/guide/coupon-refund-tips/", "/calculator/"],
@@ -425,7 +432,7 @@ RELATED: dict[str, list[str]] = {
     "/calculator/": ["/guide/hapsan-tax/", "/guide/customs-hold-solution/", "/guide/electronics-import/", "/guide/customs-refund/"],
     "/tracking/": ["/guide/customs-hold-solution/", "/guide/english-address-forwarder/", "/guide/hapsan-tax/", "/guide/customs-refund/"],
     "/sizechart/": ["/guide/first-aliexpress/", "/guide/aliexpress-choice-vs-normal/", "/guide/english-address-forwarder/", "/guide/customs-duty/"],
-    "/salecalendar/": ["/temu-deals/", "/guide/aliexpress-coupon-stack/", "/guide/dcc-block/", "/calculator/"],
+    "/salecalendar/": ["/guide/chinese-new-year-2027/", "/temu-deals/", "/guide/aliexpress-coupon-stack/", "/guide/dcc-block/", "/calculator/"],
     "/temu-deals/": ["/salecalendar/", "/guide/temu-first-buy/", "/calculator/", "/guide/coupon-refund-tips/"],
     "/charger-match/": ["/guide/electronics-import/", "/curations/desk-setup-gadgets/", "/guide/customs-duty/", "/guide/coupon-refund-tips/"],
     # hubs
@@ -706,6 +713,11 @@ GUIDE_INLINE: dict[str, list[dict]] = {
         {"before": "3. 발열·소음", "stem": "inline-guide-mini-pc-windows-check-2",
          "alt": "미니PC와 모니터·체크리스트 일러스트 — 미니PC 수령 후 윈도우·발열 확인",
          "caption": "받은 날 개봉 영상과 옵션 대조부터, 윈도우 인증·초기화·발열 테스트를 순서대로."},
+    ],
+    "chinese-new-year-2027": [
+        {"before": "3. 배송조회", "stem": "inline-guide-cny-2027-timeline",
+         "alt": "1월 초 주문 여유 → 1월 중순 속도 저하 → 1월 하순 사실상 마감 → 2월 5~13일 공식 연휴 → 2월 14일~2월 말 적체 해소로 이어지는 2027 중국 춘절 직구 타임라인 도해",
+         "caption": "주문 지연·발송 재개 구간은 과거 패턴 기반 예상치입니다. 알리·테무 공식 공지는 2026-12-28 현재 미발표이며, 국내 창고·국내 발송 상품은 춘절 영향이 없습니다."},
     ],
     # ---- 자동차·차종별 가이드 4편 (2026-12-25) ----
     "car-accessories-by-model": [

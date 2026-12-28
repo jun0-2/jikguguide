@@ -719,9 +719,14 @@ def build_salecalendar() -> None:
       <li><b>쿠폰은 셀러 쿠폰 → 플랫폼 할인코드 순서로</b> — 상품 페이지의 셀러 쿠폰을 먼저 받고, 결제 화면에서 할인코드를 입력합니다.</li>
       <li><b>한 주문에는 코드 하나</b> — 합계가 조건을 넘는 코드 중 할인 금액이 가장 큰 코드를 고르세요. 위 <a href="#now" style="color:var(--red);font-weight:700;">진행 중인 세일</a>의 코드를 복사해 붙여넣으면 됩니다.</li>
       <li><b>$150 합산과세를 피합니다</b> — 같은 날 같은 셀러에서 여러 건을 사면 합산될 수 있습니다. <a href="../calculator/" style="color:var(--red);font-weight:700;">관부가세 계산기</a>로 결제 전에 확인하세요.</li>
-      <li><b>배송 마감을 역산합니다</b> — 세일 기간에는 배송이 2주 이상 걸릴 수 있습니다. 선물이나 급한 제품은 미리 주문하세요.</li>
+      <li><b>배송 마감을 역산합니다</b> — 세일 기간에는 배송이 2주 이상 걸릴 수 있습니다. 선물이나 급한 제품은 미리 주문하세요. 설 전에 받으려면 언제 주문해야 하는지는 <a href="../guide/chinese-new-year-2027/" style="color:var(--red);font-weight:700;">2027 중국 춘절 직구 가이드</a>에서 확인하세요.</li>
     </ol>
     <div class="tool-grid" style="margin-top:14px;">
+      <a class="link-card" href="../guide/chinese-new-year-2027/">
+        <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></span>
+        <span class="link-txt"><b>2027 중국 춘절 직구 가이드</b><small>공식 연휴 2/5~13·주문 마감·배송 지연 대처</small></span>
+        <span class="link-go">읽기</span>
+      </a>
       <a class="link-card" href="../charger-match/">
         <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4"/><rect x="5" y="7" width="14" height="9" rx="2.5"/><path d="M12 16v5"/></svg></span>
         <span class="link-txt"><b>충전기·케이블 W 조합기</b><small>세일 때 충전기 뭘 사야 할지</small></span>

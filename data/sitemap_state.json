@@ -3,11 +3,11 @@
  "note": "URL 별 콘텐츠 해시. 해시가 바뀐 URL만 sitemap.xml lastmod 를 갱신하고 IndexNow 로 보낸다.",
  "urls": {
   "https://jikguguide.com/": {
-   "hash": "661efcec93f13bed8d3d6ca358fc27ee",
+   "hash": "5e92882650f0126c05e11112c623e85d",
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/brands/": {
-   "hash": "5c3e4f3a0cab8c23947183923b24dcff",
+   "hash": "689e1541fbdf306690eccbb40a7c3881",
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/brands/baseus/": {
@@ -79,7 +79,7 @@
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/curations/": {
-   "hash": "01f0a1304fd90c8335bcadd7ffa39f0d",
+   "hash": "a4a4eb3fa6e6daaaf2d84757c258d72a",
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/curations/budget-mini-pc/": {
@@ -115,7 +115,7 @@
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/guide/": {
-   "hash": "9f5daf612f020e7e2cfd9609267baf3f",
+   "hash": "123a279fd6d07f6df98a4efce0e1ab24",
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/guide/ai-smart-glasses/": {
@@ -148,6 +148,10 @@
   },
   "https://jikguguide.com/guide/car-tesla/": {
    "hash": "c45069cdbdb7c60ce4fa408a4eda5efe",
+   "lastmod": "2026-12-28"
+  },
+  "https://jikguguide.com/guide/chinese-new-year-2027/": {
+   "hash": "99d069261c7d6f39e2489332383e22fb",
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/guide/coupon-refund-tips/": {
@@ -215,11 +219,11 @@
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/llms.txt": {
-   "hash": "269bf1bb782840b76b049a27cc067d62",
+   "hash": "8143099ed64dfc23acd4c3ba92eca94d",
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/magazine/": {
-   "hash": "2587aeb1877dfbb6a86391c8c8020fa6",
+   "hash": "2d11fbf8619ddf23c8ebdf27ab0d18a5",
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/magazine/december-aliexpress-sale-strategy/": {
@@ -1915,11 +1919,11 @@
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/rss.xml": {
-   "hash": "3814cb016fd0ae2c4bc6995804da1d05",
+   "hash": "2f3ac94d399bf5c401ca160197483241",
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/salecalendar/": {
-   "hash": "ab66202fa759a14fbe87c4b64aa58760",
+   "hash": "1c287c85d8b52ee120db9946ef5eca45",
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/sizechart/": {
@@ -2099,7 +2103,7 @@
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/tracking/": {
-   "hash": "7e5d278eb323c4bf12317e2ff89db618",
+   "hash": "b8809c2dff968adaf2ea07a612c9ae5f",
    "lastmod": "2026-12-28"
   }
  }

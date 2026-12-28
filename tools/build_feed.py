@@ -21,6 +21,7 @@ KST = timezone(timedelta(hours=9))
 
 GUIDES = [
     ("guide/", "직구 초보 가이드 — 처음 알리익스프레스를 시작하는 순서", "guide"),
+    ("guide/chinese-new-year-2027/", "2027 중국 춘절 직구 구매 가이드 — 공식 연휴 2/5~13·주문 마감·배송 지연 대처", "guide"),
     ("guide/first-aliexpress/", "알리익스프레스 처음 하는 법 — 가입부터 첫 주문까지", "guide"),
     ("guide/temu-first-buy/", "테무 첫구매 할인 — 신규회원 쿠폰코드 acd847434·앱 설치 혜택과 알리 비교", "guide"),
     ("guide/ai-smart-glasses/", "AI 안경·스마트 선글라스 비교 가이드 — 오디오형·카메라형·화면형 차이와 알리 8천~6만 원대 실사용 체크", "guide"),
