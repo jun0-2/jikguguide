@@ -175,82 +175,36 @@ def foot_block(type_id: str) -> str:
 
 # ============================================================================
 # 1. /salecalendar/ — 연간 세일 달력 & 진행 중인 세일 확인기
+#    2026-12-28: 확정/예상 배지 · 상단 3칸 현황 요약 · .ics 캘린더 구독 · 최근 확정·변경 로그
+#    데이터: tools/sale_calendar_data.py(일정 단일 소스) · data/sale_changelog.json · data/codes.json
 # ============================================================================
 
-# 12월은 공식 확인 완료(브랜드 데이 2026-12-20~23 · 알급날·페이데이 2026-12-24~28), 나머지는 통상 일정(변동 가능)
-CALENDAR_ROWS = [
-    ("1월", "초이스 데이", "매월 1일~7일", "typical", ""),
-    ("2월", "초이스 데이", "매월 1일~7일", "typical", ""),
-    ("3월", "초이스 데이 · 애니버서리 세일", "매월 1~7일 · 3월 중순", "typical", ""),
-    ("4월", "초이스 데이", "매월 1일~7일", "typical", ""),
-    ("5월", "초이스 데이", "매월 1일~7일", "typical", ""),
-    ("6월", "초이스 데이 · 썸머 세일", "매월 1~7일 · 6월 중순", "typical", ""),
-    ("7월", "초이스 데이", "매월 1일~7일", "typical", ""),
-    ("8월", "초이스 데이 · 백투스쿨 세일", "매월 1~7일 · 8월 중순~말", "typical", ""),
-    ("9월", "초이스 데이", "매월 1일~7일", "typical", ""),
-    ("10월", "초이스 데이", "매월 1일~7일", "typical", ""),
-    ("11월", "초이스 데이 · 광군제 · 블랙프라이데이", "매월 1~7일 · 11월 11일 전후 · 11월 넷째 주 금요일 전후", "typical", ""),
-    ("12월", "초이스 데이 · 메리 윈터 · 브랜드 데이 · 알급날·페이데이", "매월 1~7일 · 12월 중순 · 12월 20~23일 · 12월 24~28일", "mixed", ""),
-]
+import sale_calendar_data as sd
 
-MONTH_TAGS = {
-    1: ["초이스 데이"], 2: ["초이스 데이"], 3: ["초이스 데이", "애니버서리"], 4: ["초이스 데이"],
-    5: ["초이스 데이"], 6: ["초이스 데이", "썸머"], 7: ["초이스 데이"], 8: ["초이스 데이", "백투스쿨"],
-    9: ["초이스 데이"], 10: ["초이스 데이"], 11: ["초이스 데이", "광군제", "블랙프라이데이"],
-    12: ["초이스 데이", "메리 윈터", "브랜드 데이", "알급날·페이데이"],
-}
+SALE_CHANGELOG_PATH = ROOT / "data" / "sale_changelog.json"
+LOG_KIND_LABEL = {"confirmed": "확정", "expected": "예상", "new": "신규", "change": "변경", "fix": "수정"}
 
 
-def _instances() -> list[dict]:
-    """D-day 계산용 세일 인스턴스(2026-12 ~ 2027-12). 날짜는 통상 일정 기준이며
-    브랜드 데이(2026-12-20~23)와 알급날·페이데이(2026-12-24~28)를 공식 확인 완료(confirmed)로 표시한다."""
-    out: list[dict] = []
-    # 매월 초이스 데이 (1~7일)
-    for y, m in ((2026, 12),) + tuple((2027, mm) for mm in range(1, 13)):
-        out.append({
-            "id": "choice", "name": "초이스 데이", "kind": "typical",
-            "period": f"{y}.{m:02d}.01~07",
-            "start": f"{y}-{m:02d}-01T00:00:00+09:00", "end": f"{y}-{m:02d}-07T23:59:59+09:00",
-        })
-    fixed = [
-        # (id, name, month, start_day, end_day, period, kind)
-        ("anniversary", "애니버서리 세일", 3, 15, 20, "3월 중순", "typical"),
-        ("summer", "썸머 세일", 6, 15, 20, "6월 중순", "typical"),
-        ("back-to-school", "백투스쿨 세일", 8, 15, 25, "8월 중순~말", "typical"),
-        ("double11", "광군제 (11.11)", 11, 11, 11, "11월 11일 전후", "typical"),
-        ("merry-winter-2026", "메리 윈터", 12, 15, 18, "2026.12.15~18", "typical"),
-        ("brand-day-2026", "브랜드 데이", 12, 20, 23, "2026.12.20~23", "confirmed"),
-        ("payday-2026", "알급날·페이데이", 12, 24, 28, "2026.12.24~28", "confirmed"),
-    ]
-    for sid, name, mo, sd, ed, period, kind in fixed:
-        y = 2027 if sid in ("anniversary", "summer", "back-to-school", "double11") else 2026
-        out.append({
-            "id": sid, "name": name, "kind": kind, "period": period,
-            "start": f"{y}-{mo:02d}-{sd:02d}T00:00:00+09:00", "end": f"{y}-{mo:02d}-{ed:02d}T23:59:59+09:00",
-        })
-    # 2027년 세일들
-    for sid, name, mo, sd, ed, period in [
-        ("merry-winter-2027", "메리 윈터", 12, 15, 18, "12월 중순"),
-        ("brand-day-2027", "브랜드 데이", 12, 20, 23, "12월 20~23일"),
-        ("payday-2027", "페이데이", 12, 25, 28, "12월 말"),
-    ]:
-        out.append({
-            "id": sid, "name": name, "kind": "typical", "period": period,
-            "start": f"2027-{mo:02d}-{sd:02d}T00:00:00+09:00", "end": f"2027-{mo:02d}-{ed:02d}T23:59:59+09:00",
-        })
-    # 블랙프라이데이: 11월 넷째 주 금요일 (2027-11-26)
-    for y in (2026, 2027):
-        nov1 = date(y, 11, 1)
-        first_fri = nov1 + timedelta(days=(4 - nov1.weekday()) % 7)
-        bf = first_fri + timedelta(days=21)   # 넷째 주 금요일
-        out.append({
-            "id": f"black-friday-{y}", "name": "블랙프라이데이", "kind": "typical",
-            "period": f"{y}.{bf.month:02d}.{bf.day:02d} 전후",
-            "start": f"{y}-{bf.month:02d}-{bf.day:02d}T00:00:00+09:00",
-            "end": f"{y}-{bf.month:02d}-{bf.day:02d}T23:59:59+09:00",
-        })
-    out.sort(key=lambda x: x["start"])
-    return out
+def _sd_badge(kind: str) -> str:
+    if kind == "confirmed":
+        return '<span class="sd-badge sd-badge--confirmed">확정</span>'
+    return '<span class="sd-badge sd-badge--expected">예상</span>'
+
+
+def _sd_dday(ev: dict, today_d: date) -> str:
+    days = (date.fromisoformat(ev["start"]) - today_d).days
+    return "D-day" if days <= 0 else f"D-{days}"
+
+
+def _load_sale_changelog() -> dict:
+    if SALE_CHANGELOG_PATH.exists():
+        try:
+            data = json.loads(SALE_CHANGELOG_PATH.read_text(encoding="utf-8"))
+            if isinstance(data.get("entries"), list):
+                return data
+        except json.JSONDecodeError:
+            pass
+    return {"updated": "", "entries": []}
 
 
 def _sale_calendar_jsonld(faqs: list[tuple[str, str]]) -> dict:
@@ -265,7 +219,7 @@ def _sale_calendar_jsonld(faqs: list[tuple[str, str]]) -> dict:
                 "applicationCategory": "UtilitiesApplication",
                 "operatingSystem": "Web",
                 "inLanguage": "ko-KR",
-                "description": "알리익스프레스 연간 세일 일정과 지금 진행 중인 세일·할인코드를 확인하고, 다음 세일까지 남은 기간을 D-day로 계산하는 참고용 도구입니다.",
+                "description": "알리익스프레스 연간 세일 일정을 확정·예상 배지로 구분해 보여주고, 지금 진행 중인 세일·할인코드와 다음 세일까지 남은 기간(D-day), 캘린더 구독(.ics), 최근 확정·변경 로그를 확인하는 참고용 도구입니다.",
                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
                 "publisher": {"@id": f"{SITE}/#organization"},
             },
@@ -289,22 +243,131 @@ def _sale_calendar_jsonld(faqs: list[tuple[str, str]]) -> dict:
     }
 
 
+SALE_CAL_PAGE_CSS = """<style>
+  /* --- 확정/예상 배지 (2026-12-28) --- */
+  .sd-badge{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.5;white-space:nowrap;letter-spacing:-.01em;}
+  .sd-badge--confirmed{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;}
+  .sd-badge--expected{background:#fffbeb;color:#b45309;border:1px solid #fde68a;}
+
+  /* --- 상단 3칸 현황 요약 --- */
+  .sd-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px;}
+  .sd-sum-card{display:flex;flex-direction:column;gap:2px;min-width:0;padding:12px 11px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s;}
+  .sd-sum-card:hover{border-color:#d5d8de;transform:translateY(-1px);}
+  .sd-sum-label{font-size:12px;font-weight:800;color:#4b5563;line-height:1.35;}
+  .sd-sum-label em{font-style:normal;font-weight:700;color:#5C6776;}
+  .sd-sum-num{font-size:21px;font-weight:900;letter-spacing:-.04em;color:#111827;font-variant-numeric:tabular-nums;line-height:1.2;}
+  .sd-sum-sub{font-size:12px;font-weight:700;color:#374151;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;overflow-wrap:anywhere;}
+  .sd-summary-foot{margin:0 2px 14px;font-size:12px;font-weight:600;color:#5C6776;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;}
+  @media(max-width:400px){.sd-sum-card{padding:10px 8px;}.sd-sum-num{font-size:19px;}}
+
+  /* --- 진행 중 카드 --- */
+  .sd-flag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#fee2e2;color:#b91c1c;}
+  .sd-flag--ok{background:#ecfdf5;color:#047857;}
+  .sd-flag--off{background:#f3f4f6;color:#4b5563;}
+  .sd-active{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px;}
+  .sd-active-item{padding:13px 14px;border-radius:14px;background:linear-gradient(135deg,#f6fef9,#fff);border:1px solid #a7f3d0;}
+  .sd-active-item.is-expected{background:linear-gradient(135deg,#fffdf5,#fff);border-color:#fde68a;}
+  .sd-active-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+  .sd-now-name{margin:0;font-size:19px;font-weight:900;letter-spacing:-.03em;color:#111827;}
+  .sd-now-period{margin:5px 0 0;font-size:13px;font-weight:700;color:#047857;}
+  .sd-active-item.is-expected .sd-now-period{color:#b45309;}
+  .sd-left{margin-top:6px;font-size:13px;font-weight:800;color:#111827;}
+  .sd-left b{font-variant-numeric:tabular-nums;color:#E52528;}
+  .sd-basis{margin:6px 0 0;font-size:12px;line-height:1.55;font-weight:600;color:#5C6776;}
+  .sd-basis b{color:#374151;font-weight:800;margin-right:2px;}
+  .sd-empty{margin:8px 0 14px;padding:13px 14px;border-radius:12px;background:#f9fafb;border:1px dashed #d1d5db;font-size:13px;color:#4b5563;}
+  .sd-updated{margin:-4px 0 10px;font-size:12px;font-weight:600;color:#5C6776;}
+  .sd-codes-empty{margin:0;font-size:13px;color:#4b5563;}
+  .coupon-grid{display:flex;flex-wrap:wrap;gap:8px;}
+  .coupon-chip{border:1px solid #fecaca;background:#fff;border-radius:8px;padding:7px 11px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:#111827;font-family:inherit;transition:transform .2s ease,border-color .2s ease;}
+  .coupon-chip:hover{transform:translateY(-1px);border-color:#E52528;}
+  .coupon-chip code{font-weight:800;color:#E52528;}
+  .coupon-chip span{margin-left:4px;font-weight:800;color:#E52528;}
+
+  /* --- D-day + 다가오는 일정 --- */
+  .sd-dday{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 16px;border-radius:14px;background:#f9fafb;border:1px solid #e5e7eb;}
+  .sd-dday-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .sd-dday-label{font-size:13.5px;font-weight:800;color:#111827;}
+  .sd-dday-num{font-size:34px;font-weight:900;letter-spacing:-.04em;color:#E52528;font-variant-numeric:tabular-nums;line-height:1;}
+  .sd-dday-sub-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;}
+  .sd-dday-sub{margin:0;font-size:12.5px;font-weight:600;color:#4b5563;}
+  .sd-dday-basis{margin:8px 0 0;}
+  .sd-up{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .sd-up-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;}
+  .sd-up-item.is-next{border-color:#fecaca;background:#fffafa;}
+  .sd-dday-chip{flex:none;min-width:46px;text-align:center;padding:4px 6px;border-radius:8px;background:#f3f4f6;color:#374151;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .sd-up-item.is-next .sd-dday-chip{background:#fee2e2;color:#b91c1c;}
+  .sd-up-body{min-width:0;flex:1;}
+  .sd-up-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+  .sd-up-head b{font-size:13.5px;font-weight:800;color:#111827;letter-spacing:-.02em;}
+  .sd-up-when{margin-top:2px;font-size:12px;font-weight:700;color:#374151;font-variant-numeric:tabular-nums;}
+  .sd-up-basis{margin:3px 0 0;font-size:12px;color:#5C6776;font-weight:600;line-height:1.45;}
+  .sd-up-empty{margin:0;padding:10px 12px;border-radius:10px;background:#f9fafb;font-size:12.5px;color:#4b5563;}
+
+  /* --- 캘린더 구독(.ics) --- */
+  .sd-sub-actions{display:flex;flex-wrap:wrap;gap:8px;}
+  .sd-sub-actions .btn{height:auto;min-height:44px;padding:10px 15px;font-size:13.5px;white-space:normal;line-height:1.25;text-align:center;}
+  .sd-sub-actions .btn-red{flex:1 1 100%;}
+  @media(min-width:560px){.sd-sub-actions .btn-red{flex:1 1 auto;}}
+  .sd-sub-guide{display:grid;gap:8px;margin:14px 0 0;}
+  .sd-sub-guide > div{padding:10px 12px;border-radius:12px;background:#f9fafb;border:1px solid #e5e7eb;}
+  .sd-sub-guide dt{font-size:12.5px;font-weight:800;color:#111827;}
+  .sd-sub-guide dd{margin:3px 0 0;font-size:12px;line-height:1.6;color:#374151;font-weight:600;word-break:break-all;}
+  .sd-sub-guide a{color:var(--red);font-weight:800;}
+  .sd-sub-url{margin:12px 0 0;font-size:12px;font-weight:600;color:#5C6776;word-break:break-all;}
+  .sd-sub-url code{font-weight:800;color:#111827;background:#f3f4f6;padding:2px 5px;border-radius:5px;}
+
+  /* --- 연간 달력 --- */
+  .sd-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;}
+  @media(min-width:680px){.sd-months{grid-template-columns:repeat(4,minmax(0,1fr));}}
+  .sd-month{border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;background:#fff;}
+  .sd-month b{display:block;font-size:13px;font-weight:800;color:#111827;margin-bottom:6px;}
+  .sd-month.is-now{border-color:#E52528;background:#fff5f5;box-shadow:0 0 0 2px rgba(229,37,40,.08);}
+  .sd-tags{display:flex;flex-wrap:wrap;gap:4px;}
+  .sd-tags span{display:inline-block;padding:3px 7px;border-radius:999px;background:#fffbeb;font-size:12px;font-weight:700;color:#b45309;}
+  .sd-tags span.is-ok{background:#ecfdf5;color:#047857;}
+  .sd-ev + .sd-ev{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line-soft);}
+  .sd-ev-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+  .sd-ev-head b{font-size:13px;font-weight:800;color:#111827;}
+  .sd-ev-when{margin-top:2px;font-size:12.5px;font-weight:800;color:#374151;font-variant-numeric:tabular-nums;}
+  .sd-ev-basis{margin-top:2px;font-size:12px;font-weight:600;color:#5C6776;line-height:1.45;}
+  #calendar .doc-table th{white-space:normal;}
+  #calendar .doc-table td:first-child{white-space:nowrap;width:44px;}
+
+  /* --- 최근 확정·변경 로그 --- */
+  .sd-log{list-style:none;margin:6px 0 0;padding:0;}
+  .sd-log-item{display:grid;grid-template-columns:44px 44px minmax(0,1fr);gap:4px 8px;align-items:start;padding:11px 0;border-top:1px solid var(--line-soft);}
+  .sd-log-item:first-child{border-top:0;padding-top:4px;}
+  .sd-log-date{font-size:12.5px;font-weight:900;color:#111827;font-variant-numeric:tabular-nums;padding-top:2px;}
+  .sd-log-kind{display:inline-flex;justify-content:center;align-items:center;padding:2px 0;border-radius:999px;font-size:12px;font-weight:800;line-height:1.5;}
+  .sd-log-kind--confirmed{background:#ecfdf5;color:#047857;}
+  .sd-log-kind--expected{background:#fffbeb;color:#b45309;}
+  .sd-log-kind--new{background:#fff1f1;color:#b91c1c;}
+  .sd-log-kind--change{background:#eef2ff;color:#4338ca;}
+  .sd-log-kind--fix{background:#f3f4f6;color:#4b5563;}
+  .sd-log-body{min-width:0;}
+  .sd-log-body b{display:block;font-size:13px;font-weight:800;color:#111827;line-height:1.45;letter-spacing:-.01em;}
+  .sd-log-body p{margin:3px 0 0;font-size:12px;line-height:1.55;color:#5C6776;font-weight:600;}
+  .sd-log-link{display:inline-block;margin-top:3px;font-size:12px;font-weight:800;color:var(--red);}
+  @media(max-width:400px){.sd-log-item{grid-template-columns:40px 40px minmax(0,1fr);gap:4px 6px;}}
+  @media(max-width:480px){.doc-links{max-width:100%;}}
+</style>"""
+
+
 def build_salecalendar() -> None:
-    today = datetime.now().strftime("%Y-%m-%d")
+    today_d = datetime.now(sd.KST).date()
+    today = today_d.isoformat()
     codes_raw = json.loads(CODES_PATH.read_text(encoding="utf-8")) if CODES_PATH.exists() else {"codes": []}
     codes = codes_raw.get("codes", [])
     codes_updated = codes_raw.get("updated", today)
     active_codes = [c for c in codes if not c.get("until") or c["until"] >= today]
-    instances = _instances()
 
-    # SSR 진행 중 세일: 인스턴스 중 오늘을 포함하는 것(confirmed 우선)
-    cur = None
-    for inst in instances:
-        s, e = inst["start"][:10], inst["end"][:10]
-        if s <= today <= e and (cur is None or inst["kind"] == "confirmed"):
-            cur = inst
-    later = [i for i in instances if i["start"][:10] > today]
-    nxt = later[0] if later else None
+    all_events = sd.events()
+    active = sd.active_events(today_d, all_events)
+    soon = sd.soon_events(today_d, all_events)
+    closing = sd.closing_events(today_d, all_events)
+    upcoming = sd.upcoming_events(today_d, all_events)
+    next_ev = upcoming[0] if upcoming else None
 
     def chip_html(c: dict) -> str:
         return (
@@ -313,82 +376,171 @@ def build_salecalendar() -> None:
         )
 
     codes_html = "".join(chip_html(c) for c in active_codes)
-    if cur:
-        now_name = cur["name"]
-        now_period = cur["period"] + " · " + ("공식 확인 완료" if cur["kind"] == "confirmed" else "통상 일정(변동 가능)")
-        now_kind = "공식 확인 완료 · 진행 중" if cur["kind"] == "confirmed" else "진행 중 · 통상 일정(변동 가능)"
-    else:
-        now_name = "지금 진행 중인 세일 없음"
-        now_period = "다음 세일 일정은 아래 D-day에서 확인하세요"
-        now_kind = "진행 중인 세일 없음"
 
-    if nxt:
-        d0 = date.fromisoformat(today)
-        dn = date.fromisoformat(nxt["start"][:10])
-        dday_txt = "D-day" if (dn - d0).days == 0 else f"D-{(dn - d0).days}"
-        next_label = nxt["name"]
-        next_sub = f"{nxt['period']} · {'공식 확인 완료' if nxt['kind'] == 'confirmed' else '통상 일정(변동 가능)'}"
+    # --- 상단 3칸 요약 (빌드 기준 날짜로 계산, JS가 KST 날짜로 1초마다 재계산) ---
+    if active:
+        active_sub = " · ".join(e.get("tag") or e["name"] for e in active)
+    else:
+        active_sub = "진행 중인 세일 없음"
+    if soon:
+        soon_sub = f"{soon[0]['name']} {_sd_dday(soon[0], today_d)}" + (f" 외 {len(soon) - 1}건" if len(soon) > 1 else "")
+    else:
+        soon_sub = "30일 내 시작 일정 없음"
+    if closing:
+        e0 = closing[0]
+        left_days = (date.fromisoformat(e0["end"]) - today_d).days
+        closing_sub = f"{e0['name']} " + ("오늘 마감" if left_days == 0 else f"D-{left_days}") + (f" 외 {len(closing) - 1}건" if len(closing) > 1 else "")
+    else:
+        closing_sub = "이번 주 마감 일정 없음"
+
+    # --- 지금 진행 중인 세일 ---
+    if active:
+        active_items = "".join(
+            f'<div class="sd-active-item{" is-expected" if e["kind"] != "confirmed" else ""}" data-sd-item="{esc(e["id"])}">'
+            f'<div class="sd-active-head">{_sd_badge(e["kind"])}<h3 class="sd-now-name">{esc(e["name"])}</h3></div>'
+            f'<p class="sd-now-period">{esc(e["period"])}</p>'
+            f'<p class="sd-left" data-sd-left="{esc(e["id"])}">마감까지 남은 시간 계산 중…</p>'
+            f'<p class="sd-basis"><b>근거</b> {esc(e["basis"])}'
+            + (f' · {esc(e["detail"])}' if e.get("detail") else "")
+            + "</p></div>"
+            for e in active
+        )
+        has_conf = any(e["kind"] == "confirmed" for e in active)
+        now_flag = "확정 · 진행 중" if has_conf else "예상 · 진행 중"
+        now_flag_cls = "sd-flag sd-flag--ok" if has_conf else "sd-flag"
+    else:
+        active_items = ""
+        now_flag = "진행 중인 세일 없음"
+        now_flag_cls = "sd-flag sd-flag--off"
+
+    # --- 다음 세일 D-day ---
+    if next_ev:
+        dday_txt = _sd_dday(next_ev, today_d)
+        next_label = f"다음 세일 · {next_ev['name']}"
+        next_badge = _sd_badge(next_ev["kind"])
+        next_sub = next_ev["period"]
+        next_basis = f"근거 · {next_ev['basis']}"
     else:
         dday_txt = "—"
-        next_label = "일정 준비 중"
+        next_label = "다음 세일 일정 준비 중"
+        next_badge = ""
         next_sub = "새 세일 일정은 유튜브·블로그에서 가장 먼저 공개됩니다."
+        next_basis = ""
+
+    # --- 다가오는 일정 목록 (다음 8건) ---
+    up_list = upcoming[:8]
+    if up_list:
+        upcoming_html = "\n        ".join(
+            f'<li class="sd-up-item{" is-next" if i == 0 else ""}" data-sd-id="{esc(e["id"])}">'
+            f'<span class="sd-dday-chip">{esc(_sd_dday(e, today_d))}</span>'
+            f'<div class="sd-up-body"><div class="sd-up-head"><b>{esc(e["name"])}</b>{_sd_badge(e["kind"])}</div>'
+            f'<div class="sd-up-when"><time datetime="{esc(e["start"])}">{esc(e["period"])}</time></div>'
+            f'<p class="sd-up-basis">근거 · {esc(e["basis"])}</p></div></li>'
+            for i, e in enumerate(up_list)
+        )
+    else:
+        upcoming_html = '<li class="sd-up-empty">예정된 세일 일정이 없습니다.</li>'
+
+    # --- 월별 그룹 (1~11월은 2027년 예상, 12월은 2026년 확정 + 2027년 예상) ---
+    by_month: dict[int, list[dict]] = {m: [] for m in range(1, 13)}
+    for e in all_events:
+        y, m = int(e["start"][:4]), int(e["start"][5:7])
+        if y == 2027:
+            by_month[m].append(e)
+        elif y == 2026 and m == 12 and e["kind"] == "confirmed":
+            by_month[12].append(e)
+
+    active_months = {int(e["start"][5:7]) for e in active}
+    if not active_months and next_ev:
+        active_months = {int(next_ev["start"][5:7])}
 
     month_cards = []
-    for mo in range(1, 13):
-        tags = "".join(f'<span>{esc(t)}</span>' for t in MONTH_TAGS[mo])
-        cls = "sd-month is-now" if cur and mo == int(cur["start"][5:7]) else "sd-month"
-        month_cards.append(
-            f'<div class="{cls}"><b>{mo}월</b><div class="sd-tags">{tags}</div></div>'
-        )
-
     cal_rows = []
-    for mo_label, sale, when, kind, _ in CALENDAR_ROWS:
-        if kind == "mixed":
-            badge = '<span class="sd-kind sd-kind--ok">공식 확인 완료 2건(브랜드 데이 12.20~23 · 알급날·페이데이 12.24~28)</span> <span class="sd-kind">통상 일정(변동 가능)</span>'
-        else:
-            badge = '<span class="sd-kind">통상 일정(변동 가능)</span>'
-        cal_rows.append(f"<tr><td><b>{esc(mo_label)}</b></td><td>{esc(sale)}</td><td>{esc(when)}</td><td>{badge}</td></tr>")
+    for mo in range(1, 13):
+        evs = by_month[mo]
+        seen: dict[str, str] = {}
+        for e in evs:
+            t = e.get("tag") or e["name"]
+            if t not in seen or e["kind"] == "confirmed":
+                seen[t] = e["kind"]
+        tags = []
+        for t, k in seen.items():
+            cls = ' class="is-ok"' if k == "confirmed" else ""
+            tags.append(f"<span{cls}>{esc(t)}</span>")
+        cls = "sd-month is-now" if mo in active_months else "sd-month"
+        month_cards.append(f'<div class="{cls}"><b>{mo}월</b><div class="sd-tags">{"".join(tags)}</div></div>')
+        ev_html = "".join(
+            f'<div class="sd-ev"><div class="sd-ev-head"><b>{esc(e["name"])}</b>{_sd_badge(e["kind"])}</div>'
+            f'<div class="sd-ev-when">{esc(e["period"])}</div>'
+            f'<div class="sd-ev-basis">근거 · {esc(e["basis"])}</div></div>'
+            for e in evs
+        )
+        cal_rows.append(f"<tr><td><b>{mo}월</b></td><td>{ev_html}</td></tr>")
     cal_table = (
         '<div class="table-wrap">\n  <table class="doc-table">\n'
-        '    <thead><tr><th>월</th><th>대표 세일</th><th>통상 시기</th><th>구분</th></tr></thead>\n'
+        '    <thead><tr><th>월</th><th>세일 일정 · 상태 · 근거</th></tr></thead>\n'
         '    <tbody>\n      ' + "\n      ".join(cal_rows) + '\n    </tbody>\n  </table>\n</div>'
     )
 
+    # --- 최근 확정·변경 로그 ---
+    changelog = _load_sale_changelog()
+    log_entries = changelog.get("entries") or []
+    log_updated = str(changelog.get("updated") or "")
+    log_items = []
+    for ent in log_entries:
+        date_s = str(ent.get("date", ""))
+        dd = f"{date_s[5:7]}.{date_s[8:10]}" if len(date_s) >= 10 else date_s
+        kind = str(ent.get("kind") or "change")
+        klabel = LOG_KIND_LABEL.get(kind, "변경")
+        href = str(ent.get("href") or "")
+        link_html = f' <a class="sd-log-link" href="{esc(href)}">보기 →</a>' if href else ""
+        detail_html = f'<p>{esc(ent.get("detail"))}</p>' if ent.get("detail") else ""
+        log_items.append(
+            f'<li class="sd-log-item sd-log-item--{esc(kind)}">'
+            f'<time class="sd-log-date" datetime="{esc(date_s)}">{esc(dd)}</time>'
+            f'<span class="sd-log-kind sd-log-kind--{esc(kind)}">{esc(klabel)}</span>'
+            f'<div class="sd-log-body"><b>{esc(ent.get("title", ""))}</b>{detail_html}{link_html}</div>'
+            f"</li>"
+        )
+    log_html = "\n        ".join(log_items) if log_items else '<li class="sd-log-item"><div class="sd-log-body"><b>최근 변경 내역이 없습니다.</b></div></li>'
+
     faqs = [
         ("알리익스프레스 세일은 언제 하나요?",
-         "매월 1~7일 초이스 데이를 비롯해 3월 애니버서리, 6월 썸머, 8월 백투스쿨, 11월 광군제·블랙프라이데이, 12월 메리 윈터·브랜드 데이·페이데이 세일이 통상 열립니다. 아래 달력에서 '공식 확인 완료'로 표시한 일정만 확인된 날짜이고, 나머지는 통상 일정(변동 가능)입니다. 2026년 12월 브랜드 데이(12월 20~23일)와 12월 월말결산·알급날(페이데이, 12월 24~28일)이 공식 확인 완료된 일정입니다."),
+         "매월 1~7일 초이스 데이를 비롯해 3월 애니버서리, 6월 썸머, 8월 백투스쿨, 11월 광군제·블랙프라이데이, 12월 메리 윈터·브랜드 데이·페이데이 세일이 통상 열립니다. 이 페이지에서 초록색 '확정' 배지는 알리 공식 페이지에서 직접 확인한 날짜이고, '예상' 배지는 전년·정기 패턴으로 계산한 통상 일정이라 해마다 날짜가 달라질 수 있습니다. 기준일 2026-12-28 현재 공식 확인된 일정은 알급날·페이데이(12월 24~28일), 브랜드 데이(12월 20~23일 · 종료), 토스페이 Brand+ 결제 할인(12월 15~31일)입니다."),
         ("지금 진행 중인 세일은 무엇인가요?",
-         "이 페이지 맨 위에서 할인코드 데이터(codes.json)를 기준으로 지금 쓸 수 있는 세일과 할인코드를 보여 줍니다. 기준일 2026-12-25 현재 알급날·페이데이(12월 월말결산, 12월 24~28일)가 진행 중입니다(공식 행사 페이지 확인). 입력형 할인코드는 지금 확인된 것이 없고, 알리 공식 행사 페이지에는 토스페이 결제 혜택(6만원 이상 4,500원·16만원 이상 13,000원, 12월 15일~31일 23:59 선착순 한정수량)이 안내되어 있습니다. 새 할인코드는 유튜브와 홈에서 가장 먼저 공개됩니다. 코드는 수량이 정해져 있어 조기 소진될 수 있습니다."),
+         "이 페이지 맨 위에서 할인코드 데이터(codes.json)와 세일 일정 데이터를 기준으로 지금 쓸 수 있는 세일과 할인코드를 보여 줍니다. 기준일 2026-12-28 현재 알급날·페이데이(12월 월말결산, 12월 24~28일)와 토스페이 Brand+ 결제 할인(12월 15~31일 23:59)이 진행 중입니다(공식 행사 페이지 확인). 입력형 할인코드는 지금 확인된 것이 없고, 알리 공식 행사 페이지에는 토스페이 결제 혜택(6만원 이상 4,500원·16만원 이상 13,000원, 12월 15일~31일 23:59 선착순 한정수량)이 안내되어 있습니다. 새 할인코드는 유튜브와 홈에서 가장 먼저 공개됩니다."),
+        ("세일 일정을 내 캘린더에 구독할 수 있나요?",
+         "네. '캘린더 구독 (.ics) 다운로드' 버튼으로 jikguguide-sales.ics 파일을 받아 아이폰·안드로이드 캘린더에 추가하거나, 'Google 캘린더에 추가' 버튼을 누르거나, 구글 캘린더 설정의 'URL로 추가'에 https://jikguguide.com/salecalendar/jikguguide-sales.ics 주소를 넣으면 구독됩니다. 아이폰·아이패드는 webcal://jikguguide.com/salecalendar/jikguguide-sales.ics 주소를 Safari 주소창에 열어도 기본 캘린더에 구독됩니다. 일정 제목 앞의 [확정]·[예상]으로 구분되어 있고, 매일 갱신되는 정적 파일이라 서버 비용 없이 동작합니다."),
         ("할인코드는 어떻게 쓰나요?",
          "알리 결제 화면의 '프로모션 코드' 칸에 붙여넣으면 됩니다. 보통 한 주문에는 코드 하나만 붙기 때문에, 장바구니 합계가 조건 금액을 넘는 코드 가운데 할인 금액이 가장 큰 것을 고르세요. 예를 들어 37만원짜리 상품에는 '37만원 이상 40,000원 할인' 코드가 '18만원 이상 19,000원 할인' 코드보다 유리합니다. 코드가 붙지 않으면 최소 금액·대상 카테고리·다른 할인과의 중복 여부를 확인하세요."),
         ("세일 때가 평소보다 정말 싼가요?",
          "세일 전 가격을 기록해 두지 않으면 판단하기 어렵습니다. '정가 대비 할인율'이 아니라 쿠폰까지 적용한 최종 결제 금액으로 비교하고, 같은 상품의 다른 셀러 가격과 옵션(램·SSD·케이블 포함 여부)을 함께 확인하세요. 세일 기간에는 배송이 2주 이상 걸릴 수 있어 마감일도 역산해야 합니다."),
         ("다음 세일 일정은 어디서 가장 먼저 알 수 있나요?",
-         "새 할인코드와 세일 일정은 유튜브 @직구가이드와 이 사이트 홈의 할인코드 영역에서 가장 먼저 공개됩니다. 이 페이지도 codes.json이 바뀌면 진행 중인 코드가 자동으로 갱신됩니다. 페이지를 즐겨찾기해 두고 결제 전에 확인하세요."),
+         "새 할인코드와 세일 일정은 유튜브 @직구가이드와 이 사이트 홈의 할인코드 영역에서 가장 먼저 공개됩니다. 이 페이지에서는 상단 요약과 '다가오는 일정', 하단 '최근 확정·변경 로그'에서 바뀐 내용을 확인할 수 있고, 캘린더 구독(.ics)을 해 두면 일정이 확정될 때 내 캘린더에 자동으로 반영됩니다. codes.json이 바뀌면 진행 중인 코드도 자동으로 갱신됩니다."),
         ("할인코드가 없을 때 카드·간편결제 할인은 어떻게 확인하나요?",
-         "알리 코리아 공식 행사 페이지의 '결제혜택' 배너에서 확인되는 혜택만 이 페이지에 확인일과 함께 적습니다. 2026-12-25 확인 기준으로는 토스페이 Brand+ 특정 상품 한정(6만원 이상 결제 시 4,500원·16만원 이상 결제 시 13,000원, 12월 15일~31일 23:59 선착순 한정수량) 혜택이 안내되어 있습니다. 카드사 할인과 네이버페이·카카오페이 혜택은 행사마다 달라지므로 결제창에서 최종 할인 줄을 확인하세요."),
+         "알리 코리아 공식 행사 페이지의 '결제혜택' 배너에서 확인되는 혜택만 이 페이지에 확인일과 함께 적습니다. 2026-12-25 확인 기준으로 토스페이 Brand+ 특정 상품 한정 혜택(6만원 이상 결제 시 4,500원·16만원 이상 결제 시 13,000원, 12월 15일~31일 23:59 선착순 한정수량)이 진행 중입니다. 카드사 할인과 네이버페이·카카오페이 혜택은 행사마다 달라지므로 결제창에서 최종 할인 줄을 확인하세요."),
         ("원화로 결제할까요, 달러로 결제할까요?",
          "일반 카드 결제는 달러(USD)로 결제하는 편이 보통 유리합니다. 달러 결제에는 카드사 해외결제 수수료(통상 약 1~2.5%)만 붙지만, 원화(KRW) 결제로 두면 이중환전(DCC) 수수료가 약 3~8% 더 붙을 수 있습니다. 카드사 앱에서 해외 결제 DCC 차단을 켜 두면 실수로 원화 결제되는 일을 막을 수 있습니다. 간편결제(토스페이·네이버페이·카카오페이)는 원화 결제로 진행됩니다. 계산기(/calculator/)의 할인 최종가 계산기에서 두 방식을 비교해 볼 수 있습니다."),
     ]
 
     title = "알리익스프레스 세일 달력 — 연간 세일 일정·진행 중 세일·할인코드 확인 | 직구가이드"
-    desc = "알리익스프레스 연간 세일 일정(초이스 데이·브랜드 데이·페이데이·광군제 등)과 지금 진행 중인 세일·할인코드를 한눈에 확인하고, 다음 세일까지 D-day를 계산해 줍니다."
-    keywords = "알리익스프레스 세일 달력, 알리 세일 일정, 알리 브랜드 데이, 알리 페이데이, 알리 초이스 데이, 알리 광군제, 알리 할인코드, 다음 세일 D-day"
+    desc = "알리익스프레스 연간 세일 일정을 확정·예상 배지로 구분해 보여주고, 진행 중인 세일·할인코드와 다음 세일 D-day, 캘린더 구독(.ics), 최근 확정·변경 로그를 한눈에 확인합니다."
+    keywords = "알리익스프레스 세일 달력, 알리 세일 일정, 알리 세일 캘린더 구독, 알리 세일 ics, 알리 브랜드 데이, 알리 페이데이, 알리 초이스 데이, 알리 광군제, 알리 할인코드, 다음 세일 D-day"
     head = head_block(title=title, desc=desc, canonical=SALECAL_URL, keywords=keywords,
                       jsonld=_sale_calendar_jsonld(faqs))
     nav = doc_nav("salecalendar").replace("%LOGO_ALT%", esc(alt_text.logo_alt("알리익스프레스 세일 달력")))
     share_top = share_band(
         "salecalendar",
         "알리익스프레스 세일 달력 — 진행 중 세일·할인코드 확인 | 직구가이드",
-        "알리 연간 세일 일정과 지금 진행 중인 세일·할인코드, 다음 세일 D-day를 한 페이지에서 확인하세요.",
-        "[직구가이드] 알리익스프레스 세일 달력 — 진행 중인 세일·할인코드와 다음 세일 D-day 한눈에 👉 https://jikguguide.com/salecalendar/",
+        "알리 연간 세일 일정(확정·예상)과 지금 진행 중인 세일·할인코드, 다음 세일 D-day와 캘린더 구독을 한 페이지에서 확인하세요.",
+        "[직구가이드] 알리익스프레스 세일 달력 — 확정·예상 일정·진행 중 세일·할인코드·캘린더 구독 👉 https://jikguguide.com/salecalendar/",
         SALECAL_URL,
     )
     share_foot = share_band(
         "salecalendar",
         "알리익스프레스 세일 달력 — 진행 중 세일·할인코드 확인 | 직구가이드",
-        "알리 연간 세일 일정과 지금 진행 중인 세일·할인코드, 다음 세일 D-day를 한 페이지에서 확인하세요.",
-        "[직구가이드] 알리익스프레스 세일 달력 — 진행 중인 세일·할인코드와 다음 세일 D-day 한눈에 👉 https://jikguguide.com/salecalendar/",
+        "알리 연간 세일 일정(확정·예상)과 지금 진행 중인 세일·할인코드, 다음 세일 D-day와 캘린더 구독을 한 페이지에서 확인하세요.",
+        "[직구가이드] 알리익스프레스 세일 달력 — 확정·예상 일정·진행 중 세일·할인코드·캘린더 구독 👉 https://jikguguide.com/salecalendar/",
         SALECAL_URL,
         foot=True,
     )
@@ -398,42 +550,7 @@ def build_salecalendar() -> None:
         for i, (q, a) in enumerate(faqs)
     )
 
-    page_css = """<style>
-  .sd-flag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#fee2e2;color:#b91c1c;}
-  .sd-flag--ok{background:#ecfdf5;color:#047857;}
-  .sd-flag--off{background:#f3f4f6;color:#4b5563;}
-  .sd-now-head{padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#fff5f5,#fff);border:1px solid #fecaca;margin:10px 0 16px;}
-  .sd-now-name{margin:0;font-size:21px;font-weight:900;letter-spacing:-.03em;color:#111827;}
-  .sd-now-period{margin:4px 0 0;font-size:13px;font-weight:700;color:#b91c1c;}
-  .sd-left{margin-top:10px;font-size:13px;font-weight:800;color:#111827;}
-  .sd-left b{font-variant-numeric:tabular-nums;color:#E52528;}
-  .sd-updated{margin:-4px 0 10px;font-size:12px;font-weight:600;color:#5C6776;}
-  .sd-codes-empty{margin:0;font-size:13px;color:#6b7280;}
-  .coupon-grid{display:flex;flex-wrap:wrap;gap:8px;}
-  .coupon-chip{border:1px solid #fecaca;background:#fff;border-radius:8px;padding:7px 11px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:#111827;font-family:inherit;transition:transform .2s ease,border-color .2s ease;}
-  .coupon-chip:hover{transform:translateY(-1px);border-color:#E52528;}
-  .coupon-chip code{font-weight:800;color:#E52528;}
-  .coupon-chip span{margin-left:4px;font-weight:800;color:#E52528;}
-  .sd-dday{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 16px;border-radius:14px;background:#f9fafb;border:1px solid #e5e7eb;}
-  .sd-dday-main{display:flex;align-items:baseline;gap:10px;}
-  .sd-dday-label{font-size:13.5px;font-weight:800;color:#111827;}
-  .sd-dday-num{font-size:34px;font-weight:900;letter-spacing:-.04em;color:#E52528;font-variant-numeric:tabular-nums;line-height:1;}
-  .sd-dday-sub{margin:0;font-size:12.5px;font-weight:600;color:#6b7280;}
-  .sd-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;}
-  @media(min-width:680px){.sd-months{grid-template-columns:repeat(4,minmax(0,1fr));}}
-  .sd-month{border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;background:#fff;}
-  .sd-month b{display:block;font-size:13px;font-weight:800;color:#111827;margin-bottom:6px;}
-  .sd-month.is-now{border-color:#E52528;background:#fff5f5;box-shadow:0 0 0 2px rgba(229,37,40,.08);}
-  .sd-tags{display:flex;flex-wrap:wrap;gap:4px;}
-  .sd-tags span{display:inline-block;padding:3px 7px;border-radius:999px;background:#f3f4f6;font-size:12px;font-weight:700;color:#4b5563;}
-  .sd-month.is-now .sd-tags span{background:#fee2e2;color:#b91c1c;}
-  .sd-kind{display:inline-block;padding:3px 8px;border-radius:999px;background:#f3f4f6;font-size:12px;font-weight:700;color:#4b5563;white-space:nowrap;}
-  .sd-kind--ok{background:#ecfdf5;color:#047857;}
-  #calendar .doc-table td:first-child, #calendar .doc-table th:first-child{white-space:nowrap;}
-  @media(max-width:480px){.doc-links{max-width:100%;}}
-</style>"""
-
-    body = head.replace("%%PAGE_CSS%%", page_css)
+    body = head.replace("%%PAGE_CSS%%", SALE_CAL_PAGE_CSS)
     body += f"""
 <body>
 <a class="skip" href="#now">진행 중인 세일로 바로가기</a>
@@ -448,8 +565,27 @@ def build_salecalendar() -> None:
   <div class="doc-head">
     <span class="doc-eyebrow"><i></i>SALE CALENDAR</span>
     <h1 class="doc-title">알리익스프레스 세일 달력</h1>
-    <p class="doc-lead">지금 진행 중인 세일과 쓸 수 있는 <b>할인코드</b>를 맨 위에서 바로 확인하고, <b>연간 세일 일정</b>과 <b>다음 세일까지 D-day</b>를 계산해 줍니다. 공식 확인이 된 일정과 통상 일정(변동 가능)을 구분해 표시합니다.</p>
+    <p class="doc-lead">지금 진행 중인 세일과 쓸 수 있는 <b>할인코드</b>, <b>연간 세일 일정</b>과 <b>다음 세일까지 D-day</b>를 한 페이지에서 확인합니다. <b>확정</b>은 알리 공식 페이지에서 확인한 날짜, <b>예상</b>은 전년·정기 패턴으로 계산한 통상 일정입니다.</p>
   </div>
+
+  <section class="sd-summary" id="summary" aria-label="세일 현황 요약">
+    <a class="sd-sum-card" href="#now">
+      <span class="sd-sum-label">진행 중</span>
+      <strong class="sd-sum-num" data-sd-sum-active>{len(active)}건</strong>
+      <span class="sd-sum-sub" data-sd-sum-active-sub>{esc(active_sub)}</span>
+    </a>
+    <a class="sd-sum-card" href="#upcoming">
+      <span class="sd-sum-label">곧 시작 <em>30일 내</em></span>
+      <strong class="sd-sum-num" data-sd-sum-soon>{len(soon)}건</strong>
+      <span class="sd-sum-sub" data-sd-sum-soon-sub>{esc(soon_sub)}</span>
+    </a>
+    <a class="sd-sum-card" href="#upcoming">
+      <span class="sd-sum-label">오늘·이번 주 마감</span>
+      <strong class="sd-sum-num" data-sd-sum-closing>{len(closing)}건</strong>
+      <span class="sd-sum-sub" data-sd-sum-closing-sub>{esc(closing_sub)}</span>
+    </a>
+  </section>
+  <p class="sd-summary-foot">기준 <time data-sd-today datetime="{today}">{today}</time> (KST) · {_sd_badge("confirmed")} 공식 발표 확인 · {_sd_badge("expected")} 전년 패턴 추정</p>
 
 {share_top}
 
@@ -457,15 +593,14 @@ def build_salecalendar() -> None:
 
   <section class="doc-card" id="now" aria-labelledby="now-title">
     <div class="res-head">
-      <span class="sd-flag{' sd-flag--ok' if cur else ' sd-flag--off'}" data-sd-flag>{esc(now_kind)}</span>
+      <span class="{now_flag_cls}" data-sd-flag>{esc(now_flag)}</span>
       <span class="badge badge-info">기준 <time data-sd-today datetime="{today}">{today}</time> (KST)</span>
     </div>
     <h2 class="doc-h2" id="now-title" style="margin-top:8px;">지금 진행 중인 세일</h2>
-    <div class="sd-now-head">
-      <h3 class="sd-now-name" data-sd-now-name>{esc(now_name)}</h3>
-      <p class="sd-now-period" data-sd-now-period>{esc(now_period)}</p>
-      <p class="sd-left" data-sd-now-left>마감까지 남은 시간 계산 중…</p>
+    <div class="sd-active" data-sd-active>
+      {active_items}
     </div>
+    <p class="sd-empty" data-sd-active-empty{' hidden' if active else ''}>지금 진행 중인 세일이 없습니다. 아래 D-day와 다가오는 일정에서 다음 세일을 확인하세요.</p>
 
     <h3 style="margin:0 0 4px;font-size:14.5px;font-weight:800;color:#111827;">지금 쓸 수 있는 할인코드 <span data-sd-code-count>({len(active_codes)}종)</span></h3>
     <p class="sd-updated">코드 기준일: <time datetime="{esc(codes_updated)}" data-sd-codes-updated>{esc(codes_updated)}</time> · codes.json 자동 갱신 · 코드는 조기 소진될 수 있습니다</p>
@@ -485,6 +620,31 @@ def build_salecalendar() -> None:
     <p class="res-foot">※ 세일 기간·할인율·코드 조건은 알리익스프레스 사정에 따라 바뀔 수 있습니다. 결제 화면에서 최종 금액을 확인하세요. 지금 쓸 수 있는 특가 제품은 <a href="../#promo" style="color:var(--red);font-weight:700;">홈 할인코드 영역</a>과 <a href="../#products" style="color:var(--red);font-weight:700;">전체 제품 검색</a>에서 볼 수 있습니다.</p>
   </section>
 
+  <section class="doc-card" id="subscribe" aria-labelledby="sub-title">
+    <h2 class="doc-h2" id="sub-title">세일 일정을 내 캘린더에 구독</h2>
+    <p class="doc-sub">알리익스프레스 세일 <b>확정·예상 일정</b>을 아이폰·구글 캘린더에 <b>구독</b>해 두면 일정이 바뀔 때마다 자동 반영됩니다. 일정 제목 앞 <b>[확정]</b>·<b>[예상]</b>으로 구분되어 있어요.</p>
+    <div class="sd-sub-actions">
+      <a class="btn btn-red" href="{sd.ICS_FILENAME}" download="{sd.ICS_FILENAME}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        캘린더 구독 (.ics) 다운로드
+      </a>
+      <a class="btn btn-line" href="{esc(sd.GOOGLE_ADD_URL)}" target="_blank" rel="noopener noreferrer">Google 캘린더에 추가</a>
+      <button type="button" class="btn btn-line" id="btn-copy-ics" data-ics-url="{esc(sd.ICS_URL)}">구독 URL 복사</button>
+    </div>
+    <dl class="sd-sub-guide">
+      <div>
+        <dt>아이폰·아이패드 (기본 캘린더)</dt>
+        <dd><code>{sd.ICS_FILENAME}</code> 파일을 내려받아 열거나, <a href="{sd.WEB_SUBSCRIBE_URL}">webcal:// 구독 주소</a>를 Safari 주소창에 열면 기본 캘린더에 구독됩니다.</dd>
+      </div>
+      <div>
+        <dt>Android·Google 캘린더</dt>
+        <dd>위 <b>Google 캘린더에 추가</b> 버튼을 누르거나, Google 캘린더 <b>설정 → URL로 추가</b>에 <code>{sd.ICS_URL}</code> 주소를 붙여넣습니다.</dd>
+      </div>
+    </dl>
+    <p class="sd-sub-url">구독 주소 <code data-sd-ics-url>{sd.ICS_URL}</code></p>
+    <p class="table-note">정적 파일 하나로 동작하며 하루 1회 갱신을 요청합니다(REFRESH-INTERVAL 1일). <b>[예상]</b> 일정은 전년·정기 패턴으로 계산한 추정이라 공식 발표 후 날짜가 바뀔 수 있습니다.</p>
+  </section>
+
   <section class="doc-card" id="dday" aria-labelledby="dday-title">
     <h2 class="doc-h2" id="dday-title">다음 세일까지 D-day</h2>
     <div class="sd-dday" data-sd-dday>
@@ -492,21 +652,24 @@ def build_salecalendar() -> None:
         <span class="sd-dday-label" data-sd-next-label>{esc(next_label)}</span>
         <span class="sd-dday-num" data-sd-dday-num>{esc(dday_txt)}</span>
       </div>
-      <p class="sd-dday-sub" data-sd-next-sub>{esc(next_sub)}</p>
+      <div class="sd-dday-sub-wrap">
+        <span class="sd-badge {"sd-badge--confirmed" if next_ev and next_ev["kind"] == "confirmed" else "sd-badge--expected"}" data-sd-next-badge>{esc("확정" if next_ev and next_ev["kind"] == "confirmed" else ("예상" if next_ev else ""))}</span>
+        <p class="sd-dday-sub" data-sd-next-sub>{esc(next_sub)}</p>
+      </div>
     </div>
-    <p class="table-note">D-day는 통상 일정을 기준으로 계산한 참고값입니다(브랜드 데이처럼 공식 확인된 일정은 그 날짜 기준). 실제 세일 시작일·종료 시각은 알리익스프레스 공지에서 확인하세요.</p>
-    <div class="sd-ics">
-      <a class="btn btn-line" href="../data/ali_sales.ics" download="ali_sales.ics">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:5px;"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
-        세일 일정 캘린더(.ics) 다운로드
-      </a>
-      <p class="table-note" style="margin:8px 0 0;">2026년 12월 말 행사(<b>확인</b>)와 2027년 주요 세일(<b>[예상]</b>)이 들어 있습니다. 아이폰·구글 캘린더에 바로 추가할 수 있어요. <b>[예상]</b>은 통상 일정이라 해마다 날짜가 달라질 수 있습니다.</p>
-    </div>
+    <p class="sd-basis sd-dday-basis" data-sd-next-basis>{esc(next_basis)}</p>
+    <p class="table-note">D-day는 빌드 기준일과 접속 시각의 KST 날짜로 계산합니다. <b>확정</b>은 공식 확인 날짜, <b>예상</b>은 전년·정기 패턴을 기준으로 한 추정입니다. 실제 세일 시작일·종료 시각은 알리익스프레스 공지에서 확인하세요.</p>
+
+    <h3 id="upcoming" style="margin:18px 0 0;font-size:14.5px;font-weight:800;color:#111827;scroll-margin-top:80px;">다가오는 세일 일정 <span class="badge badge-info" style="margin-left:4px;">다음 8건</span></h3>
+    <ol class="sd-up" data-sd-upcoming>
+        {upcoming_html}
+    </ol>
+    <p class="table-note" style="margin-top:10px;">일정을 눌러 확인할 필요 없이 위 <b>캘린더 구독</b>을 해 두면 확정·변경이 캘린더에 자동으로 반영됩니다. 아래 연간 달력에서 12개월 전체 일정과 근거를 볼 수 있습니다.</p>
   </section>
 
   <section class="doc-card" id="payment" aria-labelledby="pay-title">
     <h2 class="doc-h2" id="pay-title">할인코드가 없을 때 — 카드·간편결제 혜택과 유의사항</h2>
-    <p class="doc-sub">알리익스프레스 코리아 공식 페이지에서 <b>실제로 확인한 혜택만</b> 적었습니다. 확인일: <time datetime="2026-12-24">2026-12-24</time>. 행사마다 조건이 달라지고 선착순으로 조기 종료될 수 있으니 결제창의 최종 할인 줄을 꼭 확인하세요.</p>
+    <p class="doc-sub">알리익스프레스 코리아 공식 페이지에서 <b>실제로 확인한 혜택만</b> 적었습니다. 확인일: <time datetime="2026-12-25">2026-12-25</time>. 행사마다 조건이 달라지고 선착순으로 조기 종료될 수 있으니 결제창의 최종 할인 줄을 꼭 확인하세요.</p>
     <div class="table-wrap">
       <table class="doc-table">
         <thead><tr><th>결제 수단</th><th>혜택</th><th>조건 · 기간</th><th>확인</th></tr></thead>
@@ -515,7 +678,7 @@ def build_salecalendar() -> None:
             <td><b>토스페이</b></td>
             <td>6만원 이상 결제 시 <b>4,500원</b> 할인<br>16만원 이상 결제 시 <b>13,000원</b> 할인</td>
             <td>Brand+ 특정 상품 한정 · 2026.12.15 00:00 ~ 12.31 23:59 · 선착순 한정수량</td>
-            <td><span class="sd-kind sd-kind--ok">공식 배너 확인</span></td>
+            <td><span class="sd-badge sd-badge--confirmed">확정</span></td>
           </tr>
           <tr>
             <td><b>네이버페이 · 카카오페이 등</b></td>
@@ -538,14 +701,14 @@ def build_salecalendar() -> None:
 
   <section class="doc-card" id="calendar" aria-labelledby="cal-title">
     <h2 class="doc-h2" id="cal-title">2026~2027 연간 세일 달력</h2>
-    <p class="doc-sub">왼쪽 타임라인은 월별 대표 세일, 아래 표는 통상 시기입니다. <b>공식 확인 완료</b>와 <b>통상 일정(변동 가능)</b>을 구분했습니다.</p>
+    <p class="doc-sub">월별 카드와 표에서 각 세일의 <b>확정·예상</b> 상태와 근거를 함께 보여줍니다. 1~11월은 2027년 예상 일정, 12월은 2026년 공식 확인 일정과 2027년 예상 일정을 함께 적었습니다.</p>
     <div class="sd-months" aria-hidden="true">
 {chr(10).join(month_cards)}
     </div>
     <h3 style="margin:20px 0 6px;font-size:14.5px;font-weight:800;color:#111827;">월별 세일 일정표</h3>
     {cal_table}
     <div class="note note--warn" style="margin-top:12px;">
-      <b>꼭 확인하세요</b> — 표의 날짜 가운데 <span class="sd-kind sd-kind--ok">공식 확인 완료</span>는 2026년 12월 브랜드 데이(12.20~23)와 알급날·페이데이(12.24~28)입니다. 초이스 데이·애니버서리·썸머·백투스쿨·광군제·블랙프라이데이·메리 윈터·페이데이 등 나머지는 <b>매년 비슷한 시기에 열리는 통상 일정</b>이라 해마다 날짜가 달라질 수 있습니다.
+      <b>꼭 확인하세요</b> — <span class="sd-badge sd-badge--confirmed">확정</span>은 알리 공식 페이지에서 확인한 날짜(알급날·페이데이 2026.12.24~28 · 브랜드 데이 2026.12.20~23 · 토스페이 Brand+ 결제 할인 2026.12.15~31)이고, <span class="sd-badge sd-badge--expected">예상</span>은 초이스 데이·애니버서리·썸머·백투스쿨·광군제·블랙프라이데이·메리 윈터·페이데이처럼 매년 비슷한 시기에 열려 온 통상 일정을 전년·정기 패턴으로 계산한 추정입니다. 해마다 날짜가 달라질 수 있고, 공식 발표가 나오면 이 페이지와 캘린더(.ics)에 확정으로 반영합니다.
     </div>
   </section>
 
@@ -587,6 +750,18 @@ def build_salecalendar() -> None:
     </div>
   </section>
 
+  <section class="doc-card" id="changelog" aria-labelledby="log-title">
+    <div class="res-head">
+      <h2 class="doc-h2" id="log-title" style="margin:0;">최근 확정·변경 로그</h2>
+      <span class="badge badge-info">갱신 <time datetime="{esc(log_updated)}">{esc(log_updated)}</time></span>
+    </div>
+    <p class="doc-sub" style="margin-top:8px;">세일 일정이 확정되거나 내용이 바뀌면 이 타임라인에 1줄씩 쌓입니다. 사이트의 새 소식도 함께 남깁니다.</p>
+    <ol class="sd-log" data-sd-changelog>
+        {log_html}
+    </ol>
+    <p class="table-note">새 확정·변경 소식은 매일 운영 루틴에서 이 타임라인 맨 위에 추가합니다.</p>
+  </section>
+
   <section class="doc-card" id="faq" aria-labelledby="faq-title">
     <h2 class="doc-h2" id="faq-title">자주 묻는 질문</h2>
     <div class="faq">
@@ -597,86 +772,219 @@ def build_salecalendar() -> None:
 {share_foot}
 
 {foot_block("salecalendar")}
+"""
 
+    script_js = r"""
 <script>
-(function () {{
+(function () {
   'use strict';
-  var CODES = {json.dumps(active_codes, ensure_ascii=False)};
-  var ALL_CODES = {json.dumps(codes, ensure_ascii=False)};
-  var CODES_UPDATED = {json.dumps(codes_updated, ensure_ascii=False)};
-  var INSTANCES = {json.dumps(instances, ensure_ascii=False)};
+  var CODES = __CODES__;
+  var ALL_CODES = __ALL_CODES__;
+  var CODES_UPDATED = __CODES_UPDATED__;
+  var EVENTS = __EVENTS__;
+  var ICS_URL = __ICS_URL__;
   var DAY = 86400000;
-  var $ = function (s) {{ return document.querySelector(s); }};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  function pad(n) {{ return (n < 10 ? '0' : '') + n; }}
-  function kstToday() {{ return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }}
-
-  function phase() {{
-    var now = Date.now(), cur = null, next = null;
-    for (var i = 0; i < INSTANCES.length; i++) {{
-      var s = INSTANCES[i], st = Date.parse(s.start), en = Date.parse(s.end);
-      if (now >= st && now <= en) {{
-        if (!cur || s.kind === 'confirmed') cur = s;
-      }} else if (now < st) {{
-        if (!next || st < Date.parse(next.start)) next = s;
-      }}
-    }}
-    return {{ cur: cur, next: next }};
-  }}
-
-  function leftText(ms) {{
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function kstToday() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+  function addDays(iso, n) {
+    var d = new Date(iso + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function daysBetween(a, b) {
+    return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / DAY);
+  }
+  function ddayText(e, today) {
+    var n = daysBetween(today, e.start);
+    return n <= 0 ? 'D-day' : ('D-' + n);
+  }
+  function weekEnd(today) {
+    var wd = new Date(today + 'T00:00:00Z').getUTCDay();
+    var add = (7 - wd) % 7;
+    return addDays(today, add);
+  }
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function kindBadge(kind) {
+    return kind === 'confirmed'
+      ? '<span class="sd-badge sd-badge--confirmed">확정</span>'
+      : '<span class="sd-badge sd-badge--expected">예상</span>';
+  }
+  function leftText(ms) {
     var t = Math.max(0, Math.floor(ms / 1000));
     var d = Math.floor(t / 86400), h = Math.floor((t % 86400) / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
     var out = [];
     if (d > 0) out.push(d + '일');
     out.push(pad(h) + '시간', pad(m) + '분', pad(s) + '초');
     return out.join(' ');
-  }}
+  }
 
-  var st = {{ cur: null, next: null }};
-  function tick() {{
-    st = phase();
-    var now = Date.now();
-    var today = kstToday();
-    var tEl = $('[data-sd-today]'); if (tEl) {{ tEl.textContent = today; tEl.setAttribute('datetime', today); }}
+  function stateFor(today) {
+    var active = [], soon = [], closing = [], upcoming = [];
+    var limit30 = addDays(today, 30);
+    var wend = weekEnd(today);
+    for (var i = 0; i < EVENTS.length; i++) {
+      var e = EVENTS[i];
+      if (e.end < today) continue;
+      if (e.start <= today) {
+        active.push(e);
+      } else {
+        upcoming.push(e);
+        if (e.start <= limit30) soon.push(e);
+      }
+      if (e.end >= today && e.end <= wend) closing.push(e);
+    }
+    active.sort(function (a, b) {
+      if (a.end !== b.end) return a.end < b.end ? -1 : 1;
+      return (a.kind === 'confirmed' ? 0 : 1) - (b.kind === 'confirmed' ? 0 : 1);
+    });
+    closing.sort(function (a, b) {
+      if (a.end !== b.end) return a.end < b.end ? -1 : 1;
+      return (a.kind === 'confirmed' ? 0 : 1) - (b.kind === 'confirmed' ? 0 : 1);
+    });
+    return { active: active, soon: soon, closing: closing, upcoming: upcoming };
+  }
+
+  var lastActiveKey = '', lastUpcomingKey = '';
+
+  function renderActive(st, today) {
+    var box = $('[data-sd-active]');
+    if (!box) return;
+    var key = today + '|' + st.active.map(function (e) { return e.id; }).join(',');
+    if (key !== lastActiveKey) {
+      lastActiveKey = key;
+      var html = '';
+      for (var i = 0; i < st.active.length; i++) {
+        var e = st.active[i];
+        html += '<div class="sd-active-item' + (e.kind === 'confirmed' ? '' : ' is-expected') + '" data-sd-item="' + escHtml(e.id) + '">' +
+          '<div class="sd-active-head">' + kindBadge(e.kind) + '<h3 class="sd-now-name">' + escHtml(e.name) + '</h3></div>' +
+          '<p class="sd-now-period">' + escHtml(e.period) + '</p>' +
+          '<p class="sd-left" data-sd-left="' + escHtml(e.id) + '">마감까지 남은 시간 계산 중…</p>' +
+          '<p class="sd-basis"><b>근거</b> ' + escHtml(e.basis) + (e.detail ? ' · ' + escHtml(e.detail) : '') + '</p>' +
+          '</div>';
+      }
+      box.innerHTML = html;
+      var empty = $('[data-sd-active-empty]');
+      if (empty) empty.hidden = st.active.length !== 0;
+    }
+    for (var j = 0; j < st.active.length; j++) {
+      var it = st.active[j];
+      var el = $('[data-sd-left="' + it.id + '"]');
+      if (el) el.innerHTML = '마감까지 <b>' + leftText(Date.parse(it.end + 'T23:59:59+09:00') - Date.now()) + '</b> 남음';
+    }
     var flag = $('[data-sd-flag]');
-    var name = $('[data-sd-now-name]'), period = $('[data-sd-now-period]'), left = $('[data-sd-now-left]');
-    if (st.cur) {{
-      if (flag) {{ flag.textContent = st.cur.kind === 'confirmed' ? '공식 확인 완료 · 진행 중' : '진행 중 · 통상 일정(변동 가능)'; flag.className = 'sd-flag ' + (st.cur.kind === 'confirmed' ? 'sd-flag--ok' : ''); }}
-      if (name) name.textContent = st.cur.name;
-      if (period) period.textContent = st.cur.period + ' · ' + (st.cur.kind === 'confirmed' ? '공식 확인 완료' : '통상 일정(변동 가능)');
-      if (left) left.innerHTML = '마감까지 <b>' + leftText(Date.parse(st.cur.end) - now) + '</b> 남음';
-    }} else {{
-      if (flag) {{ flag.textContent = '진행 중인 세일 없음'; flag.className = 'sd-flag sd-flag--off'; }}
-      if (name) name.textContent = '지금 진행 중인 세일 없음';
-      if (period) period.textContent = '다음 세일 일정은 아래 D-day에서 확인하세요';
-      if (left) left.textContent = st.next ? ('다음 세일까지 ' + leftText(Date.parse(st.next.start) - now)) : '다음 세일 일정 준비 중';
-    }}
-    var nl = $('[data-sd-next-label]'), nd = $('[data-sd-dday-num]'), ns = $('[data-sd-next-sub]');
-    if (st.next) {{
-      var days = Math.max(0, Math.ceil((Date.parse(st.next.start) - now) / DAY));
-      if (nl) nl.textContent = '다음 세일 · ' + st.next.name;
-      if (nd) nd.textContent = days === 0 ? 'D-day' : ('D-' + days);
-      if (ns) ns.textContent = st.next.period + ' · ' + (st.next.kind === 'confirmed' ? '공식 확인 완료' : '통상 일정(변동 가능)');
-    }} else {{
+    if (flag) {
+      if (st.active.length) {
+        var hasConf = false;
+        for (var k = 0; k < st.active.length; k++) if (st.active[k].kind === 'confirmed') hasConf = true;
+        flag.textContent = (hasConf ? '확정' : '예상') + ' · 진행 중';
+        flag.className = 'sd-flag' + (hasConf ? ' sd-flag--ok' : '');
+      } else {
+        flag.textContent = '진행 중인 세일 없음';
+        flag.className = 'sd-flag sd-flag--off';
+      }
+    }
+  }
+
+  function renderSummary(st, today) {
+    var a = $('[data-sd-sum-active]'), asub = $('[data-sd-sum-active-sub]');
+    if (a) a.textContent = st.active.length + '건';
+    if (asub) {
+      asub.textContent = st.active.length ? st.active.map(function (e) { return e.tag || e.name; }).join(' · ') : '진행 중인 세일 없음';
+    }
+    var s = $('[data-sd-sum-soon]'), ssub = $('[data-sd-sum-soon-sub]');
+    if (s) s.textContent = st.soon.length + '건';
+    if (ssub) {
+      ssub.textContent = st.soon.length
+        ? (st.soon[0].name + ' ' + ddayText(st.soon[0], today) + (st.soon.length > 1 ? ' 외 ' + (st.soon.length - 1) + '건' : ''))
+        : '30일 내 시작 일정 없음';
+    }
+    var c = $('[data-sd-sum-closing]'), csub = $('[data-sd-sum-closing-sub]');
+    if (c) c.textContent = st.closing.length + '건';
+    if (csub) {
+      if (!st.closing.length) {
+        csub.textContent = '이번 주 마감 일정 없음';
+      } else {
+        var e0 = st.closing[0];
+        var dl = daysBetween(today, e0.end);
+        csub.textContent = e0.name + ' ' + (dl <= 0 ? '오늘 마감' : 'D-' + dl) + (st.closing.length > 1 ? ' 외 ' + (st.closing.length - 1) + '건' : '');
+      }
+    }
+  }
+
+  function renderNext(st, today) {
+    var nl = $('[data-sd-next-label]'), nd = $('[data-sd-dday-num]'), nb = $('[data-sd-next-badge]'),
+      ns = $('[data-sd-next-sub]'), nbas = $('[data-sd-next-basis]');
+    if (st.upcoming.length) {
+      var e = st.upcoming[0];
+      if (nl) nl.textContent = '다음 세일 · ' + e.name;
+      if (nd) nd.textContent = ddayText(e, today);
+      if (nb) {
+        nb.hidden = false;
+        nb.textContent = e.kind === 'confirmed' ? '확정' : '예상';
+        nb.className = 'sd-badge ' + (e.kind === 'confirmed' ? 'sd-badge--confirmed' : 'sd-badge--expected');
+      }
+      if (ns) ns.textContent = e.period;
+      if (nbas) nbas.textContent = '근거 · ' + e.basis;
+    } else {
       if (nl) nl.textContent = '다음 세일 일정 준비 중';
       if (nd) nd.textContent = '—';
+      if (nb) nb.hidden = true;
       if (ns) ns.textContent = '새 세일 일정은 유튜브·블로그에서 가장 먼저 공개됩니다.';
-    }}
-    var months = document.querySelectorAll('.sd-month');
-    for (var i = 0; i < months.length; i++) {{
-      var mo = i + 1;
-      var on = (st.cur && mo === parseInt(st.cur.start.slice(5, 7), 10)) || (st.next && mo === parseInt(st.next.start.slice(5, 7), 10) && !st.cur);
-      months[i].classList.toggle('is-now', !!on);
-    }}
-  }}
+      if (nbas) nbas.textContent = '';
+    }
+  }
 
-  function activeCodes() {{
+  function renderUpcoming(st, today) {
+    var box = $('[data-sd-upcoming]');
+    if (!box) return;
+    var list = st.upcoming.slice(0, 8);
+    var key = today + '|' + list.map(function (e) { return e.id; }).join(',');
+    if (key === lastUpcomingKey) return;
+    lastUpcomingKey = key;
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      html += '<li class="sd-up-item' + (i === 0 ? ' is-next' : '') + '" data-sd-id="' + escHtml(e.id) + '">' +
+        '<span class="sd-dday-chip">' + ddayText(e, today) + '</span>' +
+        '<div class="sd-up-body"><div class="sd-up-head"><b>' + escHtml(e.name) + '</b>' + kindBadge(e.kind) + '</div>' +
+        '<div class="sd-up-when"><time datetime="' + escHtml(e.start) + '">' + escHtml(e.period) + '</time></div>' +
+        '<p class="sd-up-basis">근거 · ' + escHtml(e.basis) + '</p></div></li>';
+    }
+    box.innerHTML = html || '<li class="sd-up-empty">예정된 세일 일정이 없습니다.</li>';
+  }
+
+  function renderMonths(st, today) {
+    var months = $$('.sd-month');
+    var on = {};
+    for (var i = 0; i < st.active.length; i++) on[parseInt(st.active[i].start.slice(5, 7), 10)] = true;
+    if (!st.active.length && st.upcoming.length) on[parseInt(st.upcoming[0].start.slice(5, 7), 10)] = true;
+    for (var j = 0; j < months.length; j++) months[j].classList.toggle('is-now', !!on[j + 1]);
+  }
+
+  function tick() {
+    var today = kstToday();
+    var st = stateFor(today);
+    $$('[data-sd-today]').forEach(function (el) { el.textContent = today; el.setAttribute('datetime', today); });
+    renderActive(st, today);
+    renderSummary(st, today);
+    renderNext(st, today);
+    renderUpcoming(st, today);
+    renderMonths(st, today);
+  }
+
+  function activeCodes() {
     var t = kstToday();
-    return (ALL_CODES || []).filter(function (c) {{ return !c.until || c.until >= t; }});
-  }}
+    return (ALL_CODES || []).filter(function (c) { return !c.until || c.until >= t; });
+  }
 
-  function renderCodes() {{
+  function renderCodes() {
     var box = $('[data-sd-codes]'); if (!box) return;
     var empty = $('[data-sd-codes-empty]');
     var cnt = $('[data-sd-code-count]');
@@ -685,7 +993,7 @@ def build_salecalendar() -> None:
     if (upd) upd.textContent = CODES_UPDATED || '';
     if (cnt) cnt.textContent = '(' + list.length + '종)';
     box.innerHTML = '';
-    list.forEach(function (c) {{
+    list.forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'coupon-chip';
       b.setAttribute('data-copy', c.code || '');
@@ -696,89 +1004,118 @@ def build_salecalendar() -> None:
       var sp = document.createElement('span'); sp.textContent = '복사';
       b.appendChild(sp);
       box.appendChild(b);
-    }});
+    });
     if (empty) empty.hidden = list.length !== 0;
-  }}
+  }
 
-  function refreshCodes() {{
+  function refreshCodes() {
     if (!window.fetch) return;
-    fetch('../data/codes.json', {{ cache: 'no-store' }})
-      .then(function (r) {{ return r.json(); }})
-      .then(function (d) {{
-        if (d && Array.isArray(d.codes)) {{
+    fetch('../data/codes.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && Array.isArray(d.codes)) {
           ALL_CODES = d.codes;
           CODES_UPDATED = d.updated || CODES_UPDATED;
           renderCodes();
           tick();
-        }}
-      }})
-      .catch(function () {{}});
-  }}
+        }
+      })
+      .catch(function () {});
+  }
 
-  function showToast(msg) {{
+  function showToast(msg) {
     if (window.JGShare && JGShare.toast) return JGShare.toast(msg);
     if (typeof window.toast === 'function') return window.toast(msg);
-  }}
-  function copyShare(text) {{
+  }
+  function copyShare(text) {
     if (window.JGShare && JGShare.copyText) return JGShare.copyText(text);
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
     return Promise.resolve(false);
-  }}
-  function pageUrl() {{ return 'https://jikguguide.com/salecalendar/'; }}
-  function trackShare(method, extra) {{
-    var d = {{ type: 'tool', id: 'salecalendar', title: '알리익스프레스 세일 달력', url: pageUrl() }};
-    var ex = {{ placement: 'salecalendar_result', result_type: 'sale_calendar' }};
+  }
+  function pageUrl() { return 'https://jikguguide.com/salecalendar/'; }
+  function trackShare(method, extra) {
+    var d = { type: 'tool', id: 'salecalendar', title: '알리익스프레스 세일 달력', url: pageUrl() };
+    var ex = { placement: 'salecalendar_result', result_type: 'sale_calendar' };
     if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) ex[k] = extra[k];
     if (window.JGShare && JGShare.track) return JGShare.track(method, d, ex);
-    if (typeof gtag === 'function') gtag('event', 'share_click', {{ method: method, content_type: 'tool', item_id: 'salecalendar', item_name: d.title, placement: 'salecalendar_result', link_url: d.url }});
-  }}
-  function buildText() {{
+    if (typeof gtag === 'function') gtag('event', 'share_click', { method: method, content_type: 'tool', item_id: 'salecalendar', item_name: d.title, placement: 'salecalendar_result', link_url: d.url });
+  }
+  function buildText() {
+    var today = kstToday(), st = stateFor(today);
     var lines = ['[직구가이드 알리익스프레스 세일 달력]'];
-    if (st.cur) lines.push('지금 진행 중: ' + st.cur.name + ' (' + st.cur.period + ')');
-    else lines.push('지금 진행 중인 세일 없음');
-    if (st.next) {{
-      var days = Math.max(0, Math.ceil((Date.parse(st.next.start) - Date.now()) / DAY));
-      lines.push('다음 세일: ' + st.next.name + ' (' + st.next.period + ') · ' + (days === 0 ? 'D-day' : 'D-' + days));
-    }}
+    if (st.active.length) {
+      st.active.forEach(function (e) {
+        lines.push((e.kind === 'confirmed' ? '[확정] ' : '[예상] ') + e.name + ' (' + e.period + ')');
+      });
+    } else {
+      lines.push('지금 진행 중인 세일 없음');
+    }
+    if (st.upcoming.length) {
+      var n = st.upcoming[0];
+      lines.push('다음 세일: ' + (n.kind === 'confirmed' ? '[확정] ' : '[예상] ') + n.name + ' (' + n.period + ') · ' + ddayText(n, today));
+    }
     var list = activeCodes();
-    if (list.length) {{
+    if (list.length) {
       lines.push('지금 쓸 수 있는 할인코드:');
-      list.forEach(function (c) {{ lines.push('- ' + c.code + ' — ' + (c.label || c.benefit || '') + (c.until ? ' (~' + c.until + ')' : '')); }});
-    }}
+      list.forEach(function (c) { lines.push('- ' + c.code + ' — ' + (c.label || c.benefit || '') + (c.until ? ' (~' + c.until + ')' : '')); });
+    }
+    lines.push('캘린더 구독: ' + ICS_URL);
     lines.push('👉 ' + pageUrl());
-    return lines.join('\\n');
-  }}
+    return lines.join('\n');
+  }
 
   var btnNow = document.getElementById('btn-copy-now');
-  if (btnNow) btnNow.addEventListener('click', function () {{
-    copyShare(buildText()).then(function (ok) {{
-      if (!ok) {{ showToast('자동 복사가 막혔어요. 화면의 내용을 길게 눌러 복사해 주세요'); return; }}
+  if (btnNow) btnNow.addEventListener('click', function () {
+    copyShare(buildText()).then(function (ok) {
+      if (!ok) { showToast('자동 복사가 막혔어요. 화면의 내용을 길게 눌러 복사해 주세요'); return; }
       showToast('진행 중인 세일·할인코드가 복사됐어요! 카톡·단톡방에 붙여넣기 하세요');
       trackShare('copy_result');
-    }});
-  }});
+    });
+  });
   var btnUrl = document.getElementById('btn-copy-url');
-  if (btnUrl) btnUrl.addEventListener('click', function () {{
-    copyShare(pageUrl()).then(function (ok) {{
-      if (!ok) {{ showToast('주소창의 링크를 직접 복사해 주세요'); return; }}
+  if (btnUrl) btnUrl.addEventListener('click', function () {
+    copyShare(pageUrl()).then(function (ok) {
+      if (!ok) { showToast('주소창의 링크를 직접 복사해 주세요'); return; }
       showToast('세일 달력 링크가 복사됐어요! 즐겨찾기에 저장해 두세요');
       trackShare('copy_link');
-    }});
-  }});
+    });
+  });
+  var btnIcs = document.getElementById('btn-copy-ics');
+  if (btnIcs) btnIcs.addEventListener('click', function () {
+    copyShare(ICS_URL).then(function (ok) {
+      if (!ok) { showToast('구독 주소를 길게 눌러 복사해 주세요: ' + ICS_URL); return; }
+      showToast('구독 URL이 복사됐어요! Google 캘린더 "URL로 추가" 또는 아이폰 캘린더에 붙여넣기 하세요');
+      trackShare('copy_subscribe');
+    });
+  });
 
   renderCodes();
   tick();
   setInterval(tick, 1000);
-  document.addEventListener('visibilitychange', function () {{ if (!document.hidden) tick(); }});
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
   refreshCodes();
-}})();
+})();
 </script>
 </body>
 </html>
 """
+
+    # JS가 읽는 일정 데이터 — 페이지·.ics 와 같은 단일 소스(sale_calendar_data)
+    js_events = [
+        {k: e[k] for k in ("id", "name", "tag", "kind", "period", "start", "end", "basis", "detail")}
+        for e in all_events
+    ]
+    script_js = (
+        script_js.replace("__CODES__", json.dumps(active_codes, ensure_ascii=False))
+        .replace("__ALL_CODES__", json.dumps(codes, ensure_ascii=False))
+        .replace("__CODES_UPDATED__", json.dumps(codes_updated, ensure_ascii=False))
+        .replace("__EVENTS__", json.dumps(js_events, ensure_ascii=False))
+        .replace("__ICS_URL__", json.dumps(sd.ICS_URL, ensure_ascii=False))
+    )
+
     out = ROOT / "salecalendar" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(body, encoding="utf-8")
+    out.write_text(body + script_js, encoding="utf-8")
 
 
 # ============================================================================
@@ -1942,6 +2279,9 @@ def build_charger_match() -> None:
     out.write_text(body, encoding="utf-8")
 
 def main() -> None:
+    # 세일 달력 구독용 iCalendar(.ics) — 페이지와 같은 단일 소스(sale_calendar_data)로 먼저 생성
+    import build_sales_ics
+    build_sales_ics.main()
     build_salecalendar()
     build_charger_match()
     # 대표 이미지·관련 링크 카드·썸네일 (2026-12-24 시안성 고도화)
