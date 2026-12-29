@@ -927,6 +927,10 @@ button { cursor: pointer; }
   font-size:12px; line-height: 1.7; color: var(--muted);
 }
 .article-foot a { color: var(--muted); text-decoration: underline; }
+@media (max-width: 768px) {
+  /* 모바일 우하단 제휴 FAB(2단, 하단 18px~약 118px)가 본문 푸터 링크를 가리지 않도록 하단 여백 확보 */
+  .article-foot { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+}
 .article-nav { display: grid; gap: 8px; margin-top: 16px; }
 
 /* --- FAQ --- */

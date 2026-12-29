@@ -413,7 +413,8 @@
       if (stripEl.__key !== key || (!stripNum && ph.state !== 'none')) {
         paintStrip(stripEl, ph, p);
         stripEl.__key = key;
-      } else {
+      } else if (stripNum) {
+        // 일정이 모두 지난 뒤에는 paintStrip 이 카운트다운 요소를 만들지 않으므로 null 을 피한다
         stripNum.textContent = stripText(p);
       }
     }
