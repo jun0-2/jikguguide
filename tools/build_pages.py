@@ -24,6 +24,7 @@ from site_data import (AFFILIATE_DISCLOSURE, BY_CAT, BY_N, CATS, CODES, CONSENT,
                        TEMU_CHECKED, TEMU_FREE_SHIPPING, buyer_notes, compare_for, detail_for, esc, krw_text,
                        price_note_html, price_points, sale_usd, temu_for, verification_badge, videos_for)
 import alt_text
+import price_level
 import related
 import thumbs
 
@@ -212,6 +213,18 @@ PAGE_CSS = """
   .ph-dates{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:12px;font-weight:600;color:#5C6776;line-height:1.2;font-variant-numeric:tabular-nums;}
   .ph-single{margin:10px 0 0;font-size:13px;font-weight:700;color:#374151;line-height:1.55;}
   .ph-foot{margin:8px 0 0;font-size:12px;font-weight:600;color:#5C6776;line-height:1.5;}
+"""
+
+# 가격 단계 게이지 — 공통 CSS(price_level) + 상품 페이지 전용 카드
+PAGE_CSS = PAGE_CSS + price_level.GAUGE_CSS + """
+  .plv-card{margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;}
+  .plv-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;}
+  .plv-card .sec-title{margin:0;}
+  .plv-desc{margin:8px 0 0;font-size:13px;font-weight:700;line-height:1.55;color:#374151;}
+  .plv-note{margin:10px 0 0;font-size:12px;font-weight:600;line-height:1.6;color:#5C6776;}
+  .plv-note a{color:#B81C1F;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+  .plv-start-line{margin:14px 2px 0;font-size:12.5px;font-weight:700;line-height:1.55;color:#4b5563;}
+  .plv-start-line b{display:inline-block;margin-right:4px;padding:2px 8px;border-radius:999px;background:#f3f4f6;border:1px solid #e5e7eb;color:#4b5563;font-size:12px;font-weight:800;}
 """
 
 # 사이트 카테고리 → Google Product Taxonomy(영문 표준 경로)
@@ -628,6 +641,33 @@ def price_history_html(p: dict) -> str:
   </div>
   <div class="ph-dates" aria-hidden="true"><span>{esc(first_d)}</span><span>{esc(last_d)}</span></div>
   <p class="ph-foot">실측 기록 {len(pts)}회 · 최근 {esc(last_d)} 기준 {last:,}원 · 알리 판매 페이지에서 직접 확인한 판매가입니다(옵션·세일·환율에 따라 달라질 수 있음).</p>
+</section>'''
+
+
+def price_level_html(p: dict) -> str:
+    """가격 단계 게이지 — 실측 가격 히스토리(price_history.json)만으로 판정한다.
+
+    n < 2 이면 과도한 박스 없이 1줄 정직 안내만. n >= 2 이면 게이지 + 단계 배지 + 4칸 요약.
+    """
+    a = price_level.analyze_product(p)
+    if not a:
+        return ""
+    pid = esc(p["id"])
+    if a["level"] == "start":
+        return (
+            f'<p class="plv-start-line reveal" id="price-level">'
+            f'<b>관측 시작</b> · 기록 {a["count"]}회 — 다음 실측부터 가격 단계를 보여드려요</p>'
+        )
+    desc = price_level.LEVEL_DESC[a["level"]]
+    return f'''<section class="plv-card reveal" id="price-level" aria-labelledby="plv-title-{pid}">
+  <div class="plv-head">
+    <h2 class="sec-title" id="plv-title-{pid}">가격 단계</h2>
+    {price_level.badge_html(a)}
+  </div>
+  <p class="plv-desc">{esc(desc)}</p>
+  {price_level.gauge_html(a)}
+  {price_level.stats_html(a)}
+  <p class="plv-note">최근 실측 {esc(a["cur_date"])} · 직구가이드가 알리 판매 페이지에서 직접 확인한 실측 가격 {a["count"]}회 기록만으로 계산한 위치입니다. 옵션·세일·환율에 따라 달라질 수 있어요. <a href="../../drops/">전체 가격 단계·하락 목록 →</a></p>
 </section>'''
 
 
@@ -1061,7 +1101,7 @@ def main() -> None:
     </div>
   </section>
 
-  {temu_compare_html(p, cat_label)}{price_history_html(p)}
+  {temu_compare_html(p, cat_label)}{price_level_html(p)}{price_history_html(p)}
   {detail_html}
   {videos_html}
   {compare_html}
@@ -1083,7 +1123,7 @@ def main() -> None:
     ※ {esc(AFFILIATE_DISCLOSURE)} 실제 판매가·옵션·배송비는 결제 시점의 각 플랫폼(알리익스프레스·테무) 화면에서 확인해 주세요.<br>
     <a href="../../">직구가이드 홈</a> · <a href="../../c/{esc(cat_id)}/">{esc(cat_label)} 전체 보기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a> · <a href="../../privacy/">개인정보 처리방침</a> · <a href="https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1" target="_blank" rel="noopener">유튜브 직구가이드</a>
     <div class="tool-links">
-      직구 도구: <a href="../../calculator/">관부가세 계산기</a> <a href="../../tracking/">통관·배송 조회</a> <a href="../../sizechart/">사이즈 변환표</a> <a href="../../salecalendar/">세일 달력</a> <a href="../../charger-match/">충전기 조합</a> <a href="../../guide/">직구 초보 가이드</a>
+      직구 도구: <a href="../../calculator/">관부가세 계산기</a> <a href="../../tracking/">통관·배송 조회</a> <a href="../../sizechart/">사이즈 변환표</a> <a href="../../salecalendar/">세일 달력</a> <a href="../../drops/">가격 단계</a> <a href="../../charger-match/">충전기 조합</a> <a href="../../guide/">직구 초보 가이드</a>
     </div>
     <div class="tool-links">
       콘텐츠: <a href="../../brands/">브랜드관</a> <a href="../../curations/">예산·용도별 비교표</a> <a href="../../magazine/">테크 매거진</a>
@@ -1186,7 +1226,7 @@ def main() -> None:
     ※ 이 페이지의 알리익스프레스·테무(Temu) 제휴 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
     <a href="../../">직구가이드 홈으로 돌아가기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a> · <a href="../../privacy/">개인정보 처리방침</a>
     <div class="tool-links">
-      직구 도구: <a href="../../calculator/">관부가세 계산기</a> <a href="../../tracking/">통관·배송 조회</a> <a href="../../sizechart/">사이즈 변환표</a> <a href="../../salecalendar/">세일 달력</a> <a href="../../charger-match/">충전기 조합</a> <a href="../../guide/">직구 초보 가이드</a>
+      직구 도구: <a href="../../calculator/">관부가세 계산기</a> <a href="../../tracking/">통관·배송 조회</a> <a href="../../sizechart/">사이즈 변환표</a> <a href="../../salecalendar/">세일 달력</a> <a href="../../drops/">가격 단계</a> <a href="../../charger-match/">충전기 조합</a> <a href="../../guide/">직구 초보 가이드</a>
     </div>
     <div class="tool-links">
       콘텐츠: <a href="../../brands/">브랜드관</a> <a href="../../curations/">예산·용도별 비교표</a> <a href="../../magazine/">테크 매거진</a>
@@ -1484,7 +1524,7 @@ def main() -> None:
     ※ 이 페이지의 알리익스프레스·테무(Temu) 추천 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
     <a href="../">직구가이드 홈</a> · <a href="../c/mini-pc/">미니PC·태블릿</a> · <a href="../privacy/">개인정보 처리방침</a> · <a href="https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1" target="_blank" rel="noopener">유튜브 @직구가이드</a>
     <div class="tool-links">
-      직구 도구: <a href="../calculator/">관부가세 계산기</a> <a href="../tracking/">통관·배송 조회</a> <a href="../sizechart/">사이즈 변환표</a> <a href="../salecalendar/">세일 달력</a> <a href="../charger-match/">충전기 조합</a> <a href="../guide/">직구 초보 가이드</a>
+      직구 도구: <a href="../calculator/">관부가세 계산기</a> <a href="../tracking/">통관·배송 조회</a> <a href="../sizechart/">사이즈 변환표</a> <a href="../salecalendar/">세일 달력</a> <a href="../drops/">가격 단계</a> <a href="../charger-match/">충전기 조합</a> <a href="../guide/">직구 초보 가이드</a>
     </div>
     <div class="tool-links">
       콘텐츠: <a href="../brands/">브랜드관</a> <a href="../curations/">예산·용도별 비교표</a> <a href="../magazine/">테크 매거진</a>
@@ -1660,6 +1700,14 @@ def main() -> None:
             print(f"Generated {key}.txt (IndexNow key)")
     except Exception as exc:
         print(f"indexnow key skipped: {exc}")
+
+    # 4.5 실측 가격 단계·하락 코너(/drops/) — price_history.json 이 바뀌면 build_pages 만 돌려도 항상 최신으로 갱신
+    try:
+        import build_drops
+
+        build_drops.main()
+    except Exception as exc:
+        print(f"drops skipped: {exc}")
 
     # 5. 마지막 정리: 제품 수 표기 통일 · '최저가' 표현 교체 · RSS/share.js/개인정보 링크 삽입
     try:

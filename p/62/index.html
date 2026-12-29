@@ -35,7 +35,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="../../styles.css?v=6b24b6b230">
+<link rel="stylesheet" href="../../styles.css?v=e0b8873ff5">
 <meta name="google-adsense-account" content="ca-pub-3271996001342132">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YHLMG7GFSZ"></script>
 <script>
@@ -202,6 +202,41 @@
   .ph-dates{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:12px;font-weight:600;color:#5C6776;line-height:1.2;font-variant-numeric:tabular-nums;}
   .ph-single{margin:10px 0 0;font-size:13px;font-weight:700;color:#374151;line-height:1.55;}
   .ph-foot{margin:8px 0 0;font-size:12px;font-weight:600;color:#5C6776;line-height:1.5;}
+
+  /* 가격 단계 게이지 (tools/price_level.py 공통) */
+  .plv-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;line-height:1.3;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;}
+  .plv-badge--low{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
+  .plv-badge--mid{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;}
+  .plv-badge--high{background:#fffbeb;color:#b45309;border-color:#fde68a;}
+  .plv-badge--flat{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
+  .plv-badge--start{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
+  .plv-chip{display:inline-flex;align-items:center;font-size:12px;font-weight:800;line-height:1.3;padding:4px 9px;border-radius:999px;background:#065f46;color:#fff;white-space:nowrap;}
+  .plv-gauge{margin-top:12px;}
+  .plv-track{position:relative;height:10px;border-radius:999px;background:#e5e7eb;}
+  .plv-gauge--low .plv-track,.plv-gauge--mid .plv-track,.plv-gauge--high .plv-track{background:linear-gradient(90deg,#34d399 0%,#34d399 25%,#cbd5e1 25%,#cbd5e1 75%,#f59e0b 75%,#f59e0b 100%);}
+  .plv-marker{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #4b5563;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(15,23,42,.25);box-sizing:border-box;}
+  .plv-gauge--low .plv-marker{border-color:#059669;}
+  .plv-gauge--mid .plv-marker{border-color:#2563eb;}
+  .plv-gauge--high .plv-marker{border-color:#d97706;}
+  .plv-axis{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;font-weight:700;color:#5C6776;line-height:1.35;font-variant-numeric:tabular-nums;}
+  .plv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0;}
+  .plv-stats div{margin:0;padding:8px 10px;border-radius:10px;background:#f9fafb;border:1px solid #eef0f3;min-width:0;}
+  .plv-stats dt{margin:0;font-size:12px;font-weight:700;color:#6b7280;line-height:1.3;}
+  .plv-stats dd{margin:2px 0 0;font-size:13.5px;font-weight:800;color:#111827;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .plv-gauge--mini{margin-top:8px;}
+  .plv-gauge--mini .plv-track{height:7px;}
+  .plv-gauge--mini .plv-marker{width:12px;height:12px;border-width:2.5px;}
+  .plv-gauge--mini .plv-axis{font-size:11.5px;margin-top:4px;}
+  @media(max-width:400px){.plv-stats{gap:6px;}.plv-stats div{padding:7px 7px;}.plv-stats dd{font-size:12.5px;}}
+
+  .plv-card{margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;}
+  .plv-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;}
+  .plv-card .sec-title{margin:0;}
+  .plv-desc{margin:8px 0 0;font-size:13px;font-weight:700;line-height:1.55;color:#374151;}
+  .plv-note{margin:10px 0 0;font-size:12px;font-weight:600;line-height:1.6;color:#5C6776;}
+  .plv-note a{color:#B81C1F;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+  .plv-start-line{margin:14px 2px 0;font-size:12.5px;font-weight:700;line-height:1.55;color:#4b5563;}
+  .plv-start-line b{display:inline-block;margin-right:4px;padding:2px 8px;border-radius:999px;background:#f3f4f6;border:1px solid #e5e7eb;color:#4b5563;font-size:12px;font-weight:800;}
 </style>
 </head>
 <body data-jg-item-id="062" data-jg-item-name="빅미 B6 전자책 리더기" data-jg-item-category="미니PC·태블릿" data-jg-placement="product_page">
@@ -246,7 +281,16 @@
     </div>
   </section>
 
-  <section class="ph-card reveal" id="price-history" aria-labelledby="ph-title-062">
+  <section class="plv-card reveal" id="price-level" aria-labelledby="plv-title-062">
+  <div class="plv-head">
+    <h2 class="sec-title" id="plv-title-062">가격 단계</h2>
+    <span class="plv-badge plv-badge--high">높은 단계</span>
+  </div>
+  <p class="plv-desc">관측한 가격 중 높은 편이에요 — 급하지 않다면 조금 기다려 보세요</p>
+  <div class="plv-gauge plv-gauge--high" role="img" aria-label="가격 위치 게이지: 관측 최저 249,282원에서 관측 최고 267,200원 사이, 최근 실측 267,200원은 100% 위치 (높은 단계)"><div class="plv-track"><span class="plv-marker" style="left:97.0%"></span></div><div class="plv-axis" aria-hidden="true"><span>관측 최저 249,282원</span><span>관측 최고 267,200원</span></div></div>
+  <dl class="plv-stats"><div><dt>관측 최저</dt><dd>249,282원</dd></div><div><dt>평균</dt><dd>258,241원</dd></div><div><dt>관측 최고</dt><dd>267,200원</dd></div><div><dt>기록</dt><dd>2회</dd></div></dl>
+  <p class="plv-note">최근 실측 2026-12-21 · 직구가이드가 알리 판매 페이지에서 직접 확인한 실측 가격 2회 기록만으로 계산한 위치입니다. 옵션·세일·환율에 따라 달라질 수 있어요. <a href="../../drops/">전체 가격 단계·하락 목록 →</a></p>
+</section><section class="ph-card reveal" id="price-history" aria-labelledby="ph-title-062">
   <div class="ph-head">
     <h2 class="sec-title" id="ph-title-062">실측 가격 히스토리</h2>
     <span class="ph-delta ph-delta--up">직전 기록 대비 ▲ 17,918원 (+7.2%)</span>
@@ -317,13 +361,13 @@
     ※ 알리익스프레스 및 테무(Temu) 어필리에이트 활동으로 일정액의 수수료를 제공받을 수 있습니다. 실제 판매가·옵션·배송비는 결제 시점의 각 플랫폼(알리익스프레스·테무) 화면에서 확인해 주세요.<br>
     <a href="../../">직구가이드 홈</a> · <a href="../../c/mini-pc/">미니PC·태블릿 전체 보기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a> · <a href="../../privacy/">개인정보 처리방침</a> · <a href="https://www.youtube.com/@%EC%A7%81%EA%B5%AC%EA%B0%80%EC%9D%B4%EB%93%9C?sub_confirmation=1" target="_blank" rel="noopener">유튜브 직구가이드</a>
     <div class="tool-links">
-      직구 도구: <a href="../../calculator/">관부가세 계산기</a> <a href="../../tracking/">통관·배송 조회</a> <a href="../../sizechart/">사이즈 변환표</a> <a href="../../salecalendar/">세일 달력</a> <a href="../../charger-match/">충전기 조합</a> <a href="../../guide/">직구 초보 가이드</a>
+      직구 도구: <a href="../../calculator/">관부가세 계산기</a> <a href="../../tracking/">통관·배송 조회</a> <a href="../../sizechart/">사이즈 변환표</a> <a href="../../salecalendar/">세일 달력</a> <a href="../../drops/">가격 단계</a> <a href="../../charger-match/">충전기 조합</a> <a href="../../guide/">직구 초보 가이드</a>
     </div>
     <div class="tool-links">
       콘텐츠: <a href="../../brands/">브랜드관</a> <a href="../../curations/">예산·용도별 비교표</a> <a href="../../magazine/">테크 매거진</a>
     </div>
   </footer>
-<script src="../../share.js?v=6b24b6b230" defer></script>
+<script src="../../share.js?v=e0b8873ff5" defer></script>
 <script>
 (function () {
   document.documentElement.classList.add('js');

@@ -47,7 +47,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=6b24b6b230">
+<link rel="stylesheet" href="styles.css?v=e0b8873ff5">
 <style>
 /* 홈 하이브리드(2026-12-25): JS 가 있으면 정적 상품 fallback 숨김 — 크롤러·no-JS 에서는 카드로 보임 */
 .home-fallback { display: contents; }
@@ -213,6 +213,20 @@ html.js .home-fallback { display: none; }
       </ul>
     </div>
   </section>
+
+  <!-- 실측 가격 단계 · /drops/ 슬림 배너 (tools/build_drops.py 가 매 rebuild 마다 숫자를 갱신) -->
+  <!-- DROPS-BANNER:START -->
+  <section class="wrap hv-drops" aria-labelledby="hv-drops-title">
+    <a class="hv-drops-link" href="drops/">
+      <span class="hv-drops-tag">NEW</span>
+      <span class="hv-drops-txt">
+        <strong id="hv-drops-title">실측 가격 단계 — 지금 저렴한 단계 51개 · 높은 단계 189개</strong>
+        <small>실측 가격 기록 714회만으로 판정 · 관측 최저와 하락폭 순 목록 (최근 실측 2026-12-29)</small>
+      </span>
+      <span class="hv-drops-go">가격 단계 보기 →</span>
+    </a>
+  </section>
+  <!-- DROPS-BANNER:END -->
 
   <!-- 지금 많이 찾는 검증템 TOP 4 -->
   <section class="wrap hv-sec" id="top4" aria-labelledby="top4-title">
@@ -1241,6 +1255,7 @@ html.js .home-fallback { display: none; }
         <a href="tracking/">통관·배송 조회</a>
         <a href="sizechart/">사이즈 변환표</a>
         <a href="salecalendar/">알리 세일 달력</a>
+        <a href="drops/">실측 가격 단계</a>
         <a href="charger-match/">충전기·케이블 조합기</a>
         <a href="guide/">직구 초보 가이드</a>
       </nav>
@@ -1270,8 +1285,8 @@ html.js .home-fallback { display: none; }
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="share.js?v=6b24b6b230" defer></script>
-<script src="app.js?v=6b24b6b230" defer></script>
+<script src="share.js?v=e0b8873ff5" defer></script>
+<script src="app.js?v=e0b8873ff5" defer></script>
 <script>
 /* SearchAction 지원: /?q=키워드 가 들어오면 검색창에 자동 반영 (앱 초기화 시점에 맞춰 재시도) */
 (function () {

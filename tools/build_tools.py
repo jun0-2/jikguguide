@@ -60,6 +60,7 @@ NAV_ITEMS = [
     ("tracking", "통관·배송조회"),
     ("sizechart", "사이즈표"),
     ("salecalendar", "세일 달력"),
+    ("drops", "가격 단계"),
     ("charger-match", "충전기 조합"),
     ("guide", "가이드"),
     ("qna", "Q&amp;A"),
@@ -164,7 +165,7 @@ def head_block(*, title: str, desc: str, canonical: str, keywords: str, jsonld: 
 def foot_block(type_id: str) -> str:
     return f"""  <footer class="article-foot">
     ※ 이 페이지의 일부 링크(알리익스프레스·테무(Temu))를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다. 가격·옵션·배송비는 결제 시점의 각 플랫폼 화면에서 확인해 주세요.<br>
-    <a href="../">직구가이드 홈</a> · <a href="../calculator/">관부가세 계산기</a> · <a href="../tracking/">통관·배송 조회</a> · <a href="../sizechart/">사이즈표</a> · <a href="../salecalendar/">세일 달력</a> · <a href="../temu-deals/">테무 할인·혜택</a> · <a href="../charger-match/">충전기 조합</a> · <a href="../guide/">직구 가이드</a> · <a href="../qna/">문의 · Q&amp;A</a>
+    <a href="../">직구가이드 홈</a> · <a href="../calculator/">관부가세 계산기</a> · <a href="../tracking/">통관·배송 조회</a> · <a href="../sizechart/">사이즈표</a> · <a href="../salecalendar/">세일 달력</a> · <a href="../drops/">실측 가격 단계</a> · <a href="../temu-deals/">테무 할인·혜택</a> · <a href="../charger-match/">충전기 조합</a> · <a href="../guide/">직구 가이드</a> · <a href="../qna/">문의 · Q&amp;A</a>
     <p class="foot-links"><a href="../privacy/">개인정보 처리방침</a></p>
   </footer>
 </main>
@@ -745,6 +746,11 @@ def build_salecalendar() -> None:
       <a class="link-card" href="../temu-deals/">
         <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3.5a2.5 2.5 0 0 0 0-5Z"/><path d="M12 6v12"/></svg></span>
         <span class="link-txt"><b>테무 할인·혜택 총정리</b><small>추천 코드 acd847434·무료배송 13,000원·알리 vs 테무 60종</small></span>
+        <span class="link-go">보기</span>
+      </a>
+      <a class="link-card" href="../drops/">
+        <span class="link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 15l4-5 3 3 5-7"/></svg></span>
+        <span class="link-txt"><b>실측 가격 단계 · 하락 목록</b><small>세일 전 가격이 지금 싼 편인지 확인</small></span>
         <span class="link-go">보기</span>
       </a>
       <a class="link-card" href="../">
@@ -2301,7 +2307,10 @@ def main() -> None:
     tp = ROOT / "temu-deals" / "index.html"
     if tp.exists():
         related.apply_visuals_to_file(tp)
-    print("Generated /salecalendar/, /charger-match/ and /temu-deals/")
+    # 실측 가격 단계·하락 코너 (/drops/) — price_history.json + tools/price_level.py
+    import build_drops
+    build_drops.main()
+    print("Generated /salecalendar/, /charger-match/, /temu-deals/ and /drops/")
 
 
 if __name__ == "__main__":

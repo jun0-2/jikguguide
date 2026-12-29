@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""가격 단계 판정 — 실측 가격 히스토리(price_history.json)만 근거로 계산하는 단일 로직.
+
+    from price_level import analyze_product, analyze_all, summarize
+
+- /p/{n}/ 의 '가격 단계' 게이지와 /drops/ 목록이 모두 이 모듈의 결과만 쓴다.
+- 판매자가 표시하는 정가·할인율은 쓰지 않는다. 직구가이드가 알리 판매 페이지에서
+  직접 확인한 실측 판매가 기록만으로 '관측 범위 안에서의 위치'를 판정한다.
+- 표현 원칙: '최저가' 단정 금지. '관측 최저 · 저렴한 단계 · 보통 단계 · 높은 단계 ·
+  가격 변동 없음 · 관측 시작'만 사용한다.
+
+판정 기준
+  n < 2                        → 관측 시작 (기록이 2회 이상 쌓이면 단계 표시)
+  n >= 2 & high == low         → 가격 변동 없음
+  n >= 2 & high > low          → pos = (cur - low) / (high - low)
+        pos <= 0.25             → 저렴한 단계 (cur == low 이면 '관측 최저' 보조 표기)
+        0.25 < pos < 0.75       → 보통 단계
+        pos >= 0.75             → 높은 단계
+"""
+from __future__ import annotations
+
+import html
+
+from site_data import PRICE_HISTORY, PRICE_HISTORY_UPDATED, PRODUCTS
+
+LOW_MAX = 0.25
+HIGH_MIN = 0.75
+
+LEVEL_LABEL = {
+    "start": "관측 시작",
+    "flat": "가격 변동 없음",
+    "low": "저렴한 단계",
+    "mid": "보통 단계",
+    "high": "높은 단계",
+}
+
+LEVEL_DESC = {
+    "start": "기록이 2회 이상 쌓이면 가격 단계를 표시해요",
+    "flat": "관측 기간 내 모든 실측 기록이 같은 가격이에요",
+    "low": "관측한 가격 중 낮은 편에 있어요",
+    "mid": "관측 범위의 중간 정도예요",
+    "high": "관측한 가격 중 높은 편이에요 — 급하지 않다면 조금 기다려 보세요",
+}
+
+# 이상 급락·판매 종료·교체 검토로 분류한 상품 — /drops/ 의 '지금 저렴한 단계' 우선 목록에서 제외한다.
+EXCLUDED_FROM_DROPS = {223, 221, 233, 268, 272, 277, 289, 304, 327, 142}
+
+# product 페이지 PAGE_CSS 와 /drops/ 페이지 <style> 에 함께 넣는 게이지 공통 CSS
+GAUGE_CSS = """
+  /* 가격 단계 게이지 (tools/price_level.py 공통) */
+  .plv-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;line-height:1.3;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;}
+  .plv-badge--low{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
+  .plv-badge--mid{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;}
+  .plv-badge--high{background:#fffbeb;color:#b45309;border-color:#fde68a;}
+  .plv-badge--flat{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
+  .plv-badge--start{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
+  .plv-chip{display:inline-flex;align-items:center;font-size:12px;font-weight:800;line-height:1.3;padding:4px 9px;border-radius:999px;background:#065f46;color:#fff;white-space:nowrap;}
+  .plv-gauge{margin-top:12px;}
+  .plv-track{position:relative;height:10px;border-radius:999px;background:#e5e7eb;}
+  .plv-gauge--low .plv-track,.plv-gauge--mid .plv-track,.plv-gauge--high .plv-track{background:linear-gradient(90deg,#34d399 0%,#34d399 25%,#cbd5e1 25%,#cbd5e1 75%,#f59e0b 75%,#f59e0b 100%);}
+  .plv-marker{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #4b5563;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(15,23,42,.25);box-sizing:border-box;}
+  .plv-gauge--low .plv-marker{border-color:#059669;}
+  .plv-gauge--mid .plv-marker{border-color:#2563eb;}
+  .plv-gauge--high .plv-marker{border-color:#d97706;}
+  .plv-axis{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;font-weight:700;color:#5C6776;line-height:1.35;font-variant-numeric:tabular-nums;}
+  .plv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0;}
+  .plv-stats div{margin:0;padding:8px 10px;border-radius:10px;background:#f9fafb;border:1px solid #eef0f3;min-width:0;}
+  .plv-stats dt{margin:0;font-size:12px;font-weight:700;color:#6b7280;line-height:1.3;}
+  .plv-stats dd{margin:2px 0 0;font-size:13.5px;font-weight:800;color:#111827;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .plv-gauge--mini{margin-top:8px;}
+  .plv-gauge--mini .plv-track{height:7px;}
+  .plv-gauge--mini .plv-marker{width:12px;height:12px;border-width:2.5px;}
+  .plv-gauge--mini .plv-axis{font-size:11.5px;margin-top:4px;}
+  @media(max-width:400px){.plv-stats{gap:6px;}.plv-stats div{padding:7px 7px;}.plv-stats dd{font-size:12.5px;}}
+"""
+
+
+def esc(value: object) -> str:
+    return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def won(v: int | float) -> str:
+    return f"{int(v):,}원"
+
+
+def analyze_points(pts: list[dict] | None) -> dict | None:
+    """실측 포인트 목록(날짜·krw)을 정렬해 가격 단계를 계산한다. 기록이 없으면 None."""
+    clean = sorted(
+        [p for p in (pts or []) if p.get("date") and p.get("krw")],
+        key=lambda x: str(x["date"]),
+    )
+    if not clean:
+        return None
+    vals = [int(p["krw"]) for p in clean]
+    count = len(vals)
+    cur = vals[-1]
+    low, high = min(vals), max(vals)
+    avg = int(round(sum(vals) / count))
+    cur_date = str(clean[-1]["date"])
+    first_date = str(clean[0]["date"])
+    prev = vals[-2] if count >= 2 else None
+    delta = (cur - prev) if prev is not None else 0
+    delta_pct = (delta / prev * 100) if prev else 0.0
+
+    if count < 2:
+        level, pos = "start", None
+        is_lowest = is_highest = False
+    elif high == low:
+        level, pos = "flat", None
+        is_lowest = is_highest = False
+    else:
+        pos = (cur - low) / (high - low)
+        if pos <= LOW_MAX:
+            level = "low"
+        elif pos < HIGH_MIN:
+            level = "mid"
+        else:
+            level = "high"
+        is_lowest = cur == low
+        is_highest = cur == high
+
+    drop_abs = high - cur
+    drop_pct = (drop_abs / high * 100) if high else 0.0
+    rise_abs = cur - low
+    rise_pct = (rise_abs / low * 100) if low else 0.0
+    marker = None if pos is None else round(3 + pos * 94, 1)
+
+    return {
+        "count": count,
+        "cur": cur,
+        "low": low,
+        "high": high,
+        "avg": avg,
+        "level": level,
+        "pos": pos,
+        "marker": marker,
+        "cur_date": cur_date,
+        "first_date": first_date,
+        "is_lowest": is_lowest,
+        "is_highest": is_highest,
+        "drop_abs": drop_abs,
+        "drop_pct": drop_pct,
+        "rise_abs": rise_abs,
+        "rise_pct": rise_pct,
+        "delta": delta,
+        "delta_pct": delta_pct,
+        "points": clean,
+    }
+
+
+def analyze_product(p: dict, points: list[dict] | None = None) -> dict | None:
+    """제품 하나의 가격 단계 — 데이터가 price_history.json 한 곳에서만 온다."""
+    if points is None:
+        points = PRICE_HISTORY.get(str(p.get("id")), []) or []
+    a = analyze_points(points)
+    if a is None:
+        return None
+    a["pid"] = str(p.get("id"))
+    a["num"] = p.get("n")
+    a["name"] = p.get("name", "")
+    a["cat"] = p.get("cat", "")
+    a["product"] = p
+    return a
+
+
+def analyze_all(products: list[dict] | None = None) -> list[dict]:
+    rows: list[dict] = []
+    for p in (products if products is not None else PRODUCTS):
+        a = analyze_product(p)
+        if a:
+            rows.append(a)
+    return rows
+
+
+def summarize(rows: list[dict]) -> dict:
+    """실측 데이터로 정확히 집계된 숫자만 돌려준다."""
+    counts = {k: 0 for k in ("start", "flat", "low", "mid", "high")}
+    for r in rows:
+        counts[r["level"]] = counts.get(r["level"], 0) + 1
+    latest = max((r["cur_date"] for r in rows), default="")
+    return {
+        "total": len(rows),
+        "observed": sum(1 for r in rows if r["count"] >= 2),
+        "points": sum(r["count"] for r in rows),
+        "latest": latest or PRICE_HISTORY_UPDATED,
+        "lowest_now": sum(1 for r in rows if r["level"] == "low" and r["is_lowest"]),
+        **counts,
+    }
+
+
+# ---------------------------------------------------------------------------
+# HTML 조각 — /p/{n}/ 와 /drops/ 가 같은 마크업·CSS 를 쓴다
+# ---------------------------------------------------------------------------
+
+def badge_html(a: dict, chip: bool = True) -> str:
+    lv = a["level"]
+    out = f'<span class="plv-badge plv-badge--{lv}">{LEVEL_LABEL[lv]}</span>'
+    if chip and lv == "low" and a["is_lowest"]:
+        out += '<span class="plv-chip">관측 최저</span>'
+    return out
+
+
+def gauge_html(a: dict, mini: bool = False) -> str:
+    lv = a["level"]
+    cls = f"plv-gauge plv-gauge--{lv}" + (" plv-gauge--mini" if mini else "")
+    if lv == "flat":
+        pct = 50.0
+        aria = f"가격 변동 없음 — 관측 기간 내 {won(a['low'])} 동일 (기록 {a['count']}회)"
+        left_lbl = "관측 기간 내 동일 가격" if not mini else "동일 가격"
+        right_lbl = won(a["low"])
+    else:
+        pct = a["marker"] or 0.0
+        aria = (
+            f"가격 위치 게이지: 관측 최저 {won(a['low'])}에서 관측 최고 {won(a['high'])} 사이, "
+            f"최근 실측 {won(a['cur'])}은 {round((a['pos'] or 0) * 100)}% 위치 ({LEVEL_LABEL[lv]})"
+        )
+        left_lbl = f"관측 최저 {won(a['low'])}" if not mini else f"최저 {won(a['low'])}"
+        right_lbl = f"관측 최고 {won(a['high'])}" if not mini else f"최고 {won(a['high'])}"
+    return (
+        f'<div class="{cls}" role="img" aria-label="{esc(aria)}">'
+        f'<div class="plv-track"><span class="plv-marker" style="left:{pct}%"></span></div>'
+        f'<div class="plv-axis" aria-hidden="true"><span>{esc(left_lbl)}</span><span>{esc(right_lbl)}</span></div>'
+        f"</div>"
+    )
+
+
+def stats_html(a: dict) -> str:
+    return (
+        '<dl class="plv-stats">'
+        f'<div><dt>관측 최저</dt><dd>{won(a["low"])}</dd></div>'
+        f'<div><dt>평균</dt><dd>{won(a["avg"])}</dd></div>'
+        f'<div><dt>관측 최고</dt><dd>{won(a["high"])}</dd></div>'
+        f'<div><dt>기록</dt><dd>{a["count"]}회</dd></div>'
+        "</dl>"
+    )

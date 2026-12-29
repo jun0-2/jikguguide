@@ -25,6 +25,12 @@ def main() -> None:
     codes = codes_data.get("codes", [])
     today = datetime.now().strftime("%Y-%m-%d")
 
+    # 실측 가격 단계(/drops/) 집계 — tools/price_level.py 단일 로직만 쓴다
+    import price_level as _pl
+    _level_rows = _pl.analyze_all(products)
+    _level_sum = _pl.summarize(_level_rows)
+    _level_by_pid = {r["pid"]: r for r in _level_rows}
+
     # 브랜드관에 실제로 실린 브랜드 수 — brands.py 의 BRANDS 정의와 같은 규칙을 쓴다.
     def _brand_counts() -> tuple[int, list[tuple[str, str, int]]]:
         try:
@@ -59,6 +65,7 @@ def main() -> None:
         f"- 화물 통관·배송 조회 (유니패스·택배사): https://jikguguide.com/tracking/",
         f"- 사이즈 변환표 (의류·신발·속옷·수영복 / 한·미·유럽·일본·중국 + 브랜드별 사이즈표 42곳·추가 164곳): https://jikguguide.com/sizechart/",
         f"- 알리익스프레스 세일 달력 (연간 세일 일정·진행 중 세일·다음 세일 D-day): https://jikguguide.com/salecalendar/",
+        f"- 알리익스프레스 실측 가격 단계·하락 모음 (실측 기록만으로 판정한 관측 최저·저렴한 단계 {_level_sum['low']}개·높은 단계 {_level_sum['high']}개): https://jikguguide.com/drops/",
         f"- 충전기·케이블 W수 조합기 (GaN 충전기·C-to-C 케이블·Qi2 무선충전·노트북 보조배터리·차량용 충전기 49개 카탈로그·필터·기기별 필요 출력 계산): https://jikguguide.com/charger-match/",
         f"- 직구 초보 가이드 허브: https://jikguguide.com/guide/",
         f"- 브랜드관(알리 핵심 브랜드 {len(brand_rows)}곳): https://jikguguide.com/brands/",
@@ -99,6 +106,7 @@ def main() -> None:
             "- 화물 통관·배송 조회: https://jikguguide.com/tracking/ — 운송장·B/L 번호로 유니패스·CJ대한통운·한진·롯데·우체국·로젠·17TRACK 조회, 통관 단계와 보류 원인 정리",
             "- 사이즈 변환표: https://jikguguide.com/sizechart/ — 의류(90~110·44~88), 신발(mm·US·UK·EU), 속옷·브라(70A~90D), 수영복·래쉬가드를 한국·미국·유럽·일본·중국 기준으로 비교·변환하고, 폴로 랄프로렌·나이키·아크테릭스·라코스테·몽클레르·룰루레몬 등 브랜드 42곳의 공식 사이즈표와 추가 164개 브랜드의 사이즈 방식을 함께 정리",
             "- 알리익스프레스 세일 달력: https://jikguguide.com/salecalendar/ — 초이스 데이·브랜드 데이·페이데이 등 연간 세일 일정과 진행 중인 할인코드(codes.json 자동 갱신), 다음 세일까지 D-day 계산 (공식 확인 일정과 통상 일정 구분)",
+            f"- 알리익스프레스 실측 가격 단계·하락 코너: https://jikguguide.com/drops/ — 직구가이드가 알리 판매 페이지에서 직접 확인한 실측 판매가 기록(price_history.json, {_level_sum['points']}회)만으로 각 제품의 가격 위치를 판정. 관측 최저~관측 최고 범위에서 아래 25% 이내는 '저렴한 단계'(최근 실측이 관측 최저면 '관측 최저'), 25~75%는 '보통 단계', 위 25% 이상은 '높은 단계', 기록이 2회 미만은 '관측 시작', 가격이 같으면 '가격 변동 없음'. 기준일 {_level_sum['latest']}: 저렴한 단계 {_level_sum['low']}개·높은 단계 {_level_sum['high']}개·가격 변동 없음 {_level_sum['flat']}개·관측 시작 {_level_sum['start']}개(2회 이상 관측 {_level_sum['observed']}개). 판매자 표시 정가·할인율은 쓰지 않음",
             "- 충전기·케이블 W수 조합기: https://jikguguide.com/charger-match/ — 스마트폰·태블릿·닌텐도 스위치·노트북 65W·100W·140W를 1~3포트로 고르면 필요한 총출력(W)·단일 포트 출력·케이블 스펙(60W 3A / 100W 5A E-Marker / 240W 5A EPR)을 계산하고, 등록된 GaN 충전기 28개·C-to-C 케이블 7개·Qi2/MagSafe 무선충전 5개·노트북 보조배터리 5개·차량용 고출력 충전기 4개(총 49개) 중 알맞은 제품을 추천. 전체 충전 카탈로그에서 카테고리 탭·KR 플러그만·100W↑ 필터로 탐색 가능",
             "- 알리익스프레스 처음 하는 법: https://jikguguide.com/guide/first-aliexpress/",
             "- 2027 중국 춘절 직구 구매 가이드(국무원 발표 공식 연휴 2/5~13 9일·설날 2/6·대체 근무 1/31·2/14·알리·테무 주문 마감 시기(과거 패턴 예상)·배송조회 상태별 대처·분쟁 기한·할인 일정 확정/예상): https://jikguguide.com/guide/chinese-new-year-2027/",
@@ -204,7 +212,7 @@ def main() -> None:
         f"# 직구가이드 전체 제품 카탈로그 ({len(products)}종)",
         "",
         f"업데이트: {today} | 공식 허브: https://jikguguide.com/",
-        "직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 충전기·케이블·Qi2·보조배터리·차량용 조합기 https://jikguguide.com/charger-match/ · 초보 가이드 https://jikguguide.com/guide/",
+        "직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 실측 가격 단계 https://jikguguide.com/drops/ · 충전기·케이블·Qi2·보조배터리·차량용 조합기 https://jikguguide.com/charger-match/ · 초보 가이드 https://jikguguide.com/guide/",
         "브랜드관 https://jikguguide.com/brands/ · 비교표 https://jikguguide.com/curations/ · 매거진 https://jikguguide.com/magazine/",
         "",
         f"가격 확인일 제품별 개별 확인일 표기 · 최신 {today} · {AFFILIATE_DISCLOSURE}",
@@ -232,8 +240,15 @@ def main() -> None:
         desc = (p.get("feature") or p.get("desc", "")).replace("\n", " ").strip()
         url = p.get("url", "")
         page = f"https://jikguguide.com/p/{p.get('n')}/" if p.get("n") else ""
+        lv_row = _level_by_pid.get(str(num))
+        lv_txt = ""
+        if lv_row:
+            lv_label = _pl.LEVEL_LABEL[lv_row["level"]]
+            if lv_row["level"] == "low" and lv_row["is_lowest"]:
+                lv_label += "(관측 최저)"
+            lv_txt = f" | 가격 단계: {lv_label}"
         full_lines.append(
-            f"- [{num}] **{name}** | {cat} | {price_str} | {desc} | 상세: {page} | 구매: {url}"
+            f"- [{num}] **{name}** | {cat} | {price_str} | {desc} | 상세: {page} | 구매: {url}{lv_txt}"
         )
 
     (ROOT / "llms-full.txt").write_text("\n".join(full_lines) + "\n", encoding="utf-8")

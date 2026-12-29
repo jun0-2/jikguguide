@@ -72,6 +72,7 @@ NAV = [
     ("tracking", "통관조회"),
     ("sizechart", "사이즈표"),
     ("salecalendar", "세일달력"),
+    ("drops", "가격단계"),
     ("charger-match", "충전기조합"),
     ("qna", "Q&amp;A"),
 ]

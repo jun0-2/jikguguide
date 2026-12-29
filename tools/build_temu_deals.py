@@ -42,6 +42,7 @@ NAV_ITEMS = [
     ("tracking", "통관·배송조회"),
     ("sizechart", "사이즈표"),
     ("salecalendar", "세일 달력"),
+    ("drops", "가격 단계"),
     ("temu-deals", "테무 혜택"),
     ("charger-match", "충전기 조합"),
     ("guide", "가이드"),
