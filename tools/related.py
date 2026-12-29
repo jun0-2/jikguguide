@@ -441,6 +441,14 @@ RELATED: dict[str, list[str]] = {
     "/curations/": ["/curations/danawa-hot-picks/", "/guide/ai-smart-glasses/", "/magazine/", "/guide/"],
     "/brands/": ["/guide/", "/curations/", "/calculator/", "/magazine/"],
     "/qna/": ["/calculator/", "/tracking/", "/guide/customs-duty/", "/guide/first-aliexpress/"],
+    # 카테고리 허브 — 노출은 있는데 클릭이 없던 비교표·가이드로 본문 링크를 뻗어 준다(2026-12-29)
+    "/c/mini-pc/": ["/curations/minipc-cpu-compare/", "/curations/under-200k-mini-pc/", "/guide/mini-pc-tech-checklist/", "/guide/mini-pc-windows-check/"],
+    "/c/power/": ["/curations/gan-100w-chargers/", "/charger-match/", "/magazine/gan-charger-pd31-guide/", "/guide/customs-duty/"],
+    "/c/car/": ["/guide/car-accessories-by-model/", "/guide/car-tesla/", "/guide/car-hyundai/", "/guide/car-kia/"],
+    "/c/tech/": ["/guide/ai-smart-glasses/", "/curations/danawa-hot-picks/", "/curations/desk-setup-gadgets/", "/guide/electronics-import/"],
+    "/c/living/": ["/guide/customs-duty/", "/curations/danawa-hot-picks/", "/guide/coupon-refund-tips/", "/guide/aliexpress-coupon-stack/"],
+    "/c/outdoor/": ["/curations/camping-car-essentials/", "/guide/electronics-import/", "/calculator/", "/guide/aliexpress-coupon-stack/"],
+    "/c/av/": ["/curations/desk-setup-gadgets/", "/guide/ai-smart-glasses/", "/curations/retro-handheld-compare/", "/guide/aliexpress-coupon-stack/"],
 }
 
 
@@ -511,13 +519,15 @@ def thumb_src(page_path: str, prefix: str) -> tuple[str, str]:
 # ---- 제품 상세(/p/{n}/) → 관련 가이드·비교표·브랜드관 -------------------------
 
 CAT_RELATED: dict[str, list[str]] = {
-    "mini-pc": ["/guide/mini-pc-tech-checklist/", "/guide/mini-pc-windows-check/", "/magazine/mini-pc-n100-n150-ryzen/", "/curations/budget-mini-pc/"],
-    "power": ["/magazine/gan-charger-pd31-guide/", "/curations/gan-100w-chargers/", "/guide/electronics-import/", "/charger-match/"],
-    "tech": ["/guide/electronics-import/", "/curations/desk-setup-gadgets/", "/guide/coupon-refund-tips/", "/calculator/"],
-    "av": ["/guide/electronics-import/", "/guide/coupon-refund-tips/", "/calculator/", "/curations/desk-setup-gadgets/"],
-    "living": ["/guide/customs-duty/", "/guide/electronics-import/", "/guide/coupon-refund-tips/", "/calculator/"],
-    "outdoor": ["/curations/camping-car-essentials/", "/guide/electronics-import/", "/calculator/", "/tracking/"],
-    "car": ["/guide/car-accessories-by-model/", "/curations/camping-car-essentials/", "/guide/electronics-import/", "/calculator/"],
+    # 2026-12-29 AI 팀 감사: 인바운드가 3~17개로 죽어 있던 고전환 비교표·쿠폰 가이드로
+    # 제품 페이지(418개)에서 문맥 링크를 자동으로 뻗는다. 마지막 자리는 브랜드관으로 교체될 수 있다.
+    "mini-pc": ["/guide/mini-pc-tech-checklist/", "/curations/minipc-cpu-compare/", "/curations/under-200k-mini-pc/", "/guide/mini-pc-windows-check/"],
+    "power": ["/magazine/gan-charger-pd31-guide/", "/curations/gan-100w-chargers/", "/guide/aliexpress-coupon-stack/", "/charger-match/"],
+    "tech": ["/guide/electronics-import/", "/curations/danawa-hot-picks/", "/guide/aliexpress-coupon-stack/", "/curations/desk-setup-gadgets/"],
+    "av": ["/guide/electronics-import/", "/guide/ai-smart-glasses/", "/guide/aliexpress-coupon-stack/", "/curations/desk-setup-gadgets/"],
+    "living": ["/guide/customs-duty/", "/curations/danawa-hot-picks/", "/guide/aliexpress-coupon-stack/", "/guide/coupon-refund-tips/"],
+    "outdoor": ["/curations/camping-car-essentials/", "/guide/electronics-import/", "/guide/aliexpress-coupon-stack/", "/calculator/"],
+    "car": ["/guide/car-accessories-by-model/", "/curations/camping-car-essentials/", "/guide/aliexpress-coupon-stack/", "/guide/electronics-import/"],
 }
 BRAND_SLUG = {"Xiaomi": "xiaomi", "Baseus": "baseus", "Lenovo": "lenovo", "UGREEN": "ugreen", "ORICO": "orico",
               "Edifier": "edifier", "Naturehike": "naturehike", "GMKtec": "gmktec"}

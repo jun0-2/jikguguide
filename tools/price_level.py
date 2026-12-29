@@ -45,6 +45,38 @@ LEVEL_DESC = {
 # 이상 급락·판매 종료·교체 검토로 분류한 상품 — /drops/ 의 '지금 저렴한 단계' 우선 목록에서 제외한다.
 EXCLUDED_FROM_DROPS = {223, 221, 233, 268, 272, 277, 289, 304, 327, 142}
 
+# 판매 종료·한국 배송 불가·제휴 비대상으로 알리 판매 페이지 실측에서 확인된 상품 (2026-12-26~29).
+# 단일 소스: 제품 페이지 안내 배너·구매 CTA 대체·추천(관련 상품) 목록 제외·카드 상태 배지가 모두 이 값을 읽는다.
+#   status: gone = 알리 판매 페이지가 사라짐(404) · kr = 한국 배송 불가 · affiliate = 알리 제휴 대상 아님
+#   date   : 알리 페이지에서 그 상태를 확인한 날짜
+# 재실측에서 다시 판매가 확인되면 해당 항목을 지우면 된다(빌드 시 자동 반영).
+UNAVAILABLE: dict[int, dict] = {
+    142: {"status": "gone", "date": "2026-12-29"},
+    223: {"status": "affiliate", "date": "2026-12-26"},
+    268: {"status": "affiliate", "date": "2026-12-27"},
+    272: {"status": "kr", "date": "2026-12-28"},
+    277: {"status": "gone", "date": "2026-12-28"},
+    289: {"status": "gone", "date": "2026-12-28"},
+    304: {"status": "gone", "date": "2026-12-29"},
+    327: {"status": "gone", "date": "2026-12-29"},
+}
+
+UNAVAILABLE_BADGE = {"gone": "판매 종료", "kr": "한국 배송 불가", "affiliate": "제휴 대상 아님"}
+
+
+def unavailable_info(n: int) -> dict | None:
+    """판매 불가로 확인된 상품이면 {'status','date'} 를, 아니면 None."""
+    return UNAVAILABLE.get(int(n))
+
+
+def is_unavailable(n: int) -> bool:
+    return int(n) in UNAVAILABLE
+
+
+def unavailable_badge(n: int) -> str:
+    info = unavailable_info(n)
+    return UNAVAILABLE_BADGE.get(info["status"], "") if info else ""
+
 # product 페이지 PAGE_CSS 와 /drops/ 페이지 <style> 에 함께 넣는 게이지 공통 CSS
 GAUGE_CSS = """
   /* 가격 단계 게이지 (tools/price_level.py 공통) */
@@ -77,6 +109,27 @@ GAUGE_CSS = """
 
 def esc(value: object) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def unavailable_notice_html(n: int) -> str:
+    """제품 페이지 상단 안내(판매 종료·한국 배송 불가·제휴 비대상) — 사실만 적는다."""
+    info = unavailable_info(n)
+    if not info:
+        return ""
+    st, d = info["status"], info["date"]
+    if st == "gone":
+        head = "이 상품은 판매가 끝났어요"
+        body = f"{d}에 알리 판매 페이지가 사라진 것을 확인했어요. 비슷한 제품을 골라뒀어요."
+    elif st == "kr":
+        head = "지금은 한국으로 배송되지 않아요"
+        body = f"{d} 확인 기준이에요. 한국 배송이 되는 제품을 보여드릴게요."
+    else:
+        head = "이 상품은 알리 제휴 대상에서 빠졌어요"
+        body = f"{d} 확인 기준이에요. 같은 카테고리의 다른 제품을 보여드릴게요."
+    return (
+        f'<div class="stock-notice stock-notice--{esc(st)}" role="note">'
+        f'<strong>{esc(head)}</strong><span>{esc(body)}</span></div>'
+    )
 
 
 def won(v: int | float) -> str:

@@ -131,6 +131,17 @@ PAGE_CSS = """
   .price-checked{margin:6px 0 0;font-size:12px;font-weight:600;color:#5C6776;}
   .price-checked time{font-variant-numeric:tabular-nums;}
   .price-checked + .prod-rate{margin-top:6px;}
+  /* 상단 제휴 고지·판매 불가 안내(2026-12-29) */
+  .aff-top{margin:4px 0 10px;font-size:12px;line-height:1.45;color:#6b7280;}
+  .stock-notice{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;padding:12px 14px;border-radius:12px;border:1px solid #fde68a;background:#fffbeb;color:#7c2d12;}
+  .stock-notice strong{font-size:15px;font-weight:800;line-height:1.35;}
+  .stock-notice span{font-size:13px;line-height:1.5;color:#78350f;}
+  .stock-notice--kr,.stock-notice--affiliate{border-color:#fecaca;background:#fef2f2;color:#7f1d1d;}
+  .stock-notice--kr span,.stock-notice--affiliate span{color:#7f1d1d;}
+  .cta-alt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:12px;background:#111827;color:#fff;font-size:15.5px;font-weight:800;text-decoration:none;}
+  .cta-alt:hover{background:#1f2937;}
+  .sticky-buy .sb-btn--alt{background:#111827;}
+  .rel-status{display:inline-flex;align-items:center;align-self:flex-start;font-size:11.5px;font-weight:800;line-height:1.3;padding:2px 8px;border-radius:999px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;margin:0 0 4px;}
   /* 상세 영역 */
   .detail-sec{margin-top:8px;}
   .dgrid{display:grid;grid-template-columns:1fr;gap:12px;}
@@ -285,7 +296,8 @@ def product_desc(p: dict, krw_str: str) -> str:
     heads = [f"{name} ({en})" if en else name, name]
     sents = _sentences(feat) or [feat]
     feats = [feat] + ([sents[0]] if len(sents) > 1 else [])
-    price = f"참고가 {krw_str} (가격 확인일 {PRICE_CHECKED})."
+    checked = p.get("priceCheckedAt") or PRICE_CHECKED
+    price = f"참고가 {krw_str} (가격 확인일 {checked})."
     cta = " 알리 할인코드와 현재 판매가 확인."
     tails = [price + cta, price]
     for head in heads:
@@ -314,10 +326,19 @@ def product_desc(p: dict, krw_str: str) -> str:
 
 
 def product_title(p: dict) -> str:
-    """제품 페이지 <title> — 60자 이내. 긴 제품명은 꼬리말을 짧게 바꾸거나 낱말 경계에서 줄인다."""
+    """제품 페이지 <title> — 60자 이내. 검색자가 찾는 말(가격·평점·구매 전 체크)을 쓴다.
+
+    기존 '알리 직구 현재가·핵심 요약'은 검색 의도와 먼 반복 꼬리말이었다(2026-12-29 AI 팀 감사).
+    긴 제품명은 꼬리말을 짧게 바꾸거나 낱말 경계에서 줄이고, 그래도 길면 #번호를 뺀다.
+    """
     name = p["name"]
     pid = p["id"]
-    for suffix in (" 알리 직구 현재가·핵심 요약 | 직구가이드 #", " 알리 현재가·핵심 요약 | 직구가이드 #", " 알리 현재가 요약 | 직구가이드 #"):
+    for suffix in (
+        " 알리 가격·평점·구매 전 체크 | 직구가이드 #",
+        " 알리 가격·평점 | 직구가이드 #",
+        " 알리 가격 | 직구가이드 #",
+        " 가격·평점 | 직구가이드 #",
+    ):
         t = f"{name}{suffix}{pid}"
         if len(t) <= 60:
             return t
@@ -509,6 +530,24 @@ def product_brand(p: dict) -> str:
 
 
 # 사이트 카테고리 → 관부가세 계산기 품목 구분
+# 카테고리 페이지 검색 타이틀·설명 — 검색자가 쓰는 말(브랜드·가격대·비교)을 앞에 둔다(2026-12-29 AI 팀 감사).
+CAT_SEO = {
+    "mini-pc": ("알리 미니PC·태블릿 추천 {n}종 | CPU·가격 비교 | 직구가이드",
+                "알리익스프레스 미니PC·태블릿 {n}종을 가격대와 CPU별로 비교했어요. GMKtec·레노버 등 실측 가격·평점과 직구 전 확인사항을 정리했습니다. (최신 가격 확인일 {d})"),
+    "power": ("알리 충전기·보조배터리 추천 {n}종 | GaN·고속충전 비교 | 직구가이드",
+              "알리익스프레스 GaN 충전기·고속충전기·보조배터리 {n}종을 출력과 가격별로 비교했어요. 충전기 조합기로 내 기기에 맞는 제품을 바로 찾아보세요. (최신 가격 확인일 {d})"),
+    "car": ("알리 자동차용품 추천 {n}종 | 테슬라·현대·기아 차종별 | 직구가이드",
+            "테슬라 모델3·모델Y, 현대·기아 인기 차종별 알리익스프레스 자동차용품 {n}종을 실측 가격과 함께 정리했어요. 차종별 가이드로 호환성과 구매 전 확인사항을 살펴보세요. (최신 가격 확인일 {d})"),
+    "tech": ("알리 테크·가젯 추천 {n}종 | 가성비 전자제품 비교 | 직구가이드",
+             "알리익스프레스 인기 테크·가젯 {n}종을 실측 가격과 주요 스펙으로 비교했어요. 용도별 추천 제품과 구매 전 확인사항을 정리했습니다. (최신 가격 확인일 {d})"),
+    "living": ("알리 생활·조명 추천 {n}종 | 가성비 살림템 비교 | 직구가이드",
+               "알리익스프레스 생활용품·조명 {n}종을 가격과 기능별로 비교했어요. 실용적인 직구 제품과 구매 시 주의사항을 확인하세요. (최신 가격 확인일 {d})"),
+    "outdoor": ("알리 캠핑·아웃도어 추천 {n}종 | 랜턴·장비 비교 | 직구가이드",
+                "캠핑 랜턴과 아웃도어 장비 등 알리익스프레스 캠핑·아웃도어 {n}종을 가격과 용도별로 비교했어요. 구매 전 확인사항을 함께 정리했습니다. (최신 가격 확인일 {d})"),
+    "av": ("알리 카메라·오디오 추천 {n}종 | 이어폰·스피커·웹캠 비교 | 직구가이드",
+           "알리익스프레스 이어폰·헤드폰·스피커·웹캠·카메라 장비 {n}종을 가격과 스펙별로 비교했어요. 용도에 맞는 제품과 직구 시 주의사항을 확인하세요. (최신 가격 확인일 {d})"),
+}
+
 CAT_TO_DUTY = {
     "mini-pc": "ita",
     "tech": "ita",
@@ -676,11 +715,14 @@ def rel_card_html(x: dict, up: str = "../") -> str:
     price = krw_text(x)
     notes = notes_row_html(x, 2)
     notes_html = f'<div class="rel-notes">{notes}</div>' if notes else ""
+    un_badge = price_level.unavailable_badge(x["n"])
+    un_html = f'<div class="rel-status rel-status--un">{esc(un_badge)}</div>' if un_badge else ""
     return (
         f'<a class="rel-card" href="{up}{x["n"]}/" data-item-id="{esc(x["id"])}" '
         f'data-item-name="{esc(x["name"])}" data-item-category="{esc(CATS.get(x["cat"], ""))}" data-jg-select>'
         f'<img src="{esc(thumbs.thumb_path(x.get("img") or "assets/logo.png", "../../"))}" alt="{esc(alt_text.product_card_alt(x))}" width="400" height="400" loading="lazy" decoding="async">'
         f'<div class="rel-body"><div class="rel-name">#{esc(x["id"])} {esc(x["name"])}</div>'
+        f'{un_html}'
         f'{notes_html}'
         f'<div class="rel-price">{esc(price)}</div>'
         f'<div class="rel-vb">{verification_badge(x)}</div></div></a>'
@@ -701,7 +743,17 @@ def detail_sections(p: dict) -> str:
         options_html = f'<table class="dtable"><tbody>{rows}</tbody></table>'
     else:
         options_html = '<p class="dempty">옵션 구성과 금액 차이는 결제 화면에서 확인하세요.</p>'
-    cons_html = f'<ul>{cons}</ul>' if cons else '<p class="dempty">아직 정리된 단점 정보가 없어요. 영상·후기에서 확인한 내용을 추가해 업데이트합니다.</p>'
+    # 단점 데이터가 없으면 빈칸 대신 '단점' 블록 자체를 숨긴다 — 418개 중 366개가 "정리된 단점 정보가 없어요"
+    # 문구를 노출해 검토하지 않았다는 인상만 주었다(2026-12-29 AI 팀 감사). 장점만 단독 카드로 보여 준다.
+    if cons:
+        merit_html = (
+            '<div class="dgrid">\n'
+            f'      <div class="dblock dblock--pros"><h3>장점</h3><ul>{pros}</ul></div>\n'
+            f'      <div class="dblock dblock--cons"><h3>단점 · 아쉬운 점</h3><ul>{cons}</ul></div>\n'
+            '    </div>'
+        )
+    else:
+        merit_html = f'<div class="dblock dblock--pros"><h3>장점</h3><ul>{pros}</ul></div>'
     return f"""
   <section class="detail-sec reveal" id="detail">
     <h2 class="sec-title">이 제품, 어떤 분께 맞을까</h2>
@@ -709,10 +761,7 @@ def detail_sections(p: dict) -> str:
       <div class="dblock"><h3>추천 대상</h3><p>{esc(d["audience"])}</p></div>
       <div class="dblock"><h3>추천 이유</h3><p>{esc(d["reason"])}</p></div>
     </div>
-    <div class="dgrid">
-      <div class="dblock dblock--pros"><h3>장점</h3><ul>{pros}</ul></div>
-      <div class="dblock dblock--cons"><h3>단점 · 아쉬운 점</h3>{cons_html}</div>
-    </div>
+    {merit_html}
     <div class="dblock"><h3>옵션 차이</h3>{options_html}</div>
     <div class="dblock"><h3>구매 전 확인사항</h3><ul class="dcheck">{checks}</ul></div>
   </section>"""
@@ -953,19 +1002,42 @@ def main() -> None:
             '</div>'
         )
 
-        siblings = [x for x in by_cat[cat_id] if x["n"] != n][:4]
+        un_info = price_level.unavailable_info(n)
+        checked_date = p.get("priceCheckedAt") or PRICE_CHECKED
+        siblings = [x for x in by_cat[cat_id] if x["n"] != n and not price_level.is_unavailable(x["n"])][:4]
         rel_cards = "".join(rel_card_html(x) for x in siblings)
         detail_html = detail_sections(p)
         videos_html = videos_section(p)
         compare_html = compare_section(p)
         relate_html = related.related_hub_for_product(cat_id, product_brand(p), "../../", p)
-        sticky_html = (
-            '<div class="sticky-buy" role="complementary" aria-label="알리 현재가 확인">'
-            f'<p class="sb-note">{esc(AFFILIATE_DISCLOSURE)}</p>'
-            f'<a class="sb-btn" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener" '
-            f'data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="sticky_cta">'
-            f'알리 현재가 확인 <span class="sb-price">{esc(krw_str)}</span></a></div>'
-        )
+        if un_info:
+            # 판매 종료·한국 배송 불가·제휴 비대상 — 제휴 버튼을 없애고 안내 + 대체 상품으로 보낸다(2026-12-29 AI 팀 감사).
+            cta_html = (
+                price_level.unavailable_notice_html(n)
+                + '<a class="cta-alt" href="#rel-alt">대신 살 만한 제품 보기 ↓</a>'
+            )
+            sticky_html = (
+                '<div class="sticky-buy" data-sticky-alt="1" role="complementary" aria-label="대체 상품 보기">'
+                f'<p class="sb-note">{esc(AFFILIATE_DISCLOSURE)}</p>'
+                '<a class="sb-btn sb-btn--alt" href="#rel-alt">대신 살 만한 제품 보기</a></div>'
+            )
+            foot_price = f"가격은 마지막 확인일({esc(checked_date)}) 기준 참고가이며, 옵션·세일·환율에 따라 결제 금액이 달라집니다."
+        else:
+            cta_html = (
+                f'<a class="cta-buy" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener"'
+                f' data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="product_cta">'
+                '알리익스프레스에서 현재 판매가 확인 →'
+                '</a>'
+                + (f'<a class="cta-duty" href="../../calculator/?price={sale_usd(sale)}&currency=USD&cat={CAT_TO_DUTY.get(cat_id, "living")}&n={n}">이 제품 관부가세 계산하기 →</a>' if sale_usd(sale) else '')
+            )
+            sticky_html = (
+                '<div class="sticky-buy" role="complementary" aria-label="알리 현재가 확인">'
+                f'<p class="sb-note">{esc(AFFILIATE_DISCLOSURE)}</p>'
+                f'<a class="sb-btn" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener" '
+                f'data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="sticky_cta">'
+                f'알리 현재가 확인 <span class="sb-price">{esc(krw_str)}</span></a></div>'
+            )
+            foot_price = f"가격은 {esc(checked_date)}에 알리익스프레스 판매 페이지에서 확인한 참고가이며, 옵션·세일·환율에 따라 결제 금액이 달라집니다."
 
         gpc_path = gpc_category(p)
         ld_json = json.dumps(
@@ -1071,6 +1143,7 @@ def main() -> None:
     <a href="../../c/{esc(cat_id)}/">{esc(cat_label)}</a> ›
     <span>#{esc(pid)} {esc(name)}</span>
   </nav>
+  <p class="aff-top">광고 · 이 페이지의 링크로 구매하면 직구가이드가 수수료를 받습니다</p>
 
   <section class="prod-hero reveal">
     <div class="prod-img">
@@ -1089,13 +1162,9 @@ def main() -> None:
         <span class="prod-price-krw">{esc(krw_str)}</span>
         {f'<span class="prod-price-usd">({esc(sale)})</span>' if sale else ''}
       </div>
-      {price_note_html(day=p.get("priceCheckedAt") or "")}
+      {price_note_html(prefix=('마지막 가격 확인일' if un_info else '가격 확인일'), day=p.get("priceCheckedAt") or "")}
       {prod_rate_html}
-      <a class="cta-buy" href="{esc(p['url'])}" target="_blank" rel="nofollow sponsored noopener"
-         data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="product_cta">
-        알리익스프레스에서 현재 판매가 확인 →
-      </a>
-      {f'<a class="cta-duty" href="../../calculator/?price={sale_usd(sale)}&currency=USD&cat={CAT_TO_DUTY.get(cat_id, "living")}&n={n}">이 제품 관부가세 계산하기 →</a>' if sale_usd(sale) else ''}
+      {cta_html}
       {share_html}
       {coupon_box_html}
     </div>
@@ -1107,7 +1176,7 @@ def main() -> None:
   {compare_html}
   {relate_html}
 
-  <h2 class="sec-title reveal">같은 '{esc(cat_label)}' 추천 제품</h2>
+  <h2 class="sec-title reveal" id="rel-alt">같은 '{esc(cat_label)}' 추천 제품</h2>
   <section class="rel-grid reveal">{rel_cards}</section>
 
   <div class="dblock" style="margin-top:22px;">
@@ -1115,7 +1184,7 @@ def main() -> None:
     <p style="font-size:12.5px;line-height:1.7;color:#4b5563;">
       <span class="vbadge vbadge--used">직접 사용 확인</span> 직구가이드가 제품을 직접 사용해 확인한 내용입니다 ·
       <span class="vbadge vbadge--spec">사양·영상 확인</span> 제조사 사양과 공개된 영상으로 확인한 정보입니다.
-      가격은 {esc(PRICE_CHECKED)}에 알리익스프레스 판매 페이지에서 확인한 참고가이며, 옵션·세일·환율에 따라 결제 금액이 달라집니다.
+      {foot_price}
     </p>
   </div>
 
@@ -1146,9 +1215,17 @@ def main() -> None:
     for cat_id, cat_info in cats.items():
         cat_label = cat_info["label"]
         items = by_cat[cat_id]
+        max_checked = max((x.get("priceCheckedAt") or "" for x in items), default="") or PRICE_CHECKED
         canonical = f"https://jikguguide.com/c/{cat_id}/"
         cat_logo_alt = alt_text.logo_alt(alt_text.category_logo_topic(cat_id, cat_label))
-        desc = f"직구가이드가 직접 뜯어보고 엄선한 알리익스프레스 {cat_label} 추천 제품 {len(items)}종 모음. 현재 판매가 확인 링크와 할인코드를 한눈에 확인하세요. (가격 확인일 {PRICE_CHECKED})"
+        seo_title_t, seo_desc_t = CAT_SEO.get(
+            cat_id,
+            ("알리익스프레스 {cat_label} 추천 모음 ({n}종) | 직구가이드",
+             "직구가이드가 직접 뜯어보고 엄선한 알리익스프레스 {cat_label} 추천 제품 {n}종 모음. 현재 판매가 확인 링크와 할인코드를 한눈에 확인하세요. (최신 가격 확인일 {d})"),
+        )
+        cat_page_title = seo_title_t.format(n=len(items), cat_label=cat_label)
+        desc = seo_desc_t.format(n=len(items), cat_label=cat_label, d=max_checked)
+        cat_related_html = related.related_hub(f"/c/{cat_id}/", "../../", heading="이 카테고리와 함께 보면 좋은 가이드·비교표")
         chips_html = "".join(
             f'<a class="cat-chip{" active" if cid == cat_id else ""}" href="../{esc(cid)}/">{esc(cinfo["label"])} ({len(by_cat[cid])})</a>'
             for cid, cinfo in cats.items()
@@ -1172,7 +1249,7 @@ def main() -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>알리익스프레스 {esc(cat_label)} 추천 모음 ({len(items)}종) | 직구가이드</title>
+<title>{esc(cat_page_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#E52528">
 <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -1219,9 +1296,10 @@ def main() -> None:
   </nav>
   <h1 class="prod-title" style="margin-bottom:8px;">알리익스프레스 {esc(cat_label)} 추천 {len(items)}종</h1>
   <p class="prod-feat">{esc(desc)}</p>
-  {price_note_html()}
+  {price_note_html(prefix='최신 가격 확인일', day=max_checked)}
   <div class="cat-chips">{chips_html}</div>
   <section class="rel-grid reveal">{cards_html}</section>
+  {cat_related_html}
   <footer class="seo-foot">
     ※ 이 페이지의 알리익스프레스·테무(Temu) 제휴 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
     <a href="../../">직구가이드 홈으로 돌아가기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a> · <a href="../../privacy/">개인정보 처리방침</a>
