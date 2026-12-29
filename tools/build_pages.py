@@ -140,7 +140,7 @@ PAGE_CSS = """
   .stock-notice--kr span,.stock-notice--affiliate span{color:#7f1d1d;}
   .cta-alt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:12px;background:#111827;color:#fff;font-size:15.5px;font-weight:800;text-decoration:none;}
   .cta-alt:hover{background:#1f2937;}
-  .sticky-buy .sb-btn--alt{background:#111827;}
+  .sticky-buy .sb-btn--alt{background:#111827 !important;}
   .rel-status{display:inline-flex;align-items:center;align-self:flex-start;font-size:11.5px;font-weight:800;line-height:1.3;padding:2px 8px;border-radius:999px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;margin:0 0 4px;}
   /* 상세 영역 */
   .detail-sec{margin-top:8px;}
@@ -1012,10 +1012,9 @@ def main() -> None:
         relate_html = related.related_hub_for_product(cat_id, product_brand(p), "../../", p)
         if un_info:
             # 판매 종료·한국 배송 불가·제휴 비대상 — 제휴 버튼을 없애고 안내 + 대체 상품으로 보낸다(2026-12-29 AI 팀 감사).
-            cta_html = (
-                price_level.unavailable_notice_html(n)
-                + '<a class="cta-alt" href="#rel-alt">대신 살 만한 제품 보기 ↓</a>'
-            )
+            # 안내 배너는 가격 상자보다 위(첫 화면)에, 대체 상품 버튼은 원래 CTA 자리에 둔다.
+            un_top_html = price_level.unavailable_notice_html(n)
+            cta_html = '<a class="cta-alt" href="#rel-alt">대신 살 만한 제품 보기 ↓</a>'
             sticky_html = (
                 '<div class="sticky-buy" data-sticky-alt="1" role="complementary" aria-label="대체 상품 보기">'
                 f'<p class="sb-note">{esc(AFFILIATE_DISCLOSURE)}</p>'
@@ -1023,6 +1022,7 @@ def main() -> None:
             )
             foot_price = f"가격은 마지막 확인일({esc(checked_date)}) 기준 참고가이며, 옵션·세일·환율에 따라 결제 금액이 달라집니다."
         else:
+            un_top_html = ""
             cta_html = (
                 f'<a class="cta-buy" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener"'
                 f' data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="product_cta">'
@@ -1158,6 +1158,7 @@ def main() -> None:
       <h1 class="prod-title">{esc(name)}</h1>
       <p class="prod-en">{esc(name_en)}</p>
       <p class="prod-feat">{esc(feat)}</p>
+      {un_top_html}
       <div class="prod-price-box">
         <span class="prod-price-krw">{esc(krw_str)}</span>
         {f'<span class="prod-price-usd">({esc(sale)})</span>' if sale else ''}
