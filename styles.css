@@ -1097,6 +1097,9 @@ button { cursor: pointer; }
 .pick-cta a.buy { background: var(--red); border-color: var(--red); color: #fff; }
 .pick-cta a.buy:hover { background: var(--red-dark); }
 .pick-cta a:not(.buy):hover { border-color: var(--ink); }
+/* 도구 결과 아래 추천 3개 (2026-12-29 2차, placement_group tool_rec) */
+.tool-rec .pick-date { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: #9ca3af; }
+.tool-rec .pick-note { min-height: 1.45em; }
 
 /* --- 브랜드 카드 --- */
 .brand-card {

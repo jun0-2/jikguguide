@@ -57,6 +57,18 @@ CAT_HUB: dict[str, dict] = {
             ("../../curations/under-200k-mini-pc/", "20만 원 이하 미니PC TOP 5", "10만 원대 서브 PC부터"),
             ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "발표 전 정리 — 확인되는 대로 갱신"),
         ],
+        "mustcheck": {
+            "title": "알리 미니PC 구매 전 꼭 확인해야 할 3가지 (관세·전원·윈도우)",
+            "items": [
+                ("관세", "미니PC·태블릿은 전자기기(ITA)로 관세 0%입니다. 다만 물품가격이 $150을 넘으면 과세가격 전체에 부가세 10%가 붙어요 — $200 미니PC면 부가세 약 27,080원(환율 1,354원 기준)."),
+                ("전원", "100-240V 프리볼트라 대부분 국내에서 쓸 수 있지만, 기본 플러그가 EU·US·UK인 옵션이 있어요. 옵션에서 플러그를 고르거나 돼지코 어댑터를 함께 준비하세요."),
+                ("윈도우", "윈도우 11 포함 여부와 정품 인증 방식(정품 키·디지털 라이선스), 램·SSD 용량 옵션을 결제 화면에서 확인하세요. 베어본 옵션은 저장장치(SSD)가 없습니다."),
+            ],
+            "ctas": [
+                ("../../guide/mini-pc-import-cost/", "미니PC 관세 포함 실구매가 보기"),
+                ("../../calculator/", "관부가세 계산기로 예상 세금 계산"),
+            ],
+        },
         "faqs": [
             ("미니PC는 어느 CPU를 골라야 하나요?",
              "웹서핑·문서·영상 감상이면 인텔 N100·N150·i3-4030U로 충분하고, 사무·멀티태스킹은 라이젠 5 7430U·6600H·H255가 낫습니다. 게임·작업까지 하면 i9-10980HK·라이젠 7 H255에 램 16GB 이상·SSD 512GB 이상을 권합니다."),
@@ -66,6 +78,8 @@ CAT_HUB: dict[str, dict] = {
              "미니PC·태블릿은 전자기기(ITA)로 관세율 0%입니다. 다만 물품가격이 $150을 넘으면 부가세 10%가 붙습니다. 한도는 초과분이 아니라 과세가격 전체에 적용돼요."),
             ("전원 어댑터는 한국에서 바로 쓸 수 있나요?",
              "대부분 100-240V 프리볼트이지만 플러그가 EU·UK·US인 경우가 있어요. 옵션에서 플러그를 확인하거나 돼지코 어댑터를 함께 준비하세요."),
+            ("150달러 넘으면 관세 얼마?",
+             "관세 0%·부가세 10%입니다. 미니PC·태블릿은 전자기기(ITA)로 관세율이 0%이고, 물품가격이 $150을 넘으면 과세가격(물품가격+국제운임) 전체의 10%가 부가세로 붙습니다. $200 미니PC(환율 1,354원 기준)면 부가세 약 27,080원입니다. 관부가세 계산기에서 금액별로 확인하세요."),
         ],
     },
     "power": {
@@ -94,6 +108,20 @@ CAT_HUB: dict[str, dict] = {
             ("../../charger-match/", "충전기·케이블 조합기", "기기 1~3개로 필요 W수 계산"),
             ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "발표 전 정리 — 확인되는 대로 갱신"),
         ],
+        "mustcheck": {
+            "title": "알리 GaN 충전기 구매 전 확인 — 출력·포트·플러그·KC",
+            "items": [
+                ("출력", "표기의 W는 충전기 총출력이고, 단일 포트 최대 출력과 다릅니다. 140W·240W 충전에는 5A·E-Marker 케이블이 필요해요."),
+                ("포트", "노트북(65~100W)과 폰·태블릿을 같이 꽂으면 포트별 출력이 나뉩니다. 멀티포트는 합산 출력에 여유가 있는지 확인하세요."),
+                ("플러그·KC", "KR 플러그는 한국 콘센트에 바로 꽂을 수 있고 EU·US 플러그는 돼지코 어댑터가 필요합니다. KC 인증번호가 표시된 제품은 표기를 확인하고, 없는 제품은 판매자에게 인증번호를 요청하세요."),
+            ],
+            "ctas": [
+                ("../../charger-match/", "충전기·케이블 W수 조합기로 내 기기 필요 W 계산"),
+                ("../../curations/gan-charger-65w-100w/", "65W·100W GaN 충전기 비교 추천 보기"),
+            ],
+            "table": [279, 387, 66, 321, 390, 389, 391],
+            "table_title": "65W·100W·140W·240W GaN 충전기 출력·플러그·KC 비교표",
+        },
         "faqs": [
             ("65W와 100W 충전기는 어떤 기준으로 고르나요?",
              "노트북이 65W(PD)까지 받으면 65W 충전기로 충분하고, 100W 노트북·고속 충전이 필요하면 100W를 고릅니다. 멀티포트로 폰까지 동시에 꽂으면 포트별 출력이 나뉘므로 총출력에 여유가 있는 제품을 고르세요."),
@@ -103,6 +131,10 @@ CAT_HUB: dict[str, dict] = {
              "2026-12-29 확인 기준 베이스어스 BASEUS Official Store에 코드형 스토어 쿠폰 4단계(₩1,390 이상 ₩1,377 할인~₩5,520 이상 ₩5,506 할인)가 걸려 있었습니다. 대부분 2026/12/31 만료이므로 결제 전 스토어 페이지에서 확인하세요."),
             ("충전기 직구는 세금이 붙나요?",
              "충전기·전원 기기는 관세 8% 품목입니다. 물품가격이 $150 이하이면 면세 한도 안에서 통관되고, 넘으면 과세가격 전체에 관세 8%와 부가세 10%가 붙습니다."),
+            ("140W 충전기, 모든 포트에서 140W가 나오나요?",
+             "아니요. 표기된 출력은 충전기 총출력이고, 여러 포트를 동시에 꽂으면 포트별 출력이 나뉩니다. 노트북 1대를 140W로 충전하려면 단일 포트 최대 출력이 140W(PD 3.1 EPR)이고 5A·E-Marker 케이블을 쓰는 제품인지 확인하세요."),
+            ("KC 인증 표기가 없는 충전기는 사면 안 되나요?",
+             "국내 판매 제품은 KC 인증 대상이지만 해외직구 개인사용 제품은 표기가 없는 경우가 있어요. KC 인증번호가 표시된 제품(투키 67W 디지털 디스플레이 KR(#387) 등)은 표기를 확인할 수 있고, 표기가 없는 제품은 판매자에게 인증번호를 요청해 확인하는 편이 안전합니다."),
         ],
     },
     "tech": {
@@ -369,6 +401,124 @@ def faq_jsonld(cat_id: str, page_url: str) -> dict | None:
     }
 
 
+def _power_table_html(rows: list[int], title: str, up: str = "../../") -> str:
+    """GaN 충전기 출력·포트·플러그·KC 비교표 — 값은 products.json·확인 메모에서만 읽는다."""
+    from site_data import BY_N
+
+    try:
+        from build_tools import KC_BY_N, PLUG_BY_N, _ports_of, _watt_of
+    except Exception:
+        return ""
+    body = []
+    for n in rows:
+        p = BY_N.get(n)
+        if not p:
+            continue
+        watt = _watt_of(p)
+        ports = _ports_of(p)
+        plug = PLUG_BY_N.get(n) or "미확인"
+        kc = KC_BY_N.get(n) or "표기 없음"
+        krw = p.get("krw") or 0
+        price = f"약 {int(krw):,}원" if krw else esc(p.get("sale") or "가격 확인")
+        checked = p.get("priceCheckedAt") or ""
+        body.append(
+            "<tr>"
+            f'<td><a href="{up}p/{n}/"><b>#{esc(p["id"])} {esc(p["name"])}</b></a></td>'
+            f'<td class="num">{watt}W</td>'
+            f'<td class="num">{str(ports) + "포트" if ports else "—"}</td>'
+            f'<td>{esc(plug)}</td>'
+            f'<td>{esc(kc)}</td>'
+            f'<td class="num">{esc(price)}<span class="sub">확인일 {esc(checked)}</span></td>'
+            "</tr>"
+        )
+    if not body:
+        return ""
+    return (
+        f'<h3 class="doc-h3" style="margin-top:16px;">{esc(title)}</h3>'
+        '<div class="table-wrap"><table class="doc-table"><thead><tr>'
+        '<th>제품</th><th class="num">총출력</th><th class="num">포트</th><th>플러그</th><th>KC 표기</th><th class="num">실측가</th>'
+        "</tr></thead><tbody>" + "".join(body) + "</tbody></table></div>"
+        '<p class="table-note">출력·포트·플러그·KC 표기는 제품명과 2026-12-25~29 실측 확인 메모 기준입니다. 포트 수가 표시되지 않은 제품은 상품 페이지에서 확인하세요.</p>'
+    )
+
+
+def check_section(cat_id: str, up: str = "../../") -> str:
+    """카테고리 허브의 '구매 전 꼭 확인' + CTA 버튼(+ 충전기 비교표) 섹션."""
+    mc = (CAT_HUB.get(cat_id) or {}).get("mustcheck")
+    if not mc:
+        return ""
+    items = "".join(f"<li><b>{esc(k)}</b><span>{esc(t)}</span></li>" for k, t in mc["items"])
+    ctas = "".join(
+        f'<a class="cat-cta-btn" href="{esc(h)}">{esc(l)} →</a>' for h, l in mc.get("ctas", [])
+    )
+    table = ""
+    if mc.get("table"):
+        table = _power_table_html(mc["table"], mc.get("table_title", ""), up)
+    return (
+        f'  <section class="doc-card cat-check" id="must-check" aria-labelledby="cat-check-title">\n'
+        f'    <h2 class="doc-h2" id="cat-check-title">{esc(mc["title"])}</h2>\n'
+        f'    <ul class="cat-check-list">{items}</ul>\n'
+        f'    {table}\n'
+        f'    <div class="cat-cta-row">{ctas}</div>\n'
+        "  </section>\n"
+    )
+
+
+# 허브 → 함께 비교되는 제품(다른 카테고리 포함) 10선 — 색인된 허브에서 /p/ 링크를 넓히는 교차 링크.
+# 번호는 모두 products.json 에 있는 상품이며, 판매 불가·이상 10종(price_level.EXCLUDED_FROM_DROPS)은 뺀다.
+CROSS_LISTS: dict[str, list[int]] = {
+    "mini-pc": [4, 12, 51, 52, 66, 17, 32, 61, 314, 91],
+    "power": [4, 19, 161, 199, 171, 188, 70, 158, 328, 313],
+}
+
+
+def cross_section(cat_id: str, up: str = "../../") -> str:
+    """색인된 허브 하단 '함께 비교되는 제품 10선' — 제품별 고유 요약(누구에게·가격대·평점·주문)을 붙인 정적 링크 표."""
+    from site_data import BY_N
+
+    nums = CROSS_LISTS.get(cat_id) or []
+    rows = []
+    for n in nums:
+        p = BY_N.get(n)
+        if not p:
+            continue
+        krw = p.get("krw") or 0
+        price = f"약 {krw:,}원" if krw else esc(p.get("sale") or "가격 확인")
+        rating = p.get("rating") or 0
+        orders = p.get("orders") or ""
+        cat_label = (CATS_LABEL.get(p.get("cat"), p.get("cat") or ""))
+        metric = []
+        if rating:
+            metric.append(f"평점 {rating}")
+        if orders:
+            metric.append(f"주문 {orders}")
+        note = f"{cat_label} · " + (" · ".join(metric) if metric else "실측 가격")
+        rows.append(
+            "<tr>"
+            f'<td><a href="{up}p/{n}/"><b>#{esc(p["id"])} {esc(p["name"])}</b></a><span class="sub">{esc(note)}</span></td>'
+            f'<td class="num">{esc(price)}</td>'
+            f'<td>{esc(p.get("priceCheckedAt") or "")}</td>'
+            "</tr>"
+        )
+    if not rows:
+        return ""
+    return (
+        '  <section class="doc-card" id="cross-products" aria-labelledby="cross-title">\n'
+        '    <h2 class="doc-h2" id="cross-title">함께 비교되는 제품 10선</h2>\n'
+        '    <p class="doc-sub">이 허브를 본 분들이 같이 찾는 제품을 실측가·확인일과 함께 모았어요. 제품명을 누르면 상세로 이동합니다.</p>\n'
+        '    <div class="table-wrap"><table class="doc-table"><thead><tr><th>제품</th><th class="num">실측가</th><th>가격 확인일</th></tr></thead><tbody>'
+        + "".join(rows)
+        + "</tbody></table></div>\n  </section>\n"
+    )
+
+
+# 카테고리 id → 한글 라벨 (products.json categories)
+CATS_LABEL: dict[str, str] = {
+    "mini-pc": "미니PC·태블릿", "tech": "테크·가젯", "power": "충전·전원", "living": "생활·조명",
+    "av": "카메라·오디오", "outdoor": "아웃도어·캠핑", "car": "자동차·드라이브",
+}
+
+
 # 카테고리 페이지 전용 — 가격대 필터 칩 동작 (외부 라이브러리 없음)
 FILTER_JS = """<script>
 (function () {
@@ -429,4 +579,13 @@ HUB_CSS = """
   .cat-link:hover{border-color:#E52528;}
   .cat-link:hover b{color:#B81C1F;}
   .cat-faq{margin-top:18px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px 18px;}
+  /* 구매 전 확인 섹션 + CTA 버튼 (2026-12-29 2차 CTR 수술) */
+  .cat-check{margin:14px 0 0;}
+  .cat-check-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px;}
+  .cat-check-list li{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:10px;background:#f9fafb;border:1px solid #eef0f3;font-size:13px;line-height:1.6;color:#374151;}
+  .cat-check-list b{font-size:12.5px;font-weight:800;color:#B81C1F;}
+  .cat-cta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .cat-cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:10px;background:#E52528;color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;letter-spacing:-.02em;}
+  .cat-cta-btn:hover{background:#B81C1F;}
+  .cat-cta-btn:focus-visible{outline:2px solid #111827;outline-offset:2px;}
 """

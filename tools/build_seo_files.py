@@ -24,6 +24,9 @@ def main() -> None:
     codes_data = json.loads(CODES_PATH.read_text(encoding="utf-8"))
     codes = codes_data.get("codes", [])
     today = datetime.now().strftime("%Y-%m-%d")
+    # 허브 카드 수(가이드·비교표) — 실제 폴더의 index.html 개수에서 센다(2026-12-29: 26편·11편)
+    _guide_n = sum(1 for d in (ROOT / "guide").iterdir() if d.is_dir() and (d / "index.html").exists())
+    _cur_n = sum(1 for d in (ROOT / "curations").iterdir() if d.is_dir() and (d / "index.html").exists())
 
     # 실측 가격 단계(/drops/) 집계 — tools/price_level.py 단일 로직만 쓴다
     import price_level as _pl
@@ -67,9 +70,9 @@ def main() -> None:
         f"- 알리익스프레스 세일 달력 (연간 세일 일정·진행 중 세일·다음 세일 D-day): https://jikguguide.com/salecalendar/",
         f"- 알리익스프레스 실측 가격 단계·하락 모음 (실측 기록만으로 판정한 관측 최저·저렴한 단계 {_level_sum['low']}개·높은 단계 {_level_sum['high']}개): https://jikguguide.com/drops/",
         f"- 충전기·케이블 W수 조합기 (GaN 충전기·C-to-C 케이블·Qi2 무선충전·노트북 보조배터리·차량용 충전기 49개 카탈로그·필터·기기별 필요 출력 계산): https://jikguguide.com/charger-match/",
-        f"- 직구 초보 가이드 허브: https://jikguguide.com/guide/",
+        f"- 직구 초보 가이드 허브 ({_guide_n}편): https://jikguguide.com/guide/",
         f"- 브랜드관(알리 핵심 브랜드 {len(brand_rows)}곳): https://jikguguide.com/brands/",
-        f"- 예산·용도별 TOP 비교표: https://jikguguide.com/curations/",
+        f"- 예산·용도별 TOP 비교표 ({_cur_n}편): https://jikguguide.com/curations/",
         f"- 테크 매거진(칩·세일·충전 규격): https://jikguguide.com/magazine/",
         f"- 제품 추천 요청·협업 문의 & Q&A: https://jikguguide.com/qna/",
         f"- 테무 할인·혜택 총정리 (신규회원·첫구매 쿠폰·무료배송·알리 vs 테무 60종 비교): https://jikguguide.com/temu-deals/",
@@ -100,7 +103,7 @@ def main() -> None:
     llms_lines.extend(
         [
             "",
-            "## 직구 도구 · 초보 가이드",
+            f"## 직구 도구 · 초보 가이드 ({_guide_n}편)",
             "",
             "- 관부가세 계산기: https://jikguguide.com/calculator/ — 품목·금액·통화를 넣으면 면세 한도($150 / 미국발 $200) 초과 여부와 예상 관세·부가세를 계산",
             "- 화물 통관·배송 조회: https://jikguguide.com/tracking/ — 운송장·B/L 번호로 유니패스·CJ대한통운·한진·롯데·우체국·로젠·17TRACK 조회, 통관 단계와 보류 원인 정리",
@@ -141,9 +144,9 @@ def main() -> None:
             f"- 브랜드 {len(brand_rows)}곳 비교 허브: https://jikguguide.com/brands/ — 정품 공식 스토어 판별 5단계, 브랜드별 관세율·A/S 정리",
             *[f"- {label} {cnt}개: https://jikguguide.com/brands/{slug}/" for slug, label, cnt in brand_rows],
             "",
-            "## 예산·용도별 TOP 비교표",
+            f"## 예산·용도별 TOP 비교표 ({_cur_n}편)",
             "",
-            "- 비교표 허브: https://jikguguide.com/curations/",
+            f"- 비교표 허브 ({_cur_n}편): https://jikguguide.com/curations/",
             "- 10만~20만원대 가성비 미니PC: https://jikguguide.com/curations/budget-mini-pc/ — GMKtec G3S·BNCF BPad X1 비교",
             "- 직장인 데스크셋업·충전 가젯: https://jikguguide.com/curations/desk-setup-gadgets/ — 허브·100W 충전기·보조모니터",
             "- 차박·캠핑·자동차 필수템: https://jikguguide.com/curations/camping-car-essentials/ — 전원·조명·점프스타터",
@@ -217,8 +220,8 @@ def main() -> None:
         f"# 직구가이드 전체 제품 카탈로그 ({len(products)}종)",
         "",
         f"업데이트: {today} | 공식 허브: https://jikguguide.com/",
-        "직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 실측 가격 단계 https://jikguguide.com/drops/ · 충전기·케이블·Qi2·보조배터리·차량용 조합기 https://jikguguide.com/charger-match/ · 초보 가이드 https://jikguguide.com/guide/",
-        "브랜드관 https://jikguguide.com/brands/ · 비교표 https://jikguguide.com/curations/ · 매거진 https://jikguguide.com/magazine/",
+        "직구 도구: 관부가세 계산기 https://jikguguide.com/calculator/ · 통관·배송 조회 https://jikguguide.com/tracking/ · 사이즈 변환표 https://jikguguide.com/sizechart/ · 세일 달력 https://jikguguide.com/salecalendar/ · 실측 가격 단계 https://jikguguide.com/drops/ · 충전기·케이블·Qi2·보조배터리·차량용 조합기 https://jikguguide.com/charger-match/ · 초보 가이드({_guide_n}편) https://jikguguide.com/guide/",
+        f"브랜드관 https://jikguguide.com/brands/ · 비교표({_cur_n}편) https://jikguguide.com/curations/ · 매거진 https://jikguguide.com/magazine/ · 초보 가이드({_guide_n}편) https://jikguguide.com/guide/",
         "주요 비교 랜딩: 2027년 1월 할인코드·초이스 데이 https://jikguguide.com/guide/aliexpress-discount-code/ · 미니PC 관세 포함 실구매가 https://jikguguide.com/guide/mini-pc-import-cost/ · 테슬라 모델 Y 용품 https://jikguguide.com/curations/tesla-model-y-accessories/ · 65W·100W GaN 충전기 https://jikguguide.com/curations/gan-charger-65w-100w/ · 알리 vs 테무 가격 비교 https://jikguguide.com/curations/aliexpress-vs-temu-price/",
         "",
         f"가격 확인일 제품별 개별 확인일 표기 · 최신 {today} · {AFFILIATE_DISCLOSURE}",

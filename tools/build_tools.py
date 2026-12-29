@@ -1568,6 +1568,74 @@ def _charger_jsonld(faqs: list[tuple[str, str]]) -> dict:
     }
 
 
+# 도구 결과 아래 '조건 추천 제품 3개' (2026-12-29 2차 CTR 수술) — 실제 products.json 풀에서만 고른다.
+# 판매 불가·이상 10종(price_level.EXCLUDED_FROM_DROPS)은 추천에서 제외한다.
+TOOL_REC_EXCLUDED = {142, 221, 223, 233, 268, 272, 277, 289, 304, 327}
+
+
+def _orders_num(s: object) -> int:
+    st = str(s or "").replace(",", "").replace("+", "").strip()
+    try:
+        return int(float(st))
+    except ValueError:
+        return 0
+
+
+def _tool_rec_pool(pool: list[dict]) -> list[dict]:
+    return [p for p in pool if p["n"] not in TOOL_REC_EXCLUDED]
+
+
+def _pick_tool_rec(rec_pool: list[dict], total: int) -> list[dict]:
+    """합산 total W 이상을 내는 충전기 3개 — KR 플러그 · 평점 · 최저가 순으로 고르고 모자라면 출력순으로 채운다."""
+    chargers = [p for p in rec_pool if p.get("kind") == "charger"]
+    adequate = [p for p in chargers if (p.get("watt") or 0) >= total]
+    picks: list[dict] = []
+
+    def add(p: dict | None, note: str) -> None:
+        if p is None or any(x["n"] == p["n"] for x in picks) or len(picks) >= 3:
+            return
+        q = dict(p)
+        q["_note"] = note
+        picks.append(q)
+
+    if adequate:
+        kr = sorted([p for p in adequate if p.get("kr")], key=lambda p: p.get("krw") or 10**12)[:1]
+        for p in kr:
+            add(p, f"KR 플러그 · 필요 {total}W 충족")
+        top = sorted(adequate, key=lambda p: (-(p.get("rating") or 0), -_orders_num(p.get("orders"))))[:1]
+        for p in top:
+            add(p, f"평점 {p.get('rating')} · 필요 {total}W 충족")
+        cheap = sorted(adequate, key=lambda p: p.get("krw") or 10**12)[:1]
+        for p in cheap:
+            add(p, f"가격 우선 · 필요 {total}W 충족")
+        rest = sorted(adequate, key=lambda p: ((p.get("watt") or 0), -(p.get("rating") or 0), p.get("krw") or 10**12))
+        for p in rest:
+            add(p, f"필요 {total}W 충족 · {p.get('watt')}W")
+    for p in sorted(chargers, key=lambda p: (-(p.get("watt") or 0), p.get("krw") or 10**12)):
+        add(p, f"최대 출력 {p.get('watt')}W")
+    return picks
+
+
+def _tool_rec_card_html(p: dict, note: str, up: str = "../") -> str:
+    img = thumbs.thumb_path(p["img"], up) if p.get("img") else f"{up}assets/logo.png"
+    price = f"약 {int(p['krw']):,}원" if p.get("krw") else esc(p.get("sale") or "가격 확인")
+    usd = f'<span class="pick-usd">{esc(p["sale"])}</span>' if str(p.get("sale", "")).startswith("$") else ""
+    return (
+        f'<article class="pick-card" data-item-id="{esc(p["id"])}" data-item-name="{esc(p["name"])}" '
+        f'data-item-category="{esc(p["catLabel"])}" data-item-list-name="tool_rec" data-placement="tool_rec">'
+        f'<a class="pick-img" href="{up}p/{p["n"]}/"><img src="{esc(img)}" alt="{esc(p["alt"])}" width="400" height="400" loading="lazy" decoding="async"></a>'
+        f'<div class="pick-body">'
+        f'<span class="pick-no">#{esc(p["id"])} · {esc(p["catLabel"])}</span>'
+        f'<a class="pick-name" href="{up}p/{p["n"]}/">{esc(p["name"])}</a>'
+        f'<p class="pick-note">{esc(note)}</p>'
+        f'<p class="pick-price">{price}{usd}<span class="pick-date">가격 확인일 {esc(p["priceCheckedAt"])}</span></p>'
+        f'<div class="pick-cta">'
+        f'<a class="buy" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener" data-placement="tool_rec">알리 현재가 확인</a>'
+        f'<a href="{up}p/{p["n"]}/">상세</a>'
+        f'</div></div></article>'
+    )
+
+
 def build_charger_match() -> None:
     pool = charger_pool()
     default_ports = ["laptop65", "phone", ""]
@@ -1591,6 +1659,18 @@ def build_charger_match() -> None:
         '<div class="table-wrap"><table class="doc-table">'
         '<thead><tr><th>포트</th><th>기기</th><th class="num">필요 출력</th><th>필요한 케이블</th></tr></thead>'
         f'<tbody>{"".join(port_rows)}</tbody></table></div>'
+    )
+
+    rec_pool = _tool_rec_pool(pool)
+    rec_picks = _pick_tool_rec(rec_pool, total)
+    tool_rec_cards = "\n".join(_tool_rec_card_html(p, p.get("_note", "")) for p in rec_picks)
+    tool_rec_section = (
+        '<section class="doc-card tool-rec" id="tool-rec" aria-labelledby="tool-rec-title">\n'
+        '    <h2 class="doc-h2" id="tool-rec-title">이 조건 추천 제품 3개</h2>\n'
+        f'    <p class="doc-sub" id="tool-rec-sub">합산 {total}W 이상을 낼 수 있는 확인 가능한 충전기 중 KR 플러그·평점·가격 기준으로 고른 3개입니다.</p>\n'
+        '    <div class="pick-grid" id="tool-rec-grid">\n' + tool_rec_cards + '\n    </div>\n'
+        '    <p class="table-note">가격은 products.json 실측 참고가이고 카드의 가격 확인일 기준입니다. 충전기 옵션(플러그·출력)에 따라 결제 금액이 달라질 수 있습니다.</p>\n'
+        '  </section>\n'
     )
 
     charger_cards = "\n".join(_card_html(p, _charger_note(p, total, max_need)) for p in picked)
@@ -1717,6 +1797,7 @@ def build_charger_match() -> None:
   .cm-item-meta{margin:0;font-size:11.5px;color:#6b7280;}
   .cm-item-cta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:3px;font-size:12px;}
   .cm-item-cta a{color:#374151;}
+  .tool-rec .pick-date{display:block;font-size:11px;font-weight:600;color:#9ca3af;margin-top:2px;}
   @media(max-width:420px){.cm-grid{grid-template-columns:1fr;}}
   @media(max-width:480px){.doc-links{max-width:100%;}}
 </style>"""
@@ -1804,6 +1885,7 @@ def build_charger_match() -> None:
     </div>
   </section>
 
+  {tool_rec_section}
   <section class="doc-card" aria-labelledby="port-title">
     <h2 class="doc-h2" id="port-title">3. 포트별 필요 출력과 케이블</h2>
     <div id="cm-port-table">{port_table}</div>
@@ -2072,6 +2154,7 @@ def build_charger_match() -> None:
       if (pbBox) pbBox.innerHTML = '';
       if (ccBox) ccBox.innerHTML = '';
       if (specBox) specBox.querySelectorAll('[data-cable]').forEach(function (x) {{ x.classList.remove('on'); }});
+      renderToolRec([], 0);
       return;
     }}
 
@@ -2133,9 +2216,72 @@ def build_charger_match() -> None:
 
     if (recSub) recSub.textContent = '필요 합산 ' + total + 'W 이상을 낼 수 있는 등록 GaN 충전기입니다. 카드의 가격은 products.json 기준 실측 참고가입니다.';
     if (cabSub) cabSub.textContent = '필요 스펙: ' + cabCls.label + '. 등록된 C-to-C 케이블 제품입니다.';
+    renderToolRec(devs, total);
 
     syncUrl();
     if (doTrack) trackCalcUse(total, maxNeed, devs.length);
+  }}
+
+  /* 이 조건 추천 제품 3개 (2026-12-29 2차 CTR 수술) — 판매 불가·이상 10종 제외, placement_group tool_rec */
+  var TOOL_REC_EXCLUDED = [142, 221, 223, 233, 268, 272, 277, 289, 304, 327];
+  var TOOL_REC_POOL = POOL.filter(function (p) {{ return TOOL_REC_EXCLUDED.indexOf(Number(p.n)) === -1; }});
+  function ordersNum(p) {{ var s = String(p.orders || '').replace(/,/g, ''); var v = parseFloat(s); return isFinite(v) ? v : 0; }}
+  function toolRecCardHtml(p, note) {{
+    var img = p.img ? ('../' + p.img.replace('assets/products/', 'assets/products/t/').replace(/\\.jpg$/, '.webp')) : '../assets/logo.png';
+    var price = p.krw ? ('약 ' + Number(p.krw).toLocaleString('ko-KR') + '원') : esc(p.sale || '가격 확인');
+    var usd = (p.sale && String(p.sale).charAt(0) === '$') ? '<span class="pick-usd">' + esc(p.sale) + '</span>' : '';
+    return '<article class="pick-card" data-item-id="' + esc(p.id) + '" data-item-name="' + esc(p.name) +
+      '" data-item-category="' + esc(p.catLabel) + '" data-item-list-name="tool_rec" data-placement="tool_rec">' +
+      '<a class="pick-img" href="../p/' + p.n + '/"><im' + 'g src="' + esc(img) + '" alt="' + esc(p.alt) + '" width="400" height="400" loading="lazy" decoding="async"></a>' +
+      '<div class="pick-body">' +
+      '<span class="pick-no">#' + esc(p.id) + ' · ' + esc(p.catLabel) + '</span>' +
+      '<a class="pick-name" href="../p/' + p.n + '/">' + esc(p.name) + '</a>' +
+      '<p class="pick-note">' + esc(note) + '</p>' +
+      '<p class="pick-price">' + price + usd + '<span class="pick-date">가격 확인일 ' + esc(p.priceCheckedAt) + '</span></p>' +
+      '<div class="pick-cta">' +
+      '<a class="buy" href="' + esc(p.url) + '" target="_blank" rel="nofollow sponsored noopener" data-placement="tool_rec">알리 현재가 확인</a>' +
+      '<a href="../p/' + p.n + '/">상세</a>' +
+      '</div></div></article>';
+  }}
+  function pickToolRec(total) {{
+    var chargers = TOOL_REC_POOL.filter(function (p) {{ return p.kind === 'charger' && num(p.watt) > 0; }});
+    var adequate = chargers.filter(function (p) {{ return num(p.watt) >= total; }});
+    var picks = [], used = {{}};
+    function add(p, note) {{
+      if (!p || used[p.n] || picks.length >= 3) return;
+      used[p.n] = true;
+      picks.push({{ p: p, note: note }});
+    }}
+    if (adequate.length) {{
+      var kr = adequate.filter(function (p) {{ return p.kr; }}).sort(sortCost)[0];
+      add(kr, 'KR 플러그 · 필요 ' + total + 'W 충족');
+      var top = adequate.slice().sort(function (a, b) {{ return (num(b.rating) - num(a.rating)) || (ordersNum(b) - ordersNum(a)); }})[0];
+      if (top) add(top, '평점 ' + top.rating + ' · 필요 ' + total + 'W 충족');
+      var cheap = adequate.slice().sort(sortCost)[0];
+      add(cheap, '가격 우선 · 필요 ' + total + 'W 충족');
+      adequate.slice().sort(function (a, b) {{ return (num(a.watt) - num(b.watt)) || (num(b.rating) - num(a.rating)) || sortCost(a, b); }})
+        .forEach(function (p) {{ add(p, '필요 ' + total + 'W 충족 · ' + p.watt + 'W'); }});
+    }}
+    chargers.slice().sort(function (a, b) {{ return (num(b.watt) - num(a.watt)) || sortCost(a, b); }})
+      .forEach(function (p) {{ add(p, '최대 출력 ' + p.watt + 'W급'); }});
+    return picks;
+  }}
+  function renderToolRec(devs, total) {{
+    var grid = document.getElementById('tool-rec-grid');
+    var sub = document.getElementById('tool-rec-sub');
+    if (!grid) return;
+    var picks;
+    if (!devs || !devs.length) {{
+      picks = TOOL_REC_POOL.filter(function (p) {{ return p.kind === 'charger' && num(p.watt) >= 30; }})
+        .sort(function (a, b) {{ return (ordersNum(b) - ordersNum(a)) || (num(b.rating) - num(a.rating)); }})
+        .slice(0, 3)
+        .map(function (p) {{ return {{ p: p, note: (p.blurb || '') + ' · 많이 찾는 충전기' }}; }});
+      if (sub) sub.textContent = '기기를 고르면 조건에 맞는 충전기 3개로 바뀝니다. 지금은 많이 찾는 충전기입니다.';
+    }} else {{
+      picks = pickToolRec(total);
+      if (sub) sub.textContent = '합산 ' + total + 'W 이상을 낼 수 있는 확인 가능한 충전기 중 KR 플러그·평점·가격 기준으로 고른 3개입니다.';
+    }}
+    grid.innerHTML = picks.map(function (x) {{ return toolRecCardHtml(x.p, x.note); }}).join('');
   }}
 
   function applyCatalog() {{

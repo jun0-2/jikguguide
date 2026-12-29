@@ -193,6 +193,7 @@
     function placementGroup(raw) {
       var p = String(raw || '');
       if (!p) return '';
+      if (/^tool_rec/.test(p)) return 'tool_rec';
       if (p === 'product_hero' || p === 'product_cta' || p === 'product_page') return 'product_hero';
       if (p === 'sticky_bar' || p === 'sticky_cta') return 'sticky_bar';
       if (p === 'floating_fab') return 'floating_fab';

@@ -42,7 +42,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="../styles.css?v=871a7bedfd">
+<link rel="stylesheet" href="../styles.css?v=49110c4f44">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -224,6 +224,7 @@
   .cm-item-meta{margin:0;font-size:11.5px;color:#6b7280;}
   .cm-item-cta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:3px;font-size:12px;}
   .cm-item-cta a{color:#374151;}
+  .tool-rec .pick-date{display:block;font-size:11px;font-weight:600;color:#9ca3af;margin-top:2px;}
   @media(max-width:420px){.cm-grid{grid-template-columns:1fr;}}
   @media(max-width:480px){.doc-links{max-width:100%;}}
 </style>
@@ -365,6 +366,17 @@
         이 조합 링크 복사
       </button>
     </div>
+  </section>
+
+  <section class="doc-card tool-rec" id="tool-rec" aria-labelledby="tool-rec-title">
+    <h2 class="doc-h2" id="tool-rec-title">이 조건 추천 제품 3개</h2>
+    <p class="doc-sub" id="tool-rec-sub">합산 90W 이상을 낼 수 있는 확인 가능한 충전기 중 KR 플러그·평점·가격 기준으로 고른 3개입니다.</p>
+    <div class="pick-grid" id="tool-rec-grid">
+<article class="pick-card" data-item-id="391" data-item-name="아소메텍 240W GaN 6in1 충전 스테이션" data-item-category="GaN 충전기" data-item-list-name="tool_rec" data-placement="tool_rec"><a class="pick-img" href="../p/391/"><img src="../assets/products/t/391.webp" alt="아소메텍 240W GaN 6in1 충전 스테이션 (GaN 충전기 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"></a><div class="pick-body"><span class="pick-no">#391 · GaN 충전기</span><a class="pick-name" href="../p/391/">아소메텍 240W GaN 6in1 충전 스테이션</a><p class="pick-note">KR 플러그 · 필요 90W 충족</p><p class="pick-price">약 36,334원<span class="pick-usd">$27.10</span><span class="pick-date">가격 확인일 2026-12-25</span></p><div class="pick-cta"><a class="buy" href="https://s.click.aliexpress.com/e/_c3ngIWoE" target="_blank" rel="nofollow sponsored noopener" data-placement="tool_rec">알리 현재가 확인</a><a href="../p/391/">상세</a></div></div></article>
+<article class="pick-card" data-item-id="064" data-item-name="어썸테크 멀티포트 충전기" data-item-category="GaN 충전기" data-item-list-name="tool_rec" data-placement="tool_rec"><a class="pick-img" href="../p/64/"><img src="../assets/products/t/064.webp" alt="어썸테크 멀티포트 충전기 (고속충전기 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"></a><div class="pick-body"><span class="pick-no">#064 · GaN 충전기</span><a class="pick-name" href="../p/64/">어썸테크 멀티포트 충전기</a><p class="pick-note">평점 5.0 · 필요 90W 충족</p><p class="pick-price">약 70,100원<span class="pick-usd">$52.29</span><span class="pick-date">가격 확인일 2026-12-21</span></p><div class="pick-cta"><a class="buy" href="https://s.click.aliexpress.com/e/_c4l3K7gR" target="_blank" rel="nofollow sponsored noopener" data-placement="tool_rec">알리 현재가 확인</a><a href="../p/64/">상세</a></div></div></article>
+<article class="pick-card" data-item-id="066" data-item-name="베이스어스 100W 충전기" data-item-category="GaN 충전기" data-item-list-name="tool_rec" data-placement="tool_rec"><a class="pick-img" href="../p/66/"><img src="../assets/products/t/066.webp" alt="베이스어스 100W 충전기 (100W 충전기 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"></a><div class="pick-body"><span class="pick-no">#066 · GaN 충전기</span><a class="pick-name" href="../p/66/">베이스어스 100W 충전기</a><p class="pick-note">가격 우선 · 필요 90W 충족</p><p class="pick-price">약 36,186원<span class="pick-usd">$26.99</span><span class="pick-date">가격 확인일 2026-12-21</span></p><div class="pick-cta"><a class="buy" href="https://s.click.aliexpress.com/e/_c39Jr3a3" target="_blank" rel="nofollow sponsored noopener" data-placement="tool_rec">알리 현재가 확인</a><a href="../p/66/">상세</a></div></div></article>
+    </div>
+    <p class="table-note">가격은 products.json 실측 참고가이고 카드의 가격 확인일 기준입니다. 충전기 옵션(플러그·출력)에 따라 결제 금액이 달라질 수 있습니다.</p>
   </section>
 
   <section class="doc-card" aria-labelledby="port-title">
@@ -1460,7 +1472,7 @@
 </main>
 
 <div class="toast doc-toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../share.js?v=871a7bedfd" defer></script>
+<script src="../share.js?v=49110c4f44" defer></script>
 
 <script>
 (function () {
@@ -1623,6 +1635,7 @@
       if (pbBox) pbBox.innerHTML = '';
       if (ccBox) ccBox.innerHTML = '';
       if (specBox) specBox.querySelectorAll('[data-cable]').forEach(function (x) { x.classList.remove('on'); });
+      renderToolRec([], 0);
       return;
     }
 
@@ -1684,9 +1697,72 @@
 
     if (recSub) recSub.textContent = '필요 합산 ' + total + 'W 이상을 낼 수 있는 등록 GaN 충전기입니다. 카드의 가격은 products.json 기준 실측 참고가입니다.';
     if (cabSub) cabSub.textContent = '필요 스펙: ' + cabCls.label + '. 등록된 C-to-C 케이블 제품입니다.';
+    renderToolRec(devs, total);
 
     syncUrl();
     if (doTrack) trackCalcUse(total, maxNeed, devs.length);
+  }
+
+  /* 이 조건 추천 제품 3개 (2026-12-29 2차 CTR 수술) — 판매 불가·이상 10종 제외, placement_group tool_rec */
+  var TOOL_REC_EXCLUDED = [142, 221, 223, 233, 268, 272, 277, 289, 304, 327];
+  var TOOL_REC_POOL = POOL.filter(function (p) { return TOOL_REC_EXCLUDED.indexOf(Number(p.n)) === -1; });
+  function ordersNum(p) { var s = String(p.orders || '').replace(/,/g, ''); var v = parseFloat(s); return isFinite(v) ? v : 0; }
+  function toolRecCardHtml(p, note) {
+    var img = p.img ? ('../' + p.img.replace('assets/products/', 'assets/products/t/').replace(/\.jpg$/, '.webp')) : '../assets/logo.png';
+    var price = p.krw ? ('약 ' + Number(p.krw).toLocaleString('ko-KR') + '원') : esc(p.sale || '가격 확인');
+    var usd = (p.sale && String(p.sale).charAt(0) === '$') ? '<span class="pick-usd">' + esc(p.sale) + '</span>' : '';
+    return '<article class="pick-card" data-item-id="' + esc(p.id) + '" data-item-name="' + esc(p.name) +
+      '" data-item-category="' + esc(p.catLabel) + '" data-item-list-name="tool_rec" data-placement="tool_rec">' +
+      '<a class="pick-img" href="../p/' + p.n + '/"><im' + 'g src="' + esc(img) + '" alt="' + esc(p.alt) + '" width="400" height="400" loading="lazy" decoding="async"></a>' +
+      '<div class="pick-body">' +
+      '<span class="pick-no">#' + esc(p.id) + ' · ' + esc(p.catLabel) + '</span>' +
+      '<a class="pick-name" href="../p/' + p.n + '/">' + esc(p.name) + '</a>' +
+      '<p class="pick-note">' + esc(note) + '</p>' +
+      '<p class="pick-price">' + price + usd + '<span class="pick-date">가격 확인일 ' + esc(p.priceCheckedAt) + '</span></p>' +
+      '<div class="pick-cta">' +
+      '<a class="buy" href="' + esc(p.url) + '" target="_blank" rel="nofollow sponsored noopener" data-placement="tool_rec">알리 현재가 확인</a>' +
+      '<a href="../p/' + p.n + '/">상세</a>' +
+      '</div></div></article>';
+  }
+  function pickToolRec(total) {
+    var chargers = TOOL_REC_POOL.filter(function (p) { return p.kind === 'charger' && num(p.watt) > 0; });
+    var adequate = chargers.filter(function (p) { return num(p.watt) >= total; });
+    var picks = [], used = {};
+    function add(p, note) {
+      if (!p || used[p.n] || picks.length >= 3) return;
+      used[p.n] = true;
+      picks.push({ p: p, note: note });
+    }
+    if (adequate.length) {
+      var kr = adequate.filter(function (p) { return p.kr; }).sort(sortCost)[0];
+      add(kr, 'KR 플러그 · 필요 ' + total + 'W 충족');
+      var top = adequate.slice().sort(function (a, b) { return (num(b.rating) - num(a.rating)) || (ordersNum(b) - ordersNum(a)); })[0];
+      if (top) add(top, '평점 ' + top.rating + ' · 필요 ' + total + 'W 충족');
+      var cheap = adequate.slice().sort(sortCost)[0];
+      add(cheap, '가격 우선 · 필요 ' + total + 'W 충족');
+      adequate.slice().sort(function (a, b) { return (num(a.watt) - num(b.watt)) || (num(b.rating) - num(a.rating)) || sortCost(a, b); })
+        .forEach(function (p) { add(p, '필요 ' + total + 'W 충족 · ' + p.watt + 'W'); });
+    }
+    chargers.slice().sort(function (a, b) { return (num(b.watt) - num(a.watt)) || sortCost(a, b); })
+      .forEach(function (p) { add(p, '최대 출력 ' + p.watt + 'W급'); });
+    return picks;
+  }
+  function renderToolRec(devs, total) {
+    var grid = document.getElementById('tool-rec-grid');
+    var sub = document.getElementById('tool-rec-sub');
+    if (!grid) return;
+    var picks;
+    if (!devs || !devs.length) {
+      picks = TOOL_REC_POOL.filter(function (p) { return p.kind === 'charger' && num(p.watt) >= 30; })
+        .sort(function (a, b) { return (ordersNum(b) - ordersNum(a)) || (num(b.rating) - num(a.rating)); })
+        .slice(0, 3)
+        .map(function (p) { return { p: p, note: (p.blurb || '') + ' · 많이 찾는 충전기' }; });
+      if (sub) sub.textContent = '기기를 고르면 조건에 맞는 충전기 3개로 바뀝니다. 지금은 많이 찾는 충전기입니다.';
+    } else {
+      picks = pickToolRec(total);
+      if (sub) sub.textContent = '합산 ' + total + 'W 이상을 낼 수 있는 확인 가능한 충전기 중 KR 플러그·평점·가격 기준으로 고른 3개입니다.';
+    }
+    grid.innerHTML = picks.map(function (x) { return toolRecCardHtml(x.p, x.note); }).join('');
   }
 
   function applyCatalog() {

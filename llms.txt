@@ -9,9 +9,9 @@
 - 알리익스프레스 세일 달력 (연간 세일 일정·진행 중 세일·다음 세일 D-day): https://jikguguide.com/salecalendar/
 - 알리익스프레스 실측 가격 단계·하락 모음 (실측 기록만으로 판정한 관측 최저·저렴한 단계 51개·높은 단계 189개): https://jikguguide.com/drops/
 - 충전기·케이블 W수 조합기 (GaN 충전기·C-to-C 케이블·Qi2 무선충전·노트북 보조배터리·차량용 충전기 49개 카탈로그·필터·기기별 필요 출력 계산): https://jikguguide.com/charger-match/
-- 직구 초보 가이드 허브: https://jikguguide.com/guide/
+- 직구 초보 가이드 허브 (26편): https://jikguguide.com/guide/
 - 브랜드관(알리 핵심 브랜드 8곳): https://jikguguide.com/brands/
-- 예산·용도별 TOP 비교표: https://jikguguide.com/curations/
+- 예산·용도별 TOP 비교표 (11편): https://jikguguide.com/curations/
 - 테크 매거진(칩·세일·충전 규격): https://jikguguide.com/magazine/
 - 제품 추천 요청·협업 문의 & Q&A: https://jikguguide.com/qna/
 - 테무 할인·혜택 총정리 (신규회원·첫구매 쿠폰·무료배송·알리 vs 테무 60종 비교): https://jikguguide.com/temu-deals/
@@ -31,7 +31,7 @@
 - 알리익스프레스 12월 프로모션: 메리 윈터 (12.15~12.18) → 브랜드 데이 (12.20~12.23) → 알급날·페이데이 (12.24~12.28, 종료) · 이어서 2027 새해·초이스 데이 (1.1~1.7, 예상 — 공식 발표 전) · 토스페이 결제 즉시할인 12.31 23:59 마감. 다음 세일 D-day·새 할인코드는 세일 달력에서 갱신: https://jikguguide.com/salecalendar/
 - 2027 중국 춘절: 설날 2/6(토) · 중국 공식 연휴 2/5~13(9일) — 알리·테무 2027 춘절 공지 미발표(2026-12-28 기준), 주문 마감·배송 지연 대처: https://jikguguide.com/guide/chinese-new-year-2027/
 
-## 직구 도구 · 초보 가이드
+## 직구 도구 · 초보 가이드 (26편)
 
 - 관부가세 계산기: https://jikguguide.com/calculator/ — 품목·금액·통화를 넣으면 면세 한도($150 / 미국발 $200) 초과 여부와 예상 관세·부가세를 계산
 - 화물 통관·배송 조회: https://jikguguide.com/tracking/ — 운송장·B/L 번호로 유니패스·CJ대한통운·한진·롯데·우체국·로젠·17TRACK 조회, 통관 단계와 보류 원인 정리
@@ -79,9 +79,9 @@
 - 네이처하이크(Naturehike) 10개: https://jikguguide.com/brands/naturehike/
 - GMKtec 7개: https://jikguguide.com/brands/gmktec/
 
-## 예산·용도별 TOP 비교표
+## 예산·용도별 TOP 비교표 (11편)
 
-- 비교표 허브: https://jikguguide.com/curations/
+- 비교표 허브 (11편): https://jikguguide.com/curations/
 - 10만~20만원대 가성비 미니PC: https://jikguguide.com/curations/budget-mini-pc/ — GMKtec G3S·BNCF BPad X1 비교
 - 직장인 데스크셋업·충전 가젯: https://jikguguide.com/curations/desk-setup-gadgets/ — 허브·100W 충전기·보조모니터
 - 차박·캠핑·자동차 필수템: https://jikguguide.com/curations/camping-car-essentials/ — 전원·조명·점프스타터

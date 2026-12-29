@@ -571,10 +571,10 @@ def product_brand(p: dict) -> str:
 # 사이트 카테고리 → 관부가세 계산기 품목 구분
 # 카테고리 페이지 검색 타이틀·설명 — 검색자가 쓰는 말(브랜드·가격대·비교)을 앞에 둔다(2026-12-29 AI 팀 감사).
 CAT_SEO = {
-    "mini-pc": ("알리 미니PC·태블릿 추천 {n}종 | CPU·가격 비교 | 직구가이드",
-                "알리익스프레스 미니PC·태블릿 {n}종을 가격대와 CPU별로 비교했어요. GMKtec·레노버 등 실측 가격·평점과 직구 전 확인사항을 정리했습니다. (최신 가격 확인일 {d})"),
-    "power": ("알리 충전기·보조배터리 추천 {n}종 | GaN·고속충전 비교 | 직구가이드",
-              "알리익스프레스 GaN 충전기·고속충전기·보조배터리 {n}종을 출력과 가격별로 비교했어요. 충전기 조합기로 내 기기에 맞는 제품을 바로 찾아보세요. (최신 가격 확인일 {d})"),
+    "mini-pc": ("알리 미니PC 추천 2027 – CPU·관세·실구매가 비교 (2026년 12월 실측가) | 직구가이드",
+                "알리 미니PC·태블릿 {n}종을 CPU·관세·실구매가로 비교했어요. $150 넘으면 관세 0%·부가세 10% — 관세 포함 실구매가 계산법, 전원·윈도우 확인까지. (2026년 12월 실측가 · 최신 가격 확인일 {d})"),
+    "power": ("알리 GaN 충전기 추천 (65W·100W·140W) | 포트·플러그·KC 인증 비교 | 직구가이드",
+              "알리 GaN 충전기·보조배터리 {n}종을 65W·100W·140W 출력과 포트·플러그(KR/EU/US)·KC 표기별로 비교했어요. 충전기 조합기로 내 기기에 맞는 제품을 바로 찾아보세요. (최신 가격 확인일 {d})"),
     "car": ("알리 자동차용품 추천 {n}종 | 테슬라·현대·기아 차종별 | 직구가이드",
             "테슬라 모델3·모델Y, 현대·기아 인기 차종별 알리익스프레스 자동차용품 {n}종을 실측 가격과 함께 정리했어요. 차종별 가이드로 호환성과 구매 전 확인사항을 살펴보세요. (최신 가격 확인일 {d})"),
     "tech": ("알리 테크·가젯 추천 {n}종 | 가성비 전자제품 비교 | 직구가이드",
@@ -1312,6 +1312,8 @@ def main() -> None:
         cat_related_html = related.related_hub(f"/c/{cat_id}/", "../../", heading="이 카테고리와 함께 보면 좋은 가이드·비교표")
         cat_hub_html = cat_hub.hub_html(cat_id, items, "../../")
         cat_faq_html = cat_hub.faq_block(cat_id)
+        cat_check_html = cat_hub.check_section(cat_id, "../../")
+        cat_cross_html = cat_hub.cross_section(cat_id, "../../")
         chips_html = "".join(
             f'<a class="cat-chip{" active" if cid == cat_id else ""}" href="../{esc(cid)}/">{esc(cinfo["label"])} ({len(by_cat[cid])})</a>'
             for cid, cinfo in cats.items()
@@ -1393,8 +1395,8 @@ def main() -> None:
   <p class="prod-feat">{esc(desc)}</p>
   {price_note_html(prefix='최신 가격 확인일', day=max_checked)}
   <div class="cat-chips">{chips_html}</div>
-{cat_hub_html}  <section class="rel-grid reveal">{cards_html}</section>
-{cat_faq_html}  {cat_related_html}
+{cat_hub_html}{cat_check_html}  <section class="rel-grid reveal">{cards_html}</section>
+{cat_faq_html}{cat_cross_html}  {cat_related_html}
   <footer class="seo-foot">
     ※ 이 페이지의 알리익스프레스·테무(Temu) 제휴 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
     <a href="../../">직구가이드 홈으로 돌아가기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a> · <a href="../../privacy/">개인정보 처리방침</a>
