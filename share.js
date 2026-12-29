@@ -114,6 +114,7 @@
       if (/^localhost$|^127\./.test(host) || host === location.hostname) return 'internal';
       if (/google\./.test(host)) return 'referrer:google';
       if (/naver\./.test(host)) return 'referrer:naver';
+      if (/tistory\./.test(host)) return 'referrer:tistory';
       if (/youtube\.|youtu\.be/.test(host)) return 'referrer:youtube';
       if (/instagram\./.test(host)) return 'referrer:instagram';
       if (/facebook\.|fb\.me/.test(host)) return 'referrer:facebook';
@@ -136,6 +137,72 @@
         trafficCache = stored;
       }
       return trafficCache;
+    }
+
+    /* 2026-12-29 AI 팀 개편 ④ — 채널별 클릭 추적 분리
+       source_channel: utm_source 우선, 없으면 referrer → youtube / tistory / naver / daum / google / linktree / x / direct */
+    function sourceChannel() {
+      var u = utm();
+      var us = String(u.utm_source || '').toLowerCase().trim();
+      if (us) {
+        if (/youtube|youtu\.be|shorts/.test(us)) return 'youtube';
+        if (/tistory/.test(us)) return 'tistory';
+        if (/naver/.test(us)) return 'naver';
+        if (/daum|kakao|band/.test(us)) return 'daum';
+        if (/google|gsc/.test(us)) return 'google';
+        if (/linktr|linktree/.test(us)) return 'linktree';
+        if (/^x$|^twitter$/.test(us)) return 'x';
+        if (/instagram/.test(us)) return 'instagram';
+        if (/facebook|^fb$/.test(us)) return 'facebook';
+        return us.replace(/[^a-z0-9_-]/g, '').slice(0, 24) || 'other';
+      }
+      var t = traffic();
+      if (t === 'direct' || t === 'internal') return t;
+      if (t.indexOf('referrer:') === 0) {
+        var ref = t.slice(9);
+        if (/^google|google\./.test(ref)) return 'google';
+        if (/^naver|naver\./.test(ref)) return 'naver';
+        if (/^tistory|tistory\./.test(ref)) return 'tistory';
+        if (/^daum|^kakao|daum\.|kakao|band/.test(ref)) return 'daum';
+        if (/^youtube|^youtu|youtube\.|youtu\.be/.test(ref)) return 'youtube';
+        if (/^linktree|linktr\.ee/.test(ref)) return 'linktree';
+        if (/^x$|(^|\.)x\.com$|^twitter|twitter\.|t\.co$/.test(ref)) return 'x';
+        if (/^instagram|instagram\./.test(ref)) return 'instagram';
+        if (/^facebook|facebook\.|fb\.me/.test(ref)) return 'facebook';
+        return 'other';
+      }
+      return 'direct';
+    }
+
+    /* 봇·헤드리스 신호 — GA4 탐색에서 실사용자만 분리할 수 있게 client_type / is_likely_bot 로 남긴다.
+       (webdriver, HeadlessChrome·Playwright·크롤러 UA, 비어 있는 languages, 0 크기 화면) */
+    var BOT_UA = /HeadlessChrome|PhantomJS|SlimerJS|Playwright|Puppeteer|Electron\/.*Headless|bot\b|crawler|spider|slurp|bingpreview|googlebot|bingbot|yandexbot|baiduspider|duckduckbot|semrush|ahrefs|mj12|facebookexternalhit|embedly|pinterest|whatsapp|slackbot|telegrambot|discordbot|linespider|daumoa|yeti|uptimerobot|statuscake/i;
+    function isLikelyBot() {
+      try {
+        if (navigator.webdriver === true) return true;
+        var ua = String(navigator.userAgent || '');
+        if (BOT_UA.test(ua)) return true;
+        if (typeof navigator.languages !== 'undefined' && navigator.languages && navigator.languages.length === 0) return true;
+        if (typeof screen !== 'undefined' && screen && (screen.width === 0 || screen.height === 0)) return true;
+      } catch (e) {}
+      return false;
+    }
+    function clientType() { return isLikelyBot() ? 'bot' : 'human'; }
+
+    /* placement 를 분석용 표준 구분으로 묶는다 — product_hero / sticky_bar / card / floating_fab / guide_table / compare_table / coupon_box / drops */
+    function placementGroup(raw) {
+      var p = String(raw || '');
+      if (!p) return '';
+      if (p === 'product_hero' || p === 'product_cta' || p === 'product_page') return 'product_hero';
+      if (p === 'sticky_bar' || p === 'sticky_cta') return 'sticky_bar';
+      if (p === 'floating_fab') return 'floating_fab';
+      if (p === 'share_bar' || p === 'share_click') return 'share_bar';
+      if (/compare/i.test(p)) return 'compare_table';
+      if (/coupon|_code$/i.test(p)) return 'coupon_box';
+      if (/^drops_/i.test(p)) return 'drops';
+      if (/^content_card_cta$|^card$|^content_grid$|^home_|^card_/i.test(p)) return 'card';
+      if (/^charger_|^temu_deals_|^guide_temu/i.test(p)) return 'guide_table';
+      return p;
     }
 
     function pageItem() {
@@ -190,6 +257,11 @@
         if (!out[uk] && u[uk]) out[uk] = u[uk];
       }
       if (!out.placement && out.item_list_name) out.placement = out.item_list_name;
+      if (out.placement && !out.placement_group) out.placement_group = placementGroup(out.placement);
+      if (out.item_id && !out.product_id) out.product_id = String(out.item_id);
+      if (!out.source_channel) out.source_channel = sourceChannel();
+      if (!out.client_type) out.client_type = clientType();
+      if (out.is_likely_bot === undefined) out.is_likely_bot = isLikelyBot();
       return out;
     }
 
@@ -215,6 +287,10 @@
       if (network) {
         p.affiliate_network = network;
         p.platform = network;
+        p.merchant = network;
+        if (p.item_id) p.product_id = String(p.item_id);
+        p.source_channel = sourceChannel();
+        if (p.placement && !p.placement_group) p.placement_group = placementGroup(p.placement);
         if (extra) {
           for (var k in extra) {
             if (Object.prototype.hasOwnProperty.call(extra, k) && extra[k] !== undefined && extra[k] !== null && extra[k] !== '') p[k] = extra[k];
@@ -228,6 +304,10 @@
     return {
       traffic: traffic,
       utm: utm,
+      sourceChannel: sourceChannel,
+      isLikelyBot: isLikelyBot,
+      clientType: clientType,
+      placementGroup: placementGroup,
       itemAt: itemAt,
       pageItem: pageItem,
       normalize: normalize,
@@ -786,6 +866,16 @@
 
   /* ---------------- 시작 ---------------- */
   function boot() {
+    /* GA4 유저 속성 — 실사용자/봇 구분과 대표 유입 채널 (탐색에서 필터·세그먼트로 사용) */
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('set', 'user_properties', {
+          client_type: JGTrack.clientType(),
+          is_likely_bot: JGTrack.isLikelyBot(),
+          source_channel: JGTrack.sourceChannel()
+        });
+      }
+    } catch (e) {}
     badgeEls = Array.prototype.slice.call(document.querySelectorAll('[data-countdown]'));
     stripEl = document.querySelector('[data-promo-strip]');
     statusEls = Array.prototype.slice.call(document.querySelectorAll('[data-sale-status]'));

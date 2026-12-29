@@ -24,6 +24,7 @@ from site_data import (AFFILIATE_DISCLOSURE, BY_CAT, BY_N, CATS, CODES, CONSENT,
                        TEMU_CHECKED, TEMU_FREE_SHIPPING, buyer_notes, compare_for, detail_for, esc, krw_text,
                        price_note_html, price_points, sale_usd, temu_for, verification_badge, videos_for)
 import alt_text
+import cat_hub
 import price_level
 import related
 import thumbs
@@ -224,10 +225,48 @@ PAGE_CSS = """
   .ph-dates{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:12px;font-weight:600;color:#5C6776;line-height:1.2;font-variant-numeric:tabular-nums;}
   .ph-single{margin:10px 0 0;font-size:13px;font-weight:700;color:#374151;line-height:1.55;}
   .ph-foot{margin:8px 0 0;font-size:12px;font-weight:600;color:#5C6776;line-height:1.5;}
+  /* 주문 전 핵심 확인 1줄 (2026-12-29 AI 팀 개편 ③) */
+  .precheck{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;}
+  .pc-item{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:8px;border:1px solid #e5e7eb;background:#f9fafb;font-size:12.5px;font-weight:700;line-height:1.45;color:#374151;}
+  .pc-item.pc-duty{background:#ecfdf5;border-color:#a7f3d0;color:#047857;}
+  .pc-item.pc-duty--over{background:#fff7ed;border-color:#fed7aa;color:#c2410c;}
+  .pc-item.pc-warn{background:#eef2ff;border-color:#c7d2fe;color:#3730a3;}
+  /* 모바일(390px) 첫 화면 재설계 — 이미지 컴팩트 + 평점 → 가격 → 주의 → CTA 한 화면 */
+  @media(max-width:679px){
+    .seo-nav{padding:8px 12px;}
+    .seo-brand{font-size:16px;}
+    .seo-back{font-size:12px;}
+    .seo-wrap{padding:10px 12px 56px;}
+    .crumb{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;margin-bottom:4px;}
+    .aff-top{margin:2px 0 6px;font-size:11px;line-height:1.35;}
+    .prod-hero{padding:12px;gap:10px;border-radius:14px;}
+    .prod-img{height:200px;max-height:220px;aspect-ratio:auto;background:#fff;border:1px solid #f1f2f4;}
+    .prod-img img{width:100%;height:200px;max-height:220px;object-fit:contain;}
+    .prod-hero>div>.hero-badges{margin-bottom:6px;gap:4px;}
+    .hero-badges .prod-badge{margin-bottom:0;font-size:11.5px;padding:3px 8px;}
+    .hero-badges .vbadge{font-size:11px;padding:2px 7px;}
+    .hero-badges .wbadge{display:none;}
+    /* 우측 하단 제휴 FAB(44px + 12px 여백)와 첫 화면 CTA 가 겹치지 않게 오른쪽 여백 확보 */
+    .prod-hero .cta-buy,.prod-hero .cta-duty,.prod-hero .cta-alt{width:auto;margin-right:56px;}
+    .prod-title{font-size:18px;line-height:1.32;margin:0 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .prod-en{display:none;}
+    .prod-feat{font-size:13px;line-height:1.5;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .prod-rate{margin:0 0 8px;font-size:12.5px;}
+    .prod-price-box{flex-wrap:wrap;row-gap:4px;margin-bottom:4px;padding:9px 12px;}
+    .prod-price-krw{font-size:20px;}
+    .price-checked{margin:4px 0 0;font-size:11.5px;}
+    .precheck{margin:7px 0 9px;gap:5px;}
+    .pc-item{font-size:12px;padding:4px 8px;}
+    .cta-buy{padding:13px 14px;font-size:15px;}
+    .cta-alt{padding:13px 14px;font-size:15px;}
+    .cta-duty{margin-top:6px;padding:9px 12px;font-size:13px;}
+    .share-bar{margin-top:8px;}
+    .coupon-box{margin-top:10px;}
+  }
 """
 
 # 가격 단계 게이지 — 공통 CSS(price_level) + 상품 페이지 전용 카드
-PAGE_CSS = PAGE_CSS + price_level.GAUGE_CSS + """
+PAGE_CSS = PAGE_CSS + price_level.GAUGE_CSS + cat_hub.HUB_CSS + """
   .plv-card{margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;}
   .plv-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;}
   .plv-card .sec-title{margin:0;}
@@ -610,6 +649,44 @@ def notes_row_html(p: dict, limit: int | None = None) -> str:
     return "".join(note_badge_html(n) for n in notes)
 
 
+PRECHECK_NOTE_TYPES = ("stock", "plug", "cert", "option", "barebone", "shipfee")
+
+
+def precheck_html(p: dict, cat_id: str, sale: str, un_info: dict | None = None) -> str:
+    """모바일 첫 화면용 '주문 전 핵심 확인' 1줄 (2026-12-29 AI 팀 개편 ③).
+
+    - 면세 한도($150, 자가사용 기준) 안팎 여부와, 실측 확인 메모 중 가장 중요한 주의 1개
+      (플러그·KC·옵션·베어본·재고)만 표시한다. 판매 불가 상품은 안내 배너가 우선이라 생략.
+    """
+    if un_info:
+        return ""
+    items: list[str] = []
+    usd = None
+    raw = sale_usd(sale or "")
+    try:
+        usd = float(raw) if raw else None
+    except ValueError:
+        usd = None
+    if usd is not None and usd > 0:
+        if usd <= 150:
+            items.append('<span class="pc-item pc-duty">✓ 단품 주문 시 면세 한도($150) 이내 · 자가사용 기준</span>')
+        else:
+            items.append(
+                f'<span class="pc-item pc-duty pc-duty--over">! ${usd:,.0f} — 면세 한도($150) 초과, 관부가세가 붙을 수 있어요</span>'
+            )
+    note = next((n for n in buyer_notes(p) if n.get("type") in PRECHECK_NOTE_TYPES), None)
+    if note:
+        label = note.get("label") or ""
+        items.append(
+            f'<span class="pc-item pc-warn" title="{esc(note.get("detail") or label)}">! {esc(label)}</span>'
+        )
+    elif cat_id in ("mini-pc", "tech", "av", "power", "living"):
+        items.append('<span class="pc-item pc-warn">! 플러그·KC 인증 표기는 결제 전에 확인하세요</span>')
+    if not items:
+        return ""
+    return '<div class="precheck" aria-label="주문 전 핵심 확인">' + "".join(items) + "</div>"
+
+
 def price_history_html(p: dict) -> str:
     """실측 가격 히스토리 — 순수 SVG 미니 그래프(2회 이상) 또는 기록 시작 안내(1회)."""
     pts = price_points(p)
@@ -719,7 +796,8 @@ def rel_card_html(x: dict, up: str = "../") -> str:
     un_html = f'<div class="rel-status rel-status--un">{esc(un_badge)}</div>' if un_badge else ""
     return (
         f'<a class="rel-card" href="{up}{x["n"]}/" data-item-id="{esc(x["id"])}" '
-        f'data-item-name="{esc(x["name"])}" data-item-category="{esc(CATS.get(x["cat"], ""))}" data-jg-select>'
+        f'data-item-name="{esc(x["name"])}" data-item-category="{esc(CATS.get(x["cat"], ""))}" '
+        f'data-price="{int(x.get("krw") or 0)}" data-jg-select>'
         f'<img src="{esc(thumbs.thumb_path(x.get("img") or "assets/logo.png", "../../"))}" alt="{esc(alt_text.product_card_alt(x))}" width="400" height="400" loading="lazy" decoding="async">'
         f'<div class="rel-body"><div class="rel-name">#{esc(x["id"])} {esc(x["name"])}</div>'
         f'{un_html}'
@@ -1003,6 +1081,9 @@ def main() -> None:
         )
 
         un_info = price_level.unavailable_info(n)
+        plv_a = price_level.analyze_product(p)
+        plv_inline = price_level.badge_html(plv_a, chip=False) if plv_a and plv_a["level"] != "start" else ""
+        precheck_line = precheck_html(p, cat_id, sale, un_info)
         checked_date = p.get("priceCheckedAt") or PRICE_CHECKED
         siblings = [x for x in by_cat[cat_id] if x["n"] != n and not price_level.is_unavailable(x["n"])][:4]
         rel_cards = "".join(rel_card_html(x) for x in siblings)
@@ -1025,7 +1106,7 @@ def main() -> None:
             un_top_html = ""
             cta_html = (
                 f'<a class="cta-buy" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener"'
-                f' data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="product_cta">'
+                f' data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="product_hero">'
                 '알리익스프레스에서 현재 판매가 확인 →'
                 '</a>'
                 + (f'<a class="cta-duty" href="../../calculator/?price={sale_usd(sale)}&currency=USD&cat={CAT_TO_DUTY.get(cat_id, "living")}&n={n}">이 제품 관부가세 계산하기 →</a>' if sale_usd(sale) else '')
@@ -1034,7 +1115,7 @@ def main() -> None:
                 '<div class="sticky-buy" role="complementary" aria-label="알리 현재가 확인">'
                 f'<p class="sb-note">{esc(AFFILIATE_DISCLOSURE)}</p>'
                 f'<a class="sb-btn" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener" '
-                f'data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="sticky_cta">'
+                f'data-item-id="{esc(pid)}" data-item-name="{esc(name)}" data-item-category="{esc(cat_label)}" data-placement="sticky_bar">'
                 f'알리 현재가 확인 <span class="sb-price">{esc(krw_str)}</span></a></div>'
             )
             foot_price = f"가격은 {esc(checked_date)}에 알리익스프레스 판매 페이지에서 확인한 참고가이며, 옵션·세일·환율에 따라 결제 금액이 달라집니다."
@@ -1159,12 +1240,14 @@ def main() -> None:
       <p class="prod-en">{esc(name_en)}</p>
       <p class="prod-feat">{esc(feat)}</p>
       {un_top_html}
+      {prod_rate_html}
       <div class="prod-price-box">
         <span class="prod-price-krw">{esc(krw_str)}</span>
         {f'<span class="prod-price-usd">({esc(sale)})</span>' if sale else ''}
+        {plv_inline}
       </div>
       {price_note_html(prefix=('마지막 가격 확인일' if un_info else '가격 확인일'), day=p.get("priceCheckedAt") or "")}
-      {prod_rate_html}
+      {precheck_line}
       {cta_html}
       {share_html}
       {coupon_box_html}
@@ -1227,6 +1310,8 @@ def main() -> None:
         cat_page_title = seo_title_t.format(n=len(items), cat_label=cat_label)
         desc = seo_desc_t.format(n=len(items), cat_label=cat_label, d=max_checked)
         cat_related_html = related.related_hub(f"/c/{cat_id}/", "../../", heading="이 카테고리와 함께 보면 좋은 가이드·비교표")
+        cat_hub_html = cat_hub.hub_html(cat_id, items, "../../")
+        cat_faq_html = cat_hub.faq_block(cat_id)
         chips_html = "".join(
             f'<a class="cat-chip{" active" if cid == cat_id else ""}" href="../{esc(cid)}/">{esc(cinfo["label"])} ({len(by_cat[cid])})</a>'
             for cid, cinfo in cats.items()
@@ -1234,17 +1319,26 @@ def main() -> None:
         # /c/{cat}/ 페이지는 루트에서 2단계 깊이(/c/{cat}/) → 상품 상세 /p/{n}/ 로 가는 상대경로는 ../../p/
         # (../p/ 로 두면 /c/p/{n}/ 이 되어 404. 썸네일은 rel_card_html 안에서 ../../ 고정)
         cards_html = "".join(rel_card_html(x, "../../p/") for x in items)
-        ld_json = json.dumps(
+        cat_graph = [
             {
-                "@context": "https://schema.org",
                 "@type": "CollectionPage",
                 "name": f"알리익스프레스 {cat_label} 추천 모음",
                 "description": desc,
                 "url": canonical,
                 "numberOfItems": len(items),
             },
-            ensure_ascii=False,
-        )
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "직구가이드", "item": "https://jikguguide.com/"},
+                    {"@type": "ListItem", "position": 2, "name": cat_label, "item": canonical},
+                ],
+            },
+        ]
+        cat_faq_ld = cat_hub.faq_jsonld(cat_id, canonical)
+        if cat_faq_ld:
+            cat_graph.append(cat_faq_ld)
+        ld_json = json.dumps({"@context": "https://schema.org", "@graph": cat_graph}, ensure_ascii=False)
         cat_html = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -1299,8 +1393,8 @@ def main() -> None:
   <p class="prod-feat">{esc(desc)}</p>
   {price_note_html(prefix='최신 가격 확인일', day=max_checked)}
   <div class="cat-chips">{chips_html}</div>
-  <section class="rel-grid reveal">{cards_html}</section>
-  {cat_related_html}
+{cat_hub_html}  <section class="rel-grid reveal">{cards_html}</section>
+{cat_faq_html}  {cat_related_html}
   <footer class="seo-foot">
     ※ 이 페이지의 알리익스프레스·테무(Temu) 제휴 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.<br>
     <a href="../../">직구가이드 홈으로 돌아가기</a> · <a href="../../qna/">제품 추천·문의 Q&amp;A</a> · <a href="../../privacy/">개인정보 처리방침</a>
@@ -1311,6 +1405,7 @@ def main() -> None:
       콘텐츠: <a href="../../brands/">브랜드관</a> <a href="../../curations/">예산·용도별 비교표</a> <a href="../../magazine/">테크 매거진</a>
     </div>
   </footer>
+{cat_hub.FILTER_JS}
 <script src="../../share.js" defer></script>
 {UI_JS}
 </main>

@@ -218,7 +218,7 @@ def pick_card(p: dict, up: str, note: str = "", delay: int = 0, brand_slug: str 
         f'    <div class="pick-vb">{verification_badge(p)}</div>\n'
         f'    <div class="pick-cta">\n'
         f'      <a class="buy" href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener" '
-        f'data-placement="content_card_cta">알리 현재가 확인</a>\n'
+        f'data-placement="card">알리 현재가 확인</a>\n'
         f'      <a href="{up}p/{p["n"]}/">상세</a>\n'
         f'    </div>\n'
         f'  </div>\n'

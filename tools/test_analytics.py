@@ -33,7 +33,11 @@ var __cfg = JSON.parse(__CONFIG__);
 var window = globalThis;
 window.__events = [];
 
-function __ev() { if (arguments[0] !== 'event') return; window.__events.push({ name: arguments[1], params: arguments[2] || {} }); }
+function __ev() {
+  if (arguments[0] === 'set' && arguments[1] === 'user_properties') { window.__userProps = arguments[2] || {}; return; }
+  if (arguments[0] !== 'event') return;
+  window.__events.push({ name: arguments[1], params: arguments[2] || {} });
+}
 
 var __handlers = [];
 var __store = {};
@@ -106,7 +110,9 @@ var document = {
 window.document = document;
 
 var location = { href: __cfg.href || 'https://jikguguide.com/p/45/', search: __cfg.search || '', hostname: 'jikguguide.com' };
-var navigator = { userAgent: __cfg.ua || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', maxTouchPoints: 0 };
+var navigator = { userAgent: __cfg.ua || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', maxTouchPoints: 0,
+  webdriver: !!__cfg.webdriver, languages: __cfg.languages || ['ko-KR', 'ko'] };
+if (__cfg.screen === false) { var screen = { width: 0, height: 0 }; } else { var screen = { width: 1440, height: 900 }; }
 var sessionStorage = {
   getItem: function (k) { return Object.prototype.hasOwnProperty.call(__store, k) ? __store[k] : null; },
   setItem: function (k, v) { __store[k] = String(v); },
@@ -241,6 +247,68 @@ SCENARIOS = {
           return JSON.stringify(window.__events);
         })()
     """,
+    "channel": """
+        JSON.stringify({ channel: JGTrack.sourceChannel(), client: JGTrack.clientType(), bot: JGTrack.isLikelyBot() })
+    """,
+    "user_props": """
+        JSON.stringify(window.__userProps || {})
+    """,
+    "hero_click": """
+        (function () {
+          var link = mkEl({'href': 'https://s.click.aliexpress.com/e/_hero001', 'data-item-id': '315',
+                           'data-item-name': '샤오미 미지아 전동칫솔 프로', 'data-item-category': '생활·조명',
+                           'data-placement': 'product_hero'});
+          link.closest = function (sel) {
+            if (sel.indexOf('a[href') !== -1) return link;
+            if (sel.indexOf('[data-item-id]') !== -1) return link;
+            return null;
+          };
+          var target = mkEl({}, {'a[href': link, '[data-item-id]': link});
+          return JSON.stringify(__dispatchClick(target));
+        })()
+    """,
+    "sticky_click": """
+        (function () {
+          var link = mkEl({'href': 'https://s.click.aliexpress.com/e/_sticky01', 'data-item-id': '315',
+                           'data-item-name': '샤오미 미지아 전동칫솔 프로', 'data-item-category': '생활·조명',
+                           'data-placement': 'sticky_bar'});
+          link.closest = function (sel) {
+            if (sel.indexOf('a[href') !== -1) return link;
+            if (sel.indexOf('[data-item-id]') !== -1) return link;
+            return null;
+          };
+          var target = mkEl({}, {'a[href': link, '[data-item-id]': link});
+          return JSON.stringify(__dispatchClick(target));
+        })()
+    """,
+    "card_click": """
+        (function () {
+          var link = mkEl({'href': 'https://s.click.aliexpress.com/e/_card0001', 'data-item-id': '066',
+                           'data-item-name': '베이스어스 100W 충전기', 'data-item-category': '충전·전원',
+                           'data-placement': 'card'});
+          link.closest = function (sel) {
+            if (sel.indexOf('a[href') !== -1) return link;
+            if (sel.indexOf('[data-item-id]') !== -1) return link;
+            return null;
+          };
+          var target = mkEl({}, {'a[href': link, '[data-item-id]': link});
+          return JSON.stringify(__dispatchClick(target));
+        })()
+    """,
+    "guide_table_click": """
+        (function () {
+          var link = mkEl({'href': 'https://s.click.aliexpress.com/e/_guide01', 'data-item-id': '279',
+                           'data-item-name': '유그린 65W GaN 충전기', 'data-item-category': '충전·전원',
+                           'data-placement': 'charger_catalog_cta'});
+          link.closest = function (sel) {
+            if (sel.indexOf('a[href') !== -1) return link;
+            if (sel.indexOf('[data-item-id]') !== -1) return link;
+            return null;
+          };
+          var target = mkEl({}, {'a[href': link, '[data-item-id]': link});
+          return JSON.stringify(__dispatchClick(target));
+        })()
+    """,
 }
 
 CFG = {
@@ -269,6 +337,23 @@ CFG = {
             "data-jg-placement": "product_page",
         },
     },
+    "tistory_ref": {"href": "https://jikguguide.com/p/315/", "search": "",
+                    "referrer": "https://juding.tistory.com/entry/charger-65w"},
+    "utms_tistory": {"href": "https://jikguguide.com/p/315/?utm_source=tistory&utm_medium=blog&utm_campaign=charger",
+                     "search": "?utm_source=tistory&utm_medium=blog&utm_campaign=charger", "referrer": ""},
+    "utms_x": {"href": "https://jikguguide.com/p/315/?utm_source=x&utm_medium=social",
+               "search": "?utm_source=x&utm_medium=social", "referrer": ""},
+    "daum_ref": {"href": "https://jikguguide.com/p/315/", "search": "", "referrer": "https://m.search.daum.net/search?q=jikguguide"},
+    "naver_ref": {"href": "https://jikguguide.com/p/315/", "search": "", "referrer": "https://m.blog.naver.com/rankingshortss/1"},
+    "linktree_ref": {"href": "https://jikguguide.com/p/315/", "search": "", "referrer": "https://linktr.ee/jikguguide"},
+    "bot": {"href": "https://jikguguide.com/p/315/", "search": "", "referrer": "https://www.google.com/search?q=x",
+            "webdriver": True,
+            "ua": "Mozilla/5.0 (X11; Linux x86_64) HeadlessChrome/131.0 Safari/537.36"},
+    "crawler": {"href": "https://jikguguide.com/p/315/", "search": "", "referrer": "",
+                "ua": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"},
+    "human": {"href": "https://jikguguide.com/p/315/", "search": "", "referrer": "https://www.google.com/search?q=x",
+              "webdriver": False,
+              "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"},
 }
 
 REQUIRED = ("item_id", "item_name", "item_category", "traffic_source")
@@ -451,6 +536,67 @@ for e in all_params:
     missing = [k for k in REQUIRED if not p.get(k)]
     check(f"{name} 필수 파라미터", not missing, f"missing={missing} payload={p}")
     check(f"{name} placement/item_list_name", any(p.get(k) for k in PLACEMENT_KEYS), p)
+
+# 6-1) 2026-12-29 개편 ④ — source_channel (utm_source·referrer 기반 채널 분리)
+r = run(SCENARIOS["channel"], CFG["direct"])
+check("채널 direct → source_channel=direct · human", r["channel"] == "direct" and r["client"] == "human" and r["bot"] is False, r)
+r = run(SCENARIOS["channel"], CFG["tistory_ref"])
+check("referrer tistory → source_channel=tistory", r["channel"] == "tistory", r)
+r = run(SCENARIOS["channel"], CFG["utms_tistory"])
+check("utm_source=tistory → source_channel=tistory", r["channel"] == "tistory", r)
+r = run(SCENARIOS["channel"], CFG["utms_x"])
+check("utm_source=x → source_channel=x", r["channel"] == "x", r)
+r = run(SCENARIOS["channel"], CFG["referrer"])
+check("referrer google → source_channel=google", r["channel"] == "google", r)
+r = run(SCENARIOS["channel"], CFG["daum_ref"])
+check("referrer daum → source_channel=daum", r["channel"] == "daum", r)
+r = run(SCENARIOS["channel"], CFG["naver_ref"])
+check("referrer naver → source_channel=naver", r["channel"] == "naver", r)
+r = run(SCENARIOS["channel"], CFG["linktree_ref"])
+check("referrer linktree → source_channel=linktree", r["channel"] == "linktree", r)
+
+# 6-2) 모든 affiliate_click 에 source_channel · placement_group · product_id · merchant 가 실린다
+for label, scen, cfg, ch, pg, pid, merchant in (
+    ("제품 히어로 CTA", "hero_click", "utms_tistory", "tistory", "product_hero", "315", "aliexpress"),
+    ("모바일 하단 고정 바", "sticky_click", "tistory_ref", "tistory", "sticky_bar", "315", "aliexpress"),
+    ("콘텐츠 카드 CTA", "card_click", "referrer", "google", "card", "066", "aliexpress"),
+    ("가이드·카탈로그 표 CTA", "guide_table_click", "linktree_ref", "linktree", "guide_table", "279", "aliexpress"),
+    ("플로팅 FAB(알리)", "fab_click_ali", "direct", "direct", "floating_fab", None, "aliexpress"),
+    ("플로팅 FAB(테무)", "fab_click_temu", "direct", "direct", "floating_fab", None, "temu"),
+    ("알리 vs 테무 표 CTA", "temu_click", "product_page", "youtube", "compare_table", "392", "temu"),
+):
+    r = run(SCENARIOS[scen], CFG[cfg])
+    af = events(r, "affiliate_click")
+    ok = bool(af)
+    p = af[0] if af else {}
+    check(f"affiliate_click[{label}] 발생", ok, r)
+    if ok:
+        check(f"affiliate_click[{label}] source_channel={ch}", p.get("source_channel") == ch, p)
+        check(f"affiliate_click[{label}] placement_group={pg}", p.get("placement_group") == pg, p)
+        check(f"affiliate_click[{label}] merchant={merchant}", p.get("merchant") == merchant and p.get("platform") == merchant, p)
+        if pid:
+            check(f"affiliate_click[{label}] product_id={pid}", p.get("product_id") == pid and p.get("item_id") == pid, p)
+
+# 6-3) 봇·헤드리스 신호 → client_type=bot · is_likely_bot=true (human 은 반대)
+r = run(SCENARIOS["hero_click"], CFG["bot"])
+af = events(r, "affiliate_click")
+check("headless/webdriver → client_type=bot", bool(af) and af[0].get("client_type") == "bot"
+      and af[0].get("is_likely_bot") is True, af[:1])
+r = run(SCENARIOS["channel"], CFG["crawler"])
+check("크롤러 UA → client_type=bot", r["client"] == "bot" and r["bot"] is True, r)
+r = run(SCENARIOS["hero_click"], CFG["human"])
+af = events(r, "affiliate_click")
+check("실사용 UA → client_type=human · is_likely_bot=false", bool(af) and af[0].get("client_type") == "human"
+      and af[0].get("is_likely_bot") is False, af[:1])
+check("view_item 에도 client_type · source_channel", all(
+    "client_type" in p and "source_channel" in p
+    for p in events(run(SCENARIOS["page_view_item"], CFG["product_page"]), "view_item")))
+
+# 6-4) GA4 유저 속성 — client_type · is_likely_bot · source_channel
+r = run(SCENARIOS["user_props"], CFG["bot"])
+check("user_properties client_type=bot", r.get("client_type") == "bot" and r.get("is_likely_bot") is True, r)
+r = run(SCENARIOS["user_props"], CFG["tistory_ref"])
+check("user_properties source_channel=tistory", r.get("source_channel") == "tistory" and r.get("client_type") == "human", r)
 
 # 7) share.js 밖에서 보내는 이벤트는 소스에 필수 키가 있어야 한다
 APP = (ROOT / "app.js").read_text(encoding="utf-8")

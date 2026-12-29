@@ -36,6 +36,8 @@ GUIDES = [
     ("guide/dcc-block/", "해외원화결제(DCC) 차단하고 3~8% 아끼는 법", "guide"),
     ("guide/english-address-forwarder/", "해외직구 영문주소 쓰는 법 & 배대지 기본 7단계", "guide"),
     ("guide/aliexpress-coupon-stack/", "알리 최저가 구매법 완전정리 — 할인 중복 순서·8개 브랜드 스토어 쿠폰·2027 초이스 데이", "guide"),
+    ("guide/aliexpress-discount-code/", "2027년 1월 알리 할인코드·초이스 데이 총정리 — 공식 발표 전·확인되는 대로 갱신", "guide"),
+    ("guide/mini-pc-import-cost/", "알리 미니PC 관세 포함 실구매가 총정리 — $150 면세·부가세 10%", "guide"),
     ("guide/supplements-6-bottles/", "해외직구 영양제 6병 통관 기준 — 금지 성분·목록통관 예외", "guide"),
     ("guide/customs-hold-solution/", "해외직구 통관 보류·지연 원인 5가지와 해결 방법", "guide"),
     ("guide/amazon-taobao-guide/", "아마존·타오바오 직구 차이점과 배대지 활용 기준", "guide"),
@@ -62,6 +64,9 @@ CURATIONS = [
     ("curations/retro-handheld-compare/", "레트로 휴대용 게임기 비교 — 레트로이드 포켓 6 · 앤버닉 RG DS Plus · RG SP · 아야네오"),
     ("curations/minipc-cpu-compare/", "미니PC CPU별 비교 — 인텔 N95·N150·펜티엄 vs 라이젠·i9"),
     ("curations/danawa-hot-picks/", "국내 인기 직구 소액템 16종 — AI 안경·스마트 선글라스 포함"),
+    ("curations/tesla-model-y-accessories/", "테슬라 모델 Y 추천 용품 총정리 — 주니퍼·기존형·YL 세대별 12종"),
+    ("curations/gan-charger-65w-100w/", "65W·100W GaN 충전기 비교 추천 — 플러그·KC·베이스어스 스토어 쿠폰"),
+    ("curations/aliexpress-vs-temu-price/", "알리 vs 테무 가격·혜택 비교 — 실측 60종·추천 코드 acd847434"),
 ]
 
 BRANDS = [

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""예산·용도별 TOP 비교표: /curations/ 허브 + 비교 글 8편."""
+"""예산·용도별 TOP 비교표: /curations/ 허브 + 비교 글 11편."""
 from __future__ import annotations
 
 from common import (BY_N, SITE, article_jsonld, collection_jsonld, crumb, esc, faq_block, foot, head,
@@ -15,6 +15,27 @@ def model_cell(n: int, up: str, spec: str) -> str:
 
 # ---------------------------------------------------------------- 허브
 HUBS = [
+    {
+        "slug": "aliexpress-vs-temu-price",
+        "tag": "알리 vs 테무",
+        "title": "알리 vs 테무 가격·혜택 비교 총정리",
+        "desc": "실측 60종 가격 비교와 테무 추천 코드 acd847434(30% 할인·150,000원 쿠폰 묶음), 무료배송 13,000원·반품 90일·가격 조정 30일, 알리 스토어 쿠폰·초이스 데이를 나란히 정리했습니다.",
+        "meta": "실측 60종 비교 · 약 9분",
+    },
+    {
+        "slug": "gan-charger-65w-100w",
+        "tag": "충전기",
+        "title": "65W·100W GaN 충전기 비교 추천",
+        "desc": "폰·태블릿이면 65W, 노트북이면 100W. 플러그(KR/EU/US)·KC 표기·베이스어스 공식 스토어 쿠폰 유무까지 구분해 14종을 실측가로 비교했습니다.",
+        "meta": "충전기 14종 비교 · 약 9분",
+    },
+    {
+        "slug": "tesla-model-y-accessories",
+        "tag": "테슬라",
+        "title": "테슬라 모델 Y 추천 용품 총정리",
+        "desc": "모델 Y 주니퍼(2025+)·기존형(2020~2024)·YL 세대별 호환이 확인된 12종만 골라 매트·선쉐이드·수납·거치대의 실측가와 옵션 주의를 정리했습니다.",
+        "meta": "모델 Y 용품 12종 · 약 8분",
+    },
     {
         "slug": "budget-mini-pc",
         "tag": "미니PC",
@@ -94,16 +115,16 @@ def render_hub() -> None:
          "① 용도(무엇을 할지)를 먼저 정하고 ② 그 용도에 필요한 최소 사양을 정한 뒤 ③ 예산 안에서 사양을 만족하는 모델을 고릅니다. 가격이 낮은 제품부터 보면 램·저장공간이 부족해 다시 사는 일이 생깁니다."),
     ]
     body = f"""{head(
-        title="예산·용도별 TOP 비교표 — 미니PC·충전기·레트로 게임기·데스크셋업·차박 장비 | 직구가이드",
-        desc="알리익스프레스에서 실제로 사는 제품을 예산과 용도로 묶어 비교했습니다. 10만~20만원대 미니PC, 직장인 데스크셋업, 차박·캠핑 필수템, 20만원대 이하 가성비 미니PC, 100W 이상 GaN 충전기, 레트로 휴대용 게임기 비교, 미니PC CPU별 비교, 국내 인기 직구 소액템 16종까지 8편.",
+        title="예산·용도별 TOP 비교표 — 미니PC·충전기·테슬라·알리vs테무·레트로 게임기 | 직구가이드",
+        desc="알리익스프레스에서 실제로 사는 제품을 예산과 용도로 묶어 비교했습니다. 10만~20만원대 미니PC, 직장인 데스크셋업, 차박·캠핑 필수템, 20만원대 이하 미니PC, 100W 이상·65W/100W GaN 충전기, 레트로 휴대용 게임기, 미니PC CPU별 비교, 국내 인기 직구 소액템 16종, 테슬라 모델 Y 용품, 알리 vs 테무 가격 비교까지 11편.",
         canonical=base,
         up=up,
         og_type="website",
-        keywords="미니PC 비교, 가성비 미니PC 추천, 데스크셋업 가젯, 차박 필수템, 캠핑 장비 비교, 레트로 게임기 비교, 미니PC CPU 비교",
+        keywords="미니PC 비교, 가성비 미니PC 추천, 데스크셋업 가젯, 차박 필수템, 캠핑 장비 비교, 레트로 게임기 비교, 미니PC CPU 비교, 테슬라 모델 Y 용품, 65W 100W 충전기, 알리 vs 테무",
         extra_jsonld=collection_jsonld(
             page_url=base,
             name="예산·용도별 TOP 비교표",
-            desc="미니PC·데스크셋업·차박 장비에 더해 가성비 미니PC TOP 5, 100W 이상 GaN 충전기, 레트로 휴대용 게임기 비교, 미니PC CPU별 비교, 국내 인기 직구 소액템 16종까지 총 8편.",
+            desc="미니PC·데스크셋업·차박 장비에 더해 가성비 미니PC TOP 5, 100W 이상·65W/100W GaN 충전기, 레트로 휴대용 게임기 비교, 미니PC CPU별 비교, 국내 인기 소액템 16종, 테슬라 모델 Y 용품, 알리 vs 테무 가격 비교까지 총 11편.",
             parts=[(h["title"], f"/curations/{h['slug']}/") for h in HUBS],
             faqs=faqs,
             breadcrumbs=[("직구가이드", "/"), ("비교표", "")],
@@ -114,7 +135,7 @@ def render_hub() -> None:
   <div class="doc-head reveal">
     <span class="doc-eyebrow"><i></i>BUYING GUIDE · 2026.12</span>
     <h1 class="doc-title">예산·용도별 TOP 비교표</h1>
-    <p class="doc-lead">"이 예산이면 뭐가 좋은가"에 답하는 <b>8편의 비교표</b>입니다. 스펙표만 늘어놓지 않고, <b>무엇에 쓰면 되고 무엇에는 부족한지</b>를 함께 적었습니다.</p>
+    <p class="doc-lead">"이 예산이면 뭐가 좋은가"에 답하는 <b>11편의 비교표</b>입니다. 스펙표만 늘어놓지 않고, <b>무엇에 쓰면 되고 무엇에는 부족한지</b>를 함께 적었습니다.</p>
   </div>
 
   <article class="article reveal">

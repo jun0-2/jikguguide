@@ -35,7 +35,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="../../styles.css?v=e0b8873ff5">
+<link rel="stylesheet" href="../../styles.css?v=871a7bedfd">
 <meta name="google-adsense-account" content="ca-pub-3271996001342132">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YHLMG7GFSZ"></script>
 <script>
@@ -213,6 +213,44 @@
   .ph-dates{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:12px;font-weight:600;color:#5C6776;line-height:1.2;font-variant-numeric:tabular-nums;}
   .ph-single{margin:10px 0 0;font-size:13px;font-weight:700;color:#374151;line-height:1.55;}
   .ph-foot{margin:8px 0 0;font-size:12px;font-weight:600;color:#5C6776;line-height:1.5;}
+  /* 주문 전 핵심 확인 1줄 (2026-12-29 AI 팀 개편 ③) */
+  .precheck{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;}
+  .pc-item{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:8px;border:1px solid #e5e7eb;background:#f9fafb;font-size:12.5px;font-weight:700;line-height:1.45;color:#374151;}
+  .pc-item.pc-duty{background:#ecfdf5;border-color:#a7f3d0;color:#047857;}
+  .pc-item.pc-duty--over{background:#fff7ed;border-color:#fed7aa;color:#c2410c;}
+  .pc-item.pc-warn{background:#eef2ff;border-color:#c7d2fe;color:#3730a3;}
+  /* 모바일(390px) 첫 화면 재설계 — 이미지 컴팩트 + 평점 → 가격 → 주의 → CTA 한 화면 */
+  @media(max-width:679px){
+    .seo-nav{padding:8px 12px;}
+    .seo-brand{font-size:16px;}
+    .seo-back{font-size:12px;}
+    .seo-wrap{padding:10px 12px 56px;}
+    .crumb{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;margin-bottom:4px;}
+    .aff-top{margin:2px 0 6px;font-size:11px;line-height:1.35;}
+    .prod-hero{padding:12px;gap:10px;border-radius:14px;}
+    .prod-img{height:200px;max-height:220px;aspect-ratio:auto;background:#fff;border:1px solid #f1f2f4;}
+    .prod-img img{width:100%;height:200px;max-height:220px;object-fit:contain;}
+    .prod-hero>div>.hero-badges{margin-bottom:6px;gap:4px;}
+    .hero-badges .prod-badge{margin-bottom:0;font-size:11.5px;padding:3px 8px;}
+    .hero-badges .vbadge{font-size:11px;padding:2px 7px;}
+    .hero-badges .wbadge{display:none;}
+    /* 우측 하단 제휴 FAB(44px + 12px 여백)와 첫 화면 CTA 가 겹치지 않게 오른쪽 여백 확보 */
+    .prod-hero .cta-buy,.prod-hero .cta-duty,.prod-hero .cta-alt{width:auto;margin-right:56px;}
+    .prod-title{font-size:18px;line-height:1.32;margin:0 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .prod-en{display:none;}
+    .prod-feat{font-size:13px;line-height:1.5;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .prod-rate{margin:0 0 8px;font-size:12.5px;}
+    .prod-price-box{flex-wrap:wrap;row-gap:4px;margin-bottom:4px;padding:9px 12px;}
+    .prod-price-krw{font-size:20px;}
+    .price-checked{margin:4px 0 0;font-size:11.5px;}
+    .precheck{margin:7px 0 9px;gap:5px;}
+    .pc-item{font-size:12px;padding:4px 8px;}
+    .cta-buy{padding:13px 14px;font-size:15px;}
+    .cta-alt{padding:13px 14px;font-size:15px;}
+    .cta-duty{margin-top:6px;padding:9px 12px;font-size:13px;}
+    .share-bar{margin-top:8px;}
+    .coupon-box{margin-top:10px;}
+  }
 
   /* 가격 단계 게이지 (tools/price_level.py 공통) */
   .plv-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;line-height:1.3;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;}
@@ -239,6 +277,30 @@
   .plv-gauge--mini .plv-marker{width:12px;height:12px;border-width:2.5px;}
   .plv-gauge--mini .plv-axis{font-size:11.5px;margin-top:4px;}
   @media(max-width:400px){.plv-stats{gap:6px;}.plv-stats div{padding:7px 7px;}.plv-stats dd{font-size:12.5px;}}
+
+  /* 카테고리 구매 의사결정 허브 (2026-12-29 AI 팀 개편 ②) */
+  .cat-hub{margin:14px 0 16px;padding:16px 16px 14px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+  .cat-hub-title{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em;color:#111827;}
+  .cat-criteria{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px;}
+  .cat-criteria li{display:flex;flex-direction:column;gap:2px;padding:8px 11px;border-radius:10px;background:#f9fafb;border:1px solid #eef0f3;font-size:13px;line-height:1.55;color:#374151;}
+  .cat-criteria b{font-size:12.5px;font-weight:800;color:#B81C1F;}
+  .cat-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;}
+  .cat-filter-label{width:100%;font-size:12px;font-weight:800;color:#5C6776;letter-spacing:-.01em;}
+  .cat-band{appearance:none;border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:700;color:#374151;cursor:pointer;font-variant-numeric:tabular-nums;}
+  .cat-band.is-active{background:#111827;border-color:#111827;color:#fff;}
+  .cat-band:focus-visible{outline:2px solid #111827;outline-offset:2px;}
+  .cat-warn{margin:0 0 12px;padding:11px 13px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;}
+  .cat-warn>b{display:block;margin-bottom:5px;font-size:12.5px;font-weight:800;color:#7c2d12;}
+  .cat-warn ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.6;color:#78350f;}
+  .cat-warn li+li{margin-top:3px;}
+  .cat-links{display:grid;grid-template-columns:1fr;gap:7px;}
+  @media(min-width:680px){.cat-links{grid-template-columns:1fr 1fr;}}
+  .cat-link{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;text-decoration:none;}
+  .cat-link b{font-size:13px;font-weight:800;color:#111827;}
+  .cat-link span{font-size:12px;color:#6b7280;}
+  .cat-link:hover{border-color:#E52528;}
+  .cat-link:hover b{color:#B81C1F;}
+  .cat-faq{margin-top:18px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px 18px;}
 
   .plv-card{margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;}
   .plv-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;}
@@ -278,13 +340,15 @@
       <p class="prod-en">Amazfit Balance Smartwatch</p>
       <p class="prod-feat">어메이즈핏 밸런스예요. 원형 화면과 착용 디자인, 필요한 기록 기능을 살펴보고 비교해 보세요.</p>
       
+      <div class="prod-rate"><span class="pr-star"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9L12 2.6Z" fill="currentColor"/></svg>4.8</span><span class="pr-note">·</span><span class="pr-sold">500+ 판매</span><span class="pr-note">알리익스프레스 실제 집계</span></div>
       <div class="prod-price-box">
         <span class="prod-price-krw">약 205,507원</span>
         <span class="prod-price-usd">($153.28)</span>
+        <span class="plv-badge plv-badge--high">높은 단계</span>
       </div>
       <p class="price-checked" title="알리익스프레스 판매 페이지에서 판매가를 마지막으로 확인한 날짜입니다. 옵션·세일·환율에 따라 결제 시점 금액은 달라질 수 있습니다.">가격 확인일: <time datetime="2026-12-22">2026-12-22</time> · 알리 판매 페이지 기준</p>
-      <div class="prod-rate"><span class="pr-star"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9L12 2.6Z" fill="currentColor"/></svg>4.8</span><span class="pr-note">·</span><span class="pr-sold">500+ 판매</span><span class="pr-note">알리익스프레스 실제 집계</span></div>
-      <a class="cta-buy" href="https://s.click.aliexpress.com/e/_c32iT1Kr" target="_blank" rel="nofollow sponsored noopener" data-item-id="117" data-item-name="어메이즈핏 밸런스 스마트워치" data-item-category="테크·가젯" data-placement="product_cta">알리익스프레스에서 현재 판매가 확인 →</a><a class="cta-duty" href="../../calculator/?price=153.28&currency=USD&cat=ita&n=117">이 제품 관부가세 계산하기 →</a>
+      <div class="precheck" aria-label="주문 전 핵심 확인"><span class="pc-item pc-duty pc-duty--over">! $153 — 면세 한도($150) 초과, 관부가세가 붙을 수 있어요</span><span class="pc-item pc-warn">! 플러그·KC 인증 표기는 결제 전에 확인하세요</span></div>
+      <a class="cta-buy" href="https://s.click.aliexpress.com/e/_c32iT1Kr" target="_blank" rel="nofollow sponsored noopener" data-item-id="117" data-item-name="어메이즈핏 밸런스 스마트워치" data-item-category="테크·가젯" data-placement="product_hero">알리익스프레스에서 현재 판매가 확인 →</a><a class="cta-duty" href="../../calculator/?price=153.28&currency=USD&cat=ita&n=117">이 제품 관부가세 계산하기 →</a>
       <div class="share-bar share-bar--prod"><button type="button" class="share-btn share-btn--primary" data-share data-share-type="product" data-share-id="117" data-share-title="어메이즈핏 밸런스 스마트워치 | 직구가이드 #117" data-share-text="약 205,507원 · 어메이즈핏 밸런스예요. 원형 화면과 착용 디자인, 필요한 기록 기능을 살펴보고 비교해 보세요." data-share-url="https://jikguguide.com/p/117/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-3.9M8.6 13.4l6.8 3.9"/></svg>공유하기</button><button type="button" class="share-btn" data-share-line="[직구가이드] 어메이즈핏 밸런스 스마트워치 — 약 205,507원 특가 &amp; 할인코드 모아보기 👉 https://jikguguide.com/p/117/" data-share-type="product" data-share-id="117" data-share-title="어메이즈핏 밸런스 스마트워치" data-share-url="https://jikguguide.com/p/117/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>카톡·단톡방 한 줄 복사</button></div>
       <div class="coupon-box"><div class="coupon-head">세일 마감 카운트다운 · 이달의 선착순 할인코드</div><div class="cd-badge cd-badge--sm" data-countdown aria-live="off" role="timer"><span class="cd-label">마감까지 남은 시간 계산 중…</span></div><p class="coupon-note">확인된 코드는 다음 세일 오픈과 함께 공개됩니다 — 새 코드는 유튜브·블로그에서 가장 먼저 나와요.</p></div>
     </div>
@@ -332,6 +396,10 @@
   <section class="related-hub reveal" id="related-guides" aria-labelledby="related-guides-title">
     <h2 class="sec-title" id="related-guides-title">이 제품, 더 알아보기 — 관련 가이드·비교표</h2>
     <div class="related-grid">
+    <a class="related-card" href="../../guide/aliexpress-discount-code/">
+      <span class="related-thumb"><img src="../../assets/editorial/thumbs/cover-guide-aliexpress-discount-code.webp" alt="할인코드와 달력 일러스트 — 알리익스프레스 2027년 1월 할인코드·초이스 데이 총정리" loading="lazy" decoding="async"></span>
+      <span class="related-body"><span class="related-kicker">가이드 · 할인·결제</span><b>2027년 1월 알리 할인코드·초이스 데이</b><small>공식 발표 전 정리·토스페이 12/31 마감·코드 적용 순서</small></span>
+    </a>
     <a class="related-card" href="../../guide/electronics-import/">
       <span class="related-thumb"><img src="../../assets/editorial/thumbs/cover-guide-electronics-import.webp" alt="전원 플러그와 방패 체크·전파 일러스트 — 전자기기 직구 전파인증 안내" loading="lazy" decoding="async"></span>
       <span class="related-body"><span class="related-kicker">가이드 · 전자기기</span><b>전자기기 직구 전 필수 확인</b><small>전파인증 1대 면제·1년 재판매 금지·전압과 AS</small></span>
@@ -339,10 +407,6 @@
     <a class="related-card" href="../../curations/danawa-hot-picks/">
       <span class="related-thumb"><img src="../../assets/editorial/thumbs/cover-curation-danawa-hot-picks.webp" alt="클립형 오픈이어 무선 이어폰 실물 제품 사진 — 국내 인기 직구 소액템 16종 큐레이션" loading="lazy" decoding="async"></span>
       <span class="related-body"><span class="related-kicker">비교표 · 인기 소액템</span><b>국내 인기 직구 소액템 16종</b><small>AI 안경·스마트 선글라스 3종 포함 2026-12-28 큐레이션</small></span>
-    </a>
-    <a class="related-card" href="../../guide/aliexpress-coupon-stack/">
-      <span class="related-thumb"><img src="../../assets/editorial/thumbs/cover-guide-aliexpress-coupon-stack.webp" alt="겹쳐 놓은 할인 쿠폰과 동전·신용카드 일러스트 — 알리익스프레스 최저가 구매법 안내" loading="lazy" decoding="async"></span>
-      <span class="related-body"><span class="related-kicker">가이드 · 결제·할인</span><b>알리 최저가 구매법 완전정리</b><small>할인 중복 순서·8개 브랜드 스토어 쿠폰·2027 초이스 데이 준비</small></span>
     </a>
     <a class="related-card" href="../../curations/desk-setup-gadgets/">
       <span class="related-thumb"><img src="../../assets/editorial/thumbs/cover-curation-desk-setup-gadgets.webp" alt="UGREEN 디스플레이 USB-C 허브 실물 제품 사진 — 데스크셋업 가젯 비교표 대표 이미지" loading="lazy" decoding="async"></span>
@@ -352,7 +416,7 @@
   </section>
 
   <h2 class="sec-title reveal" id="rel-alt">같은 '테크·가젯' 추천 제품</h2>
-  <section class="rel-grid reveal"><a class="rel-card" href="../4/" data-item-id="004" data-item-name="벤션 썬더볼트 도킹 허브" data-item-category="테크·가젯" data-jg-select><img src="../../assets/products/t/004.webp" alt="벤션 썬더볼트 도킹 허브 (도킹스테이션 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"><div class="rel-body"><div class="rel-name">#004 벤션 썬더볼트 도킹 허브</div><div class="rel-price">약 19,741원</div><div class="rel-vb"><span class="vbadge vbadge--spec" title="제품 사양과 공개된 영상으로 확인한 정보입니다"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v.01M11 11h1v5h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>사양·영상 확인</span></div></div></a><a class="rel-card" href="../6/" data-item-id="006" data-item-name="무브스피드 스크린 인클로저" data-item-category="테크·가젯" data-jg-select><img src="../../assets/products/t/006.webp" alt="무브스피드 스크린 인클로저 (SSD 인클로저 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"><div class="rel-body"><div class="rel-name">#006 무브스피드 스크린 인클로저</div><div class="rel-price">약 42,474원</div><div class="rel-vb"><span class="vbadge vbadge--spec" title="제품 사양과 공개된 영상으로 확인한 정보입니다"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v.01M11 11h1v5h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>사양·영상 확인</span></div></div></a><a class="rel-card" href="../9/" data-item-id="009" data-item-name="XPPen Deco 640 타블릿" data-item-category="테크·가젯" data-jg-select><img src="../../assets/products/t/009.webp" alt="XPPen Deco 640 타블릿 (그림 태블릿 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"><div class="rel-body"><div class="rel-name">#009 XPPen Deco 640 타블릿</div><div class="rel-price">약 35,810원</div><div class="rel-vb"><span class="vbadge vbadge--spec" title="제품 사양과 공개된 영상으로 확인한 정보입니다"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v.01M11 11h1v5h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>사양·영상 확인</span></div></div></a><a class="rel-card" href="../12/" data-item-id="012" data-item-name="11.3인치 슬림 보조모니터" data-item-category="테크·가젯" data-jg-select><img src="../../assets/products/t/012.webp" alt="11.3인치 슬림 보조모니터 (휴대용 모니터 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"><div class="rel-body"><div class="rel-name">#012 11.3인치 슬림 보조모니터</div><div class="rel-price">약 94,800원</div><div class="rel-vb"><span class="vbadge vbadge--spec" title="제품 사양과 공개된 영상으로 확인한 정보입니다"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v.01M11 11h1v5h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>사양·영상 확인</span></div></div></a></section>
+  <section class="rel-grid reveal"><a class="rel-card" href="../4/" data-item-id="004" data-item-name="벤션 썬더볼트 도킹 허브" data-item-category="테크·가젯" data-price="19741" data-jg-select><img src="../../assets/products/t/004.webp" alt="벤션 썬더볼트 도킹 허브 (도킹스테이션 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"><div class="rel-body"><div class="rel-name">#004 벤션 썬더볼트 도킹 허브</div><div class="rel-price">약 19,741원</div><div class="rel-vb"><span class="vbadge vbadge--spec" title="제품 사양과 공개된 영상으로 확인한 정보입니다"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v.01M11 11h1v5h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>사양·영상 확인</span></div></div></a><a class="rel-card" href="../6/" data-item-id="006" data-item-name="무브스피드 스크린 인클로저" data-item-category="테크·가젯" data-price="42474" data-jg-select><img src="../../assets/products/t/006.webp" alt="무브스피드 스크린 인클로저 (SSD 인클로저 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"><div class="rel-body"><div class="rel-name">#006 무브스피드 스크린 인클로저</div><div class="rel-price">약 42,474원</div><div class="rel-vb"><span class="vbadge vbadge--spec" title="제품 사양과 공개된 영상으로 확인한 정보입니다"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v.01M11 11h1v5h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>사양·영상 확인</span></div></div></a><a class="rel-card" href="../9/" data-item-id="009" data-item-name="XPPen Deco 640 타블릿" data-item-category="테크·가젯" data-price="35810" data-jg-select><img src="../../assets/products/t/009.webp" alt="XPPen Deco 640 타블릿 (그림 태블릿 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"><div class="rel-body"><div class="rel-name">#009 XPPen Deco 640 타블릿</div><div class="rel-price">약 35,810원</div><div class="rel-vb"><span class="vbadge vbadge--spec" title="제품 사양과 공개된 영상으로 확인한 정보입니다"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v.01M11 11h1v5h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>사양·영상 확인</span></div></div></a><a class="rel-card" href="../12/" data-item-id="012" data-item-name="11.3인치 슬림 보조모니터" data-item-category="테크·가젯" data-price="94800" data-jg-select><img src="../../assets/products/t/012.webp" alt="11.3인치 슬림 보조모니터 (휴대용 모니터 · 알리 직구 추천)" width="400" height="400" loading="lazy" decoding="async"><div class="rel-body"><div class="rel-name">#012 11.3인치 슬림 보조모니터</div><div class="rel-price">약 94,800원</div><div class="rel-vb"><span class="vbadge vbadge--spec" title="제품 사양과 공개된 영상으로 확인한 정보입니다"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v.01M11 11h1v5h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>사양·영상 확인</span></div></div></a></section>
 
   <div class="dblock" style="margin-top:22px;">
     <h3>검증 표기 안내</h3>
@@ -373,7 +437,7 @@
       콘텐츠: <a href="../../brands/">브랜드관</a> <a href="../../curations/">예산·용도별 비교표</a> <a href="../../magazine/">테크 매거진</a>
     </div>
   </footer>
-<script src="../../share.js?v=e0b8873ff5" defer></script>
+<script src="../../share.js?v=871a7bedfd" defer></script>
 <script>
 (function () {
   document.documentElement.classList.add('js');
@@ -393,7 +457,7 @@
 })();
 </script>
 </main>
-<div class="sticky-buy" role="complementary" aria-label="알리 현재가 확인"><p class="sb-note">알리익스프레스 및 테무(Temu) 어필리에이트 활동으로 일정액의 수수료를 제공받을 수 있습니다.</p><a class="sb-btn" href="https://s.click.aliexpress.com/e/_c32iT1Kr" target="_blank" rel="nofollow sponsored noopener" data-item-id="117" data-item-name="어메이즈핏 밸런스 스마트워치" data-item-category="테크·가젯" data-placement="sticky_cta">알리 현재가 확인 <span class="sb-price">약 205,507원</span></a></div>
+<div class="sticky-buy" role="complementary" aria-label="알리 현재가 확인"><p class="sb-note">알리익스프레스 및 테무(Temu) 어필리에이트 활동으로 일정액의 수수료를 제공받을 수 있습니다.</p><a class="sb-btn" href="https://s.click.aliexpress.com/e/_c32iT1Kr" target="_blank" rel="nofollow sponsored noopener" data-item-id="117" data-item-name="어메이즈핏 밸런스 스마트워치" data-item-category="테크·가젯" data-placement="sticky_bar">알리 현재가 확인 <span class="sb-price">약 205,507원</span></a></div>
 <!-- jg-fab:start -->
 <div class="jg-fab jg-fab--bar" id="jg-fab" role="complementary" aria-label="제휴 바로가기">
   <a class="jg-fab-btn jg-fab-ali" href="https://s.click.aliexpress.com/e/_c3bpsJok" target="_blank" rel="sponsored noopener noreferrer" data-placement="floating_fab" data-ga="floating_fab" data-platform="aliexpress" aria-label="알리익스프레스 특가 보기 — 제휴 링크, 새 창에서 열림" title="알리 특가 보기 — 제휴 링크 (새 창)"><img class="jg-fab-img" src="../../assets/icons/aliexpress.webp" width="44" height="44" alt="" aria-hidden="true" decoding="async"><span class="jg-fab-tip">알리 특가 보기 <em>제휴</em></span></a>
