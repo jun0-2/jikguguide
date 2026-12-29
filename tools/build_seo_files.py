@@ -115,7 +115,7 @@ def main() -> None:
             "- 전자기기 직구 전 필수 확인(전파인증 1대·1년 규칙·전압): https://jikguguide.com/guide/electronics-import/",
             "- 해외원화결제(DCC) 차단 방법: https://jikguguide.com/guide/dcc-block/",
             "- 영문주소 쓰는 법 & 배대지 7단계: https://jikguguide.com/guide/english-address-forwarder/",
-            "- 알리 할인코드·코인·카드 할인 중복 적용: https://jikguguide.com/guide/aliexpress-coupon-stack/",
+            "- 알리 최저가 구매법 완전정리(스토어·팔로우 쿠폰 → 플랫폼 쿠폰·할인코드 → 코인 → 카드·페이 즉시할인 순서, 최소 주문금액, 8개 브랜드 스토어 쿠폰 실측 2026-12-29, 2027 1월 초이스 데이 준비): https://jikguguide.com/guide/aliexpress-coupon-stack/",
             "- 해외직구 영양제 6병 통관 기준(금지 성분·목록통관 예외): https://jikguguide.com/guide/supplements-6-bottles/",
             "- 해외직구 통관 보류·지연 원인 5가지와 해결 방법: https://jikguguide.com/guide/customs-hold-solution/",
             "- 아마존·타오바오 직구 차이점과 배대지 활용 기준: https://jikguguide.com/guide/amazon-taobao-guide/",

@@ -35,7 +35,7 @@ GUIDES = [
     ("guide/electronics-import/", "전자기기 직구 전 필수 확인 — 전파인증·전압·AS", "guide"),
     ("guide/dcc-block/", "해외원화결제(DCC) 차단하고 3~8% 아끼는 법", "guide"),
     ("guide/english-address-forwarder/", "해외직구 영문주소 쓰는 법 & 배대지 기본 7단계", "guide"),
-    ("guide/aliexpress-coupon-stack/", "알리 할인코드·코인·결제할인 중복 적용 팁", "guide"),
+    ("guide/aliexpress-coupon-stack/", "알리 최저가 구매법 완전정리 — 할인 중복 순서·8개 브랜드 스토어 쿠폰·2027 초이스 데이", "guide"),
     ("guide/supplements-6-bottles/", "해외직구 영양제 6병 통관 기준 — 금지 성분·목록통관 예외", "guide"),
     ("guide/customs-hold-solution/", "해외직구 통관 보류·지연 원인 5가지와 해결 방법", "guide"),
     ("guide/amazon-taobao-guide/", "아마존·타오바오 직구 차이점과 배대지 활용 기준", "guide"),

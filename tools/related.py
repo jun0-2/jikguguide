@@ -113,10 +113,10 @@ PAGES: dict[str, dict] = {
         "alt": "열린 택배 상자와 반품 화살표·방패 일러스트 — 알리 무료반품·환불 안내",
     },
     "/guide/aliexpress-coupon-stack/": {
-        "tag": "가이드 · 결제·할인", "title": "할인코드·코인·카드 중복 적용",
-        "desc": "겹쳐 쓰는 순서와 코드가 안 될 때",
+        "tag": "가이드 · 결제·할인", "title": "알리 최저가 구매법 완전정리",
+        "desc": "할인 중복 순서·8개 브랜드 스토어 쿠폰·2027 초이스 데이 준비",
         "stem": "cover-guide-aliexpress-coupon-stack",
-        "alt": "겹쳐 놓은 할인 쿠폰과 동전·신용카드 일러스트 — 알리 할인코드 중복 적용 안내",
+        "alt": "겹쳐 놓은 할인 쿠폰과 동전·신용카드 일러스트 — 알리익스프레스 최저가 구매법 안내",
     },
     "/guide/dcc-block/": {
         "tag": "가이드 · 결제·할인", "title": "해외원화결제(DCC) 차단",
@@ -392,7 +392,7 @@ RELATED: dict[str, list[str]] = {
     "/guide/mini-pc-tech-checklist/": ["/guide/electronics-import/", "/guide/mini-pc-windows-check/", "/magazine/mini-pc-n100-n150-ryzen/", "/curations/budget-mini-pc/"],
     "/guide/electronics-import/": ["/guide/mini-pc-tech-checklist/", "/guide/customs-duty/", "/magazine/gan-charger-pd31-guide/", "/charger-match/"],
     "/guide/coupon-refund-tips/": ["/guide/aliexpress-coupon-stack/", "/guide/customs-refund/", "/guide/dcc-block/", "/salecalendar/"],
-    "/guide/aliexpress-coupon-stack/": ["/guide/dcc-block/", "/guide/coupon-refund-tips/", "/magazine/december-aliexpress-sale-strategy/", "/salecalendar/"],
+    "/guide/aliexpress-coupon-stack/": ["/brands/", "/salecalendar/", "/temu-deals/", "/guide/chinese-new-year-2027/", "/calculator/", "/guide/dcc-block/", "/guide/coupon-refund-tips/"],
     "/guide/dcc-block/": ["/guide/aliexpress-coupon-stack/", "/guide/customs-duty/", "/calculator/", "/salecalendar/"],
     "/guide/english-address-forwarder/": ["/guide/personal-customs-code/", "/guide/customs-duty/", "/guide/amazon-taobao-guide/", "/tracking/"],
     "/guide/supplements-6-bottles/": ["/guide/customs-duty/", "/guide/hapsan-tax/", "/guide/customs-hold-solution/", "/calculator/"],
@@ -675,7 +675,7 @@ GUIDE_INLINE: dict[str, list[dict]] = {
     "aliexpress-coupon-stack": [
         {"before": "4. 코드가 안 먹는", "stem": "inline-guide-aliexpress-coupon-stack-2",
          "alt": "겹쳐 놓은 할인 쿠폰과 동전·신용카드 일러스트 — 알리 할인코드 겹쳐 쓰기",
-         "caption": "셀러 쿠폰 → 플랫폼 코드 → 카드 즉시할인의 순서가 중요합니다."},
+         "caption": "스토어·팔로우 쿠폰 → 플랫폼 쿠폰·할인코드 → 코인 → 카드·페이 즉시할인 순서가 중요합니다."},
     ],
     "dcc-block": [
         {"before": "4. 막는 방법", "stem": "inline-guide-dcc-block-2",

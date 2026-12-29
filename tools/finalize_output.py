@@ -86,9 +86,19 @@ def sync_price_date(text: str) -> str:
     return re.sub(r"가격 확인일: \d{4}-\d{2}-\d{2}", f"가격 확인일: {PRICE_CHECKED}", text)
 
 
+# 검색어 맥락으로 쓰는 '최저가 구매법'(가이드 제목·H1)은 상품 가격을 '최저가'라고 단정하는 표현이 아니므로
+# 아래 WORDING 치환에서 제외한다. (2026-12-29)
+KEEP_PHRASES = ("최저가 구매법",)
+
+
 def normalize_wording(text: str) -> str:
+    kept = {p: f"\x00KEEP{chr(65 + i)}\x00" for i, p in enumerate(KEEP_PHRASES)}
+    for p, token in kept.items():
+        text = text.replace(p, token)
     for old, new in WORDING:
         text = text.replace(old, new)
+    for p, token in kept.items():
+        text = text.replace(token, p)
     return text
 
 

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "note": "URL 별 콘텐츠 해시. 해시가 바뀐 URL만 sitemap.xml lastmod 를 갱신하고 IndexNow 로 보낸다.",
  "urls": {
   "https://jikguguide.com/": {
@@ -115,20 +115,20 @@
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/guide/": {
-   "hash": "123a279fd6d07f6df98a4efce0e1ab24",
-   "lastmod": "2026-12-28"
+   "hash": "528f6b39efcde498fce74a61991bc930",
+   "lastmod": "2026-12-29"
   },
   "https://jikguguide.com/guide/ai-smart-glasses/": {
    "hash": "e3751d388e8d6e6b747734b303194dab",
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/guide/aliexpress-choice-vs-normal/": {
-   "hash": "772ecb36a8566d5ecd776c77934b0a9b",
-   "lastmod": "2026-12-28"
+   "hash": "25f202e7ebd0a565d75a0f022143be1a",
+   "lastmod": "2026-12-29"
   },
   "https://jikguguide.com/guide/aliexpress-coupon-stack/": {
-   "hash": "cd0c031816f2798d00eacc4b51057d10",
-   "lastmod": "2026-12-28"
+   "hash": "df7db75f4633c883ca32762d0e573ae2",
+   "lastmod": "2026-12-29"
   },
   "https://jikguguide.com/guide/amazon-taobao-guide/": {
    "hash": "540574c9def48eb4c731a4fed59f7c32",
@@ -155,8 +155,8 @@
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/guide/coupon-refund-tips/": {
-   "hash": "a819de60c21ccc7d83a4d4dfcce99b16",
-   "lastmod": "2026-12-28"
+   "hash": "9151045342fab2ba1028e581f1c242c6",
+   "lastmod": "2026-12-29"
   },
   "https://jikguguide.com/guide/customs-code-2027/": {
    "hash": "64c3f0bb223dcde2c43ee2f3f1e77b47",
@@ -175,8 +175,8 @@
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/guide/dcc-block/": {
-   "hash": "70591f66938b9b03bc867af8f5c61634",
-   "lastmod": "2026-12-28"
+   "hash": "2b7b118fd16164891bc5cd7d77d8f31e",
+   "lastmod": "2026-12-29"
   },
   "https://jikguguide.com/guide/electronics-import/": {
    "hash": "531ba986d31b0ddd2877cb6c212f9e7e",
@@ -215,20 +215,20 @@
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/llms-full.txt": {
-   "hash": "bba601bf10e1ed34c6d1aa75b7a482dd",
-   "lastmod": "2026-12-28"
+   "hash": "76d7d2c5a78e094c1a5d6e1f529451a7",
+   "lastmod": "2026-12-29"
   },
   "https://jikguguide.com/llms.txt": {
-   "hash": "8143099ed64dfc23acd4c3ba92eca94d",
-   "lastmod": "2026-12-28"
+   "hash": "0ce1040b4dbd80b1ba95d0ee908c9be7",
+   "lastmod": "2026-12-29"
   },
   "https://jikguguide.com/magazine/": {
    "hash": "2d11fbf8619ddf23c8ebdf27ab0d18a5",
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/magazine/december-aliexpress-sale-strategy/": {
-   "hash": "dc0d7b5efca2add6d805a3758053d9df",
-   "lastmod": "2026-12-28"
+   "hash": "ccd52538e3f1900cbc0367737a64d3bf",
+   "lastmod": "2026-12-29"
   },
   "https://jikguguide.com/magazine/gan-charger-pd31-guide/": {
    "hash": "670176fd8a13fcf111ac597c21175d3c",
@@ -1919,12 +1919,12 @@
    "lastmod": "2026-12-28"
   },
   "https://jikguguide.com/rss.xml": {
-   "hash": "2f3ac94d399bf5c401ca160197483241",
-   "lastmod": "2026-12-28"
+   "hash": "5037ffefe189b0656865d3ddf065e38c",
+   "lastmod": "2026-12-29"
   },
   "https://jikguguide.com/salecalendar/": {
-   "hash": "1c287c85d8b52ee120db9946ef5eca45",
-   "lastmod": "2026-12-28"
+   "hash": "36006b27a80060e92d6566a110fcf517",
+   "lastmod": "2026-12-29"
   },
   "https://jikguguide.com/sizechart/": {
    "hash": "1f262ad417af0bbfecf48061d558d893",
