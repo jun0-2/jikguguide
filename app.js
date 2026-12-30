@@ -174,7 +174,7 @@
       const data = await res.json();
       // 만료 판정은 KST 기준 — UTC 로 하면 자정~오전 9시 사이 만료 코드가 남는다
       const today = kstDate();
-      return (data.codes || []).filter((c) => c && c.code && (!c.until || c.until >= today));
+      return (data.codes || []).filter((c) => c && c.code && (!c.from || c.from <= today) && (!c.until || c.until >= today));
     } catch (e) {
       return [];
     }
@@ -367,7 +367,7 @@
     const body = $('#coupon-body');
     if (!state.codes.length) {
       body.innerHTML = `<div class="coupon-empty">
-        <p class="coupon-lead"><b>현재 진행 중인 공통 코드 없음</b> — 아래 카드·간편결제 혜택을 확인하세요.<br>확인된 코드만 올립니다. 새 코드는 영상과 블로그에서 가장 먼저 공개돼요.</p>
+        <p class="coupon-lead"><b>현재 적용할 수 있는 공통 코드 없음</b> — 2027 새해 세일(1/1 00:00 시작) 공식 코드 5종(KRNY40·23·16·09·04)은 1월 1일부터 이 영역에 자동으로 표시됩니다.<br>확인된 코드만 올립니다.</p>
         <ol class="steps">
           <li><span class="n">1</span><span><b>유튜브 새 영상</b> 설명란에서 코드를 가장 먼저 공개합니다</span></li>
           <li><span class="n">2</span><span><b>네이버 블로그</b>에 제품별 구매 가이드와 함께 정리합니다</span></li>

@@ -361,7 +361,7 @@ def build_salecalendar() -> None:
     codes_raw = json.loads(CODES_PATH.read_text(encoding="utf-8")) if CODES_PATH.exists() else {"codes": []}
     codes = codes_raw.get("codes", [])
     codes_updated = codes_raw.get("updated", today)
-    active_codes = [c for c in codes if not c.get("until") or c["until"] >= today]
+    active_codes = [c for c in codes if (not c.get("from") or c["from"] <= today) and (not c.get("until") or c["until"] >= today)]
 
     all_events = sd.events()
     active = sd.active_events(today_d, all_events)
@@ -509,7 +509,7 @@ def build_salecalendar() -> None:
         ("알리익스프레스 세일은 언제 하나요?",
          "매월 1~7일 초이스 데이를 비롯해 3월 애니버서리, 6월 썸머, 8월 백투스쿨, 11월 광군제·블랙프라이데이, 12월 메리 윈터·브랜드 데이·페이데이 세일이 통상 열립니다. 이 페이지에서 초록색 '확정' 배지는 알리 공식 페이지에서 직접 확인한 날짜이고, '예상' 배지는 전년·정기 패턴으로 계산한 통상 일정이라 해마다 날짜가 달라질 수 있습니다. 기준일 2026-12-28 현재 공식 확인된 일정은 알급날·페이데이(12월 24~28일), 브랜드 데이(12월 20~23일 · 종료), 토스페이 Brand+ 결제 할인(12월 15~31일)입니다."),
         ("지금 진행 중인 세일은 무엇인가요?",
-         "이 페이지 맨 위에서 할인코드 데이터(codes.json)와 세일 일정 데이터를 기준으로 지금 쓸 수 있는 세일과 할인코드를 보여 줍니다. 기준일 2026-12-28 현재 알급날·페이데이(12월 월말결산, 12월 24~28일)와 토스페이 Brand+ 결제 할인(12월 15~31일 23:59)이 진행 중입니다(공식 행사 페이지 확인). 입력형 할인코드는 지금 확인된 것이 없고, 알리 공식 행사 페이지에는 토스페이 결제 혜택(6만원 이상 4,500원·16만원 이상 13,000원, 12월 15일~31일 23:59 선착순 한정수량)이 안내되어 있습니다. 새 할인코드는 유튜브와 홈에서 가장 먼저 공개됩니다."),
+         "이 페이지 맨 위에서 할인코드 데이터(codes.json)와 세일 일정 데이터를 기준으로 지금 쓸 수 있는 세일과 할인코드를 보여 줍니다. 2026-12-30 알리 코리아 공식 홈 배너 기준으로 2027 새해 세일이 1월 1일 00:00에 시작하며, 공식 할인코드 5종(KRNY40·23·16·09·04)이 1월 1일부터 적용됩니다. 지금은 토스페이 Brand+ 결제 할인(12월 15~31일 23:59, 6만원 이상 4,500원·16만원 이상 13,000원, 선착순 한정수량)이 진행 중입니다. 코드는 세일 시작일부터 이 페이지 상단에 자동으로 표시됩니다."),
         ("세일 일정을 내 캘린더에 구독할 수 있나요?",
          "네. '캘린더 구독 (.ics) 다운로드' 버튼으로 jikguguide-sales.ics 파일을 받아 아이폰·안드로이드 캘린더에 추가하거나, 'Google 캘린더에 추가' 버튼을 누르거나, 구글 캘린더 설정의 'URL로 추가'에 https://jikguguide.com/salecalendar/jikguguide-sales.ics 주소를 넣으면 구독됩니다. 아이폰·아이패드는 webcal://jikguguide.com/salecalendar/jikguguide-sales.ics 주소를 Safari 주소창에 열어도 기본 캘린더에 구독됩니다. 일정 제목 앞의 [확정]·[예상]으로 구분되어 있고, 매일 갱신되는 정적 파일이라 서버 비용 없이 동작합니다."),
         ("할인코드는 어떻게 쓰나요?",
@@ -606,7 +606,7 @@ def build_salecalendar() -> None:
     <h3 style="margin:0 0 4px;font-size:14.5px;font-weight:800;color:#111827;">지금 쓸 수 있는 할인코드 <span data-sd-code-count>({len(active_codes)}종)</span></h3>
     <p class="sd-updated">코드 기준일: <time datetime="{esc(codes_updated)}" data-sd-codes-updated>{esc(codes_updated)}</time> · codes.json 자동 갱신 · 코드는 조기 소진될 수 있습니다</p>
     <div class="coupon-grid" data-sd-codes>{codes_html}</div>
-    <p class="sd-codes-empty" data-sd-codes-empty{'' if not active_codes else ' hidden'}>지금 쓸 수 있는 코드가 없습니다. 새 코드는 유튜브와 홈에서 가장 먼저 공개됩니다.</p>
+    <p class="sd-codes-empty" data-sd-codes-empty{'' if not active_codes else ' hidden'}>지금 쓸 수 있는 코드가 없습니다. 2027 새해 세일 공식 코드 5종(KRNY40·23·16·09·04)은 2027-01-01 00:00부터 이 영역에 표시됩니다.</p>
 
     <div class="res-actions">
       <button type="button" class="share-btn share-btn--primary" id="btn-copy-now">
@@ -992,7 +992,7 @@ def build_salecalendar() -> None:
 
   function activeCodes() {
     var t = kstToday();
-    return (ALL_CODES || []).filter(function (c) { return !c.until || c.until >= t; });
+    return (ALL_CODES || []).filter(function (c) { return (!c.from || c.from <= t) && (!c.until || c.until >= t); });
   }
 
   function renderCodes() {

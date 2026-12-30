@@ -981,7 +981,7 @@ def main() -> None:
     products = PRODUCTS
     cats = {c["id"]: c for c in json.loads(PRODUCTS_PATH.read_text(encoding="utf-8"))["categories"] if c["id"] != "all"}
     today = datetime.now().strftime("%Y-%m-%d")
-    active_codes = [c for c in CODES if not c.get("until") or c["until"] >= today]
+    active_codes = [c for c in CODES if (not c.get("from") or c["from"] <= today) and (not c.get("until") or c["until"] >= today)]
     total = COUNT
 
     by_cat = defaultdict(list)

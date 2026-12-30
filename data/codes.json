@@ -1,5 +1,41 @@
 {
-  "$comment": "확인된 할인코드만 넣어 주세요. until(YYYY-MM-DD)이 지나면 사이트에서 자동으로 숨겨집니다. code / label / until / url(선택).",
-  "updated": "2026-12-25",
-  "codes": []
+  "$comment": "확인된 할인코드만 넣어 주세요. from(YYYY-MM-DD) 전에는 숨기고 until(YYYY-MM-DD)이 지나면 자동으로 숨깁니다. code / label / from / until / url(선택). 2026-12-30: 알리 코리아 공식 홈 배너·세일 Venue에서 2027 새해 세일(1월 1일 00:00 시작) 공식 코드 5종 확인 — 세일 종료일은 공식 미표기라 초이스 데이 패턴(1/1~7) 기준으로 until을 두고 매일 루틴에서 재확인.",
+  "updated": "2026-12-30",
+  "codes": [
+    {
+      "code": "KRNY40",
+      "label": "₩500,000 이상 구매 시 ₩53,000 할인",
+      "from": "2027-01-01",
+      "until": "2027-01-07",
+      "url": "https://www.aliexpress.com/ssr/300003537/kr-mainvenue-fl8jnu"
+    },
+    {
+      "code": "KRNY23",
+      "label": "₩300,000 이상 구매 시 ₩31,000 할인",
+      "from": "2027-01-01",
+      "until": "2027-01-07",
+      "url": "https://www.aliexpress.com/ssr/300003537/kr-mainvenue-fl8jnu"
+    },
+    {
+      "code": "KRNY16",
+      "label": "₩200,000 이상 구매 시 ₩21,000 할인",
+      "from": "2027-01-01",
+      "until": "2027-01-07",
+      "url": "https://www.aliexpress.com/ssr/300003537/kr-mainvenue-fl8jnu"
+    },
+    {
+      "code": "KRNY09",
+      "label": "₩100,000 이상 구매 시 ₩11,500 할인",
+      "from": "2027-01-01",
+      "until": "2027-01-07",
+      "url": "https://www.aliexpress.com/ssr/300003537/kr-mainvenue-fl8jnu"
+    },
+    {
+      "code": "KRNY04",
+      "label": "₩50,000 이상 구매 시 ₩6,000 할인",
+      "from": "2027-01-01",
+      "until": "2027-01-07",
+      "url": "https://www.aliexpress.com/ssr/300003537/kr-mainvenue-fl8jnu"
+    }
+  ]
 }

@@ -254,7 +254,7 @@ PAGES: dict[str, dict] = {
     },
     "/guide/aliexpress-discount-code/": {
         "tag": "가이드 · 할인·결제", "title": "2027년 1월 알리 할인코드·초이스 데이",
-        "desc": "공식 발표 전 정리·토스페이 12/31 마감·코드 적용 순서",
+        "desc": "공식 코드 5종 공개(1/1 00:00 시작)·토스페이 12/31 마감·코드 적용 순서",
         "stem": "cover-guide-aliexpress-discount-code",
         "alt": "할인코드와 달력 일러스트 — 알리익스프레스 2027년 1월 할인코드·초이스 데이 총정리",
     },

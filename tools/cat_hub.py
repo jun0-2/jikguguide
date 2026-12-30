@@ -55,7 +55,7 @@ CAT_HUB: dict[str, dict] = {
             ("../../guide/mini-pc-import-cost/", "미니PC 관세 포함 실구매가", "옵션가·부가세까지 합친 실제 결제 금액"),
             ("../../curations/minipc-cpu-compare/", "미니PC CPU별 비교", "N95·N150 vs 라이젠·i9 11종"),
             ("../../curations/under-200k-mini-pc/", "20만 원 이하 미니PC TOP 5", "10만 원대 서브 PC부터"),
-            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "발표 전 정리 — 확인되는 대로 갱신"),
+            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "공식 코드 5종 공개 · 1/1 00:00 시작 확인"),
         ],
         "mustcheck": {
             "title": "알리 미니PC 구매 전 꼭 확인해야 할 3가지 (관세·전원·윈도우)",
@@ -106,7 +106,7 @@ CAT_HUB: dict[str, dict] = {
             ("../../curations/gan-charger-65w-100w/", "65W·100W GaN 충전기 비교", "플러그·쿠폰·케이블 주의까지"),
             ("../../curations/gan-100w-chargers/", "100W 이상 충전기 TOP 5", "포트·PD 3.1·충전 스테이션"),
             ("../../charger-match/", "충전기·케이블 조합기", "기기 1~3개로 필요 W수 계산"),
-            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "발표 전 정리 — 확인되는 대로 갱신"),
+            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "공식 코드 5종 공개 · 1/1 00:00 시작 확인"),
         ],
         "mustcheck": {
             "title": "알리 GaN 충전기 구매 전 확인 — 출력·포트·플러그·KC",
@@ -159,7 +159,7 @@ CAT_HUB: dict[str, dict] = {
             ("../../curations/danawa-hot-picks/", "국내 인기 직구 소액템 16종", "AI 안경·이어폰·마이크·스마트링"),
             ("../../guide/ai-smart-glasses/", "AI 안경·스마트 선글라스 비교", "오디오형·카메라형·화면형 차이"),
             ("../../guide/electronics-import/", "전자기기 직구 전 필수 확인", "전파인증 1대 면제·전압·AS"),
-            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "발표 전 정리 — 확인되는 대로 갱신"),
+            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "공식 코드 5종 공개 · 1/1 00:00 시작 확인"),
         ],
         "faqs": [
             ("노트북 램·SSD는 아무거나 사면 되나요?",
@@ -194,7 +194,7 @@ CAT_HUB: dict[str, dict] = {
             ("../../curations/danawa-hot-picks/", "국내 인기 직구 소액템 16종", "2026-12-28 인기 트렌드 큐레이션"),
             ("../../guide/customs-duty/", "관부가세 완벽 정리", "$150 면세·합산과세·계산식"),
             ("../../calculator/", "관부가세 계산기", "품목·금액으로 예상 세액 1초 계산"),
-            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "발표 전 정리 — 확인되는 대로 갱신"),
+            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "공식 코드 5종 공개 · 1/1 00:00 시작 확인"),
         ],
         "faqs": [
             ("중국 플러그 제품은 한국에서 쓸 수 있나요?",
@@ -228,7 +228,7 @@ CAT_HUB: dict[str, dict] = {
         "links": [
             ("../../curations/desk-setup-gadgets/", "직장인 데스크셋업·충전 가젯", "허브·모니터·입력기기·스피커"),
             ("../../guide/ai-smart-glasses/", "AI 안경·스마트 선글라스 비교", "오디오형·카메라형·화면형 차이"),
-            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "발표 전 정리 — 확인되는 대로 갱신"),
+            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "공식 코드 5종 공개 · 1/1 00:00 시작 확인"),
             ("../../curations/danawa-hot-picks/", "국내 인기 직구 소액템 16종", "클립 오픈이어·라발리어 마이크"),
         ],
         "faqs": [
@@ -264,7 +264,7 @@ CAT_HUB: dict[str, dict] = {
             ("../../curations/camping-car-essentials/", "차박·캠핑·자동차 필수템 비교", "전원·조명·공기·수납·차량 장비"),
             ("../../guide/electronics-import/", "전자기기 직구 전 필수 확인", "전파인증 1대 면제·전압·AS"),
             ("../../calculator/", "관부가세 계산기", "품목·금액으로 예상 세액 1초 계산"),
-            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "발표 전 정리 — 확인되는 대로 갱신"),
+            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "공식 코드 5종 공개 · 1/1 00:00 시작 확인"),
         ],
         "faqs": [
             ("캠핑 버너·스토브는 그냥 사도 되나요?",
@@ -301,7 +301,7 @@ CAT_HUB: dict[str, dict] = {
             ("../../curations/tesla-model-y-accessories/", "테슬라 모델 Y 추천 용품 총정리", "주니퍼·기존형·YL 세대별 큐레이션"),
             ("../../guide/car-tesla/", "테슬라 모델 Y·3 차량용품 가이드", "주니퍼·하이랜드 호환 정리"),
             ("../../guide/car-accessories-by-model/", "차종별 자동차 용품 가이드", "국내 판매 TOP 10 차종"),
-            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "발표 전 정리 — 확인되는 대로 갱신"),
+            ("../../guide/aliexpress-discount-code/", "2027년 1월 할인코드·초이스 데이", "공식 코드 5종 공개 · 1/1 00:00 시작 확인"),
         ],
         "faqs": [
             ("테슬라 모델 Y 주니퍼와 기존형 부품이 호환되나요?",

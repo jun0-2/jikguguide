@@ -89,16 +89,18 @@ def main() -> None:
         "",
         "## 이달의 알리익스프레스 프로모션 & 할인코드",
         "",
-        "- 알리익스프레스 12월 프로모션: 메리 윈터 (12.15~12.18) → 브랜드 데이 (12.20~12.23) → 알급날·페이데이 (12.24~12.28, 종료) · 이어서 2027 새해·초이스 데이 (1.1~1.7, 예상 — 공식 발표 전) · 토스페이 결제 즉시할인 12.31 23:59 마감. 다음 세일 D-day·새 할인코드는 세일 달력에서 갱신: https://jikguguide.com/salecalendar/",
+        "- 알리익스프레스 2027 새해 세일: 1월 1일 00:00 시작(알리 코리아 공식 홈 배너 확인) · 공식 할인코드 5종 KRNY40(₩500,000↑ ₩53,000)·KRNY23(₩300,000↑ ₩31,000)·KRNY16(₩200,000↑ ₩21,000)·KRNY09(₩100,000↑ ₩11,500)·KRNY04(₩50,000↑ ₩6,000) 1/1부터 적용 · 토스페이 결제 즉시할인 12.31 23:59 마감. 다음 세일 D-day·새 할인코드는 세일 달력에서 갱신: https://jikguguide.com/salecalendar/",
         "- 2027 중국 춘절: 설날 2/6(토) · 중국 공식 연휴 2/5~13(9일) — 알리·테무 2027 춘절 공지 미발표(2026-12-28 기준), 주문 마감·배송 지연 대처: https://jikguguide.com/guide/chinese-new-year-2027/",
     ]
     for c in codes:
         until = c.get("until", "")
-        if not until or until >= today:
+        if (not c.get("from") or c["from"] <= today) and (not until or until >= today):
             extra = c.get("note", "")
             llms_lines.append(
                 f"- 할인코드 `{c['code']}`: {code_benefit(c)}" + (f" ({extra})" if extra else "") + f" — ~{until}"
             )
+    if not any((not c.get("from") or c["from"] <= today) and (not c.get("until") or c["until"] >= today) for c in codes):
+        llms_lines.append("- 지금 바로 적용되는 공통 코드는 없습니다. 2027 새해 세일(2027-01-01 00:00 시작 확인) 공식 코드 5종 KRNY40·23·16·09·04가 1월 1일부터 적용됩니다: https://jikguguide.com/guide/aliexpress-discount-code/")
 
     llms_lines.extend(
         [
@@ -127,7 +129,7 @@ def main() -> None:
             "- 해외원화결제(DCC) 차단 방법: https://jikguguide.com/guide/dcc-block/",
             "- 영문주소 쓰는 법 & 배대지 7단계: https://jikguguide.com/guide/english-address-forwarder/",
             "- 알리 최저가 구매법 완전정리(스토어·팔로우 쿠폰 → 플랫폼 쿠폰·할인코드 → 코인 → 카드·페이 즉시할인 순서, 최소 주문금액, 8개 브랜드 스토어 쿠폰 실측 2026-12-29, 2027 1월 초이스 데이 준비): https://jikguguide.com/guide/aliexpress-coupon-stack/",
-            "- 알리익스프레스 2027년 1월 할인코드·초이스 데이 총정리(2026-12-29 기준 공식 할인코드 발표 전·확인된 입력형 코드 0종·토스페이 Brand+ 12/31 23:59 마감·코드 적용 순서·2027 세일 일정·확인되는 대로 갱신): https://jikguguide.com/guide/aliexpress-discount-code/",
+            "- 알리익스프레스 2027년 1월 할인코드·초이스 데이 총정리(2026-12-30 확인 공식 할인코드 5종 KRNY40·23·16·09·04·1월 1일 00:00 시작·토스페이 Brand+ 12/31 23:59 마감·코드 적용 순서·2027 세일 일정): https://jikguguide.com/guide/aliexpress-discount-code/",
             "- 알리 미니PC 관세 포함 실구매가 총정리($150 면세 기준·전자기기 ITA 관세 0%·부가세 10% 계산 공식·정상 판매 미니PC 14종 실측가와 관부가세 포함 추정가 표·2026-12-29): https://jikguguide.com/guide/mini-pc-import-cost/",
             "- 해외직구 영양제 6병 통관 기준(금지 성분·목록통관 예외): https://jikguguide.com/guide/supplements-6-bottles/",
             "- 해외직구 통관 보류·지연 원인 5가지와 해결 방법: https://jikguguide.com/guide/customs-hold-solution/",
@@ -231,11 +233,13 @@ def main() -> None:
     ]
     for c in codes:
         until = c.get("until", "")
-        if not until or until >= today:
+        if (not c.get("from") or c["from"] <= today) and (not until or until >= today):
             extra = c.get("note", "")
             full_lines.append(
                 f"- `{c['code']}`: {code_benefit(c)}" + (f" ({extra})" if extra else "") + f", ~{until}"
             )
+    if not any((not c.get("from") or c["from"] <= today) and (not c.get("until") or c["until"] >= today) for c in codes):
+        full_lines.append("- 지금 바로 적용되는 공통 코드는 없습니다. 2027 새해 세일(2027-01-01 00:00 시작 확인) 공식 코드 5종 KRNY40·23·16·09·04가 1월 1일부터 적용됩니다: https://jikguguide.com/guide/aliexpress-discount-code/")
 
     full_lines.extend(["", "## 제품 목록", ""])
     for p in products:
