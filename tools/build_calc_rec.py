@@ -88,9 +88,9 @@ def build_block(products: list[dict]) -> str:
         card_html(p, f"주문 {p['orders']} · 평점 {p['rating']:g}" if p["rating"] else f"주문 {p['orders']}")
         for p in picks
     )
-    # [n, id, name, cat, catLabel, sale, krw, img, priceCheckedAt, rating, orders]
+    # [n, id, name, cat, catLabel, sale, krw, img, priceCheckedAt, rating, orders, url]
     compact = [
-        [p["n"], p["id"], p["name"], p["cat"], p["catLabel"], p["sale"], p["krw"], p["img"], p["priceCheckedAt"], p["rating"], p["orders"]]
+        [p["n"], p["id"], p["name"], p["cat"], p["catLabel"], p["sale"], p["krw"], p["img"], p["priceCheckedAt"], p["rating"], p["orders"], p["url"]]
         for p in products
     ]
     data_json = json.dumps(compact, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -117,7 +117,7 @@ def build_block(products: list[dict]) -> str:
   }};
   var PRODUCTS = RAW.map(function (r) {{
     return {{ n: r[0], id: r[1], name: r[2], cat: r[3], catLabel: r[4], sale: r[5], krw: r[6], img: r[7],
-      priceCheckedAt: r[8], rating: r[9], orders: r[10] }};
+      priceCheckedAt: r[8], rating: r[9], orders: r[10], url: r[11] }};
   }});
   var BY_N = {{}};
   PRODUCTS.forEach(function (p) {{ BY_N[p.n] = p; }});

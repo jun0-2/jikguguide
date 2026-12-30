@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "note": "URL 별 콘텐츠 해시. 해시가 바뀐 URL만 sitemap.xml lastmod 를 갱신하고 IndexNow 로 보낸다.",
  "urls": {
   "https://jikguguide.com/": {
@@ -71,8 +71,8 @@
    "lastmod": "2026-12-29"
   },
   "https://jikguguide.com/calculator/": {
-   "hash": "34986053ff49a4d1d9b9f2d8381de495",
-   "lastmod": "2026-12-29"
+   "hash": "7ce045fb3790ae23c73007754f8e383d",
+   "lastmod": "2026-12-30"
   },
   "https://jikguguide.com/charger-match/": {
    "hash": "df66ee96d7c75d6965c164325f406130",
