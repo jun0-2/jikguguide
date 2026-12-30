@@ -2,7 +2,7 @@
  "note": "IndexNow 로 전송에 성공한 URL 의 콘텐츠 해시. build_sitemap.py 의 해시와 다르면 다시 보낸다.",
  "notified": {
   "https://jikguguide.com/": "61bd7ffcf4dae2a4a9d1d442c014e767",
-  "https://jikguguide.com/about/": "dc497bdf6b79785591db8f7cdb9078aa",
+  "https://jikguguide.com/about/": "032d4d8de02f7a3ad33b946b4f9c5618",
   "https://jikguguide.com/brands/": "24f0ed99bc96bf2bd8e3882abc8823a9",
   "https://jikguguide.com/brands/baseus/": "030bd22b8407334f9e1a46f3ad103363",
   "https://jikguguide.com/brands/edifier/": "a05943454e54326abe528855eafd2057",
@@ -485,7 +485,7 @@
   "https://jikguguide.com/p/97/": "14a52121db7cb1e2fd53cbb2e9dde42e",
   "https://jikguguide.com/p/98/": "0629e075c419f35eff12088f496dbe7f",
   "https://jikguguide.com/p/99/": "6edfdbb91740d59f4b884d1b102479d1",
-  "https://jikguguide.com/privacy/": "15ce31b5d2d4ad07cdcc61fd35065767",
+  "https://jikguguide.com/privacy/": "9e5ebbc24875620b8728bfc52eafa6fa",
   "https://jikguguide.com/qna/": "1a4cc18472c141f820643974dd585311",
   "https://jikguguide.com/rss.xml": "c7ef91c3e1381ab55a4dd2096cc478e9",
   "https://jikguguide.com/salecalendar/": "bd42ff5b5428dde03c5fac40b6c4c147",
