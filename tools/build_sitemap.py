@@ -15,7 +15,8 @@ import json
 import sys
 from pathlib import Path
 
-from site_data import META, SITE
+from site_data import BY_N, META, SITE
+import price_level
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE_PATH = ROOT / "data" / "sitemap_state.json"
@@ -38,7 +39,7 @@ def _rules(url: str) -> tuple[str, str]:
         return "weekly", "0.9"
     if path in ("/llms.txt", "/llms-full.txt", "/rss.xml"):
         return "daily", "0.7"
-    if path in ("/privacy/",):
+    if path in ("/privacy/", "/about/"):
         return "monthly", "0.4"
     return "weekly", "0.8"
 
@@ -50,6 +51,16 @@ def collect(root: Path = ROOT) -> dict[str, Path]:
         if any(part in SKIP_DIRS for part in rel.parts[:-1]):
             continue
         parent = str(rel.parent).replace("\\", "/")
+        if parent.startswith("p/"):
+            # 검색 색인 품질 게이트(price_level.indexable_product 단일 소스) — 판매 불가(UNAVAILABLE) 또는
+            # 상세 보강(product_details.json)이 없는 자동 생성 페이지는 sitemap 에서 뺀다.
+            # build_pages.py 가 같은 함수로 그 페이지들에 meta robots noindex, follow 를 넣는다.
+            try:
+                prod = BY_N.get(int(parent[2:]))
+            except ValueError:
+                prod = None
+            if prod is not None and not price_level.indexable_product(prod):
+                continue
         url = f"{SITE}/" if parent == "." else f"{SITE}/{parent}/"
         urls[url] = f
     for name in ("llms.txt", "llms-full.txt", "rss.xml"):

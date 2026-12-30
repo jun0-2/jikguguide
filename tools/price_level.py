@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import html
 
-from site_data import PRICE_HISTORY, PRICE_HISTORY_UPDATED, PRODUCTS
+from site_data import PRICE_HISTORY, PRICE_HISTORY_UPDATED, PRODUCTS, detail_for
 
 LOW_MAX = 0.25
 HIGH_MIN = 0.75
@@ -79,6 +79,28 @@ def unavailable_info(n: int) -> dict | None:
 
 def is_unavailable(n: int) -> bool:
     return int(n) in UNAVAILABLE
+
+
+# 검색 색인 품질 게이트 (2026-12-30) — 판매 불가·자동 생성 얇은 페이지는 noindex, follow + sitemap 제외.
+# 페이지는 삭제하지 않는다(방문자·내부 링크용으로 200 유지). build_pages.py(제품 메타 robots)와
+# build_sitemap.py(사이트맵 수집)가 모두 이 함수 하나만 본다(단일 소스).
+ROBOTS_INDEX = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+ROBOTS_NOINDEX = "noindex, follow"
+
+
+def indexable_product(p: dict) -> bool:
+    """색인 허용 = 판매 불가(UNAVAILABLE)가 아니고 detail_for(p)['filled'](product_details.json 상세 보강)에 해당.
+
+    - price_level.UNAVAILABLE 전체(판매 종료·한국 배송 불가·제휴 비대상) → False → noindex, follow + sitemap 제외
+    - 상세 보강 없는 자동 생성 페이지 → False → noindex, follow + sitemap 제외
+    - 상세 보강된 제품 → True → index, follow + sitemap 유지
+    """
+    return (not is_unavailable(p["n"])) and bool(detail_for(p)["filled"])
+
+
+def product_robots(p: dict) -> str:
+    """제품 페이지 <meta name="robots"> content 값."""
+    return ROBOTS_INDEX if indexable_product(p) else ROBOTS_NOINDEX
 
 
 def unavailable_badge(n: int) -> str:

@@ -88,7 +88,9 @@ def sync_price_date(text: str) -> str:
 
 # 검색어 맥락으로 쓰는 '최저가 구매법'(가이드 제목·H1)은 상품 가격을 '최저가'라고 단정하는 표현이 아니므로
 # 아래 WORDING 치환에서 제외한다. (2026-12-29)
-KEEP_PHRASES = ("최저가 구매법",)
+# 2026-12-30: /about/ 페이지의 '"최저가" 대신 가격 단계로 표시'·'"최저가"라고 단정하지 않습니다' 처럼
+# 가격 단정 표현을 부정하며 인용한 문구도 치환 대상에서 제외한다.
+KEEP_PHRASES = ("최저가 구매법", '"최저가"')
 
 
 def normalize_wording(text: str) -> str:
@@ -325,6 +327,23 @@ def ensure_privacy_link(text: str, prefix: str) -> str:
     return text[:idx] + block + text[idx:]
 
 
+def ensure_about_link(text: str, prefix: str) -> str:
+    """푸터 '개인정보 처리방침' 앵커 바로 뒤에 '소개·검증 기준'(/about/) 링크를 이어 붙인다(멱등).
+
+    전 페이지(홈·제품·카테고리·가이드·도구 등)의 푸터에 privacy 앵커가 정확히 한 번 있어
+    그 앵커를 기준으로 넣는다. 이미 about 링크가 있으면 건드리지 않는다.
+    """
+    if f'href="{prefix}about/"' in text or 'href="/about/"' in text:
+        return text
+    for anchor, href in (
+        (f'<a href="{prefix}privacy/">개인정보 처리방침</a>', f'{prefix}about/'),
+        ('<a href="/privacy/">개인정보 처리방침</a>', '/about/'),
+    ):
+        if anchor in text:
+            return text.replace(anchor, f'{anchor} · <a href="{href}">소개·검증 기준</a>', 1)
+    return text
+
+
 # ---------------------------------------------------------------- 우측 하단 제휴 플로팅 버튼 (2026-12-28)
 # 전 페이지 오른쪽 아래 알리익스프레스(빨강)·테무(주황) 버튼을 같은 모양으로 넣는다.
 # 링크 값은 data/floating_links.json 한 곳에서 읽는다(단일 데이터 소스).
@@ -554,6 +573,10 @@ def run(verbose: bool = True) -> dict[str, int]:
             text = ensure_privacy_link(text, prefix)
             if text != before:
                 stats["privacy"] += 1
+            before = text
+            text = ensure_about_link(text, prefix)
+            if text != before:
+                stats["about_link"] = stats.get("about_link", 0) + 1
             before = text
             text = ensure_fab(text, fab_cfg, prefix)
             if text != before:

@@ -1081,6 +1081,9 @@ def main() -> None:
         )
 
         un_info = price_level.unavailable_info(n)
+        # 검색 색인 품질 게이트(price_level.indexable_product 단일 소스): 판매 불가·상세 보강 없는 자동 생성 페이지는 noindex, follow.
+        # 페이지는 그대로 200으로 남기고(방문자·내부 링크용) 검색 색인과 사이트맵에서만 뺀다.
+        prod_robots = price_level.product_robots(p)
         plv_a = price_level.analyze_product(p)
         plv_inline = price_level.badge_html(plv_a, chip=False) if plv_a and plv_a["level"] != "start" else ""
         precheck_line = precheck_html(p, cat_id, sale, un_info)
@@ -1178,7 +1181,7 @@ def main() -> None:
 <title>{esc(page_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#E52528">
-<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="robots" content="{prod_robots}">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" type="application/rss+xml" title="직구가이드 RSS" href="https://jikguguide.com/rss.xml">
@@ -1857,6 +1860,14 @@ def main() -> None:
         print("Generated /privacy/")
     except Exception as exc:
         print(f"privacy page skipped: {exc}")
+
+    try:
+        import build_about
+
+        build_about.build()
+        print("Generated /about/")
+    except Exception as exc:
+        print(f"about page skipped: {exc}")
 
     try:
         import build_feed

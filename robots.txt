@@ -17,6 +17,11 @@ Allow: /
 User-agent: Googlebot-Image
 Allow: /
 
+# AdSense 광고 크롤러 (Mediapartners-Google) — 광고 게재·ads.txt 확인 허용
+User-agent: Mediapartners-Google
+Allow: /
+Allow: /ads.txt
+
 User-agent: bingbot
 Allow: /
 

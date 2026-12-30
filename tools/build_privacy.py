@@ -202,7 +202,7 @@ def build() -> Path:
   <p class="prod-feat">시행일 {esc(META.get('consent', {}).get('version', TODAY))} · 직구가이드(jikguguide.com)</p>
   {"".join(body)}
   <footer class="seo-foot" style="margin-top:26px;padding-top:18px;border-top:1px solid #e5e7eb;font-size:12px;color:#6b7280;line-height:1.6;">
-    <a href="../">직구가이드 홈</a> · <a href="../qna/">문의 · Q&amp;A</a> · <a href="../guide/">직구 초보 가이드</a> · <a href="../calculator/">관부가세 계산기</a>
+    <a href="../">직구가이드 홈</a> · <a href="../qna/">문의 · Q&amp;A</a> · <a href="../guide/">직구 초보 가이드</a> · <a href="../calculator/">관부가세 계산기</a> · <a href="../about/">소개·검증 기준</a>
     <p style="margin-top:8px;">※ {esc(AFFILIATE_DISCLOSURE)}</p>
   </footer>
 </main>
