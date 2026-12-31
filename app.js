@@ -389,6 +389,19 @@
       .join('')}</div>`;
   }
 
+  /* ---------------- 날짜 게이팅 (data-from / data-until) ---------------- */
+  /* 2027 새해 세일 결제 혜택(네이버페이)처럼 시작일 전에는 숨겨야 하는 항목을 KST 날짜로 보이거나 숨긴다 */
+  function gateDated() {
+    const today = kstDate();
+    document.querySelectorAll('[data-from], [data-until]').forEach((el) => {
+      const from = el.dataset.from || '';
+      const until = el.dataset.until || '';
+      const show = (!from || from <= today) && (!until || until >= today);
+      el.hidden = !show;
+      el.style.display = show ? '' : 'none';
+    });
+  }
+
   /* ---------------- 토스트 ---------------- */
   let toastTimer = 0;
   function toast(msg) {
@@ -970,6 +983,7 @@
     renderHeroPanel();
     renderRec();
     renderCodes();
+    gateDated();
     buildChips();
     bind();
     setupReveal();

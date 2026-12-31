@@ -670,7 +670,7 @@ def build_salecalendar() -> None:
 
   <section class="doc-card" id="payment" aria-labelledby="pay-title">
     <h2 class="doc-h2" id="pay-title">할인코드가 없을 때 — 카드·간편결제 혜택과 유의사항</h2>
-    <p class="doc-sub">알리익스프레스 코리아 공식 페이지에서 <b>실제로 확인한 혜택만</b> 적었습니다. 확인일: <time datetime="2026-12-25">2026-12-25</time>. 행사마다 조건이 달라지고 선착순으로 조기 종료될 수 있으니 결제창의 최종 할인 줄을 꼭 확인하세요.</p>
+    <p class="doc-sub">알리익스프레스 코리아 공식 페이지에서 <b>실제로 확인한 혜택만</b> 적었습니다. 확인일: <time datetime="2026-12-31">2026-12-31</time>. 행사마다 조건이 달라지고 선착순으로 조기 종료될 수 있으니 결제창의 최종 할인 줄을 꼭 확인하세요.</p>
     <div class="table-wrap">
       <table class="doc-table">
         <thead><tr><th>결제 수단</th><th>혜택</th><th>조건 · 기간</th><th>확인</th></tr></thead>
@@ -682,7 +682,13 @@ def build_salecalendar() -> None:
             <td><span class="sd-badge sd-badge--confirmed">확정</span></td>
           </tr>
           <tr>
-            <td><b>네이버페이 · 카카오페이 등</b></td>
+            <td><b>네이버페이</b></td>
+            <td>10만원 이상 결제 시 <b>7,000원</b> 즉시 할인</td>
+            <td>해외직구 상품 결제 · 2027.1.1 00:00 ~ 1.7 23:59(한국시간) · 선착순 한정수량 · ID당 금액대별 1회</td>
+            <td><span class="sd-badge sd-badge--confirmed">확정</span></td>
+          </tr>
+          <tr>
+            <td><b>카카오페이 등 기타 간편결제</b></td>
             <td>이번 확인 시점 공식 페이지 배너에 별도 할인 미표시</td>
             <td>결제창에서 즉시할인 여부를 확인하세요</td>
             <td><span class="sd-kind">공식 배너 미확인</span></td>
@@ -690,7 +696,7 @@ def build_salecalendar() -> None:
         </tbody>
       </table>
     </div>
-    <p class="table-note">출처: 알리익스프레스 공식 12월 월말결산 행사 페이지(aliexpress.com/ssr/300003521/kr--rq60vt)의 결제혜택 배너 — 링크된 상세 페이지 타이틀 Tosspay(2026-12-25 확인). 직구가이드는 알리익스프레스 공식 사이트가 아니며, 확인되지 않은 혜택은 적지 않습니다.</p>
+    <p class="table-note">출처: 알리익스프레스 2027 새해 세일 Venue(kr-mainvenue-fl8jnu)의 '결제 혜택' 배너·공식 유의사항 — 네이버페이 '10만원 이상 결제 시 7천원 할인, 1월 1일 00:00~1월 7일 23:59, 선착순·한정수량' (2026-12-31 확인) · 토스페이 Brand+ 결제 할인은 2026-12-25 확인(12.31 23:59 마감). 직구가이드는 알리익스프레스 공식 사이트가 아니며, 확인되지 않은 혜택은 적지 않습니다.</p>
     <h3 style="margin:18px 0 6px;font-size:14.5px;font-weight:800;color:#111827;">결제 전 체크 — 원화(DCC) vs 달러 결제</h3>
     <ul style="margin:8px 0 0;padding-left:20px;font-size:13px;line-height:1.8;color:var(--ink-2);">
       <li><b>일반 카드 결제는 USD(달러)로</b> — 달러 결제에는 카드사·국제브랜드 해외결제 수수료(통상 약 1~2.5%)만 붙습니다. 원화(KRW) 결제(DCC)로 두면 알리 환율과 이중환전 수수료 약 3~8%가 더 붙을 수 있습니다.</li>

@@ -83,6 +83,10 @@ FAQ = [
 ]
 
 PAGE_CSS = """
+  .seo-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line,#e5e7eb);background:var(--surface,#fff);}
+  .seo-brand{font-weight:800;font-size:17px;color:var(--ink,#111827);text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+  .seo-brand img{width:24px;height:24px;border-radius:6px;}
+  .seo-back{font-size:13px;font-weight:600;color:#B81C1F;text-decoration:none;}
   .doc-wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px;}
   .doc-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px 22px;margin-top:14px;}
   .doc-h2{margin:0 0 12px;font-size:18px;font-weight:800;color:#111827;line-height:1.4;}
@@ -104,6 +108,7 @@ PAGE_CSS = """
   .vbadge--spec{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;}
   .vbadge--used{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
   @media(max-width:520px){.doc-table td:first-child{white-space:normal;}}
+  @media(max-width:679px){.seo-nav{padding:8px 12px;}.seo-brand{font-size:16px;}.seo-back{font-size:12px;}}
 """
 
 

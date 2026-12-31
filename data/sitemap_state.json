@@ -1,674 +1,674 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "note": "URL 별 콘텐츠 해시. 해시가 바뀐 URL만 sitemap.xml lastmod 를 갱신하고 IndexNow 로 보낸다.",
  "urls": {
   "https://jikguguide.com/": {
-   "hash": "61bd7ffcf4dae2a4a9d1d442c014e767",
-   "lastmod": "2026-12-30"
+   "hash": "7b1ab3761eff0c835f218d2877b2e29e",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/about/": {
-   "hash": "032d4d8de02f7a3ad33b946b4f9c5618",
-   "lastmod": "2026-12-30"
+   "hash": "ce18b967826cd1c983bff50c5930ff6a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/brands/": {
-   "hash": "24f0ed99bc96bf2bd8e3882abc8823a9",
-   "lastmod": "2026-12-30"
+   "hash": "e90814b2482313ba7bff80667f008746",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/brands/baseus/": {
-   "hash": "030bd22b8407334f9e1a46f3ad103363",
-   "lastmod": "2026-12-30"
+   "hash": "0143b47ef679eaac1f85a903fa0791b0",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/brands/edifier/": {
-   "hash": "a05943454e54326abe528855eafd2057",
-   "lastmod": "2026-12-30"
+   "hash": "881abcc724fa570cfe63eb0ce5e6acf0",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/brands/gmktec/": {
-   "hash": "dc901cdaccd263cbbc030e32a2b514d6",
-   "lastmod": "2026-12-30"
+   "hash": "214367f5a78159ee31a92e31e756ba8f",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/brands/lenovo/": {
-   "hash": "1ef9e87e1e625fbe702507ba12a2a2a4",
-   "lastmod": "2026-12-30"
+   "hash": "ec06ee48c253230ab8375470129d5723",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/brands/naturehike/": {
-   "hash": "6c6bc8a8c8a94f3b698cec3bdd6ed351",
-   "lastmod": "2026-12-30"
+   "hash": "f50715d9b0a2bf2e675d6997d29f1579",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/brands/orico/": {
-   "hash": "d00f476e3e7585a32a4ccae3bfc1ffda",
-   "lastmod": "2026-12-30"
+   "hash": "54642c7e896654e705924ba0af257095",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/brands/ugreen/": {
-   "hash": "48abb541b3dbd151f2bb6671f3aa9fb1",
-   "lastmod": "2026-12-30"
+   "hash": "e0fedc9bd037e933980dc696777ba3a3",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/brands/xiaomi/": {
-   "hash": "ad8221783867371360063e13b6bf9b3c",
-   "lastmod": "2026-12-30"
+   "hash": "bdf056f0b3bfcad0ab2d5b548b466037",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/c/av/": {
-   "hash": "7d844e6c87ccae88c23bb5f0693d836b",
-   "lastmod": "2026-12-30"
+   "hash": "bb1938ef7dbde61338cee10a9a11a809",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/c/car/": {
-   "hash": "51dfa1ed391529e763cb785abba6bdc4",
-   "lastmod": "2026-12-30"
+   "hash": "49b5340b9362f163268e93d21b6233fc",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/c/living/": {
-   "hash": "7bae640a768247a7aa8af95d47e3c3e9",
-   "lastmod": "2026-12-30"
+   "hash": "1815d0d7d6122fc64197ab407f338828",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/c/mini-pc/": {
-   "hash": "12219d84f4b6dfbe3e76cd8b08469c47",
-   "lastmod": "2026-12-30"
+   "hash": "70babf2ff239ae6d42ac573b2923bda8",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/c/outdoor/": {
-   "hash": "bf5a4c2e160d5e54ee986d0782586051",
-   "lastmod": "2026-12-30"
+   "hash": "25853b3b74434c94df16d82969c29720",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/c/power/": {
-   "hash": "8a7960404193b101ab8ffb77f240a77f",
-   "lastmod": "2026-12-30"
+   "hash": "b29f9c973783d284c57829392aa4ea08",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/c/tech/": {
-   "hash": "4237f3324eec7416140517ba4e7c3fac",
-   "lastmod": "2026-12-30"
+   "hash": "4e0c8f38a6a7207e17595b6be5e997c5",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/calculator/": {
-   "hash": "f88f8c531a0d836a02e28741dd166dd5",
-   "lastmod": "2026-12-30"
+   "hash": "c1dbaf3cbb2ab19f49f564a85f43153a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/charger-match/": {
-   "hash": "43d4ae76e184faf2a62b162291e27a4f",
-   "lastmod": "2026-12-30"
+   "hash": "07db3fbdd438b9de07b6cf2af3b13e17",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/curations/": {
-   "hash": "808b4812fed8f0e5e71a410951d9c42a",
-   "lastmod": "2026-12-30"
+   "hash": "739653daace264362198a21d554decfa",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/curations/aliexpress-vs-temu-price/": {
-   "hash": "19e0e102747926f2801663209b792eb7",
-   "lastmod": "2026-12-30"
+   "hash": "ee179ce8274d650aa7b603e403581f1c",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/curations/budget-mini-pc/": {
-   "hash": "3116d034c05391fcb62ce683c077f225",
-   "lastmod": "2026-12-30"
+   "hash": "258bf964825094bc0d564dca58f31260",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/curations/camping-car-essentials/": {
-   "hash": "2f5219b30c0e60d9bfcb12fe7c508aad",
-   "lastmod": "2026-12-30"
+   "hash": "ea69b638b3cc48add03d6f6ffbafbf00",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/curations/danawa-hot-picks/": {
-   "hash": "a61da56c6d8b5ac64a7acb78c8c543bb",
-   "lastmod": "2026-12-30"
+   "hash": "6b6b99aa49bfa1123a930c2d68ea0ad2",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/curations/desk-setup-gadgets/": {
-   "hash": "eb1a4e7a172253e93e6ca497332daed3",
-   "lastmod": "2026-12-30"
+   "hash": "a5395aa64b587175f75f21a72765681a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/curations/gan-100w-chargers/": {
-   "hash": "8c9456a6254c37a1e6ad79686e0e011e",
-   "lastmod": "2026-12-30"
+   "hash": "5dd5302b020ec78eb5677e1f2b2f77af",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/curations/gan-charger-65w-100w/": {
-   "hash": "02d2ffc11b1cf545eae4663ac0d2ed8f",
-   "lastmod": "2026-12-30"
+   "hash": "14623d99f9e9483ccdfe9dd0ef725623",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/curations/minipc-cpu-compare/": {
-   "hash": "b7c01b6f62d36545dedc3e3c41defcc7",
-   "lastmod": "2026-12-30"
+   "hash": "1867e5bc2a3bf6796d22b0cc8fb7a09e",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/curations/retro-handheld-compare/": {
-   "hash": "98bc5859d09cd1dd3c692becb4632da9",
-   "lastmod": "2026-12-30"
+   "hash": "da456129c524bd549884f70972bcc7fa",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/curations/tesla-model-y-accessories/": {
-   "hash": "3732d895a444852cce51c89c0eef769f",
-   "lastmod": "2026-12-30"
+   "hash": "4695c90b55fffea112207afa9f1ca918",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/curations/under-200k-mini-pc/": {
-   "hash": "b774943d578249d445da4bf8e59531ac",
-   "lastmod": "2026-12-30"
+   "hash": "2735a6d6969029401542cc2c44603770",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/drops/": {
-   "hash": "9457843caa29bd46e5facea63a15280f",
-   "lastmod": "2026-12-30"
+   "hash": "88130343121417d79ada6374ee7a84a3",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/": {
-   "hash": "8ee51fdd419a2df7eefcb2cc6a0bd619",
-   "lastmod": "2026-12-30"
+   "hash": "eb16675fa1ff1d1aeb018be3f0835b84",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/ai-smart-glasses/": {
-   "hash": "2b22bc1c47fe35a86223f524e369ddc6",
-   "lastmod": "2026-12-30"
+   "hash": "1756f5c07e24b86d150253322646b3a0",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/aliexpress-choice-vs-normal/": {
-   "hash": "85b2653b92c41ad7df594f59e1e85f71",
-   "lastmod": "2026-12-30"
+   "hash": "b32e2882aeb152a9e17164480a9ef90c",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/aliexpress-coupon-stack/": {
-   "hash": "95df3ae9b652cef6a09184cf6c2aa387",
-   "lastmod": "2026-12-30"
+   "hash": "b08955d0f667aafd51c9b449489aaf69",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/aliexpress-discount-code/": {
-   "hash": "5426f947b539633be28adc8ab4f5b9dd",
-   "lastmod": "2026-12-30"
+   "hash": "0c9f8ae4a58aeef8f0dfa313d86dc608",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/amazon-taobao-guide/": {
-   "hash": "6d825ee69a738b2f1333deaa05091c87",
-   "lastmod": "2026-12-30"
+   "hash": "e011ca61749f042f023f40b2ccfe119a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/car-accessories-by-model/": {
-   "hash": "462a5449151e59a807c2b8c52523f44a",
-   "lastmod": "2026-12-30"
+   "hash": "a93f7a4721292cdfed536b9c54e36a35",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/car-hyundai/": {
-   "hash": "ff43ec696ad1c32af6aa871c6c6f1fb0",
-   "lastmod": "2026-12-30"
+   "hash": "2cffc26ae4050c2dccd490dfc5c973bc",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/car-kia/": {
-   "hash": "db4929460b225f64921b0a00f331a5ee",
-   "lastmod": "2026-12-30"
+   "hash": "d8c2d00c9fd39879ef0b945992a352c6",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/car-tesla/": {
-   "hash": "a4915470ef019210a9d88ed7dc64f85a",
-   "lastmod": "2026-12-30"
+   "hash": "81cd118fb541ccdee43d70eb60255b46",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/chinese-new-year-2027/": {
-   "hash": "bf43d7c0ee580b4d9ebecc1ed013a608",
-   "lastmod": "2026-12-30"
+   "hash": "7bbfb0f11da5679b00d6991addecfbef",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/coupon-refund-tips/": {
-   "hash": "3cd36a34017bda55f2b2570e7b621426",
-   "lastmod": "2026-12-30"
+   "hash": "0bf8cfe3d99e1e262f5bcd6ef47b668a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/customs-code-2027/": {
-   "hash": "26f460b7cee830645799f531410e5358",
-   "lastmod": "2026-12-30"
+   "hash": "2c92c289390183d19d6c37c1acdca6b0",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/customs-duty/": {
-   "hash": "2979b9cde713d24094ba61eb03c1e904",
-   "lastmod": "2026-12-30"
+   "hash": "12efffa832cf81f4003575abfcb8feff",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/customs-hold-solution/": {
-   "hash": "88a3df60dc18d438ebc21ae3c261a923",
-   "lastmod": "2026-12-30"
+   "hash": "69a3ed592befe4ed677e7d3ca24d40a6",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/customs-refund/": {
-   "hash": "9542a4bb0b93c725d31b64485f5fdbf6",
-   "lastmod": "2026-12-30"
+   "hash": "49d66c69ed8e23c62124faf348d4977d",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/dcc-block/": {
-   "hash": "0ec504e153c9a13c2eb903fd0ff4efb4",
-   "lastmod": "2026-12-30"
+   "hash": "fdba87abe781787b217042e7bccf2b5f",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/electronics-import/": {
-   "hash": "917506457c0eff5ef795ff174d0281bf",
-   "lastmod": "2026-12-30"
+   "hash": "bd4ae7749decc81b8154727c9d9ae1f2",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/english-address-forwarder/": {
-   "hash": "29094392b4edc27ca72c319d279504bd",
-   "lastmod": "2026-12-30"
+   "hash": "7fad977a63b5f4cf729306efa0029167",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/first-aliexpress/": {
-   "hash": "3183d6dcbcda6180bfdf3ee188a61217",
-   "lastmod": "2026-12-30"
+   "hash": "068ca2abe8d990b5a9c0a4157be8a50a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/hapsan-tax/": {
-   "hash": "3dacc00ee62ec5f3deef87592c936fb5",
-   "lastmod": "2026-12-30"
+   "hash": "e79aa3afff49b73cc42b7922e11e5517",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/mini-pc-import-cost/": {
-   "hash": "01ae82aa53b6ae7edcbf2a66be99a51a",
-   "lastmod": "2026-12-30"
+   "hash": "fe687ebf251d944c0af7dd2a972bc768",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/mini-pc-tech-checklist/": {
-   "hash": "6d9be5f3e053b027e0ab570982428b35",
-   "lastmod": "2026-12-30"
+   "hash": "f67aee73fb50e8c23db8eb588fc2259a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/mini-pc-windows-check/": {
-   "hash": "a498f89b6fc33dda6299f1b3d6561acb",
-   "lastmod": "2026-12-30"
+   "hash": "19ab7b91a0ec2be58789f7cf63da935a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/personal-customs-code/": {
-   "hash": "ab299d300f40e10f192038c105f655c6",
-   "lastmod": "2026-12-30"
+   "hash": "f09e51e1e20872a994d40646ef2bd9d1",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/supplements-6-bottles/": {
-   "hash": "5a0c20d4b9b54de604aee17e91efe252",
-   "lastmod": "2026-12-30"
+   "hash": "f2f44d6c8ce9ccd9f01dd6182685fa68",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/guide/temu-first-buy/": {
-   "hash": "a6bf1080081b82e0ff833108b183d874",
-   "lastmod": "2026-12-30"
+   "hash": "8eaa9e3fa30b2aca83a1c308b196d0e8",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/llms-full.txt": {
-   "hash": "7acd4a9ff8cc226c094e02d3056494c1",
-   "lastmod": "2026-12-30"
+   "hash": "78cff0ce9fa21da44a3c576d99fd32f5",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/llms.txt": {
-   "hash": "d1daf99800ba4c438afeb488fd7ae170",
-   "lastmod": "2026-12-30"
+   "hash": "0ddad8c25482f58e9e65d9a751b478cc",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/magazine/": {
-   "hash": "0b0c842ebd1da46cadb0986df2875ffc",
-   "lastmod": "2026-12-30"
+   "hash": "554e7d2da1223860e233799443aa2f49",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/magazine/december-aliexpress-sale-strategy/": {
-   "hash": "182ab622f6ef6d08b8f276e56dbece5f",
-   "lastmod": "2026-12-30"
+   "hash": "b177c95d83a74b6ae5f1fe61dc4f22d2",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/magazine/gan-charger-pd31-guide/": {
-   "hash": "301376e56a141341a07f8cb0c14ec8c0",
-   "lastmod": "2026-12-30"
+   "hash": "177d6140e6525ccfacded74bf87dc608",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/magazine/mini-pc-n100-n150-ryzen/": {
-   "hash": "a9b6db46ae23e1577bf923dc18a7feb9",
-   "lastmod": "2026-12-30"
+   "hash": "705a1b805b2bb4a47861cba155c94b67",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/353/": {
-   "hash": "750d40a1c2b47a16de62ee78864d4d0f",
-   "lastmod": "2026-12-30"
+   "hash": "a1396d44fbec5aa55de0593aba8a49e4",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/354/": {
-   "hash": "55d3b7d00301cfc6a900b7a84445c131",
-   "lastmod": "2026-12-30"
+   "hash": "80a58c10cd6d4d178f86262010f0af81",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/355/": {
-   "hash": "fc94ec8c4d6d49550555e93bfc23dba3",
-   "lastmod": "2026-12-30"
+   "hash": "bb019dc92a19579df55ca5163e284317",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/356/": {
-   "hash": "c1efa62c048cd702ba04e8a97b3e4eb4",
-   "lastmod": "2026-12-30"
+   "hash": "26e63e7e00763425f97cd3eb10b5c643",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/357/": {
-   "hash": "659df3719d2326729247fee27e2ff686",
-   "lastmod": "2026-12-30"
+   "hash": "afc9588b01a59e6875107b740da33cb5",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/358/": {
-   "hash": "b84b6f758d497c896036d46ef30344d5",
-   "lastmod": "2026-12-30"
+   "hash": "b1115b0d23a76a4287c5ec317218ce5c",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/359/": {
-   "hash": "e41534f6408775ac1560b5936c5b95a9",
-   "lastmod": "2026-12-30"
+   "hash": "0517945310f91b57422bcbd292f8a105",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/360/": {
-   "hash": "2d8b5a0a0f5a11ab5393de0f1c159f8e",
-   "lastmod": "2026-12-30"
+   "hash": "4892f68a5e7c655b2f5bf1e1a5f92181",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/361/": {
-   "hash": "c6d34132f6ee3718e441cae110d8c9e9",
-   "lastmod": "2026-12-30"
+   "hash": "4216676cd1ae878adca8b6af423c6873",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/362/": {
-   "hash": "1c3768783acae7b181e9bab81a808835",
-   "lastmod": "2026-12-30"
+   "hash": "625d873739fb931731d8333a4606bd19",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/363/": {
-   "hash": "775c31c78c47b8006d7eb5a2f73657db",
-   "lastmod": "2026-12-30"
+   "hash": "a9b3a04c79ec39fce6d83de6eadb63b6",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/364/": {
-   "hash": "346e99edc584cd70bf68453dda0cb4c9",
-   "lastmod": "2026-12-30"
+   "hash": "df03d2f3280ea64e11a962a91c374d71",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/365/": {
-   "hash": "1435713adcd056f907132b09d9fda068",
-   "lastmod": "2026-12-30"
+   "hash": "1234f6a12bb5c8f21ad4a97f8d15fd3a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/366/": {
-   "hash": "0681bdb8ea4a3ee90c40105366520f3b",
-   "lastmod": "2026-12-30"
+   "hash": "a7913a7c65bc0490786e15dc3c22ee9b",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/367/": {
-   "hash": "b025fbfcbc8152211f62680d5e153303",
-   "lastmod": "2026-12-30"
+   "hash": "180eff3cb43b03e796520626e542abfc",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/368/": {
-   "hash": "068524177e77bea0dc86f92144843988",
-   "lastmod": "2026-12-30"
+   "hash": "0ec1744b2ba8f7ec2cf417e69dc09c85",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/369/": {
-   "hash": "1fae8195fdbf53e5b882be52b8d75856",
-   "lastmod": "2026-12-30"
+   "hash": "a6bb14cba0d1d4ef85b6d0e74564c4b9",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/370/": {
-   "hash": "555dda51216ba05a222d91efa41c9e56",
-   "lastmod": "2026-12-30"
+   "hash": "48cce0117c93385e37f15db3024a132d",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/371/": {
-   "hash": "3cee16c543e68703237b3bf3ff4a9789",
-   "lastmod": "2026-12-30"
+   "hash": "e072287850a403d30a1e6f054420696a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/372/": {
-   "hash": "11ad1d5d1267abf5e560b21069a199c8",
-   "lastmod": "2026-12-30"
+   "hash": "4f18495b5912b4c91e1b1d515201d411",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/373/": {
-   "hash": "f70d680c4dad48103c46f0e0c2bb5c4d",
-   "lastmod": "2026-12-30"
+   "hash": "4adb827c58bce5920fd735b2a008d1ec",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/374/": {
-   "hash": "3ae87bad7f55e100b4c50de2885e6ad4",
-   "lastmod": "2026-12-30"
+   "hash": "c7e59da00d1758d60019d3e9f5c5abda",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/375/": {
-   "hash": "62e0604c000326bced538fe61f97309d",
-   "lastmod": "2026-12-30"
+   "hash": "4d0fa882559fef22854db617e1e07be9",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/376/": {
-   "hash": "0a7b74d44ddaa5ec6b6bff299fbc2346",
-   "lastmod": "2026-12-30"
+   "hash": "5f186b5fd9548ff4f124b90ca6f92fcd",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/377/": {
-   "hash": "83128da629a57e33d3b779731fd83d3e",
-   "lastmod": "2026-12-30"
+   "hash": "e2da12bbff0e9c2e810dcdcc04231d5a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/378/": {
-   "hash": "657ce377f2759aba5309a148424e888e",
-   "lastmod": "2026-12-30"
+   "hash": "c72bea3b0e5a56d5ed635b95633ad757",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/379/": {
-   "hash": "c166e623f9a683d955d0e0bae6c66ddf",
-   "lastmod": "2026-12-30"
+   "hash": "7da15fd6b65f287b7a65de2a8793d0d2",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/380/": {
-   "hash": "2bd4d6327cec9ed4a04da32a2e420a40",
-   "lastmod": "2026-12-30"
+   "hash": "f5cf0bb3adaa1f7b4dc1f96880b421b7",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/381/": {
-   "hash": "2e2bb6653b8f563548b918392fd8f35d",
-   "lastmod": "2026-12-30"
+   "hash": "4479ac98aa7f92dc71823c1075fd6542",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/382/": {
-   "hash": "6569038cd4e40dd747f533de62127445",
-   "lastmod": "2026-12-30"
+   "hash": "9130eb440d2fcffd4c537d02c66fde84",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/403/": {
-   "hash": "15c0396067645e9562e5f58734900152",
-   "lastmod": "2026-12-30"
+   "hash": "c81f479deb2147c79855174b891bf6f0",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/404/": {
-   "hash": "e6dc4d6eb7aa19d6d1083992b65caf31",
-   "lastmod": "2026-12-30"
+   "hash": "636d73d0582e01e1522efbe483044f76",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/405/": {
-   "hash": "cae1d68475fe21f75e4f4fbd256f0441",
-   "lastmod": "2026-12-30"
+   "hash": "dca0a4825b2cd9426c83a1d1e65613f2",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/406/": {
-   "hash": "740637b9fa2d9bdbf8d7f6fab9d8189f",
-   "lastmod": "2026-12-30"
+   "hash": "9b2a7b8e0464e79ea8df09a1dadcffae",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/407/": {
-   "hash": "ef1d1d96afe475162f0ab37ed09cf212",
-   "lastmod": "2026-12-30"
+   "hash": "04bdd07ffccb7d7b8c88ce5d4b8e43ab",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/408/": {
-   "hash": "f19d6ea6d04cc58430914ed6c040202d",
-   "lastmod": "2026-12-30"
+   "hash": "ddd80f55db2f1811ce395f907e2d8a54",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/409/": {
-   "hash": "8d0e72592d8b60766ba98a38052259bf",
-   "lastmod": "2026-12-30"
+   "hash": "8ecd497a53bfe3ac0e8eeafc691ee5a9",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/410/": {
-   "hash": "24c709c76dd4980fc731810933bacf40",
-   "lastmod": "2026-12-30"
+   "hash": "89ba4e3313722ebda6b6d1ca11476f68",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/411/": {
-   "hash": "f32bd253021501811dc4fc432fc23a13",
-   "lastmod": "2026-12-30"
+   "hash": "a20aa1767c823c19f7a12a474a16c097",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/412/": {
-   "hash": "f83fc73997cbeeac370e43bff5f3fad3",
-   "lastmod": "2026-12-30"
+   "hash": "5cc379f4e411c27011598b7fcc6f56cb",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/413/": {
-   "hash": "2b98d4416466297547a56a7817eaf255",
-   "lastmod": "2026-12-30"
+   "hash": "4c4d335a239a1548a9bb3a9b0a4c6b2c",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/414/": {
-   "hash": "57c3278d718e3b69c6ecdc398eb36c60",
-   "lastmod": "2026-12-30"
+   "hash": "7a0fc667ee3664246f0809de732f0637",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/415/": {
-   "hash": "9ab56d3578273e9fac6e0dbff1c05662",
-   "lastmod": "2026-12-30"
+   "hash": "bf1c79d73679d0f6bc82a8ef6822de70",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/416/": {
-   "hash": "7c9df07d7a421a37cba006ef775b5d98",
-   "lastmod": "2026-12-30"
+   "hash": "d00a4225c7c04bf568164056f51c46ff",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/417/": {
-   "hash": "22bbb157dec0d7210dc5a0dad612a117",
-   "lastmod": "2026-12-30"
+   "hash": "4132e20073513d89bc8399dddb419f63",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/418/": {
-   "hash": "6bd4984d4b0aecb0da62522975b48838",
-   "lastmod": "2026-12-30"
+   "hash": "c32d4a9e022747dfa769fb7bffaa484d",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/44/": {
-   "hash": "6f7c224eb29f260108b36a084bc62d5d",
-   "lastmod": "2026-12-30"
+   "hash": "dec0d1a5e17f3c90db239dae26dd4ccf",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/45/": {
-   "hash": "d570021124b13eb8bf23c3c3bd6655bd",
-   "lastmod": "2026-12-30"
+   "hash": "f5b46bcbfc849af1a93b3fb92a66bb29",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/46/": {
-   "hash": "d55172983c73d9fb3e029eb851400b68",
-   "lastmod": "2026-12-30"
+   "hash": "6cf41b232f2c60fb50ed66b51dc1ac6a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/47/": {
-   "hash": "f87c38ba2567b04fd5dbda734a014343",
-   "lastmod": "2026-12-30"
+   "hash": "cf6381d391c31d78879e66d4dfb22feb",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/48/": {
-   "hash": "2a2451b4e2dc1d6e0f925d0d046d78d0",
-   "lastmod": "2026-12-30"
+   "hash": "8b8ea897f44036ece4dfac2b6e313aa9",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/p/49/": {
-   "hash": "0e9c26ff75695a1bc65a82aa7b8057dd",
-   "lastmod": "2026-12-30"
+   "hash": "762236ea6cebc15e63669fe9c9460463",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/privacy/": {
-   "hash": "9e5ebbc24875620b8728bfc52eafa6fa",
-   "lastmod": "2026-12-30"
+   "hash": "58e9379a97510f2d26133d44b3ab0d2f",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/qna/": {
-   "hash": "1a4cc18472c141f820643974dd585311",
-   "lastmod": "2026-12-30"
+   "hash": "0ddf313997c3641a739440781eee1700",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/rss.xml": {
-   "hash": "c7ef91c3e1381ab55a4dd2096cc478e9",
-   "lastmod": "2026-12-30"
+   "hash": "c5fa065a7ff2396a296faedccf6c776b",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/salecalendar/": {
-   "hash": "bd42ff5b5428dde03c5fac40b6c4c147",
-   "lastmod": "2026-12-30"
+   "hash": "a57fec35eabc7ce779ebdb465ba1a06e",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/": {
-   "hash": "e40067286cda0e0286b73658a3a7b0e8",
-   "lastmod": "2026-12-30"
+   "hash": "ce00ea2f7c63a3aff35d8fca10fc60c4",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/acne-studios/": {
-   "hash": "a53aeb119275c9a451d1b0b150d49a33",
-   "lastmod": "2026-12-30"
+   "hash": "b1ae2eb6105ced38782ac4eed844c03a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/adidas/": {
-   "hash": "608e12767d0e3808b045d1896569025f",
-   "lastmod": "2026-12-30"
+   "hash": "71523e681cafc7c1c45da2945f821753",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/alo-yoga/": {
-   "hash": "d69afdb776f8430e0f7e9a25d2fe9c22",
-   "lastmod": "2026-12-30"
+   "hash": "35dde7ab3c4b4fd80fd66f457228f30b",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/arcteryx/": {
-   "hash": "4b9212f406b454d6124a3f91d65b43be",
-   "lastmod": "2026-12-30"
+   "hash": "749997f67d2c19ddc0c1da5a44101de3",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/barbour/": {
-   "hash": "15d08cdd1458133bda700a054f93da60",
-   "lastmod": "2026-12-30"
+   "hash": "f6005e9717507e1d1ca73ed13c801f4a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/calvin-klein/": {
-   "hash": "c90499721d917892a424b92d6eedca4e",
-   "lastmod": "2026-12-30"
+   "hash": "310ed4a55849bf2aa0967576b59e1834",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/canada-goose/": {
-   "hash": "4364a2d37cedf2f58a383530649fb639",
-   "lastmod": "2026-12-30"
+   "hash": "2a97c022d578dc36c9b5a9fde39bccc8",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/columbia/": {
-   "hash": "e6e00b96e8b4cf48ad4c73a4d9119987",
-   "lastmod": "2026-12-30"
+   "hash": "294283cbcc7e09084e882f8e842cfb57",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/cos/": {
-   "hash": "fe40017ee1a55330f81337f47e5739d8",
-   "lastmod": "2026-12-30"
+   "hash": "7cb2d149cc65e14969f109aea97ef2b0",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/fred-perry/": {
-   "hash": "e55f72268fcd61029358ba764446d676",
-   "lastmod": "2026-12-30"
+   "hash": "b72141f2201a6e6967c654c58a8dd726",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/ganni/": {
-   "hash": "d23164a5f655e8c01c7858e77628cb86",
-   "lastmod": "2026-12-30"
+   "hash": "067c61baaddb379294e61f3d355599db",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/gap/": {
-   "hash": "1ef3b7235a45402e020757b5ecbc9a70",
-   "lastmod": "2026-12-30"
+   "hash": "f42c00f3c7f7c08adb10fdac9864b152",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/gucci/": {
-   "hash": "f069d326ca4b424cd166f1d77abeca6e",
-   "lastmod": "2026-12-30"
+   "hash": "21344d5f1d888b1692cd0cde4c30d951",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/hugo/": {
-   "hash": "6d53e301e82548402ae223dbe1cfa0a5",
-   "lastmod": "2026-12-30"
+   "hash": "0ee8dd3983b87afe2b4bc4419af21449",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/human-made/": {
-   "hash": "60ecde36dafab46bcee0b3569d48d772",
-   "lastmod": "2026-12-30"
+   "hash": "4efce04a65096e02ca750a44f8816d33",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/isabel-marant/": {
-   "hash": "bda824ee2ab14a33c1e9bdfeeb3541f6",
-   "lastmod": "2026-12-30"
+   "hash": "0167cad60427bb96218361a6ab087e01",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/lacoste/": {
-   "hash": "e322d9be4eadd5d5c95fc134d9eed56c",
-   "lastmod": "2026-12-30"
+   "hash": "a7d1dda025f9a35c0adfaf574be72491",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/lemaire/": {
-   "hash": "254ae682e9af5e3752484f50289e7ec8",
-   "lastmod": "2026-12-30"
+   "hash": "9dc37ecec52acbcc71d02f587facb167",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/levis/": {
-   "hash": "f29d95f9836fd4702b51700ad6d8adc9",
-   "lastmod": "2026-12-30"
+   "hash": "9999cda1b336ff12a725418a44546bc3",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/lululemon/": {
-   "hash": "87d90ff338c8c18b1bf6e13b14c91e5d",
-   "lastmod": "2026-12-30"
+   "hash": "7660e5560bb08710dce1aa8f958443be",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/maison-kitsune/": {
-   "hash": "0aee2e61cb13583a9a014afdbf11b226",
-   "lastmod": "2026-12-30"
+   "hash": "8ba641b14adf1e637e4f3a5f960c5600",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/maje/": {
-   "hash": "f381e76c9b2f758d363b85d059dd236e",
-   "lastmod": "2026-12-30"
+   "hash": "53d0a6cc2bda607d48fcae364b18e4ee",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/mango/": {
-   "hash": "065fc86a6a3c45637f9b1f96a4b64369",
-   "lastmod": "2026-12-30"
+   "hash": "01513892b074b6b586709874ecf23418",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/max-mara/": {
-   "hash": "75d182ac3cc4e8b3bcb2fe0b4cab00a0",
-   "lastmod": "2026-12-30"
+   "hash": "a794e349731d022122b1b3ba5c13f9ca",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/moncler/": {
-   "hash": "acd9ed41923ffb6b7c372ff6164e4556",
-   "lastmod": "2026-12-30"
+   "hash": "cce6e0d7534d3fe2947057edb2542bfc",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/muji/": {
-   "hash": "ac13633394c9c7a5b9dc0ae60510c442",
-   "lastmod": "2026-12-30"
+   "hash": "5e86b5602f0ad5e3844e113c7528f682",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/needles/": {
-   "hash": "3945cbe96f55767322dd46fe4827fdf9",
-   "lastmod": "2026-12-30"
+   "hash": "532b4e0b2f250734f957351aacdf8249",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/new-balance/": {
-   "hash": "ecca9792147598f8b1ccfac3bd0b09e7",
-   "lastmod": "2026-12-30"
+   "hash": "1b9a5177961b600b28725e32b66cbc0c",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/nike/": {
-   "hash": "adcb86a178a1fb82b2ce5da15cf4139a",
-   "lastmod": "2026-12-30"
+   "hash": "5c07f5f8d6af4337de59103322db6dfa",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/patagonia/": {
-   "hash": "3be29d78a0613e3aa85762237788635a",
-   "lastmod": "2026-12-30"
+   "hash": "eb41de83f380b5244cd9caf035e18607",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/polo-ralph-lauren/": {
-   "hash": "90c8125716949106a9c6468bd80af513",
-   "lastmod": "2026-12-30"
+   "hash": "890e6cf00cf54b00c50fde63c2fe39da",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/puma/": {
-   "hash": "ddce9e34cc29d2257c78d5b7cc0e9dc1",
-   "lastmod": "2026-12-30"
+   "hash": "8f208b71460f80516a89ce4ee937826d",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/reformation/": {
-   "hash": "715d360ddb76d2282535d0e5d54f937e",
-   "lastmod": "2026-12-30"
+   "hash": "ac663a79bff81891ae55744044283aa7",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/sandro/": {
-   "hash": "37f6e7e3d79a1d8d35bb0688e28ebf87",
-   "lastmod": "2026-12-30"
+   "hash": "61787130df1b26edbe502dfa9e8ea10a",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/sezane/": {
-   "hash": "5c878b5332a4c048ccdd06635b14956b",
-   "lastmod": "2026-12-30"
+   "hash": "213bfaa204ec3835a4ab6360df8ff298",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/skims/": {
-   "hash": "716eb09af57237774264900560b9a359",
-   "lastmod": "2026-12-30"
+   "hash": "7607af9d683fc4cbb968cdf42700cbcf",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/the-north-face/": {
-   "hash": "42a0b756c6f7dd64515cd291d67819fc",
-   "lastmod": "2026-12-30"
+   "hash": "1de17664aff791acdd9a3e33d63decae",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/tommy-hilfiger/": {
-   "hash": "5ac0ba5a0c2d1eceb3697374dcc8ebeb",
-   "lastmod": "2026-12-30"
+   "hash": "12928b0ad1509ecd9f73a34a29893055",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/tommy-jeans/": {
-   "hash": "1999e280e08dce5c5b583e5282e3b8c6",
-   "lastmod": "2026-12-30"
+   "hash": "ce6dfe9ab6d5a9679dcdfb1642954141",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/under-armour/": {
-   "hash": "1ef4ccc1d0fb9055180657f32849f855",
-   "lastmod": "2026-12-30"
+   "hash": "04ee62a7bd7765261c356619d0d0d07f",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/uniqlo/": {
-   "hash": "225230b14959a092565ee2c9ef00c758",
-   "lastmod": "2026-12-30"
+   "hash": "098265becb9179137792da94a62e1269",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/sizechart/zimmermann/": {
-   "hash": "1d4a65c086b71cf84e6951cbf7a51116",
-   "lastmod": "2026-12-30"
+   "hash": "33ecffc560ac82e07cd5a525fa2cadf7",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/temu-deals/": {
-   "hash": "cefe67e82b3fce8cb8276931300fea0a",
-   "lastmod": "2026-12-30"
+   "hash": "fe41a6b79f3073f5764d16fdf1810dec",
+   "lastmod": "2026-12-31"
   },
   "https://jikguguide.com/tracking/": {
-   "hash": "679da02a9a7bd212988731e6caba7ea0",
-   "lastmod": "2026-12-30"
+   "hash": "cfe5f530c859c35580066639be1e07fe",
+   "lastmod": "2026-12-31"
   }
  }
 }
