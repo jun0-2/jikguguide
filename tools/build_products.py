@@ -604,6 +604,20 @@ def main() -> int:
             elif ov_checked:
                 p["priceCheckedAt"] = ov_checked
 
+    # 판매 불가(UNAVAILABLE — tools/price_level.py 단일 소스) 상태를 홈 카드 배지용으로 함께 내보낸다.
+    try:
+        import price_level as _pl  # noqa: E402
+        for p in products:
+            _info = _pl.unavailable_info(p["n"])
+            if _info:
+                p["unavailable"] = {
+                    "status": _info["status"],
+                    "date": _info["date"],
+                    "badge": _pl.unavailable_badge(p["n"]),
+                }
+    except Exception as _e:  # pragma: no cover
+        print("unavailable 배지 생략:", _e)
+
     OUT_PRODUCTS.parent.mkdir(parents=True, exist_ok=True)
     OUT_PRODUCTS.write_text(
         json.dumps({

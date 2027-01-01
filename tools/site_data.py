@@ -118,6 +118,27 @@ CAT_CHECKS = {
         "블랙박스·디스플레이는 한국어 지원과 녹화 규격을 확인하세요",
     ],
 }
+# 카메라·오디오(av) 카테고리는 이어폰·헤드폰·스피커 같은 오디오 제품과 카메라·조명·마이크가 섞여 있다.
+# 오디오 제품에 "촬영 기기 마운트·나사 규격" 같은 카메라용 안내가 붙지 않도록 제품명으로 나눈다(2027-01-01).
+AV_AUDIO_KEYS = ("이어폰", "헤드폰", "헤드셋", "이어버드", "이어클립", "이어 클립", "스피커", "사운드바",
+                 "서브우퍼", "앰프", "넥밴드", "마이크", "오픈이어", "오픈핏")
+AV_AUDIO_CHECKS = [
+    "블루투스 버전·코덱(SBC·AAC·LDAC 등)과 멀티포인트 지원 여부를 확인하세요",
+    "ANC·ENC 표기는 수치(dB)와 ANC 켬/끔 기준 재생 시간을 함께 확인하세요",
+    "스피커·앰프는 입력(3.5mm·USB·광·블루투스)과 전원 어댑터(220V·플러그 형태)를 확인하세요",
+]
+
+
+def cat_checks_for(p: dict) -> list[str]:
+    """제품 카테고리에 맞는 일반 확인사항 — av 중 오디오 제품은 카메라용 문구를 쓰지 않는다."""
+    cat = p.get("cat", "")
+    if cat == "av":
+        nm = f"{p.get('name') or ''} {p.get('nameEn') or ''}"
+        if any(k in nm for k in AV_AUDIO_KEYS):
+            return AV_AUDIO_CHECKS
+    return CAT_CHECKS.get(cat, [])
+
+
 CAT_DEFAULT_CHECKS = [
     "가격 확인일 이후 옵션·세일·환율에 따라 결제 금액이 달라질 수 있습니다",
     "관부가세 면세 한도($150, 미국발 $200)를 넘으면 세금이 붙습니다 — 계산기로 확인하세요",
@@ -174,7 +195,7 @@ def detail_for(p: dict) -> dict:
         pros_default.append(f"알리 구매자 평점 {float(p['rating']):.1f} (실제 집계)")
     checks = list(raw.get("checks") or [])
     # 상세 데이터를 직접 채운 제품은 카테고리 일반 안내를 덧붙이지 않는다(중복·오해 방지)
-    extra = CAT_DEFAULT_CHECKS if checks else CAT_CHECKS.get(cat, []) + CAT_DEFAULT_CHECKS
+    extra = CAT_DEFAULT_CHECKS if checks else cat_checks_for(p) + CAT_DEFAULT_CHECKS
     for c in extra:
         if c not in checks:
             checks.append(c)

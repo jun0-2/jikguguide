@@ -281,6 +281,7 @@
         </div>
         <div class="card-body">
           <h3 class="card-name">${esc(p.name)}</h3>
+          ${p.unavailable ? `<div class="card-notes"><span class="wbadge wbadge--un" title="알리 판매 페이지에서 ${esc(p.unavailable.date || '')} 확인">${esc(p.unavailable.badge || '')}</span></div>` : ''}
           ${noteBadges(p, 2)}
           <p class="card-feat">${esc(p.feature || '')}</p>
           ${rateBadge(p)}
