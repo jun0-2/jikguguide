@@ -848,6 +848,12 @@
             links.scrollLeft = Math.max(0, Math.min(max, rel - (links.clientWidth - ar.width) / 2));
           }
         }
+        // 가로로 스크롤된 상태면 왼쪽 페이드(로고 옆에서 링크가 잘려 보이는 것 완화) — 2027-01-01 저녁 점검
+        if (links && links.classList) {
+          var syncLeftFade = function () { links.classList.toggle('has-left-fade', links.scrollLeft > 4); };
+          links.addEventListener('scroll', syncLeftFade, { passive: true });
+          syncLeftFade();
+        }
       }
       var revealFallback = function () {
         var vh = window.innerHeight || document.documentElement.clientHeight || 800;

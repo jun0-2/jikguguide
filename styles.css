@@ -1438,6 +1438,13 @@ button { cursor: pointer; }
 .brand-text { min-width: 0; }
 .brand-text strong, .brand-text small { white-space: nowrap; }
 .nav-btn { flex: none; white-space: nowrap; }
+
+/* 문서형 상단 내비: 가로로 스크롤된 상태(현재 페이지 링크로 자동 이동)에서 왼쪽 끝 링크가 로고 옆에서 잘려 보이지 않게 왼쪽 페이드 (2027-01-01 저녁 점검) */
+.doc-links.has-left-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 100%);
+}
+
 @media (max-width: 560px) {
   .topbar-in { gap: 8px; }
   .brand-logo { width: 30px; height: 30px; }
@@ -1451,6 +1458,10 @@ button { cursor: pointer; }
   .doc-links {
     -webkit-mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent 100%);
     mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent 100%);
+  }
+  .doc-links.has-left-fade {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 88%, transparent 100%);
   }
 }
 
