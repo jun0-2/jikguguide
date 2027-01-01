@@ -3,7 +3,7 @@
  "note": "URL 별 콘텐츠 해시. 해시가 바뀐 URL만 sitemap.xml lastmod 를 갱신하고 IndexNow 로 보낸다.",
  "urls": {
   "https://jikguguide.com/": {
-   "hash": "ea620536337f84300cdf74c2635b3b78",
+   "hash": "29aedf61b082ba07a2f8123fab59d38d",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/about/": {
@@ -11,7 +11,7 @@
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/brands/": {
-   "hash": "696b0413a6a1620792eefc01d91e567c",
+   "hash": "262916c5a300288f6076bfefad46d6f2",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/brands/baseus/": {
@@ -83,7 +83,7 @@
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/curations/": {
-   "hash": "faa2279cd1bf15ea64486950a8b35283",
+   "hash": "c8570ae973c42c873d517ecb61e8b5ac",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/curations/aliexpress-vs-temu-price/": {
@@ -223,7 +223,7 @@
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/guide/gan-charger-buying-guide/": {
-   "hash": "d6f2cc61bb07b28e9fbb47ac72faf7f2",
+   "hash": "0324ebe417eb505bf6d78529ad75fda0",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/guide/hapsan-tax/": {
@@ -271,7 +271,7 @@
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/magazine/": {
-   "hash": "c38fcd64ce13121e20a22e24e0c65272",
+   "hash": "ba532c48f338ee23a7cdcdbbcebe2231",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/magazine/december-aliexpress-sale-strategy/": {
