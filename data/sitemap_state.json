@@ -7,7 +7,7 @@
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/about/": {
-   "hash": "a05d39cf6079abe9c1115af0656e6b19",
+   "hash": "b7667fe78d7dbd86fa8126ac5df162aa",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/brands/": {
@@ -47,7 +47,7 @@
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/c/av/": {
-   "hash": "e2df263537e6f36f3c7d1b10b662e787",
+   "hash": "d89b42b8c9dba363f57b97a3ac4de6fc",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/c/car/": {
@@ -55,7 +55,7 @@
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/c/living/": {
-   "hash": "4c9053b6712aeb4d3e525e817da2b428",
+   "hash": "728e6631bb42c193f262370cac3040be",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/c/mini-pc/": {
@@ -67,11 +67,11 @@
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/c/power/": {
-   "hash": "f64340147b1b27f3a624256c6eb20d7d",
+   "hash": "9bd29b610243c5e696ce73a715139f5c",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/c/tech/": {
-   "hash": "eb7d0b9156287725cdbd191fb2f9a27a",
+   "hash": "99a736089dcd57aa18b589879bb913cd",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/calculator/": {
@@ -135,7 +135,7 @@
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/guide/": {
-   "hash": "cc5a4637e7b3205483d4daac4d9dc8ed",
+   "hash": "e2a6d435081c4654f252674c9e98d75b",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/guide/ai-smart-glasses/": {
@@ -156,6 +156,10 @@
   },
   "https://jikguguide.com/guide/amazon-taobao-guide/": {
    "hash": "b2d1254c16de03cac8712d77178da3e0",
+   "lastmod": "2027-01-01"
+  },
+  "https://jikguguide.com/guide/anc-earphone-headphone-guide/": {
+   "hash": "75e3c4eb4a7e119bd54bbf97c56e73df",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/guide/car-accessories-by-model/": {
@@ -202,6 +206,10 @@
    "hash": "6f360e7d83f9c480842bc3f531ce307e",
    "lastmod": "2027-01-01"
   },
+  "https://jikguguide.com/guide/desk-setup-keyboard-hub/": {
+   "hash": "ef01b9a7d3ada7c27f6dfd1e9ed4b8e4",
+   "lastmod": "2027-01-01"
+  },
   "https://jikguguide.com/guide/electronics-import/": {
    "hash": "e7902a37637d825fc6dd476db4f7843b",
    "lastmod": "2027-01-01"
@@ -212,6 +220,10 @@
   },
   "https://jikguguide.com/guide/first-aliexpress/": {
    "hash": "7d731493fc1a1b468bf4fca77eb59c51",
+   "lastmod": "2027-01-01"
+  },
+  "https://jikguguide.com/guide/gan-charger-buying-guide/": {
+   "hash": "d9c9bd171dff5b37df214b7d811899db",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/guide/hapsan-tax/": {
@@ -234,6 +246,10 @@
    "hash": "558b594aca066aeb063aa92fe8cd7157",
    "lastmod": "2027-01-01"
   },
+  "https://jikguguide.com/guide/power-bank-guide/": {
+   "hash": "05e31ff3635d264ccba5437207724ce5",
+   "lastmod": "2027-01-01"
+  },
   "https://jikguguide.com/guide/supplements-6-bottles/": {
    "hash": "40d2afd0d0744b5ca6a2a23ab4905ad6",
    "lastmod": "2027-01-01"
@@ -242,12 +258,16 @@
    "hash": "f369305c08c2f802662777e4f964ed40",
    "lastmod": "2027-01-01"
   },
+  "https://jikguguide.com/guide/vacuum-cleaner-guide/": {
+   "hash": "aa39cb50d8c9e37728c79c02c8336a7d",
+   "lastmod": "2027-01-01"
+  },
   "https://jikguguide.com/llms-full.txt": {
-   "hash": "7bff87453720ca37e86fa8ea10378997",
+   "hash": "65046ad24e6129f36c464ee44e4d02fe",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/llms.txt": {
-   "hash": "e7d8d697f75c7a4b88b33e7be9a602ef",
+   "hash": "ecc34a75135d4a1975e6ee43bc62c38d",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/magazine/": {
@@ -483,7 +503,7 @@
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/rss.xml": {
-   "hash": "6df37d48b8a8c7023b56a5148a98e104",
+   "hash": "45a809071d845a11804aa557b1e87cbd",
    "lastmod": "2027-01-01"
   },
   "https://jikguguide.com/salecalendar/": {

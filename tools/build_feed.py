@@ -21,6 +21,11 @@ KST = timezone(timedelta(hours=9))
 
 GUIDES = [
     ("guide/", "직구 초보 가이드 — 처음 알리익스프레스를 시작하는 순서", "guide"),
+    ("guide/power-bank-guide/", "2027 알리 보조배터리 추천 9종 — 20000mAh 기내 반입 Wh 계산·45W~300W 실측가 비교", "guide"),
+    ("guide/gan-charger-buying-guide/", "알리 GaN 충전기 고르는 법 — 65W·100W·140W·240W 체크리스트와 실측 20종 비교", "guide"),
+    ("guide/anc-earphone-headphone-guide/", "알리 ANC 무선이어폰·헤드폰 추천 5종 — 5~10만 원대 실측 비교", "guide"),
+    ("guide/vacuum-cleaner-guide/", "알리 무선청소기·로봇청소기 비교 추천 7종 — 흡입력·KC·$150 관부가세", "guide"),
+    ("guide/desk-setup-keyboard-hub/", "2027 데스크셋업 — 알리 기계식 키보드·C타입 허브·휴대용 모니터 실측 비교", "guide"),
     ("guide/chinese-new-year-2027/", "2027 중국 춘절 직구 구매 가이드 — 공식 연휴 2/5~13·주문 마감·배송 지연 대처", "guide"),
     ("guide/first-aliexpress/", "알리익스프레스 처음 하는 법 — 가입부터 첫 주문까지", "guide"),
     ("guide/temu-first-buy/", "테무 첫구매 할인 — 신규회원 쿠폰코드 acd847434·앱 설치 혜택과 알리 비교", "guide"),

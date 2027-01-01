@@ -9,7 +9,7 @@
 - 알리익스프레스 세일 달력 (연간 세일 일정·진행 중 세일·다음 세일 D-day): https://jikguguide.com/salecalendar/
 - 알리익스프레스 실측 가격 단계·하락 모음 (실측 기록만으로 판정한 관측 최저·저렴한 단계 88개·높은 단계 185개): https://jikguguide.com/drops/
 - 충전기·케이블 W수 조합기 (GaN 충전기·C-to-C 케이블·Qi2 무선충전·노트북 보조배터리·차량용 충전기 49개 카탈로그·필터·기기별 필요 출력 계산): https://jikguguide.com/charger-match/
-- 직구 초보 가이드 허브 (26편): https://jikguguide.com/guide/
+- 직구 초보 가이드 허브 (31편): https://jikguguide.com/guide/
 - 브랜드관(알리 핵심 브랜드 8곳): https://jikguguide.com/brands/
 - 예산·용도별 TOP 비교표 (11편): https://jikguguide.com/curations/
 - 테크 매거진(칩·세일·충전 규격): https://jikguguide.com/magazine/
@@ -37,7 +37,7 @@
 - 할인코드 `KRNY09`: ₩100,000 이상 구매 시 ₩11,500 할인 — ~2027-01-07
 - 할인코드 `KRNY04`: ₩50,000 이상 구매 시 ₩6,000 할인 — ~2027-01-07
 
-## 직구 도구 · 초보 가이드 (26편)
+## 직구 도구 · 초보 가이드 (31편)
 
 - 관부가세 계산기: https://jikguguide.com/calculator/ — 품목·금액·통화를 넣으면 면세 한도($150 / 미국발 $200) 초과 여부와 예상 관세·부가세를 계산
 - 화물 통관·배송 조회: https://jikguguide.com/tracking/ — 운송장·B/L 번호로 유니패스·CJ대한통운·한진·롯데·우체국·로젠·17TRACK 조회, 통관 단계와 보류 원인 정리
@@ -63,6 +63,11 @@
 - 알리 최저가 구매법 완전정리(스토어·팔로우 쿠폰 → 플랫폼 쿠폰·할인코드 → 코인 → 카드·페이 즉시할인 순서, 최소 주문금액, 8개 브랜드 스토어 쿠폰 실측 2026-12-29, 2027 1월 초이스 데이 준비): https://jikguguide.com/guide/aliexpress-coupon-stack/
 - 알리익스프레스 2027년 1월 할인코드·초이스 데이 총정리(2027-01-01 기준 2027 새해 세일 1/1~1/7 진행 중·공식 할인코드 5종 KRNY40·23·16·09·04·네이버페이 10만원↑ 7,000원 즉시 할인 1/1~1/7·코드 적용 순서·2027 세일 일정): https://jikguguide.com/guide/aliexpress-discount-code/
 - 알리 미니PC 관세 포함 실구매가 총정리($150 면세 기준·전자기기 ITA 관세 0%·부가세 10% 계산 공식·정상 판매 미니PC 14종 실측가와 관부가세 포함 추정가 표·2026-12-29): https://jikguguide.com/guide/mini-pc-import-cost/
+- 알리 보조배터리 추천 9종·2027 기내 반입 규정(2027-01-01부터 100Wh 초과 기내 반입 금지·100Wh 이하 1인당 2개·mAh×3.7V÷1000 Wh 계산표·45W~300W 9종 실측가·KC 인증·$150 관부가세·IATA DGR 제68판): https://jikguguide.com/guide/power-bank-guide/
+- 알리 GaN 충전기 고르는 법(65W·100W·140W·240W 충전기 20종+E-Marker 케이블 6종 실측·단일 포트 최대 출력 vs 총출력·EU(C·F형) 플러그는 돼지코 불필요·100W=5A E-Marker·240W=6A EPR·KC 인증번호 2종·기본 옵션 US 플러그 함정): https://jikguguide.com/guide/gan-charger-buying-guide/
+- 알리 ANC 노이즈캔슬링 무선이어폰·헤드폰 추천 5종(QCY MeloBuds N70·에디파이어 W820NB Plus·W830NB·ES850NB·베이스어스 EP10 실측·-49dB·-45dB는 판매 페이지 표기·ANC 켬/끔 재생시간·멀티포인트 미확인·ENC와 ANC 차이·KC R-R-B6s-A00107): https://jikguguide.com/guide/anc-earphone-headphone-guide/
+- 알리 무선청소기·로봇청소기 비교 추천 7종(유원트 V600·V500 Ultra·ABIR K30 로봇청소기·유원트 M50 침구 청소기·고압 스팀청소기·차량용 청소기·$150 면세 vs 청소기 관세 8% 계산·EU 플러그·KC 미표기·소모품): https://jikguguide.com/guide/vacuum-cleaner-guide/
+- 2027 신학기·재택 데스크셋업(알리 기계식 키보드 AULA F108 PRO·F99 Pro·아코 에어 키보드·USB-C 허브 7종·휴대용 모니터 3종·3만~20만 원 예산표·기본 옵션 6-in-1·7-in-1·Non-Touch 함정·모니터 관세 8%): https://jikguguide.com/guide/desk-setup-keyboard-hub/
 - 해외직구 영양제 6병 통관 기준(금지 성분·목록통관 예외): https://jikguguide.com/guide/supplements-6-bottles/
 - 해외직구 통관 보류·지연 원인 5가지와 해결 방법: https://jikguguide.com/guide/customs-hold-solution/
 - 아마존·타오바오 직구 차이점과 배대지 활용 기준: https://jikguguide.com/guide/amazon-taobao-guide/

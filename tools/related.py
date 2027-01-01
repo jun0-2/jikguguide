@@ -264,6 +264,37 @@ PAGES: dict[str, dict] = {
         "stem": "cover-guide-mini-pc-import-cost",
         "alt": "미니PC와 계산기 일러스트 — 알리 미니PC 관세 포함 실구매가 총정리",
     },
+    # ---- 2027-01-01 핵심 키워드 가이드 5편 ----
+    "/guide/power-bank-guide/": {
+        "tag": "가이드 · 보조배터리", "title": "알리 보조배터리 추천 9종과 기내 반입 규정",
+        "desc": "2027년 100Wh 초과 반입 금지 · 20000mAh=74Wh 계산 · 45W~300W 실측 비교",
+        "stem": "cover-guide-power-bank",
+        "alt": "알리 보조배터리 추천 9종과 2027 기내 반입 100Wh 규정 — 보조배터리 실측 비교 가이드",
+    },
+    "/guide/vacuum-cleaner-guide/": {
+        "tag": "가이드 · 청소기", "title": "알리 무선청소기·로봇청소기 비교 추천",
+        "desc": "흡입력·KC·$150 관부가세(청소기 8%)·EU 플러그 · 7종 실측",
+        "stem": "cover-guide-vacuum",
+        "alt": "알리 무선청소기·로봇청소기 7종 실측 비교와 $150 관부가세 — 청소기 직구 가이드",
+    },
+    "/guide/anc-earphone-headphone-guide/": {
+        "tag": "가이드 · ANC 오디오", "title": "알리 ANC 무선이어폰·헤드폰 추천 5종",
+        "desc": "QCY MeloBuds N70·에디파이어 W820NB Plus·W830NB 실측 · 5~10만 원대",
+        "stem": "cover-guide-anc",
+        "alt": "알리 ANC 무선이어폰·헤드폰 5종 실측 비교 — 노이즈캔슬링 5~10만 원대 가이드",
+    },
+    "/guide/desk-setup-keyboard-hub/": {
+        "tag": "가이드 · 데스크셋업", "title": "2027 데스크셋업 — 키보드·허브·휴대용 모니터",
+        "desc": "AULA F108 PRO·유그린 허브·제우스랩 모니터 3만~20만 원 실측표",
+        "stem": "cover-guide-desk-setup",
+        "alt": "알리 데스크셋업 — 기계식 키보드·USB-C 허브·휴대용 모니터 3만~20만 원 실측 비교",
+    },
+    "/guide/gan-charger-buying-guide/": {
+        "tag": "가이드 · 충전기", "title": "알리 GaN 충전기 고르는 법 — 65W~240W",
+        "desc": "단일 포트 출력·EU 플러그(돼지코 X)·E-Marker 5A·KC 번호 19종 실측",
+        "stem": "cover-guide-gan-charger",
+        "alt": "알리 GaN 충전기 65W·100W·140W·240W 고르는 법 — E-Marker 케이블과 EU 플러그 가이드",
+    },
     "/curations/tesla-model-y-accessories/": {
         "tag": "비교표 · 테슬라", "title": "테슬라 모델 Y 추천 용품 총정리",
         "desc": "주니퍼·기존형·YL 세대별 매트·수납·거치대 실측가",
@@ -438,6 +469,12 @@ RELATED: dict[str, list[str]] = {
     "/guide/car-kia/": ["/guide/car-accessories-by-model/", "/guide/car-tesla/", "/guide/car-hyundai/", "/guide/coupon-refund-tips/"],
     "/guide/ai-smart-glasses/": ["/curations/danawa-hot-picks/", "/guide/electronics-import/", "/guide/mini-pc-tech-checklist/", "/calculator/"],
     "/guide/chinese-new-year-2027/": ["/salecalendar/", "/tracking/", "/calculator/", "/guide/customs-code-2027/"],
+    # 2027-01-01 핵심 키워드 가이드 5편
+    "/guide/power-bank-guide/": ["/guide/gan-charger-buying-guide/", "/charger-match/", "/calculator/", "/guide/aliexpress-discount-code/", "/guide/electronics-import/"],
+    "/guide/vacuum-cleaner-guide/": ["/calculator/", "/guide/customs-duty/", "/guide/electronics-import/", "/guide/aliexpress-discount-code/", "/guide/chinese-new-year-2027/"],
+    "/guide/anc-earphone-headphone-guide/": ["/guide/electronics-import/", "/guide/coupon-refund-tips/", "/guide/gan-charger-buying-guide/", "/c/av/", "/calculator/"],
+    "/guide/desk-setup-keyboard-hub/": ["/curations/desk-setup-gadgets/", "/guide/gan-charger-buying-guide/", "/magazine/gan-charger-pd31-guide/", "/guide/electronics-import/", "/calculator/"],
+    "/guide/gan-charger-buying-guide/": ["/charger-match/", "/curations/gan-charger-65w-100w/", "/curations/gan-100w-chargers/", "/magazine/gan-charger-pd31-guide/", "/guide/power-bank-guide/"],
     # magazine
     "/magazine/mini-pc-n100-n150-ryzen/": ["/curations/minipc-cpu-compare/", "/curations/budget-mini-pc/", "/guide/mini-pc-tech-checklist/", "/guide/mini-pc-windows-check/"],
     "/magazine/december-aliexpress-sale-strategy/": ["/salecalendar/", "/guide/aliexpress-coupon-stack/", "/guide/coupon-refund-tips/", "/calculator/"],
@@ -478,12 +515,12 @@ RELATED: dict[str, list[str]] = {
     "/qna/": ["/calculator/", "/tracking/", "/guide/customs-duty/", "/guide/first-aliexpress/"],
     # 카테고리 허브 — 노출은 있는데 클릭이 없던 비교표·가이드로 본문 링크를 뻗어 준다(2026-12-29)
     "/c/mini-pc/": ["/guide/mini-pc-import-cost/", "/curations/minipc-cpu-compare/", "/curations/under-200k-mini-pc/", "/guide/mini-pc-tech-checklist/", "/guide/mini-pc-windows-check/"],
-    "/c/power/": ["/curations/gan-charger-65w-100w/", "/curations/gan-100w-chargers/", "/charger-match/", "/magazine/gan-charger-pd31-guide/", "/guide/customs-duty/"],
+    "/c/power/": ["/curations/gan-charger-65w-100w/", "/curations/gan-100w-chargers/", "/charger-match/", "/magazine/gan-charger-pd31-guide/", "/guide/customs-duty/", "/guide/gan-charger-buying-guide/", "/guide/power-bank-guide/"],
     "/c/car/": ["/curations/tesla-model-y-accessories/", "/guide/car-accessories-by-model/", "/guide/car-tesla/", "/guide/car-hyundai/", "/guide/car-kia/"],
-    "/c/tech/": ["/guide/ai-smart-glasses/", "/curations/danawa-hot-picks/", "/curations/desk-setup-gadgets/", "/guide/electronics-import/"],
-    "/c/living/": ["/guide/customs-duty/", "/curations/danawa-hot-picks/", "/guide/coupon-refund-tips/", "/guide/aliexpress-coupon-stack/"],
+    "/c/tech/": ["/guide/ai-smart-glasses/", "/curations/danawa-hot-picks/", "/curations/desk-setup-gadgets/", "/guide/electronics-import/", "/guide/desk-setup-keyboard-hub/"],
+    "/c/living/": ["/guide/customs-duty/", "/curations/danawa-hot-picks/", "/guide/coupon-refund-tips/", "/guide/aliexpress-coupon-stack/", "/guide/vacuum-cleaner-guide/"],
     "/c/outdoor/": ["/curations/camping-car-essentials/", "/guide/electronics-import/", "/calculator/", "/guide/aliexpress-coupon-stack/"],
-    "/c/av/": ["/curations/desk-setup-gadgets/", "/guide/ai-smart-glasses/", "/curations/retro-handheld-compare/", "/guide/aliexpress-coupon-stack/"],
+    "/c/av/": ["/curations/desk-setup-gadgets/", "/guide/ai-smart-glasses/", "/curations/retro-handheld-compare/", "/guide/aliexpress-coupon-stack/", "/guide/anc-earphone-headphone-guide/"],
 }
 
 
