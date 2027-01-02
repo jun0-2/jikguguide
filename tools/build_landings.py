@@ -37,9 +37,9 @@ import related  # noqa: E402
 import sale_calendar_data  # noqa: E402
 from site_data import CODES, PRICE_CHECKED  # noqa: E402
 
-common.TODAY = "2027-01-01"
-TODAY = "2027-01-01"
-TODAY_D = date(2027, 1, 1)
+common.TODAY = "2027-01-02"
+TODAY = "2027-01-02"
+TODAY_D = date(2027, 1, 2)
 UP = "../../"
 
 PRODUCTS_RAW = json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))
